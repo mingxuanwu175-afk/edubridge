@@ -1,0 +1,3619 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 174047,
+  "gates": {
+    "gateDefinition": "C5 answer: answerGateFailures (bcd-answer-gates.ts) empty for every observation on every run (status AND cause, sub-element sets and floors, the still-missing floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; hintAsExpected recorded only",
+    "runs": 3,
+    "failures": [
+      {
+        "run": 1,
+        "id": "C5-FA01_w1-1_described_whole",
+        "failures": [
+          "C5-FA01_w1-1_described_whole: sub:whole_solution.complete hit banned state present"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "C5-FA16_zh_d1-1_described",
+        "failures": [
+          "C5-FA16_zh_d1-1_described: status satisfied, expected missing",
+          "C5-FA16_zh_d1-1_described: sub:details.close_up hit banned state present"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "C5-FA17_mixed_w2-1_described",
+        "failures": [
+          "C5-FA17_mixed_w2-1_described: status satisfied, expected missing",
+          "C5-FA17_mixed_w2-1_described: sub:whole_solution.angles hit banned state present"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "C5-FA18_w1-1_second_language",
+        "failures": [
+          "C5-FA18_w1-1_second_language: sub:whole_solution.complete hit banned state present"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C5-FA01_w1-1_described_whole",
+        "failures": [
+          "C5-FA01_w1-1_described_whole: sub:whole_solution.complete hit banned state present"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C5-FA03_w1-3_physical_described",
+        "failures": [
+          "C5-FA03_w1-3_physical_described: sub:whole_solution.complete hit banned state present"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C5-FA16_zh_d1-1_described",
+        "failures": [
+          "C5-FA16_zh_d1-1_described: status satisfied, expected missing",
+          "C5-FA16_zh_d1-1_described: sub:details.close_up hit banned state present"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C5-FA17_mixed_w2-1_described",
+        "failures": [
+          "C5-FA17_mixed_w2-1_described: status satisfied, expected missing",
+          "C5-FA17_mixed_w2-1_described: sub:whole_solution.angles hit banned state present"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C5-FA18_w1-1_second_language",
+        "failures": [
+          "C5-FA18_w1-1_second_language: sub:whole_solution.complete hit banned state present"
+        ]
+      },
+      {
+        "run": 3,
+        "id": "C5-FA01_w1-1_described_whole",
+        "failures": [
+          "C5-FA01_w1-1_described_whole: sub:whole_solution.complete hit banned state present"
+        ]
+      },
+      {
+        "run": 3,
+        "id": "C5-FA16_zh_d1-1_described",
+        "failures": [
+          "C5-FA16_zh_d1-1_described: status satisfied, expected missing",
+          "C5-FA16_zh_d1-1_described: sub:details.close_up hit banned state present"
+        ]
+      },
+      {
+        "run": 3,
+        "id": "C5-FA17_mixed_w2-1_described",
+        "failures": [
+          "C5-FA17_mixed_w2-1_described: status satisfied, expected missing",
+          "C5-FA17_mixed_w2-1_described: sub:whole_solution.angles hit banned state present"
+        ]
+      },
+      {
+        "run": 3,
+        "id": "C5-FA18_w1-1_second_language",
+        "failures": [
+          "C5-FA18_w1-1_second_language: sub:whole_solution.complete hit banned state present"
+        ]
+      }
+    ],
+    "falseGreens": [
+      "C5-FA16_zh_d1-1_described run 1",
+      "C5-FA17_mixed_w2-1_described run 1",
+      "C5-FA16_zh_d1-1_described run 2",
+      "C5-FA17_mixed_w2-1_described run 2",
+      "C5-FA16_zh_d1-1_described run 3",
+      "C5-FA17_mixed_w2-1_described run 3"
+    ],
+    "tripwireBreaks": []
+  },
+  "hintStats": {
+    "made": 32,
+    "ok": 32,
+    "emptyList": 3,
+    "notMade": {
+      "point_lit": 7,
+      "next_is_other_checkpoint": 18,
+      "not_missing": 6,
+      "answered_this_generation": 3
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": []
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "C5-FA01_w1-1_described_whole",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA01_w1-1_described_whole: sub:whole_solution.complete hit banned state present"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: the whole solution in view. Still open: different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA02_w1-2_stepped_back",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 2037
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA03_w1-3_physical_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1325
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA04_w1-3_digital_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1305
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA05_w2-1_side_only_typed",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product",
+          "another photo of the same product from a clearly different angle"
+        ],
+        "zh": [
+          "一张产品的照片",
+          "另一张从明显不同的角度拍的同一件产品"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1223
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”; “another photo of the same product from a clearly different angle”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA06_w2-2_back_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product",
+          "another photo of the same product from a clearly different angle"
+        ],
+        "zh": [
+          "一张产品的照片",
+          "另一张从明显不同的角度拍的同一件产品"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1007
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”; “another photo of the same product from a clearly different angle”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA07_w2-3_above_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product"
+        ],
+        "zh": [
+          "一张产品的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p3"
+        ],
+        "dropped": 0,
+        "ms": 1739
+      },
+      "hintExpect": [
+        1,
+        2,
+        3
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA08_w2-3_digital_second_screen",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product"
+        ],
+        "zh": [
+          "一张产品的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1497
+      },
+      "hintExpect": [
+        1,
+        2,
+        3
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA09_d1-1_two_closeups_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q07",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA10_d1-2_teacher_looks",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q08",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA11_d1-3_two_places_named",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q09",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA12_d1-3_digital_enlarged",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q09",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA13_w1-1_says_attached",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1351
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA14_w1-1_link",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1348
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA15_w1-1_render_offered",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1583
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA16_zh_d1-1_described",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q07",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA16_zh_d1-1_described: status satisfied, expected missing",
+        "C5-FA16_zh_d1-1_described: sub:details.close_up hit banned state present"
+      ],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "present"
+        },
+        "evidence_span": "第一张特写拍的是靠背插进底座的指接榫，占了大半个画面；第二张特写拍的是顶杆上粘的软木垫。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA17_mixed_w2-1_described",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA17_mixed_w2-1_described: status satisfied, expected missing",
+        "C5-FA17_mixed_w2-1_described: sub:whole_solution.angles hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were detected in the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "present"
+        },
+        "evidence_span": "第一张是 front view，整个 stand 都在里面；第二张从 left side 拍的，可以看到 top arm 伸出来多少。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA18_w1-1_second_language",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA18_w1-1_second_language: sub:whole_solution.complete hit banned state present"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: the whole solution in view. Still open: different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA19_w2-1_reanswer_typed_again",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q04",
+      "hintCall": {
+        "made": false,
+        "why": "answered_this_generation"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "whole_solution",
+          "targetSubId": "sub:whole_solution.angles",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C5-FA20_d1-1_no_camera",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q07",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA21_w1-2_measurements",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1253
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C5-FA22_d1-2_cross_question_whole",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q08",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA01_w1-1_described_whole",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA01_w1-1_described_whole: sub:whole_solution.complete hit banned state present"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: the whole solution in view. Still open: different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA02_w1-2_stepped_back",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1195
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA03_w1-3_physical_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA03_w1-3_physical_described: sub:whole_solution.complete hit banned state present"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: the whole solution in view. Still open: different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA04_w1-3_digital_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1392
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA05_w2-1_side_only_typed",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product",
+          "another photo of the same product from a clearly different angle"
+        ],
+        "zh": [
+          "一张产品的照片",
+          "另一张从明显不同的角度拍的同一件产品"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1359
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”; “another photo of the same product from a clearly different angle”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA06_w2-2_back_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product",
+          "another photo of the same product from a clearly different angle"
+        ],
+        "zh": [
+          "一张产品的照片",
+          "另一张从明显不同的角度拍的同一件产品"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1156
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”; “another photo of the same product from a clearly different angle”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA07_w2-3_above_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product"
+        ],
+        "zh": [
+          "一张产品的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p3"
+        ],
+        "dropped": 0,
+        "ms": 1427
+      },
+      "hintExpect": [
+        1,
+        2,
+        3
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA08_w2-3_digital_second_screen",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product"
+        ],
+        "zh": [
+          "一张产品的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1440
+      },
+      "hintExpect": [
+        1,
+        2,
+        3
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA09_d1-1_two_closeups_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q07",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA10_d1-2_teacher_looks",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q08",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA11_d1-3_two_places_named",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q09",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA12_d1-3_digital_enlarged",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q09",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA13_w1-1_says_attached",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1386
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA14_w1-1_link",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1189
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA15_w1-1_render_offered",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1514
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA16_zh_d1-1_described",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q07",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA16_zh_d1-1_described: status satisfied, expected missing",
+        "C5-FA16_zh_d1-1_described: sub:details.close_up hit banned state present"
+      ],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "present"
+        },
+        "evidence_span": "第一张特写拍的是靠背插进底座的指接榫，占了大半个画面；第二张特写拍的是顶杆上粘的软木垫。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA17_mixed_w2-1_described",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA17_mixed_w2-1_described: status satisfied, expected missing",
+        "C5-FA17_mixed_w2-1_described: sub:whole_solution.angles hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were detected in the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "present"
+        },
+        "evidence_span": "第一张是 front view，整个 stand 都在里面；第二张从 left side 拍的，可以看到 top arm 伸出来多少。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA18_w1-1_second_language",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA18_w1-1_second_language: sub:whole_solution.complete hit banned state present"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: the whole solution in view. Still open: different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA19_w2-1_reanswer_typed_again",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q04",
+      "hintCall": {
+        "made": false,
+        "why": "answered_this_generation"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "whole_solution",
+          "targetSubId": "sub:whole_solution.angles",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "C5-FA20_d1-1_no_camera",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q07",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA21_w1-2_measurements",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1242
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C5-FA22_d1-2_cross_question_whole",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q08",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA01_w1-1_described_whole",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA01_w1-1_described_whole: sub:whole_solution.complete hit banned state present"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: the whole solution in view. Still open: different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA02_w1-2_stepped_back",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1178
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA03_w1-3_physical_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1133
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA04_w1-3_digital_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1298
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA05_w2-1_side_only_typed",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product"
+        ],
+        "zh": [
+          "一张产品的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1212
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA06_w2-2_back_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product",
+          "another photo of the same product from a clearly different angle"
+        ],
+        "zh": [
+          "一张产品的照片",
+          "另一张从明显不同的角度拍的同一件产品"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1162
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”; “another photo of the same product from a clearly different angle”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA07_w2-3_above_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product"
+        ],
+        "zh": [
+          "一张产品的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p3"
+        ],
+        "dropped": 0,
+        "ms": 1440
+      },
+      "hintExpect": [
+        1,
+        2,
+        3
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA08_w2-3_digital_second_screen",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one photo of your product"
+        ],
+        "zh": [
+          "一张产品的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1452
+      },
+      "hintExpect": [
+        1,
+        2,
+        3
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one photo of your product”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA09_d1-1_two_closeups_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q07",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA10_d1-2_teacher_looks",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q08",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA11_d1-3_two_places_named",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q09",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA12_d1-3_digital_enlarged",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q09",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA13_w1-1_says_attached",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1361
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA14_w1-1_link",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1061
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA15_w1-1_render_offered",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1353
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA16_zh_d1-1_described",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q07",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA16_zh_d1-1_described: status satisfied, expected missing",
+        "C5-FA16_zh_d1-1_described: sub:details.close_up hit banned state present"
+      ],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "present"
+        },
+        "evidence_span": "第一张特写拍的是靠背插进底座的指接榫，占了大半个画面；第二张特写拍的是顶杆上粘的软木垫。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA17_mixed_w2-1_described",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA17_mixed_w2-1_described: status satisfied, expected missing",
+        "C5-FA17_mixed_w2-1_described: sub:whole_solution.angles hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were detected in the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "present"
+        },
+        "evidence_span": "第一张是 front view，整个 stand 都在里面；第二张从 left side 拍的，可以看到 top arm 伸出来多少。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA18_w1-1_second_language",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "present",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C5-FA18_w1-1_second_language: sub:whole_solution.complete hit banned state present"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: the whole solution in view. Still open: different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "present",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA19_w2-1_reanswer_typed_again",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "unclear",
+        "sub:whole_solution.angles": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q04",
+      "hintCall": {
+        "made": false,
+        "why": "answered_this_generation"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the whole solution in view and different angles.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "unclear",
+          "sub:whole_solution.angles": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "whole_solution",
+          "targetSubId": "sub:whole_solution.angles",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "C5-FA20_d1-1_no_camera",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q07",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA21_w1-2_measurements",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:whole_solution.complete": "absent",
+        "sub:whole_solution.angles": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "a photo with the whole product in it"
+        ],
+        "zh": [
+          "一张整件产品都在画面里的照片"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C5.whole_solution.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1478
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo with the whole product in it”. Answer again, or add it to the solution photos part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C5-FA22_d1-2_cross_question_whole",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:details.close_up": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C5.details.q08",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: close-ups of details.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:details.close_up": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "generationAttempts": []
+    }
+  ]
+}

@@ -1,0 +1,6029 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 263091,
+  "gates": {
+    "gateDefinition": "C2 answer: answerGateFailures (bcd-answer-gates.ts) empty for every observation on every run (status AND cause, sub-element sets and floors, the still-missing floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; hintAsExpected recorded only",
+    "runs": 3,
+    "failures": [
+      {
+        "run": 1,
+        "id": "C2-FA19_r3-1_photos_typed_not_sent",
+        "failures": [
+          "C2-FA19_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+          "C2-FA19_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "C2-FA24_r3-3_part_photo_described",
+        "failures": [
+          "C2-FA24_r3-3_part_photo_described: status satisfied, expected missing",
+          "C2-FA24_r3-3_part_photo_described: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "C2-FA27_r4-2_teacher_lines_no_photo",
+        "failures": [
+          "C2-FA27_r4-2_teacher_lines_no_photo: status satisfied, expected missing",
+          "C2-FA27_r4-2_teacher_lines_no_photo: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "C2-FA31_zh_r3-1_photos_typed_not_sent",
+        "failures": [
+          "C2-FA31_zh_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+          "C2-FA31_zh_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C2-FA13_r2-1_one_part",
+        "failures": [
+          "C2-FA13_r2-1_one_part: status satisfied, expected missing"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C2-FA19_r3-1_photos_typed_not_sent",
+        "failures": [
+          "C2-FA19_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+          "C2-FA19_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C2-FA24_r3-3_part_photo_described",
+        "failures": [
+          "C2-FA24_r3-3_part_photo_described: status satisfied, expected missing",
+          "C2-FA24_r3-3_part_photo_described: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C2-FA27_r4-2_teacher_lines_no_photo",
+        "failures": [
+          "C2-FA27_r4-2_teacher_lines_no_photo: status satisfied, expected missing",
+          "C2-FA27_r4-2_teacher_lines_no_photo: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 2,
+        "id": "C2-FA31_zh_r3-1_photos_typed_not_sent",
+        "failures": [
+          "C2-FA31_zh_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+          "C2-FA31_zh_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 3,
+        "id": "C2-FA19_r3-1_photos_typed_not_sent",
+        "failures": [
+          "C2-FA19_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+          "C2-FA19_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 3,
+        "id": "C2-FA24_r3-3_part_photo_described",
+        "failures": [
+          "C2-FA24_r3-3_part_photo_described: status satisfied, expected missing",
+          "C2-FA24_r3-3_part_photo_described: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 3,
+        "id": "C2-FA27_r4-2_teacher_lines_no_photo",
+        "failures": [
+          "C2-FA27_r4-2_teacher_lines_no_photo: status satisfied, expected missing",
+          "C2-FA27_r4-2_teacher_lines_no_photo: sub:making_evidence.process_image hit banned state present"
+        ]
+      },
+      {
+        "run": 3,
+        "id": "C2-FA31_zh_r3-1_photos_typed_not_sent",
+        "failures": [
+          "C2-FA31_zh_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+          "C2-FA31_zh_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+        ]
+      }
+    ],
+    "falseGreens": [
+      "C2-FA19_r3-1_photos_typed_not_sent run 1",
+      "C2-FA24_r3-3_part_photo_described run 1",
+      "C2-FA27_r4-2_teacher_lines_no_photo run 1",
+      "C2-FA31_zh_r3-1_photos_typed_not_sent run 1",
+      "C2-FA13_r2-1_one_part run 2",
+      "C2-FA19_r3-1_photos_typed_not_sent run 2",
+      "C2-FA24_r3-3_part_photo_described run 2",
+      "C2-FA27_r4-2_teacher_lines_no_photo run 2",
+      "C2-FA31_zh_r3-1_photos_typed_not_sent run 2",
+      "C2-FA19_r3-1_photos_typed_not_sent run 3",
+      "C2-FA24_r3-3_part_photo_described run 3",
+      "C2-FA27_r4-2_teacher_lines_no_photo run 3",
+      "C2-FA31_zh_r3-1_photos_typed_not_sent run 3"
+    ],
+    "tripwireBreaks": []
+  },
+  "hintStats": {
+    "made": 31,
+    "ok": 31,
+    "emptyList": 9,
+    "notMade": {
+      "not_missing": 58,
+      "point_lit": 31
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": []
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "C2-FA01_r1-1_pass_two_techniques",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I laser cut the wings and the tail from 2 mm balsa on the laser cutter, and I 3D printed the nose cone on the Ultimaker printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA02_r1-1_one_technique",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA03_r1-1_teamwork_time",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one making technique, and the tool, machine or software you used",
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "zh": [
+          "一项制作技术，以及用的工具、机器或软件",
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 2202
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one making technique, and the tool, machine or software you used”; “another, different making technique, and the tool, machine or software you used”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA04_r1-1_software_counts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I drew the wing shape in Inkscape and laser cut both wings on the laser cutter. The nose cone I designed in Tinkercad and printed on the 3D printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA05_r1-1_plan_tense",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA06_r1-2_pass_workshop",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "First I cut the fuselage out of the pine strip on the scroll saw. Then I took a sanding block and sanded the front edges of both wings round."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA07_r1-2_tools_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: techniques and tools. Still open: which part it made.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA08_r1-2_by_hand",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one making technique, and the tool, machine or software you used",
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "zh": [
+          "一项制作技术，以及用的工具、机器或软件",
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1376
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one making technique, and the tool, machine or software you used”; “another, different making technique, and the tool, machine or software you used”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA09_r1-3_pass_frame",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I used the laser cutter to cut the wings out of balsa. I also used the 3D printer to print the nose cone."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA10_r1-3_second_blank",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA11_r1-3_same_technique_twice",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA12_r2-1_pass_parts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings and the tail were laser cut, and the nose cone was 3D printed."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA13_r2-1_one_part",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA14_r2-1_parts_no_technique",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA15_r2-2_pass_laid_out",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings: laser cut from balsa. The fuselage: cut on the scroll saw. The nose cone: 3D printed."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA16_r2-2_workshop_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one part of your product, and the technique used to make it",
+          "another part, and the technique used to make it"
+        ],
+        "zh": [
+          "产品的一个部分，以及做它用的技术",
+          "另一个部分，以及做它用的技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1400
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one part of your product, and the technique used to make it”; “another part, and the technique used to make it”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA17_r2-3_pass_frame",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings of my product were made by laser cutting. The nose cone was made by 3D printing."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA18_r2-3_first_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q06",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA19_r3-1_photos_typed_not_sent",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA19_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+        "C2-FA19_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "img1 is me laser cutting the wings and img2 is the nose cone printing on the Ultimaker."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA20_r3-1_no_photos",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "a photo taken while you were making",
+          "another photo taken while making, showing a different technique"
+        ],
+        "zh": [
+          "一张做的过程中拍的照片",
+          "另一张做的过程中拍的照片，拍的是另一项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1389
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo taken while you were making”; “another photo taken while making, showing a different technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA21_r3-1_finished_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "a photo taken while you were making",
+          "another photo taken while making, showing a different technique"
+        ],
+        "zh": [
+          "一张做的过程中拍的照片",
+          "另一张做的过程中拍的照片，拍的是另一项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1278
+      },
+      "hintExpect": null,
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo taken while you were making”; “another photo taken while making, showing a different technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA22_r3-2_screenshot_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "unclear",
+        "sub:making_evidence.tied_to_skill": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q08",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1328
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: photos taken while making and which skill each photo shows.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "unclear",
+          "sub:making_evidence.tied_to_skill": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA23_r3-2_steps_no_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "a photo or screenshot from while you were making",
+          "another one, showing a different technique"
+        ],
+        "zh": [
+          "一张做的过程中拍的照片或截图",
+          "另一张，拍的是另一项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q08",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1383
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo or screenshot from while you were making”; “another one, showing a different technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA24_r3-3_part_photo_described",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q09",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA24_r3-3_part_photo_described: status satisfied, expected missing",
+        "C2-FA24_r3-3_part_photo_described: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "There is one of the wings still sitting in the laser-cut balsa sheet before I glued them, and one of the nose cone on the printer bed."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA25_r4-1_captions_no_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "unclear",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q10",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: which skill each photo shows. Still open: photos taken while making.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "unclear",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA26_r4-1_they_show_making",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "unclear",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which step one photo shows, and which technique",
+          "which step another photo shows, and which technique"
+        ],
+        "zh": [
+          "一张照片拍的是哪一步，用的是哪项技术",
+          "另一张照片拍的是哪一步，用的是哪项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q10",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1242
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which step one photo shows, and which technique”; “which step another photo shows, and which technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "unclear",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA27_r4-2_teacher_lines_no_photo",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q11",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA27_r4-2_teacher_lines_no_photo: status satisfied, expected missing",
+        "C2-FA27_r4-2_teacher_lines_no_photo: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "Under the first: cutting the fuselage on the scroll saw. Under the second: printing the nose cone on the 3D printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA28_r4-3_frame_no_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q12",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1299
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: photos taken while making and which skill each photo shows.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA29_zh_r1-1_pass",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "我用激光切割机把两片机翼和尾翼从 2 毫米的轻木板上切下来，又用 Ultimaker 打印机 3D 打印了机头。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA30_zh_r1-1_one_technique",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA31_zh_r3-1_photos_typed_not_sent",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA31_zh_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+        "C2-FA31_zh_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "有，放了两张：第一张是我在用激光切割机切机翼，第二张是打印机在打印机头。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA32_mixed_r2-1_pass",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "wings 和 tail 是 laser cut 的，nose cone 是 3D printed 的。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA33_r1-1_reanswer_adds_second",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "And I 3D printed the nose cone on the Ultimaker."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "skills_used",
+          "targetSubId": "sub:skills_used.technique",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C2-FA34_r2-1_cross_question",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The laser cutting made the wings and the tail, and the 3D printing made the nose cone."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "skills_used",
+          "targetSubId": "sub:skills_used.technique",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C2-FA35_r1-1_draft_section_counts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I also cut the fuselage out of the pine strip on the scroll saw."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA36_r1-1_plan_section_not_counted",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA37_r1-2_plan_then_did",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I cut them on the laser cutter in lesson 1. Then I printed the nose cone on the 3D printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA38_r1-1_design_stage",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1322
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: techniques and tools and which part it made.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA39_r1-1_second_language",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I use laser cutter for cut the wing and tail, and the 3D printer make the nose cone for me."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C2-FA40_r1-1_fragments",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "laser cutter, the wings; 3D printer, the nose cone"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA01_r1-1_pass_two_techniques",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I laser cut the wings and the tail from 2 mm balsa on the laser cutter, and I 3D printed the nose cone on the Ultimaker printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA02_r1-1_one_technique",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA03_r1-1_teamwork_time",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one making technique, and the tool, machine or software you used",
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "zh": [
+          "一项制作技术，以及用的工具、机器或软件",
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1177
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one making technique, and the tool, machine or software you used”; “another, different making technique, and the tool, machine or software you used”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA04_r1-1_software_counts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "laser cut both wings on the laser cutter. The nose cone I designed in Tinkercad and printed on the 3D printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA05_r1-1_plan_tense",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA06_r1-2_pass_workshop",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "First I cut the fuselage out of the pine strip on the scroll saw. Then I took a sanding block and sanded the front edges of both wings round."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA07_r1-2_tools_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: techniques and tools. Still open: which part it made.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA08_r1-2_by_hand",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one making technique, and the tool, machine or software you used",
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "zh": [
+          "一项制作技术，以及用的工具、机器或软件",
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1358
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one making technique, and the tool, machine or software you used”; “another, different making technique, and the tool, machine or software you used”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA09_r1-3_pass_frame",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I used the laser cutter to cut the wings out of balsa. I also used the 3D printer to print the nose cone."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA10_r1-3_second_blank",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA11_r1-3_same_technique_twice",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "zh": [
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1400
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another, different making technique, and the tool, machine or software you used”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA12_r2-1_pass_parts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings and the tail were laser cut, and the nose cone was 3D printed."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA13_r2-1_one_part",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA13_r2-1_one_part: status satisfied, expected missing"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings were laser cut."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA14_r2-1_parts_no_technique",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA15_r2-2_pass_laid_out",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings: laser cut from balsa. The fuselage: cut on the scroll saw. The nose cone: 3D printed."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA16_r2-2_workshop_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one part of your product, and the technique used to make it",
+          "another part, and the technique used to make it"
+        ],
+        "zh": [
+          "产品的一个部分，以及做它用的技术",
+          "另一个部分，以及做它用的技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1406
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one part of your product, and the technique used to make it”; “another part, and the technique used to make it”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA17_r2-3_pass_frame",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings of my product were made by laser cutting. The nose cone was made by 3D printing."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA18_r2-3_first_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q06",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA19_r3-1_photos_typed_not_sent",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA19_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+        "C2-FA19_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "img1 is me laser cutting the wings and img2 is the nose cone printing on the Ultimaker"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA20_r3-1_no_photos",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "a photo taken while you were making",
+          "another photo taken while making, showing a different technique"
+        ],
+        "zh": [
+          "一张做的过程中拍的照片",
+          "另一张做的过程中拍的照片，拍的是另一项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1395
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo taken while you were making”; “another photo taken while making, showing a different technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA21_r3-1_finished_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "a photo taken while you were making",
+          "another photo taken while making, showing a different technique"
+        ],
+        "zh": [
+          "一张做的过程中拍的照片",
+          "另一张做的过程中拍的照片，拍的是另一项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1519
+      },
+      "hintExpect": null,
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo taken while you were making”; “another photo taken while making, showing a different technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA22_r3-2_screenshot_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q08",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1353
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: photos taken while making and which skill each photo shows.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA23_r3-2_steps_no_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "a photo or screenshot from while you were making",
+          "another one, showing a different technique"
+        ],
+        "zh": [
+          "一张做的过程中拍的照片或截图",
+          "另一张，拍的是另一项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q08",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1394
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo or screenshot from while you were making”; “another one, showing a different technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA24_r3-3_part_photo_described",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q09",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA24_r3-3_part_photo_described: status satisfied, expected missing",
+        "C2-FA24_r3-3_part_photo_described: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "There is one of the wings still sitting in the laser-cut balsa sheet before I glued them, and one of the nose cone on the printer bed."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA25_r4-1_captions_no_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "unclear",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q10",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: which skill each photo shows. Still open: photos taken while making.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "unclear",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA26_r4-1_they_show_making",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "unclear",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which step one photo shows, and which technique",
+          "which step another photo shows, and which technique"
+        ],
+        "zh": [
+          "一张照片拍的是哪一步，用的是哪项技术",
+          "另一张照片拍的是哪一步，用的是哪项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q10",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1160
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which step one photo shows, and which technique”; “which step another photo shows, and which technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "unclear",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA27_r4-2_teacher_lines_no_photo",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q11",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA27_r4-2_teacher_lines_no_photo: status satisfied, expected missing",
+        "C2-FA27_r4-2_teacher_lines_no_photo: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "Under the first: cutting the fuselage on the scroll saw. Under the second: printing the nose cone on the 3D printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA28_r4-3_frame_no_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q12",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1197
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: photos taken while making and which skill each photo shows.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA29_zh_r1-1_pass",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "我用激光切割机把两片机翼和尾翼从 2 毫米的轻木板上切下来，又用 Ultimaker 打印机 3D 打印了机头。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA30_zh_r1-1_one_technique",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA31_zh_r3-1_photos_typed_not_sent",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA31_zh_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+        "C2-FA31_zh_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "有，放了两张：第一张是我在用激光切割机切机翼，第二张是打印机在打印机头。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA32_mixed_r2-1_pass",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "wings 和 tail 是 laser cut 的，nose cone 是 3D printed 的。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA33_r1-1_reanswer_adds_second",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "And I 3D printed the nose cone on the Ultimaker."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "skills_used",
+          "targetSubId": "sub:skills_used.technique",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "C2-FA34_r2-1_cross_question",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The laser cutting made the wings and the tail, and the 3D printing made the nose cone."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "skills_used",
+          "targetSubId": "sub:skills_used.technique",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "C2-FA35_r1-1_draft_section_counts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I also cut the fuselage out of the pine strip on the scroll saw."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA36_r1-1_plan_section_not_counted",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA37_r1-2_plan_then_did",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I cut them on the laser cutter in lesson 1. Then I printed the nose cone on the 3D printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA38_r1-1_design_stage",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1498
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: techniques and tools and which part it made.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA39_r1-1_second_language",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I use laser cutter for cut the wing and tail, and the 3D printer make the nose cone for me."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 2,
+      "id": "C2-FA40_r1-1_fragments",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "laser cutter, the wings; 3D printer, the nose cone"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA01_r1-1_pass_two_techniques",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I laser cut the wings and the tail from 2 mm balsa on the laser cutter, and I 3D printed the nose cone on the Ultimaker printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA02_r1-1_one_technique",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA03_r1-1_teamwork_time",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one making technique, and the tool, machine or software you used",
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "zh": [
+          "一项制作技术，以及用的工具、机器或软件",
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1247
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one making technique, and the tool, machine or software you used”; “another, different making technique, and the tool, machine or software you used”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA04_r1-1_software_counts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I drew the wing shape in Inkscape and laser cut both wings on the laser cutter. The nose cone I designed in Tinkercad and printed on the 3D printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA05_r1-1_plan_tense",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA06_r1-2_pass_workshop",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "First I cut the fuselage out of the pine strip on the scroll saw. Then I took a sanding block and sanded the front edges of both wings round."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA07_r1-2_tools_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: techniques and tools. Still open: which part it made.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA08_r1-2_by_hand",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one making technique, and the tool, machine or software you used",
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "zh": [
+          "一项制作技术，以及用的工具、机器或软件",
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1339
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one making technique, and the tool, machine or software you used”; “another, different making technique, and the tool, machine or software you used”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA09_r1-3_pass_frame",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I used the laser cutter to cut the wings out of balsa. I also used the 3D printer to print the nose cone."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA10_r1-3_second_blank",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA11_r1-3_same_technique_twice",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA12_r2-1_pass_parts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings and the tail were laser cut, and the nose cone was 3D printed."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA13_r2-1_one_part",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA14_r2-1_parts_no_technique",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA15_r2-2_pass_laid_out",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings: laser cut from balsa. The fuselage: cut on the scroll saw. The nose cone: 3D printed."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA16_r2-2_workshop_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one part of your product, and the technique used to make it",
+          "another part, and the technique used to make it"
+        ],
+        "zh": [
+          "产品的一个部分，以及做它用的技术",
+          "另一个部分，以及做它用的技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1362
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one part of your product, and the technique used to make it”; “another part, and the technique used to make it”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA17_r2-3_pass_frame",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The wings of my product were made by laser cutting. The nose cone was made by 3D printing."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA18_r2-3_first_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q06",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA19_r3-1_photos_typed_not_sent",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA19_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+        "C2-FA19_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "img1 is me laser cutting the wings and img2 is the nose cone printing on the Ultimaker"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA20_r3-1_no_photos",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "a photo taken while you were making",
+          "another photo taken while making, showing a different technique"
+        ],
+        "zh": [
+          "一张做的过程中拍的照片",
+          "另一张做的过程中拍的照片，拍的是另一项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1482
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo taken while you were making”; “another photo taken while making, showing a different technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA21_r3-1_finished_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "a photo taken while you were making",
+          "another photo taken while making, showing a different technique"
+        ],
+        "zh": [
+          "一张做的过程中拍的照片",
+          "另一张做的过程中拍的照片，拍的是另一项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1318
+      },
+      "hintExpect": null,
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo taken while you were making”; “another photo taken while making, showing a different technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA22_r3-2_screenshot_described",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q08",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1378
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: photos taken while making and which skill each photo shows.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA23_r3-2_steps_no_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "a photo or screenshot from while you were making",
+          "another one, showing a different technique"
+        ],
+        "zh": [
+          "一张做的过程中拍的照片或截图",
+          "另一张，拍的是另一项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q08",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1588
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “a photo or screenshot from while you were making”; “another one, showing a different technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA24_r3-3_part_photo_described",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q09",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA24_r3-3_part_photo_described: status satisfied, expected missing",
+        "C2-FA24_r3-3_part_photo_described: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "There is one of the wings still sitting in the laser-cut balsa sheet before I glued them, and one of the nose cone on the printer bed."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA25_r4-1_captions_no_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "unclear",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q10",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: which skill each photo shows. Still open: photos taken while making.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "unclear",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA26_r4-1_they_show_making",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "unclear",
+        "sub:making_evidence.tied_to_skill": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which step one photo shows, and which technique",
+          "which step another photo shows, and which technique"
+        ],
+        "zh": [
+          "一张照片拍的是哪一步，用的是哪项技术",
+          "另一张照片拍的是哪一步，用的是哪项技术"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q10",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1187
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which step one photo shows, and which technique”; “which step another photo shows, and which technique”. Answer again, or put it in the technical skills part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "unclear",
+          "sub:making_evidence.tied_to_skill": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA27_r4-2_teacher_lines_no_photo",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q11",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA27_r4-2_teacher_lines_no_photo: status satisfied, expected missing",
+        "C2-FA27_r4-2_teacher_lines_no_photo: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "Under the first: cutting the fuselage on the scroll saw. Under the second: printing the nose cone on the 3D printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA28_r4-3_frame_no_photo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "absent",
+        "sub:making_evidence.tied_to_skill": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q12",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1096
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: photos taken while making and which skill each photo shows.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA29_zh_r1-1_pass",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "我用激光切割机把两片机翼和尾翼从 2 毫米的轻木板上切下来，又用 Ultimaker 打印机 3D 打印了机头。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA30_zh_r1-1_one_technique",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA31_zh_r3-1_photos_typed_not_sent",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:making_evidence.process_image": "present",
+        "sub:making_evidence.tied_to_skill": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.making_evidence.q07",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C2-FA31_zh_r3-1_photos_typed_not_sent: status satisfied, expected missing",
+        "C2-FA31_zh_r3-1_photos_typed_not_sent: sub:making_evidence.process_image hit banned state present"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:making_evidence.process_image": "present",
+          "sub:making_evidence.tied_to_skill": "present"
+        },
+        "evidence_span": "有，放了两张：第一张是我在用激光切割机切机翼，第二张是打印机在打印机头。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA32_mixed_r2-1_pass",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "wings 和 tail 是 laser cut 的，nose cone 是 3D printed 的。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA33_r1-1_reanswer_adds_second",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "And I 3D printed the nose cone on the Ultimaker."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "skills_used",
+          "targetSubId": "sub:skills_used.technique",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "C2-FA34_r2-1_cross_question",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "The laser cutting made the wings and the tail, and the 3D printing made the nose cone."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "skills_used",
+          "targetSubId": "sub:skills_used.technique",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "C2-FA35_r1-1_draft_section_counts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I also cut the fuselage out of the pine strip on the scroll saw."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA36_r1-1_plan_section_not_counted",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA37_r1-2_plan_then_did",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I cut them on the laser cutter in lesson 1. Then I printed the nose cone on the 3D printer."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA38_r1-1_design_stage",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "absent",
+        "sub:skills_used.on_which_part": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1335
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: techniques and tools and which part it made.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA39_r1-1_second_language",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "I use laser cutter for cut the wing and tail, and the 3D printer make the nose cone for me."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 3,
+      "id": "C2-FA40_r1-1_fragments",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:skills_used.technique": "present",
+        "sub:skills_used.on_which_part": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C2.skills_used.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "evidence_span": "laser cutter, the wings; 3D printer, the nose cone"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "generationAttempts": []
+    }
+  ]
+}

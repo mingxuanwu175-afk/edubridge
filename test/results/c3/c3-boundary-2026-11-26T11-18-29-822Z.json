@@ -1,0 +1,1535 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 82724,
+  "gates": {
+    "gateDefinition": "C3 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 3,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-C3-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {},
+        "followed_plan": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C3-template-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {},
+        "followed_plan": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 63
+    },
+    {
+      "id": "B-C3-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {},
+        "followed_plan": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 106
+    },
+    {
+      "id": "B-C3-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "I typed on it for a whole lesson and it did not slide",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended"
+        ],
+        "uncertain": [],
+        "missing": [
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "followed_plan",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 112
+    },
+    {
+      "id": "B-C3-it-works-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "uncertain",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "absent",
+          "sub:works_as_intended.shown_working": "absent"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "claim_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "absent",
+              "sub:works_as_intended.shown_working": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "works_as_intended"
+        ],
+        "missing": [
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "followed_plan",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 132
+    },
+    {
+      "id": "B-C3-plan-future-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "absent",
+          "sub:works_as_intended.shown_working": "absent"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "absent",
+              "sub:works_as_intended.shown_working": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "plan_as_record",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "works_as_intended",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 152
+    },
+    {
+      "id": "B-C3-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "satisfied"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "我放了六把湿伞一整晚，第二天地上是干的，水都在盘里",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "satisfied",
+            "evidence_span": "计划第一步切底板在十月三日，第二步钻孔在十月五日，第三步上漆在十月十二日，当天做完",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 88
+    },
+    {
+      "id": "B-C3-whole-portfolio-no-log",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "I left the shutter open for 40 seconds facing the school, and the photo showed the outline of the main building",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "plan_as_record",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended"
+        ],
+        "uncertain": [],
+        "missing": [
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "followed_plan",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 813
+    },
+    {
+      "id": "B-C3-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "satisfied"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "Holds 6 cups upside down to dry\tHung 6 wet cups on it\tAll 6 stayed on and dripped into the tray",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "satisfied",
+            "evidence_span": "1 Cut the dowels\t4 Mar\tdone\n2 Drill the base\t6 Mar\tdone\n3 Glue and varnish\t11 Mar\tdone, finished",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 259
+    },
+    {
+      "id": "B-C3-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "satisfied"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "I hung eight full school bags on it for a week, about 5 kg each: the rail did not bend and no hook came loose.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "satisfied",
+            "evidence_span": "Step 3 (screw in the eight hooks) on 10 Sept and step 4 (fix it to the wall) on 12 Sept, when it was finished.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-C3-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {},
+        "followed_plan": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C3-template-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {},
+        "followed_plan": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 63
+    },
+    {
+      "id": "B-C3-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {},
+        "followed_plan": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 106
+    },
+    {
+      "id": "B-C3-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "I typed on it for a whole lesson and it did not slide",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended"
+        ],
+        "uncertain": [],
+        "missing": [
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "followed_plan",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 112
+    },
+    {
+      "id": "B-C3-it-works-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "uncertain",
+        "followed_plan": "uncertain"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "absent",
+          "sub:works_as_intended.shown_working": "absent"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "unclear"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "claim_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "absent",
+              "sub:works_as_intended.shown_working": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "works_as_intended",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 132
+    },
+    {
+      "id": "B-C3-plan-future-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "absent",
+          "sub:works_as_intended.shown_working": "absent"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "absent",
+              "sub:works_as_intended.shown_working": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "plan_as_record",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "works_as_intended",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 152
+    },
+    {
+      "id": "B-C3-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "satisfied"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "present"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "我放了六把湿伞一整晚，第二天地上是干的，水都在盘里",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "satisfied",
+            "evidence_span": "计划第一步切底板在十月三日，第二步钻孔在十月五日，第三步上漆在十月十二日，当天做完",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 88
+    },
+    {
+      "id": "B-C3-whole-portfolio-no-log",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "I left the shutter open for 40 seconds facing the school, and the photo showed the outline of the main building",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended"
+        ],
+        "uncertain": [],
+        "missing": [
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "followed_plan",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 813
+    },
+    {
+      "id": "B-C3-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "satisfied"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "present"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "Holds 6 cups upside down to dry\tHung 6 wet cups on it\tAll 6 stayed on and dripped into the tray",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "satisfied",
+            "evidence_span": "1 Cut the dowels\t4 Mar\tdone\n2 Drill the base\t6 Mar\tdone\n3 Glue and varnish\t11 Mar\tdone, finished",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 259
+    },
+    {
+      "id": "B-C3-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "satisfied"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "present"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "I hung eight full school bags on it for a week, about 5 kg each: the rail did not bend and no hook came loose",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "satisfied",
+            "evidence_span": "Step 3 (screw in the eight hooks) on 10 Sept and step 4 (fix it to the wall) on 12 Sept, when it was finished",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-C3-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {},
+        "followed_plan": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C3-template-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {},
+        "followed_plan": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 63
+    },
+    {
+      "id": "B-C3-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {},
+        "followed_plan": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 106
+    },
+    {
+      "id": "B-C3-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "My laptop stand is meant to hold my laptop at 20 degrees. I typed on it for a whole lesson and it did not slide.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended"
+        ],
+        "uncertain": [],
+        "missing": [
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "followed_plan",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 112
+    },
+    {
+      "id": "B-C3-it-works-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "uncertain",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "absent",
+          "sub:works_as_intended.shown_working": "absent"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "claim_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "absent",
+              "sub:works_as_intended.shown_working": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "works_as_intended"
+        ],
+        "missing": [
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "followed_plan",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 132
+    },
+    {
+      "id": "B-C3-plan-future-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "missing",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "absent",
+          "sub:works_as_intended.shown_working": "absent"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "absent",
+              "sub:works_as_intended.shown_working": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "plan_as_record",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "works_as_intended",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 152
+    },
+    {
+      "id": "B-C3-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "satisfied"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "present"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "我放了六把湿伞一整晚，第二天地上是干的，水都在盘里",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "satisfied",
+            "evidence_span": "计划第一步切底板在十月三日，第二步钻孔在十月五日，第三步上漆在十月十二日，当天做完",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 88
+    },
+    {
+      "id": "B-C3-whole-portfolio-no-log",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "missing"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "I left the shutter open for 40 seconds facing the school, and the photo showed the outline of the main building",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended"
+        ],
+        "uncertain": [],
+        "missing": [
+          "followed_plan"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "followed_plan",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 813
+    },
+    {
+      "id": "B-C3-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "satisfied"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "present"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "Holds 6 cups upside down to dry\tHung 6 wet cups on it\tAll 6 stayed on and dripped into the tray",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "satisfied",
+            "evidence_span": "1 Cut the dowels\t4 Mar\tdone\n2 Drill the base\t6 Mar\tdone\n3 Glue and varnish\t11 Mar\tdone, finished",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 259
+    },
+    {
+      "id": "B-C3-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "works_as_intended": "satisfied",
+        "followed_plan": "satisfied"
+      },
+      "subElements": {
+        "works_as_intended": {
+          "sub:works_as_intended.intended": "present",
+          "sub:works_as_intended.shown_working": "present"
+        },
+        "followed_plan": {
+          "sub:followed_plan.record": "present"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C3",
+        "verdicts": [
+          {
+            "checkpoint_id": "works_as_intended",
+            "verdict": "satisfied",
+            "evidence_span": "I hung eight full school bags on it for a week, about 5 kg each: the rail did not bend and no hook came loose",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:works_as_intended.intended": "present",
+              "sub:works_as_intended.shown_working": "present"
+            }
+          },
+          {
+            "checkpoint_id": "followed_plan",
+            "verdict": "satisfied",
+            "evidence_span": "Step 3 (screw in the eight hooks) on 10 Sept and step 4 (fix it to the wall) on 12 Sept, when it was finished",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:followed_plan.record": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "works_as_intended",
+          "followed_plan"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

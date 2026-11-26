@@ -1,0 +1,1587 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 97826,
+  "gates": {
+    "gateDefinition": "C2 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 3,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-C2-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {},
+        "making_evidence": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C2-template-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {},
+        "making_evidence": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 81
+    },
+    {
+      "id": "B-C2-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {},
+        "making_evidence": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 114
+    },
+    {
+      "id": "B-C2-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "I cut the two side panels of my shelf on the laser cutter and drilled the shelf pin holes in them on the pillar drill",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 118
+    },
+    {
+      "id": "B-C2-captions-no-picture",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "Photo 1: cutting the side panels on the laser cutter.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 162
+    },
+    {
+      "id": "B-C2-picture-boxes-instructions",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "absent",
+              "sub:skills_used.on_which_part": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "skills_used",
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "skills_used",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 199
+    },
+    {
+      "id": "B-C2-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "我用激光切割机把笔筒的四块侧板从三毫米亚克力板上切下来，再用热弯机把前面那块板弯出弧度，最后用台钻在底板上钻了一个排水孔。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 61
+    },
+    {
+      "id": "B-C2-whole-portfolio-own-section",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "uncertain",
+            "evidence_span": "I cut the four sides and the base of the box from 6 mm plywood on the laser cutter.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "skills_used"
+        ],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "skills_used",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 683
+    },
+    {
+      "id": "B-C2-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "Laser cutting\tLaser cutter\tThe sides of the box",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 135
+    },
+    {
+      "id": "B-C2-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "I cut the two front lips from a 20 mm pine strip on the bandsaw, then sanded their top edges round on the belt sander",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-C2-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {},
+        "making_evidence": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C2-template-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {},
+        "making_evidence": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 81
+    },
+    {
+      "id": "B-C2-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {},
+        "making_evidence": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 114
+    },
+    {
+      "id": "B-C2-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "I cut the two side panels of my shelf on the laser cutter and drilled the shelf pin holes in them on the pillar drill",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 118
+    },
+    {
+      "id": "B-C2-captions-no-picture",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "cutting the side panels on the laser cutter",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 162
+    },
+    {
+      "id": "B-C2-picture-boxes-instructions",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "absent",
+              "sub:skills_used.on_which_part": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "skills_used",
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "skills_used",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 199
+    },
+    {
+      "id": "B-C2-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "我用激光切割机把笔筒的四块侧板从三毫米亚克力板上切下来，再用热弯机把前面那块板弯出弧度，最后用台钻在底板上钻了一个排水孔。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 61
+    },
+    {
+      "id": "B-C2-whole-portfolio-own-section",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "uncertain",
+            "evidence_span": "I cut the four sides and the base of the box from 6 mm plywood on the laser cutter.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "skills_used"
+        ],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "skills_used",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 683
+    },
+    {
+      "id": "B-C2-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "Laser cutting\tLaser cutter\tThe sides of the box",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 135
+    },
+    {
+      "id": "B-C2-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "I cut the two front lips from a 20 mm pine strip on the bandsaw, then sanded their top edges round on the belt sander",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-C2-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {},
+        "making_evidence": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C2-template-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {},
+        "making_evidence": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 81
+    },
+    {
+      "id": "B-C2-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {},
+        "making_evidence": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 114
+    },
+    {
+      "id": "B-C2-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "I cut the two side panels of my shelf on the laser cutter and drilled the shelf pin holes in them on the pillar drill.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 118
+    },
+    {
+      "id": "B-C2-captions-no-picture",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "cutting the side panels on the laser cutter",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 162
+    },
+    {
+      "id": "B-C2-picture-boxes-instructions",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "missing",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "absent",
+          "sub:skills_used.on_which_part": "absent"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "absent",
+              "sub:skills_used.on_which_part": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "skills_used",
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "skills_used",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 199
+    },
+    {
+      "id": "B-C2-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "我用激光切割机把笔筒的四块侧板从三毫米亚克力板上切下来，再用热弯机把前面那块板弯出弧度，最后用台钻在底板上钻了一个排水孔",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 61
+    },
+    {
+      "id": "B-C2-whole-portfolio-own-section",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "uncertain",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "uncertain",
+            "evidence_span": "I cut the four sides and the base of the box from 6 mm plywood on the laser cutter.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "skills_used"
+        ],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "skills_used",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 683
+    },
+    {
+      "id": "B-C2-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "Laser cutting\tLaser cutter\tThe sides of the box",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 135
+    },
+    {
+      "id": "B-C2-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "skills_used": "satisfied",
+        "making_evidence": "missing"
+      },
+      "subElements": {
+        "skills_used": {
+          "sub:skills_used.technique": "present",
+          "sub:skills_used.on_which_part": "present"
+        },
+        "making_evidence": {
+          "sub:making_evidence.process_image": "absent",
+          "sub:making_evidence.tied_to_skill": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C2",
+        "verdicts": [
+          {
+            "checkpoint_id": "skills_used",
+            "verdict": "satisfied",
+            "evidence_span": "I cut the two front lips from a 20 mm pine strip on the bandsaw, then sanded their top edges round on the belt sander",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:skills_used.technique": "present",
+              "sub:skills_used.on_which_part": "present"
+            }
+          },
+          {
+            "checkpoint_id": "making_evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:making_evidence.process_image": "absent",
+              "sub:making_evidence.tied_to_skill": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "skills_used"
+        ],
+        "uncertain": [],
+        "missing": [
+          "making_evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "making_evidence",
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

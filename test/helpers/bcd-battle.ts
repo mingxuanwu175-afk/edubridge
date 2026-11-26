@@ -282,6 +282,9 @@ async function observe(kit: AnswerBoardKit, f: AnswerFixtureLike, run: number): 
     subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
     knownStatuses: req.knownStatuses,
     boardSubElements: req.boardSubElements,
+    // as the route (app/api/answer/route.ts): gate 1c on a checkpoint only a picture can confirm.
+    // Missing here until 2026-11-26's text exams, which therefore ran without it (instrument defect).
+    ...(pack.criterion.input_images?.image_only_checkpoints?.includes(f.pointId) ? { imageOnly: true } : {}),
   });
   const turnInput: AnswerTurnInput = {
     criterion: pack.criterion,
