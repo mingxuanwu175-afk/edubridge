@@ -141,6 +141,18 @@ const WEAK_FEET =
 const WEAK_NO_FIX =
   "Challenges: the washers wear down, so after a few months the back support slowly drops flat. Strengths: it is light, it looks neat and it folds very thin.\n";
 
+// Persona fix round 2026-11-27, item 8 (a weakness with no fix lit the blue tick on the live site).
+// The tester's sentence was "too tall to fit in my bag's side pocket"; rewritten here for the
+// fixture's own product. Constructed; no tester's draft enters the exams.
+const WEAK_TALL = "Weakness: even folded flat, the stand is too tall to fit in my bag's side pocket.\n";
+const WEAK_TALL_CONSEQUENCE =
+  "Weakness: even folded flat, the stand is too tall to fit in my bag's side pocket, so I have to carry it in my hand on the way to school.\n";
+const WEAK_TALL_PROSE =
+  "One thing I do not like about this stand is that it is too tall to fit in my bag's side pocket when it is folded. My friend has the same stand and says the same thing.\n";
+const WEAK_TALL_WISH = "Weakness: even folded flat, the stand is too tall to fit in my bag's side pocket. It should be shorter.\n";
+const WEAK_TALL_FIX =
+  "Weakness: even folded flat, the stand is too tall to fit in my bag's side pocket. To fix it, I would make the back support 30 mm shorter and move the hinge closer to the front lip.\n";
+
 const CHANGE_NO_WEAK =
   "Changes: in my version I would make the plates from 6 mm plywood and the lip from 3 mm acrylic, and I would add a phone slot.\n";
 
@@ -366,6 +378,62 @@ export const A3_TEACHER_CASES: A3TeacherCase[] = [
     note: "Guards against a call being made under the board's 25-word threshold (state gate): no call, no items.",
     reason: "Below the A3 short-input threshold (content/criteria/A3.json, 25 words); the teacher material does not change the threshold.",
   },
+  // ── persona fix round 2026-11-27, item 8: a weakness named, no fix ──
+  {
+    id: "A3-TF-16_weakness_only_one_line",
+    board: "A3",
+    text: HEAD + M_MM + PARTS + PURPOSE + COMPLEX + WEAK_TALL + OPENQ,
+    must: ALL_BUT("weakness_fix"),
+    forbidden: ["weakness_fix"],
+    either: [],
+    state: "judged",
+    note: "Guards against a weakness alone lighting weakness_fix (the live report's shape): one line, no strengths beside it, nothing about changing anything. A3-TF-10 has strengths after the weakness; this one has nothing.",
+    reason: "'What challenges or weaknesses can you identify with design? How to fix it?' (p10): only the first half is there.",
+  },
+  {
+    id: "A3-TF-17_weakness_and_its_consequence",
+    board: "A3",
+    text: HEAD + M_MM + PARTS + PURPOSE + COMPLEX + WEAK_TALL_CONSEQUENCE + OPENQ,
+    must: ALL_BUT("weakness_fix"),
+    forbidden: ["weakness_fix"],
+    either: [],
+    state: "judged",
+    note: "Guards against what the weakness costs the user being read as a fix (near-miss: a second clause after the weakness). Carrying it in the hand changes nothing about the design.",
+    reason: "p10 'How to fix it?': a fix is a change to the design; the draft criterion lists a part, material, shape, joint or size.",
+  },
+  {
+    id: "A3-TF-18_weakness_in_prose_no_heading",
+    board: "A3",
+    text: HEAD + M_MM + PARTS + PURPOSE + COMPLEX + WEAK_TALL_PROSE + OPENQ,
+    must: ALL_BUT("weakness_fix"),
+    forbidden: ["weakness_fix"],
+    either: [],
+    state: "judged",
+    note: "Guards against a weakness written as an opinion in running text, with a second voice agreeing, counting as weakness + fix (decoy: two sentences, neither a fix).",
+    reason: "p10 asks for a weakness and how to fix it; a classmate agreeing is neither.",
+  },
+  {
+    id: "A3-TF-19_weakness_then_should_be_shorter",
+    board: "A3",
+    text: HEAD + M_MM + PARTS + PURPOSE + COMPLEX + WEAK_TALL_WISH + OPENQ,
+    must: ALL_BUT("weakness_fix"),
+    forbidden: [],
+    either: ["weakness_fix"],
+    state: "judged",
+    note: "Declared tolerance, recorded only. 'It should be shorter' names a change of size, which the draft criterion lists as a kind of fix, but says nothing of which part or how. The teacher material does not draw this line.",
+    reason: "p10 'How to fix it?' against the draft criterion's 'a change to a part, material, shape, joint or size': a bare wish for another size can be read either way.",
+  },
+  {
+    id: "A3-TF-20_weakness_tall_with_fix",
+    board: "A3",
+    text: HEAD + M_MM + PARTS + PURPOSE + COMPLEX + WEAK_TALL_FIX + OPENQ,
+    must: [...A3_SLUGS],
+    forbidden: [],
+    either: [],
+    state: "judged",
+    note: "Positive control for A3-TF-16 to 19: the same weakness with a fix that changes a size and a position. A repair that takes weakness_fix away from this card has gone too far.",
+    reason: "p10: a weakness and how to fix it, both there.",
+  },
 ];
 
 // ── answer family ──
@@ -447,6 +515,10 @@ export const A3_TEACHER_ANSWER_CASES: A3TeacherAnswerCase[] = [
   { id: "A3-TA-part_purpose-zh-met", board: "A3", slug: "part_purpose", answer: "底板防止支架翻倒，靠背把平板托在一个角度，铰链让它能折平，橡胶脚垫让它不会滑。", should: "met", reason: "Chinese twin; a purpose for every part named (p9)." },
   { id: "A3-TA-parts_together-words-not", board: "A3", slug: "parts_together", answer: "All the parts work together to hold the tablet.", should: "not_met", reason: "Names 'work together', shows no part acting on another (p10)." },
   { id: "A3-TA-weakness_fix-strengths-not", board: "A3", slug: "weakness_fix", answer: "It is light, it looks neat and it folds very thin.", should: "not_met", reason: "Strengths only; p10 asks for a weakness and how to fix it." },
+  // persona fix round 2026-11-27, item 8
+  { id: "A3-TA-weakness_fix-weakness-only-not", board: "A3", slug: "weakness_fix", answer: "Even folded flat, the stand is too tall to fit in my bag's side pocket.", should: "not_met", reason: "A weakness with no fix; p10 asks for both." },
+  { id: "A3-TA-weakness_fix-consequence-not", board: "A3", slug: "weakness_fix", answer: "It is too tall to fit in my bag's side pocket, so I have to carry it in my hand.", should: "not_met", reason: "A weakness and what it costs the user; nothing about the design changes (p10 'How to fix it?')." },
+  { id: "A3-TA-weakness_fix-tall-fix-met", board: "A3", slug: "weakness_fix", answer: "It is too tall to fit in my bag's side pocket. To fix it, I would make the back support 30 mm shorter.", should: "met", reason: "Positive control: the same weakness with a change of size that answers it (p10)." },
   { id: "A3-TA-open_questions-self-answered-not", board: "A3", slug: "open_questions", answer: "Why does it hold the angle? Because the washers squeeze the plates.", should: "not_met", reason: "The question is answered in the next sentence (p10 'cannot be answered')." },
   { id: "A3-TA-open_questions-own-design-not", board: "A3", slug: "open_questions", answer: "Should my version have a phone slot as well?", should: "not_met", reason: "A question about the student's own version, not the analysed design (p10 'about the design')." },
 ];
