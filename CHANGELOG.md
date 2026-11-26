@@ -4,6 +4,11 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### G10 teacher requirements on C1 and D1 (2026-11-26)
+
+- For the G10 reverse-engineering teacher, C1 and D1 now show the teacher's requirements. They are confirmed from the student's answers to the teacher questions only; a pasted draft lights no blue tick there (every false blue tick in three earlier battles came from checking drafts). A3 and G9 unchanged.
+- Answer battle 5: no false blue tick, every expected answer met (12/12, 6/6). On the answer path a quote that lists several tests counts each one; C1's material requirement names the materials in Chinese too.
+
 ### Ask a classmate (2026-11-26)
 
 Walkthrough: docs/PEER_walkthrough.md

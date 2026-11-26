@@ -84,8 +84,8 @@ describe("the teacher route cuts at the board's own cap (G10 teacher order: the 
   it("both teacher modes cut at inputCharLimit(official.criterion)", () => {
     expect(cutsAtBoardCap(route)).toBe(true);
   });
-  it("boards with their own cap now carry teacher packs (A3 listed; C1 and D1 staged); A1 has none, so it stays at 4,000", () => {
-    expect(listCriterionIds().filter((id) => covered.has(id) && inputCharLimit(getContentPack(id)!.criterion) !== INPUT_CHAR_LIMIT).sort()).toEqual(["A3"]);
+  it("boards with their own cap now carry teacher packs (A3, C1 and D1 listed); A1 has none, so it stays at 4,000", () => {
+    expect(listCriterionIds().filter((id) => covered.has(id) && inputCharLimit(getContentPack(id)!.criterion) !== INPUT_CHAR_LIMIT).sort()).toEqual(["A3", "C1", "D1"]);
     expect(inputCharLimit(getContentPack("A1")!.criterion)).toBe(INPUT_CHAR_LIMIT);
   });
   it("it bites: a bare cut at the site-wide 4,000 is caught", () => {

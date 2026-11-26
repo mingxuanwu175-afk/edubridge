@@ -54,8 +54,8 @@ describe("C1 and D1: the teacher layer is judged from answers only", () => {
       }
       expect(calls).toBe(0);
     });
-    it(`${board}: draft_call off; staged until the answer-only battle passes`, () => {
-      expect(pack(board).judge.draft_call).toBe("off");
+    it(`${board}: listed, with draft_call off`, () => {
+      expect(getTeacherPack(TASK, board)!.judge.draft_call).toBe("off");
     });
   }
   it("A3 still judges a draft (the switch is per pack)", async () => {

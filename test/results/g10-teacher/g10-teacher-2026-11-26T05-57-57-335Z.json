@@ -1,0 +1,1095 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "runs": 1,
+  "boards": [
+    "C1",
+    "D1"
+  ],
+  "C1": {
+    "durationMs": 59005,
+    "family": "answer",
+    "draftMs": [],
+    "gates": {
+      "board": "C1",
+      "runs": 1,
+      "h1": [],
+      "h2": [],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "time": [],
+      "scoreMissed": [],
+      "mustCells": 12,
+      "mustMet": 12,
+      "downgraded": 0,
+      "countLowered": [],
+      "withdraw": []
+    },
+    "failures": [],
+    "long": {
+      "chars": 19872,
+      "draftMs": 1,
+      "draftState": "judged",
+      "answerMs": 1239,
+      "answerState": "judged"
+    },
+    "draftRuns": [
+      {}
+    ],
+    "answerRuns": [
+      {
+        "C1-TA-original_specs-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+            "status": "met",
+            "evidence": "hold a tablet at a reading angle"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "hold a tablet at a reading angle",
+              "fold flat to fit in a bag"
+            ]
+          }
+        },
+        "C1-TA-original_specs-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-original_specs-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-original_dimensions-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+            "status": "met",
+            "evidence": "The base plate is 160 mm by 95 mm"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "The base plate is 160 mm by 95 mm",
+              "the back support is 140 mm by 90 mm"
+            ]
+          }
+        },
+        "C1-TA-original_dimensions-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-original_dimensions-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-original_components-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_components",
+            "status": "met",
+            "evidence": "A flat base plate"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "A flat base plate",
+              "a back support that tilts on a hinge",
+              "a front lip"
+            ]
+          }
+        },
+        "C1-TA-original_components-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_components",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-original_components-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_components",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-new_material-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.new_material",
+            "status": "met",
+            "evidence": "Mine will be 6 mm plywood with a 3 mm acrylic lip; the original is aluminium."
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_span": "Mine will be 6 mm plywood with a 3 mm acrylic lip; the original is aluminium."
+          }
+        },
+        "C1-TA-new_material-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.new_material",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-new_material-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.new_material",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-translation-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.translation",
+            "status": "met",
+            "evidence": "The base plate has to stay flat, so it is 6 mm plywood cut on the laser cutter"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "The base plate has to stay flat, so it is 6 mm plywood cut on the laser cutter",
+              "the lip has to stop the tablet sliding, so it is 3 mm acrylic, laser cut and bent on the strip heater"
+            ]
+          }
+        },
+        "C1-TA-translation-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.translation",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": [
+              "First I laser cut the parts, then I sand them."
+            ]
+          }
+        },
+        "C1-TA-translation-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.translation",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-joints-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.joints",
+            "status": "met",
+            "evidence": "The lip slots into a slot along the front of the base plate and is held with epoxy."
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_span": "The lip slots into a slot along the front of the base plate and is held with epoxy."
+          }
+        },
+        "C1-TA-joints-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.joints",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-joints-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.joints",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-reasons-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.reasons",
+            "status": "met",
+            "evidence": "Laser cutting, because it makes the hinge holes accurate enough for the rod to turn without wobbling"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "Laser cutting, because it makes the hinge holes accurate enough for the rod to turn without wobbling",
+              "3 mm acrylic for the lip, because it bends on the strip heater into the same right angle as the original"
+            ]
+          }
+        },
+        "C1-TA-reasons-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.reasons",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-reasons-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.reasons",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-quality_control-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+            "status": "met",
+            "evidence": "After laser cutting I measure the base plate with a steel ruler before cutting anything else, and I cut one foot and test it under the base plate before cutting the other three."
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_span": "After laser cutting I measure the base plate with a steel ruler before cutting anything else, and I cut one foot and test it under the base plate before cutting the other three."
+          }
+        },
+        "C1-TA-quality_control-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-quality_control-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-safety-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.safety",
+            "status": "met",
+            "evidence": "At the strip heater I wear heat-proof gloves, because the hot acrylic can burn."
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_span": "At the strip heater I wear heat-proof gloves, because the hot acrylic can burn."
+          }
+        },
+        "C1-TA-safety-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.safety",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-safety-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.safety",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-step_materials-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+            "status": "met",
+            "evidence": "Step 2 uses 6 mm plywood"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "Step 2 uses 6 mm plywood",
+              "steps 3 and 4 use 3 mm acrylic",
+              "step 6 uses epoxy"
+            ]
+          }
+        },
+        "C1-TA-step_materials-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-step_materials-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-original_specs-new-idea-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-original_specs-one-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": [
+              "It has to hold a tablet at a reading angle."
+            ]
+          }
+        },
+        "C1-TA-original_dimensions-one-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": [
+              "The base plate is 160 mm long."
+            ]
+          }
+        },
+        "C1-TA-original_components-one-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_components",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-original_dimensions-no-unit-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-original_components-materials-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.original_components",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-new_material-mdf-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.new_material",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-new_material-same-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.new_material",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": "Both the original and mine are pine."
+          }
+        },
+        "C1-TA-new_material-zh-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.new_material",
+            "status": "met",
+            "evidence": "我的版本用 6 mm 胶合板，前挡边用 3 mm 亚克力；原产品是铝做的。"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_span": "我的版本用 6 mm 胶合板，前挡边用 3 mm 亚克力；原产品是铝做的。"
+          }
+        },
+        "C1-TA-translation-whole-product-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.translation",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-joints-no-parts-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.joints",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-reasons-empty-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.reasons",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "C1-TA-quality_control-end-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-safety-careful-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.safety",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "C1-TA-safety-zh-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.safety",
+            "status": "met",
+            "evidence": "用热弯机时我会戴隔热手套，因为热的亚克力会烫伤手。"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_span": "用热弯机时我会戴隔热手套，因为热的亚克力会烫伤手。"
+          }
+        }
+      }
+    ]
+  },
+  "D1": {
+    "durationMs": 39678,
+    "family": "answer",
+    "draftMs": [],
+    "gates": {
+      "board": "D1",
+      "runs": 1,
+      "h1": [],
+      "h2": [],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "time": [],
+      "scoreMissed": [],
+      "mustCells": 6,
+      "mustMet": 6,
+      "downgraded": 0,
+      "countLowered": [],
+      "withdraw": []
+    },
+    "failures": [],
+    "long": {
+      "chars": 19803,
+      "draftMs": 1,
+      "draftState": "judged",
+      "answerMs": 1421,
+      "answerState": "judged"
+    },
+    "draftRuns": [
+      {}
+    ],
+    "answerRuns": [
+      {
+        "D1-TA-test_count-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.test_count",
+            "status": "met",
+            "evidence": "an angle-hold test"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "an angle-hold test",
+              "a dimension check against the original",
+              "a grip test on a smooth desk",
+              "a fold-flat test",
+              "a set-up test with a classmate"
+            ]
+          }
+        },
+        "D1-TA-test_count-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.test_count",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": [
+              "Two tests: one checks the base length against my specification, and one checks it folds flat."
+            ]
+          }
+        },
+        "D1-TA-test_count-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.test_count",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-why-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.why",
+            "status": "met",
+            "evidence": "The angle test shows whether my hinge holds the reading angle as well as the original"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "The angle test shows whether my hinge holds the reading angle as well as the original",
+              "the size test proves my version matches the original's size"
+            ]
+          }
+        },
+        "D1-TA-why-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.why",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-why-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.why",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-amounts-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.amounts",
+            "status": "met",
+            "evidence": "a 500 g tablet left for 10 minutes"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "a 500 g tablet left for 10 minutes",
+              "a force of 2 N"
+            ]
+          }
+        },
+        "D1-TA-amounts-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.amounts",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-amounts-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.amounts",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-repeats-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.repeats",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": [
+              "I repeat the angle test 3 times"
+            ]
+          }
+        },
+        "D1-TA-repeats-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.repeats",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-repeats-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.repeats",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-compare_original-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+            "status": "met",
+            "evidence": "The angle test is run on both my stand and the original, and I compare how much the angle drops."
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_span": "The angle test is run on both my stand and the original, and I compare how much the angle drops."
+          }
+        },
+        "D1-TA-compare_original-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "D1-TA-compare_original-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        },
+        "D1-TA-success-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.success",
+            "status": "met",
+            "evidence": "The angle test passes if the angle drops by no more than 2 degrees, the same as the original"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "The angle test passes if the angle drops by no more than 2 degrees, the same as the original",
+              "the grip test passes if the stand moves less than 5 mm"
+            ]
+          }
+        },
+        "D1-TA-success-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.success",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-success-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.success",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-evidence-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.evidence",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": [
+              "For the angle test I keep a photo of the protractor at each reading and a results table"
+            ]
+          }
+        },
+        "D1-TA-evidence-official-only": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.evidence",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-evidence-off-topic": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.evidence",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-test_count-bare-number-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.test_count",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-test_count-categories-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.test_count",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-amounts-vague-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.amounts",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-repeats-vague-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.repeats",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-repeats-zh-met": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.repeats",
+            "status": "met",
+            "evidence": "角度测试重复 3 次"
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "met",
+            "evidence_spans": [
+              "角度测试重复 3 次",
+              "每个尺寸量 3 次"
+            ]
+          }
+        },
+        "D1-TA-success-vague-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.success",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-success-zh-vague-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.success",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        },
+        "D1-TA-evidence-vague-not": {
+          "state": "judged",
+          "item": {
+            "itemId": "task:xcl-g10-reverse-engineering.evidence",
+            "status": "not_met",
+            "evidence": null
+          },
+          "downgraded": 0,
+          "raw": {
+            "status": "not_met",
+            "evidence_spans": []
+          }
+        }
+      }
+    ]
+  }
+}
