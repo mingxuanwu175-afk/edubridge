@@ -87,8 +87,8 @@ describe.runIf(enabled)("expression evaluation (real model)", () => {
 });
 
 describe.runIf(!enabled)("expression evaluation (skipped)", () => {
-  it("set RUN_EXPRESSION_EVAL=1 to run the paid evaluation (17 fixtures × 3)", () => {
-    expect(EXPRESSION_FIXTURES).toHaveLength(17);
+  it("set RUN_EXPRESSION_EVAL=1 to run the paid evaluation (21 fixtures × 3)", () => {
+    expect(EXPRESSION_FIXTURES).toHaveLength(21);
   });
 });
 
