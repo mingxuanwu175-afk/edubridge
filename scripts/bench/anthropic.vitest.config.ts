@@ -21,6 +21,7 @@ export default defineConfig({
       "test/regression.test.ts",
       "test/answer-regression.test.ts",
       "test/teacher-regression.test.ts",
+      "test/g10-teacher-regression.test.ts",
       // A2 content order, section 5: the three A2 runners, metered (not a bench)
       "test/a2-regression.test.ts",
       "test/a2-answer-regression.test.ts",
