@@ -164,7 +164,6 @@ export interface C3AnswerFixture {
 }
 
 const MUST: C3PartRule = { rule: "must", group: null };
-const EVIDENCE: C3PartRule = { rule: "any_of", group: "evidence" };
 
 /** The clause parts' rules, copied from the bank's in_answer_parts_rules. */
 export const C3_PART_RULES: Record<string, C3PartShape> = {
