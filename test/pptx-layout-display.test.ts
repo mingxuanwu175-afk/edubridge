@@ -88,7 +88,7 @@ function pattern(template: string, lang: "en" | "zh", fonts: readonly string[]):
 
 /** Every rendered string that is not the copy with allowed values put in. */
 export function leaks(rows: readonly LayoutRow[], copy: LayoutCopy, lang: "en" | "zh", fonts: readonly string[]): string[] {
-  const itemTemplates = [copy.slide_item, copy.slide_item_size, copy.slide_item_contrast, copy.slide_item_list, copy.slide_item_words, copy.slide_item_chars, copy.slide_item_boxes, copy.font_item, copy.colour_item, copy.more_slides];
+  const itemTemplates = [copy.slide_item, copy.slide_item_size, copy.slide_item_contrast, copy.slide_item_list, copy.slide_item_words, copy.slide_item_chars, copy.slide_item_boxes, copy.font_item, copy.colour_item, copy.more_slides, copy.font_item_one, copy.colour_item_one, copy.more_slides_one];
   const bad: string[] = [];
   for (const r of rows) {
     const cat = copy.categories[r.id];
@@ -116,7 +116,7 @@ describe("L5: only the copy, numbers, slide lists, hex and font names reach the 
           const f = findings[k];
           if ("slides" in f) {
             expect(row.items.length).toBe(Math.min(f.slides.length, MAX_SLIDES_LISTED) + (f.slides.length > MAX_SLIDES_LISTED ? 1 : 0));
-            if (f.slides.length > MAX_SLIDES_LISTED) expect(row.items.at(-1)!.text).toBe(copyOf(lang).more_slides.replace("{n}", String(f.slides.length - MAX_SLIDES_LISTED)));
+            if (f.slides.length > MAX_SLIDES_LISTED) expect(row.items.at(-1)!.text).toBe((f.slides.length - MAX_SLIDES_LISTED === 1 ? copyOf(lang).more_slides_one : copyOf(lang).more_slides).replace("{n}", String(f.slides.length - MAX_SLIDES_LISTED)));
           }
         }
       }

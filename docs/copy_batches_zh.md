@@ -557,3 +557,21 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 | key | new text (verbatim) | why |
 |---|---|---|
 | `by_cause.purpose.question_without_use` | 检测到了要研究的问题，但没能确认这个问题的答案拿来在设计里做什么。 | 只说宿主核对到的事：引文以问号结尾，里面没有内容包声明的用途短语 |
+
+
+---
+
+## 第十五批 · 修复轮 R35–R53，崩溃屏（R50）和版面建议单数——**架构师裁定放行（2026-11-27；产品负责人 2026-11-26 的规矩：架构师决定了就发），上线后统一审**
+
+来源：崩溃屏说草稿还在，唯一的按钮却清空所有会话和选择（R50）。现在第一个按钮只刷新，会话照留；页面刷新后一挂载又崩时，才多出第二个按钮清空记录。核真：崩溃发生在 QuickCheckScreen 返回的子树里时，保存会话照常进行，草稿、回答、选择都在；贴进来的截图本来就不存，所以正文只说文字。版面建议的中文三句与原句相同，只为单数分出键。
+
+`content/ui.zh.json`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `errors.body` | 页面出错了。你在这里写的和贴进来的文字都还在这个浏览器里，刷新一下就能接着用。 | 第一次崩；只说文字，所有板都为真 |
+| `errors.restart_button` | 刷新页面 | 按钮只刷新，不清空 |
+| `errors.body_repeat` | 刷新以后还是出错。可以再刷新一次；还不行，就清空这个网站在本浏览器里的记录再重新开始，这会删掉所有部分的草稿、回答和选择。 | 刷新后一挂载又崩（标记还在）；说清清空会丢什么 |
+| `errors.clear_button` | 清空记录并重新开始 | 第二个按钮，只在上一句那种情况出现 |
+| `input.pptx.layout.font_item_one`、`colour_item_one`、`more_slides_one` | 与 `font_item`、`colour_item`、`more_slides` 相同 | 中文不分单复数 |
+| `checklist.delta_name_separator`、`delta_remaining_line_template` | 「 · 」、「 · {remaining}」 | R35：从组件挪进内容，字不变 |

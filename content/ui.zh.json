@@ -58,6 +58,9 @@
         "font_item": "{font}：第 {slides} 页",
         "colour_item": "{hex}：第 {slides} 页",
         "more_slides": "另外还有 {n} 页",
+        "font_item_one": "{font}：第 {slides} 页",
+        "colour_item_one": "{hex}：第 {slides} 页",
+        "more_slides_one": "另外还有 {n} 页",
         "categories": {
           "small_text": {
             "label": "小于 12 pt 的字",
@@ -161,7 +164,9 @@
     "start_over_note": "会清空草稿和回答，回到粘贴草稿的那一屏。学校和老师的选择会保留。",
     "sub_element_whole_unconfirmed": "已从你写下的内容中确认：{landed}。这一格整体还没能确认。",
     "evidence_line_template": "{label}{quote}",
-    "delta_line_template": "{label}{items}"
+    "delta_line_template": "{label}{items}",
+    "delta_name_separator": " · ",
+    "delta_remaining_line_template": " · {remaining}"
   },
   "fixnext": {
     "recommend_label": "从这里开始",
@@ -282,8 +287,10 @@
   },
   "errors": {
     "title": "我们这边出了问题",
-    "body": "你的草稿还在这个浏览器里。重新开始并再次运行扫描。",
-    "restart_button": "重新开始",
+    "body": "页面出错了。你在这里写的和贴进来的文字都还在这个浏览器里，刷新一下就能接着用。",
+    "restart_button": "刷新页面",
+    "body_repeat": "刷新以后还是出错。可以再刷新一次；还不行，就清空这个网站在本浏览器里的记录再重新开始，这会删掉所有部分的草稿、回答和选择。",
+    "clear_button": "清空记录并重新开始",
     "scan_failed": "扫描没有返回。你的草稿原样保留——再运行一次。",
     "answer_failed": "你的回答没有发出去。它还在输入框里——再发送一次。"
   },

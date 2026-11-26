@@ -1220,6 +1220,10 @@ export const UiCopySchema = z.object({
             font_item: z.string(),
             colour_item: z.string(),
             more_slides: z.string(),
+            /** fix round R35-R53 (architect, 2026-11-27): the same three lines when there is only one slide */
+            font_item_one: z.string(),
+            colour_item_one: z.string(),
+            more_slides_one: z.string(),
             /** one per category, the same ten as LAYOUT_CATEGORIES (pinned by test/pptx-layout-copy.test.ts) */
             categories: z
               .object({
@@ -1309,6 +1313,10 @@ export const UiCopySchema = z.object({
     // after the caption is the language's own (none in Chinese)
     evidence_line_template: z.string(),
     delta_line_template: z.string(),
+    // fix round R35-R53 (R35): the " · " between names, and " · {remaining}" before the count,
+    // out of components/DeltaStrip.tsx; the characters are the ones it drew
+    delta_name_separator: z.string(),
+    delta_remaining_line_template: z.string(),
     skipped_label: z.string(),
     skipped_action: z.string(),
     start_over: z.string(),
@@ -1516,6 +1524,9 @@ export const UiCopySchema = z.object({
     title: z.string(),
     body: z.string(),
     restart_button: z.string(),
+    // fix round R35-R53 (R50): the reloaded page crashed again; the second button clears
+    body_repeat: z.string(),
+    clear_button: z.string(),
     scan_failed: z.string(),
     answer_failed: z.string(),
   }),

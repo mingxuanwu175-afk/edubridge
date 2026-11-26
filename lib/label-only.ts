@@ -31,7 +31,10 @@ export function labelOnlyCell(text: string, shapes: readonly string[]): boolean 
     `^(?:${label}(?:\\s*${AFTER})?\\s*${PUNCT}?|${label}\\s*[:：]|[(（]\\s*${label}\\s*[)）])$`,
     "iu"
   );
-  for (const line of text.split(/\r?\n/)) {
+  for (const raw0 of text.split(/\r?\n/)) {
+    // R53: tabs at a line's ends are blank space, as spaces are, so a heading on its own
+    // line followed by tabs ("Primary Research\t\t") is still a heading, not a table row
+    const line = raw0.trim();
     if (!line.includes("\t")) continue;
     for (const raw of line.split("\t")) {
       const c = raw.trim();

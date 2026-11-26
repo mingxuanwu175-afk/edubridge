@@ -26,6 +26,7 @@ const pt = (n: number) => String(Math.floor(n * 2) / 2);
 const swatches = (...hex: string[]) => hex.filter((h) => HEX.test(h));
 
 export function layoutDisplay(findings: readonly LayoutFinding[], copy: LayoutCopy, lang: "en" | "zh"): LayoutRow[] {
+  // fix round R35-R53: one slide reads "slide 6", one more reads "1 more slide" (the *_one keys)
   const join = (slides: readonly number[]) => slides.slice(0, MAX_SLIDES_PER_FONT_OR_COLOUR).join(lang === "zh" ? "、" : ", ");
   return findings.map((f) => {
     const cat = copy.categories[f.id];
@@ -34,7 +35,7 @@ export function layoutDisplay(findings: readonly LayoutFinding[], copy: LayoutCo
     const capped = <T extends { slide: number }>(slides: readonly T[], line: (s: T) => string, sw?: (s: T) => string[]): LayoutItem[] => {
       const shown = slides.slice(0, MAX_SLIDES_LISTED).map((s): LayoutItem => (sw ? { text: line(s), swatches: sw(s) } : { text: line(s) }));
       const more = slides.length - shown.length;
-      return more > 0 ? [...shown, { text: fillTemplate(copy.more_slides, { n: more }) }] : shown;
+      return more > 0 ? [...shown, { text: fillTemplate(more === 1 ? copy.more_slides_one : copy.more_slides, { n: more }) }] : shown;
     };
     switch (f.id) {
       case "small_text":
@@ -54,11 +55,11 @@ export function layoutDisplay(findings: readonly LayoutFinding[], copy: LayoutCo
         break;
       case "many_fonts":
         why = fillTemplate(why, { latin: f.latin, ea: f.ea });
-        items = f.fonts.map((u) => ({ text: fillTemplate(copy.font_item, { font: u.font, slides: join(u.slides) }) }));
+        items = f.fonts.map((u) => ({ text: fillTemplate(u.slides.length === 1 ? copy.font_item_one : copy.font_item, { font: u.font, slides: join(u.slides) }) }));
         break;
       case "many_colours":
         why = fillTemplate(why, { count: f.count });
-        items = f.colours.map((u) => ({ text: fillTemplate(copy.colour_item, { hex: u.hex, slides: join(u.slides) }), swatches: swatches(u.hex) }));
+        items = f.colours.map((u) => ({ text: fillTemplate(u.slides.length === 1 ? copy.colour_item_one : copy.colour_item, { hex: u.hex, slides: join(u.slides) }), swatches: swatches(u.hex) }));
         break;
       case "crowded_slide":
         items = capped(f.slides, (s) =>

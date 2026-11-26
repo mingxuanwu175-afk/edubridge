@@ -23,6 +23,7 @@ export function TeacherSummaryBlock({
   disabled,
   onInsert,
   onCopy,
+  listedAnswers,
 }: {
   data: TeacherSummaryData;
   insertLabel: string;
@@ -36,7 +37,14 @@ export function TeacherSummaryBlock({
   disabled: boolean;
   onInsert: (text: string, key: string) => void;
   onCopy: (text: string, key: string) => void;
+  /**
+   * Fix round R35-R53 (R38): every answer this Summary lists, official and teacher, so the
+   * Chinese-answer line judges the draft without the ones already in it word for word, as the
+   * official side does since V10. Absent: this block's own answers.
+   */
+  listedAnswers?: readonly string[];
 }) {
+  const listed = listedAnswers ?? data.items.flatMap((i) => i.answers.map((a) => a.text));
   return (
     <div className="mt-8 border-t border-line pt-5">
       <p className="text-sm font-extrabold uppercase tracking-wide text-link">{data.heading}</p>
@@ -57,7 +65,7 @@ export function TeacherSummaryBlock({
                       <p className="whitespace-pre-wrap text-muted">
                         <HighlightedAnswer text={a.text} span={a.span} tone="blue" />
                       </p>
-                      {answerNeedsEnglishReminder(a.text, draftValue) && (
+                      {answerNeedsEnglishReminder(a.text, draftValue, listed) && (
                         <p className="mt-1 text-sm leading-relaxed text-info-ink">
                           {englishReminder}
                         </p>

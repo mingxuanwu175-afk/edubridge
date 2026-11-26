@@ -313,6 +313,7 @@ export function SubmitReadiness({
           copyNote={copyNote}
           englishReminder={englishReminder}
           draftValue={draftValue}
+          listedAnswers={[...listedTexts, ...teacher.items.flatMap((i) => i.answers.map((a) => a.text))]}
           disabled={scanning}
           onInsert={insert}
           onCopy={copy}

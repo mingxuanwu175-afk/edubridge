@@ -58,6 +58,9 @@
         "font_item": "{font}: slides {slides}",
         "colour_item": "{hex}: slides {slides}",
         "more_slides": "and {n} more slides",
+        "font_item_one": "{font}: slide {slides}",
+        "colour_item_one": "{hex}: slide {slides}",
+        "more_slides_one": "and {n} more slide",
         "categories": {
           "small_text": {
             "label": "Text smaller than 12 pt",
@@ -161,7 +164,9 @@
     "start_over_note": "Clears your draft and answers and returns to the paste screen. Your school and teacher stay chosen.",
     "sub_element_whole_unconfirmed": "Confirmed from what you have written: {landed}. The checkpoint as a whole isn't confirmed yet.",
     "evidence_line_template": "{label} {quote}",
-    "delta_line_template": "{label} {items}"
+    "delta_line_template": "{label} {items}",
+    "delta_name_separator": " · ",
+    "delta_remaining_line_template": " · {remaining}"
   },
   "fixnext": {
     "recommend_label": "Start here",
@@ -282,8 +287,10 @@
   },
   "errors": {
     "title": "Something broke on our side",
-    "body": "Your draft stays in this browser. Start over and run the scan again.",
-    "restart_button": "Start over",
+    "body": "The page hit an error. The text you wrote and pasted here is still in this browser. Reload to carry on.",
+    "restart_button": "Reload the page",
+    "body_repeat": "The error came back after reloading. Reload once more. If it still breaks, clear this site's records in this browser and start over. That deletes the drafts, answers and choices saved for every part.",
+    "clear_button": "Clear records and start over",
     "scan_failed": "The scan did not come back. Your draft is untouched — run it again.",
     "answer_failed": "Your answer did not go through. It is still in the box — send it again."
   },

@@ -50,7 +50,7 @@ describe("L7: copy and thresholds", () => {
     const zh = getUiCopy("zh").input.pptx.layout;
     expect(keys(zh).sort()).toEqual(keys(en).sort());
     expect(Object.keys(en.categories).sort()).toEqual([...LAYOUT_CATEGORIES].sort());
-    expect(keys(en)).toHaveLength(19 + 2 * LAYOUT_CATEGORIES.length);
+    expect(keys(en)).toHaveLength(22 + 2 * LAYOUT_CATEGORIES.length); // + the three *_one keys (fix round R35-R53)
   });
   it("each slot only where it is filled, the same in both languages", () => {
     const expected: Record<string, string[]> = {
@@ -64,6 +64,9 @@ describe("L7: copy and thresholds", () => {
       font_item: ["font", "slides"],
       colour_item: ["hex", "slides"],
       more_slides: ["n"],
+      font_item_one: ["font", "slides"],
+      colour_item_one: ["hex", "slides"],
+      more_slides_one: ["n"],
       "categories.many_fonts.why": ["ea", "latin"],
       "categories.many_colours.why": ["count"],
     };

@@ -574,3 +574,23 @@ The model now and then completes "Why You Need the Answer" on the research quest
 | key | new text (verbatim) | why |
 |---|---|---|
 | `by_cause.purpose.question_without_use` | A research question was detected, but what its answer will be used for in your design wasn't confirmed. | says only what the host checked: the quote ends in a question mark and holds none of the pack's use phrases |
+
+
+---
+
+## Batch 15 · Fix round R35–R53, the crash screen (R50) and singular slides — **released by the architect's ruling (2026-11-27; the product owner's rule of 2026-11-26), reviewed after go-live**
+
+The crash screen said the draft was still there while its one button cleared every session and the selection (R50). Now the first button only reloads and the session stays; a second button, to clear, appears only when the reloaded page crashes again before it mounts. Truth check: a crash in the subtree QuickCheckScreen returns still lets the session save run, so the draft, answers and choices are there; pasted screenshots are never stored, so the body speaks of text only. Chinese: `docs/copy_batches_zh.md`, 第十五批.
+
+`content/ui.json`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `errors.body` | The page hit an error. The text you wrote and pasted here is still in this browser. Reload to carry on. | a first crash; text only, true on every board |
+| `errors.restart_button` | Reload the page | the button only reloads |
+| `errors.body_repeat` | The error came back after reloading. Reload once more. If it still breaks, clear this site's records in this browser and start over. That deletes the drafts, answers and choices saved for every part. | the reloaded page crashed again before mounting; says what clearing loses |
+| `errors.clear_button` | Clear records and start over | the second button, only in that case |
+| `input.pptx.layout.font_item_one` | {font}: slide {slides} | one slide |
+| `input.pptx.layout.colour_item_one` | {hex}: slide {slides} | one slide |
+| `input.pptx.layout.more_slides_one` | and {n} more slide | exactly one more past the list |
+| `checklist.delta_name_separator`, `delta_remaining_line_template` | " · ", " · {remaining}" | R35: out of the component into the copy, characters unchanged |

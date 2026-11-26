@@ -358,7 +358,9 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
     <ErrorBoundary
       title={ui.errors.title}
       body={ui.errors.body}
+      bodyRepeat={ui.errors.body_repeat}
       restartLabel={ui.errors.restart_button}
+      clearLabel={ui.errors.clear_button}
     >
     <div lang={state.lang} className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
       <SegmentBar rows={view ? view.rows : null} count={checkpointCount} />
@@ -804,6 +806,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
             {state.delta && (
               <DeltaStrip
                 template={ui.checklist.delta_line_template}
+                nameSeparator={ui.checklist.delta_name_separator}
+                remainingLine={ui.checklist.delta_remaining_line_template}
                 newlyPrefix={ui.checklist.delta_newly_complete_prefix}
                 downgradedPrefix={ui.checklist.delta_downgraded_prefix}
                 newlyComplete={state.delta.newlyComplete.map((id) => view.rows.find((r) => r.pointId === id)?.name ?? id)}

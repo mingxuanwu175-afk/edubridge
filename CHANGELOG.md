@@ -4,6 +4,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Fix round R35-R53 (2026-11-27)
+
+Ledger: docs/fixround_r35_r53_ledger.md
+
+- The crash screen's button now only reloads the page; the draft, answers and choices stay. A second button to clear this browser's records appears only if the reloaded page breaks again straight away (R50).
+- A heading on its own line followed by tabs no longer reads as a label written alone in a table (R53).
+- On the teacher part of the Summary, the line about a Chinese answer in an English draft no longer disappears once a few Chinese answers have been inserted (R38).
+- Slide layout: one slide reads "slide 6", one more past the list reads "1 more slide" (English only).
+- The separators in the since-last-scan strip come from the copy files; the characters are unchanged (R35).
+- Checked and closed without a change: R49, R51 and R52 were fixed and live since 2026-11-12, R20 since A2 fix round 2; the teacher route's demo branch (R36) is in use and stays. No judgment changed: every live board's prompts and schemas are byte-identical, and the four recordings are byte-identical.
+
 ### Several photos as evidence, ready for the C boards (2026-11-26)
 
 - A board can now say that one checkpoint needs several photos: a tick then stands on all the photos it cites. Each photo must be one that was sent, cited once, with a line on what it shows (never shown), and at least the number the board asks for; otherwise the row stays not confirmed. Up to 10 photos on such a board.
