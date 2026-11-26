@@ -45,6 +45,12 @@ export function buildAnswerSystemPrompt(criterion: Criterion): string {
   const roleLine = criterion.judgment_rules.dual_role
     ? '  "evidence_role": "problem_exists" | "supports_justification" | "unclear",\n'
     : "";
+  // C3 (architect, 2026-11-26): only a pack declaring answer_function_list; every other prompt is byte-identical
+  const listRule = criterion.judgment_rules.answer_function_list;
+  const functionList = listRule !== undefined && a.function_list_rule !== undefined;
+  const functionsLine = functionList
+    ? `  "functions": [{ "function_quote": string, "evidence_quote": string }],   (only when target_checkpoint is ${listRule!.checkpoint})\n`
+    : "";
   return `You are the adjudication layer of a formative writing tool for ${f.header}: "${strand}"
 
 The student has answered ONE guiding question aimed at ONE checkpoint. Your
@@ -95,7 +101,7 @@ ${a.rule_8}
 ${a.rule_9}
 
 ${a.rule_10}
-
+${functionList ? `\n## THE FUNCTION LIST\n\n${a.function_list_rule}\n` : ""}
 ## INTEGRITY CONSTRAINTS — violations invalidate the whole response
 
 - Output NO natural-language content beyond the enumerated fields. No advice,
@@ -112,7 +118,7 @@ ${a.rule_10}
   "reason_code": string | null,
   "frame_link": "same" | "different" | "unclear",
 ${roleLine}  "sub_elements": { "<sub id for this checkpoint>": "present" | "absent" | "unclear", ... },
-  "evidence_span": string | null
+${functionsLine}  "evidence_span": string | null
 }`;
 }
 
@@ -266,11 +272,12 @@ export async function callAnswerJudgment(
   // Raw JSON Schema on the wire, like the scan path: zodOutputFormat drops
   // `enum`, so until now even `verdict` was decoded as an unconstrained string
   // on this path (see answer-schema.ts).
+  // C3 (architect, 2026-11-26): the function list, only on the checkpoint the pack names
+  const functions = criterion.judgment_rules.answer_function_list?.checkpoint === checkpoint.id;
+  const schemaOpts = { evidenceRole: Boolean(criterion.judgment_rules.dual_role), ...(functions ? { functions: true } : {}) };
   const format = {
     type: "json_schema" as const,
-    schema: withImages
-      ? buildAnswerImageJsonSchema(subIds, { evidenceRole: Boolean(criterion.judgment_rules.dual_role) }, ids)
-      : buildAnswerJsonSchema(subIds, { evidenceRole: Boolean(criterion.judgment_rules.dual_role) }),
+    schema: withImages ? buildAnswerImageJsonSchema(subIds, schemaOpts, ids) : buildAnswerJsonSchema(subIds, schemaOpts),
   };
   // The request itself is unchanged, byte for byte; only when to give up is new.
   const request = () =>

@@ -47,6 +47,9 @@ export const AnswerVerdictSchema = z.object({
   sub_elements: z
     .record(z.string(), z.enum(["present", "absent", "unclear"]))
     .catch({}),
+  // C3 (architect, 2026-11-26): asked for only where judgment_rules.answer_function_list names the
+  // checkpoint; the host checks every quote (lib/answer-merge.ts functionListHolds). Never defaulted.
+  functions: z.array(z.object({ function_quote: z.string(), evidence_quote: z.string() })).optional(),
   // FIELD ORDER IS LOAD-BEARING, same lesson as the scan schema: keep the
   // free-text nullable string LAST so end-of-generation degeneration spills
   // into the one field that is verified verbatim anyway, instead of corrupting
@@ -74,7 +77,7 @@ export function answerImageRefsOf(v: AnswerVerdict): Array<{ id: string; seen: s
  */
 export function buildAnswerImageJsonSchema(
   subElementIds: readonly string[],
-  opts: { evidenceRole?: boolean },
+  opts: { evidenceRole?: boolean; functions?: boolean },
   ids: readonly string[]
 ): Record<string, unknown> {
   const base = buildAnswerJsonSchema(subElementIds, opts) as { required: string[]; properties: Record<string, unknown> };
@@ -103,9 +106,11 @@ export function buildAnswerJsonSchema(
   subElementIds: readonly string[] = [],
   // Round 4: only a pack with a dual-role policy is asked for evidence_role.
   // Default true, so every existing call — and A1 — is byte-identical.
-  opts: { evidenceRole?: boolean } = {}
+  // C3 (architect, 2026-11-26): `functions` only where the pack's answer_function_list names the checkpoint.
+  opts: { evidenceRole?: boolean; functions?: boolean } = {}
 ): Record<string, unknown> {
   const evidenceRole = opts.evidenceRole ?? true;
+  const functions = opts.functions === true;
   const nullableString = { type: ["string", "null"] };
   return {
     type: "object",
@@ -116,6 +121,7 @@ export function buildAnswerJsonSchema(
       "frame_link",
       ...(evidenceRole ? ["evidence_role"] : []),
       "sub_elements",
+      ...(functions ? ["functions"] : []),
       "evidence_span",
     ],
     properties: {
@@ -142,6 +148,19 @@ export function buildAnswerJsonSchema(
           ])
         ),
       },
+      ...(functions
+        ? {
+            functions: {
+              type: "array",
+              items: {
+                type: "object",
+                additionalProperties: false,
+                required: ["function_quote", "evidence_quote"],
+                properties: { function_quote: { type: "string" }, evidence_quote: { type: "string" } },
+              },
+            },
+          }
+        : {}),
       evidence_span: nullableString,
     },
   };

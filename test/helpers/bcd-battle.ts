@@ -14,7 +14,7 @@ import { analysisEffort } from "@/lib/ai/effort";
 import type { AiVerdict } from "@/lib/ai/schema";
 import { isMockForced } from "@/lib/env";
 import { inputCharLimit, truncateInput } from "@/lib/limits";
-import { applyAnswerGates, type AnswerAssessment } from "@/lib/answer-merge";
+import { answerGateExtras, applyAnswerGates, type AnswerAssessment } from "@/lib/answer-merge";
 import { finishAnswerTurn, planAnswerTurn, type AnswerTurnInput, type HintSkip } from "@/lib/answer-continuation";
 import { renderAnswerHint } from "@/lib/answer-hint-parts";
 import { resolveAnswerRevise, selectAnswerRevise } from "@/lib/answer-copy";
@@ -282,10 +282,9 @@ async function observe(kit: AnswerBoardKit, f: AnswerFixtureLike, run: number): 
     subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
     knownStatuses: req.knownStatuses,
     boardSubElements: req.boardSubElements,
-    // as the route (app/api/answer/route.ts): gate 1c on a checkpoint only a picture can confirm.
-    // Missing here until 2026-11-26's text exams, which therefore ran without it (instrument defect).
-    ...(pack.criterion.input_images?.image_only_checkpoints?.includes(f.pointId) ? { imageOnly: true } : {}),
-    ...(pack.criterion.input_images?.image_only_dots ? { imageOnlyDots: pack.criterion.input_images.image_only_dots } : {}),
+    // as the route (app/api/answer/route.ts), through the same function. Hand-copied until
+    // 2026-11-26, when the first C text exams ran without imageOnly (instrument defect).
+    ...answerGateExtras(pack.criterion, f.pointId),
   });
   const turnInput: AnswerTurnInput = {
     criterion: pack.criterion,

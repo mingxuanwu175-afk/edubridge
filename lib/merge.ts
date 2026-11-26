@@ -425,6 +425,20 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       if (mayOverwrite(cause, "model_uncertain")) cause = "model_uncertain";
     }
 
+    // C2 (the architect's ruling, 2026-11-26, item 6): the model returned missing and named a
+    // reason the definition calls uncertain (C2: only non-making skills offered). Raised to
+    // uncertain with no cause, so the reason code's own line shows instead of the cold-start
+    // line. A rules-proven absence never reaches here; only boards that declare the rule.
+    if (
+      status === "missing" &&
+      source === "ai" &&
+      reasonCode !== null &&
+      (jr.missing_reason_uncertain ?? []).some((r) => r.checkpoint === cp.id && r.reason_code === reasonCode)
+    ) {
+      status = "uncertain";
+      source = "ai_downgraded";
+    }
+
     // Native model uncertainty with no sharper explanation available: record
     // it as such rather than letting anchor-keyed copy assert un-detected
     // specifics. Lowest-priority cause; never set where a reason code exists.

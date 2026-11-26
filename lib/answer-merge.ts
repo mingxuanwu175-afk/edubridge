@@ -2,7 +2,8 @@ import { answerImageRefsOf, type AnswerVerdict } from "./ai/answer-schema";
 import { normalizeReasonCode } from "./reason-code";
 import { frameIsUsable } from "./frame";
 import { normalizeForSpan } from "./rules/normalize";
-import type { DowngradeCause, EvidenceImage, JudgmentRules, ProjectFrame } from "./types";
+import type { Criterion, DowngradeCause, EvidenceImage, JudgmentRules, ProjectFrame } from "./types";
+import { quoteOutsideOwnSection } from "./section-gate";
 
 /**
  * Layer 2b for the ANSWER path (Sprint 2 Batch 0).
@@ -176,6 +177,10 @@ export interface AnswerGateInput {
   imageOnly?: boolean;
   /** Architect's ruling, 2026-11-26 (C2, C5): the pack's image_only_dots; lit only by a valid picture citation */
   imageOnlyDots?: readonly string[];
+  /** Architect's ruling, 2026-11-26 (C3 followed_plan): judgment_rules.answer_draft_echo_gate covers this checkpoint */
+  draftEchoGate?: boolean;
+  /** Architect's ruling, 2026-11-26 (C3 works_as_intended): judgment_rules.answer_function_list names this checkpoint */
+  functionList?: boolean;
 }
 
 export interface AnswerAssessment {
@@ -465,6 +470,27 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
     !Object.values(input.boardSubElements?.[anchorRule.anchor] ?? {}).some((s) => s === "present");
   if (ai.verdict === "satisfied" && anchorEmpty) veto = true;
 
+  // ── Gate 6d · the draft pasted again (C3; the architect's ruling, 2026-11-26) ────
+  // The verified quote is the draft's own text, word for word, from a part that is not this
+  // board's (lib/section-gate.ts): an answer that repeats the plan is not a record of following
+  // it. No cause: the plain-miss sentence. Only takes satisfied away.
+  const draftEcho =
+    input.draftEchoGate === true &&
+    ai.verdict === "satisfied" &&
+    spanOk &&
+    rules.section_gate !== undefined &&
+    normalizeForSpan(draftText).includes(needle!) &&
+    quoteOutsideOwnSection(draftText, ai.evidence_span!, rules.section_gate);
+  if (draftEcho) veto = true;
+
+  // ── Gate 6e · every stated function with its evidence (C3; the architect's ruling, 2026-11-26) ──
+  // On a satisfied resting on a typed quote, the judge's own list must hold: not empty, each
+  // function_quote verbatim in the draft or an answer, each evidence_quote non-empty and verbatim
+  // in an answer or in the draft's part this board reads. Any entry failing vetoes. No cause.
+  if (input.functionList === true && ai.verdict === "satisfied" && images === undefined && !functionListHolds(ai, answers, draftText, rules)) {
+    veto = true;
+  }
+
   // NOTE: model_uncertain is in ANSWER_CAUSE_PRIORITY because the ruling lists
   // it, but no gate here produces it, deliberately. On this path "missing"
   // means "not confirmed by this answer" — for a genuinely empty answer that
@@ -507,4 +533,37 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
       ? { hostGates: { columnNamesOnly: columnNames, clearedOnMiss: cleared } }
       : {}),
   };
+}
+
+/**
+ * The pack-declared inputs of applyAnswerGates beyond the verdict itself, computed once here so
+ * the route and the battle runner cannot drift apart (2026-11-26: the runner had copied the
+ * route's call by hand and missed imageOnly). Empty for a pack that declares none of them.
+ */
+export function answerGateExtras(
+  criterion: Criterion,
+  pointId: string
+): Pick<AnswerGateInput, "imageOnly" | "imageOnlyDots" | "draftEchoGate" | "functionList"> {
+  const ii = criterion.input_images;
+  const jr = criterion.judgment_rules;
+  return {
+    ...(ii?.image_only_checkpoints?.includes(pointId) ? { imageOnly: true } : {}),
+    ...(ii?.image_only_dots ? { imageOnlyDots: ii.image_only_dots } : {}),
+    ...(jr.answer_draft_echo_gate?.checkpoints.includes(pointId) ? { draftEchoGate: true } : {}),
+    ...(jr.answer_function_list?.checkpoint === pointId ? { functionList: true } : {}),
+  };
+}
+
+/** Gate 6e's check (see applyAnswerGates). Exported for its pins. */
+export function functionListHolds(ai: AnswerVerdict, answers: readonly AnswerSource[], draftText: string, rules: JudgmentRules): boolean {
+  const list = ai.functions;
+  if (!Array.isArray(list) || list.length === 0) return false;
+  const inAnswer = (q: string) => answers.some((a) => normalizeForSpan(a.text).includes(normalizeForSpan(q)));
+  const inDraft = (q: string) => normalizeForSpan(draftText).includes(normalizeForSpan(q));
+  const inOwnPart = (q: string) => inDraft(q) && (rules.section_gate === undefined || !quoteOutsideOwnSection(draftText, q, rules.section_gate));
+  return list.every((f) => {
+    const fn = f.function_quote.trim();
+    const ev = f.evidence_quote.trim();
+    return fn.length > 0 && ev.length > 0 && (inDraft(fn) || inAnswer(fn)) && (inAnswer(ev) || inOwnPart(ev));
+  });
 }

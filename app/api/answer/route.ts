@@ -12,7 +12,7 @@ import { isMockForced } from "@/lib/env";
 import type { GenerationAttempt } from "@/lib/orchestration";
 import { sentenceContaining } from "@/lib/carry";
 import { callAnswerJudgment, type AnswerExchange } from "@/lib/ai/answer";
-import { applyAnswerGates } from "@/lib/answer-merge";
+import { answerGateExtras, applyAnswerGates } from "@/lib/answer-merge";
 import { selectAnswerRevise } from "@/lib/answer-copy";
 import { typeLabelsFor } from "@/lib/maptypes";
 import { finishAnswerTurn, planAnswerTurn, type AnswerTurnInput } from "@/lib/answer-continuation";
@@ -128,8 +128,7 @@ export async function POST(req: Request) {
         subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
         knownStatuses: parsed.data.knownStatuses,
         boardSubElements: parsed.data.boardSubElements,
-        ...(pack.criterion.input_images?.image_only_checkpoints?.includes(pointId) ? { imageOnly: true } : {}),
-        ...(pack.criterion.input_images?.image_only_dots ? { imageOnlyDots: pack.criterion.input_images.image_only_dots } : {}),
+        ...answerGateExtras(pack.criterion, pointId),
         ...(answerImages
           ? {
               images: {

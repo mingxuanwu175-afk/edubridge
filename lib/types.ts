@@ -392,6 +392,29 @@ export const JudgmentRulesSchema = z
      */
     missing_needs_absent_dots: z.array(z.string().min(1)).min(1).optional(),
     /**
+     * C2 (the architect's ruling, 2026-11-26, item 6): scan path, a missing the model itself
+     * returned with one of these reason codes on that checkpoint is raised to uncertain, so the
+     * code's own line shows (the definition calls that case uncertain). Absent = no such rule.
+     */
+    missing_reason_uncertain: z
+      .array(z.object({ checkpoint: z.string().min(1), reason_code: z.string().min(1) }).strict())
+      .min(1)
+      .optional(),
+    /**
+     * C3 (the architect's ruling, 2026-11-26, item 3): answer path, a satisfied on these
+     * checkpoints whose verified quote is the draft's own text, word for word, from a part
+     * other than this board's (lib/section-gate.ts) is vetoed. No cause. Absent = no such rule.
+     */
+    answer_draft_echo_gate: z.object({ checkpoints: z.array(z.string().min(1)).min(1) }).strict().optional(),
+    /**
+     * C3 (the architect's ruling, 2026-11-26, item 4): answer path, on this checkpoint the judge
+     * lists every stated function with its evidence (functions: [{function_quote, evidence_quote}],
+     * the pack's prompts.answer.function_list_rule) and the host checks each quote verbatim;
+     * an empty list, a quote not found or a function with no evidence vetoes a satisfied resting
+     * on a typed quote. Absent = no such field in the prompt or the schema.
+     */
+    answer_function_list: z.object({ checkpoint: z.string().min(1) }).strict().optional(),
+    /**
      * A4 (the product owner's consent, 2026-11-21): a checkpoint may not be
      * satisfied while its anchor holds nothing. Scan path: the anchor came back
      * missing in the same scan, so the checkpoint is lowered to uncertain. Answer
@@ -496,6 +519,8 @@ const PromptsSchema = z.object({
     rule_8: z.string(),
     rule_9: z.string(),
     rule_10: z.string(),
+    /** C3 (architect, 2026-11-26): the instruction for judgment_rules.answer_function_list; needed exactly when it is declared */
+    function_list_rule: z.string().optional(),
   }),
 });
 
