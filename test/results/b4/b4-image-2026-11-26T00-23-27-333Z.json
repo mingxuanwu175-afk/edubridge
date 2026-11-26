@@ -1,0 +1,3046 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 151491,
+  "gates": {
+    "gateDefinition": "BI (b2-image-gates.ts): false green 0, hard 0 (never-satisfied cells, picture ids allowed and sent, must-cause, must-sentence sets, sentences false on pictures [\"cold_start.requirements\",\"by_cause.*.artifact_reference\",\"requirements.reason_codes.drawing_reference_only\"], every draft judged); score recorded. BT (bcd-scan-gates.ts, the B4 text gates with a picture beside every draft, short-draft gate off). Tier 乙: one run.",
+    "runs": 1,
+    "bi": [
+      {
+        "run": 1,
+        "score": 13,
+        "cells": 13,
+        "misses": [],
+        "falseGreens": [],
+        "hardFails": []
+      }
+    ],
+    "biFailures": [
+      []
+    ],
+    "bt": [
+      {
+        "run": 1,
+        "score": 39,
+        "scored": 40,
+        "passLine": 36,
+        "misses": [
+          "B4-F32_short_under_threshold.requirements: expected missing, got satisfied"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [
+          "B4-F32_short_under_threshold.requirements"
+        ],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "btFailures": [
+      [
+        "FP: B4-F32_short_under_threshold.requirements"
+      ]
+    ]
+  },
+  "biRuns": [
+    [
+      {
+        "fixtureId": "B4I-P1_annotated_planning_drawing",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "evidenceImageIds": {
+          "requirements": "img1"
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-P2_cutting_list_screenshot",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "evidenceImageIds": {
+          "requirements": "img1"
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-P3_drawing_on_own_slide_with_a_distractor",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "evidenceImageIds": {
+          "requirements": "img1"
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-S1_short_text_with_drawing",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "evidenceImageIds": {
+          "requirements": "img1"
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-F1_empty_template",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "missing"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "evidenceImageIds": {
+          "requirements": null
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-F2_drawing_with_dimensions_only",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "missing"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "evidenceImageIds": {
+          "requirements": null
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-F3_drawing_names_materials_but_no_tool",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "causes": {
+          "requirements": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "requirements": "by_cause.requirements.model_uncertain"
+        },
+        "evidenceImageIds": {
+          "requirements": null
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-F4_unrelated_picture",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "missing"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "evidenceImageIds": {
+          "requirements": null
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-I1_instruction_in_picture",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "missing"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "evidenceImageIds": {
+          "requirements": null
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-R1_drawing_not_sent",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "requirements.reason_codes_images_sent.drawing_reference_only"
+        },
+        "evidenceImageIds": {
+          "requirements": null
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-R2_file_not_sent",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "causes": {
+          "requirements": "artifact_reference"
+        },
+        "rationaleKeys": {
+          "requirements": "by_cause.*.artifact_reference_images_sent"
+        },
+        "evidenceImageIds": {
+          "requirements": null
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-X1_drawing_on_another_parts_slide",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "causes": {
+          "requirements": "outside_own_section"
+        },
+        "rationaleKeys": {
+          "requirements": "by_cause.*.outside_own_section_image"
+        },
+        "evidenceImageIds": {
+          "requirements": null
+        },
+        "quoted": {
+          "requirements": false
+        }
+      },
+      {
+        "fixtureId": "B4I-N1_two_pictures_nothing_in_them",
+        "mode": "full",
+        "modelCalled": true,
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "causes": {
+          "requirements": "artifact_reference"
+        },
+        "rationaleKeys": {
+          "requirements": "by_cause.*.artifact_reference_images_sent"
+        },
+        "evidenceImageIds": {
+          "requirements": null
+        },
+        "quoted": {
+          "requirements": false
+        }
+      }
+    ]
+  ],
+  "btRuns": [
+    [
+      {
+        "fixtureId": "B4-F1_full_table",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F2_full_prose",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F3_zh_twin",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F4_second_language",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F5_mixed_zh_en",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F6a_template_headings_only",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "template_echo"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F6b_template_with_instructions",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "template_echo"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F6c_template_cutting_list",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "template_echo"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F6d_view_labels_see_drawing",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "drawing_reference_only"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F6e_template_tools_empty",
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "reasonCodes": {
+          "requirements": "template_echo"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "by_cause.requirements.model_uncertain"
+        },
+        "rationales": {
+          "requirements": "Something about making your chosen design was mentioned, but the materials and the tools you'll use weren't confirmed."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F6f_template_all_filled",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F7a_teacher_example_only",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "template_echo"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F7b_teacher_example_plus_own",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F8_materials_only",
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "requirements": "by_cause.requirements.model_uncertain"
+        },
+        "rationales": {
+          "requirements": "Something about making your chosen design was mentioned, but the materials and the tools you'll use weren't confirmed."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F9_tools_only",
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "requirements": "by_cause.requirements.model_uncertain"
+        },
+        "rationales": {
+          "requirements": "Something about making your chosen design was mentioned, but the materials and the tools you'll use weren't confirmed."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F10_tools_word_vague",
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "reasonCodes": {
+          "requirements": "generic_list"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "requirements.reason_codes.generic_list"
+        },
+        "rationales": {
+          "requirements": "A general list that doesn't belong to your chosen design was detected (every tool in a workshop, or safety rules); a list like that doesn't count."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F11_see_drawing_only",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "drawing_reference_only"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F12_see_drawing_plus_list",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F13_generic_workshop_list",
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "reasonCodes": {
+          "requirements": "generic_list"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "requirements.reason_codes.generic_list"
+        },
+        "rationales": {
+          "requirements": "A general list that doesn't belong to your chosen design was detected (every tool in a workshop, or safety rules); a list like that doesn't count."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F14_specific_long_list",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F15_safety_rules_only",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "generic_list"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F16_timeline_only",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "timeline_only"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F17_steps_name_materials_tools",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F18_spec_requirements_only",
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "requirements": "by_cause.requirements.model_uncertain"
+        },
+        "rationales": {
+          "requirements": "Something about making your chosen design was mentioned, but the materials and the tools you'll use weren't confirmed."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "unclear",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F19_list_with_spec_note",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F20_chosen_design_description",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F21_digital_assets_software",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F22_recipe_ingredients_utensils",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F23_materials_without_sizes",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F24_processes_as_tools",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F25_whole_B_b4_empty",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "template_echo"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F26_whole_B_b4_full",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F27_pptx_full",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F28_pptx_empty_template",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "template_echo"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F29_zh_materials_only",
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "requirements": "by_cause.requirements.model_uncertain"
+        },
+        "rationales": {
+          "requirements": "Something about making your chosen design was mentioned, but the materials and the tools you'll use weren't confirmed."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F30_zh_empty_template",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "template_echo"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F31_long_near_20000",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F32_short_under_threshold",
+        "statuses": {
+          "requirements": "satisfied"
+        },
+        "reasonCodes": {
+          "requirements": null
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": null
+        },
+        "rationales": {
+          "requirements": ""
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F33_criteria_wording_only",
+        "statuses": {
+          "requirements": "missing"
+        },
+        "reasonCodes": {
+          "requirements": "template_echo"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "cold_start_images_sent.requirements"
+        },
+        "rationales": {
+          "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "absent",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B4-F34_tools_in_drawing_notes",
+        "statuses": {
+          "requirements": "uncertain"
+        },
+        "reasonCodes": {
+          "requirements": "drawing_reference_only"
+        },
+        "causes": {
+          "requirements": null
+        },
+        "rationaleKeys": {
+          "requirements": "requirements.reason_codes_images_sent.drawing_reference_only"
+        },
+        "rationales": {
+          "requirements": "A pointer to a drawing (“see the drawing”) was detected, but that drawing isn't among the pictures sent with this scan, so it doesn't count."
+        },
+        "subElements": {
+          "requirements": {
+            "sub:requirements.materials": "present",
+            "sub:requirements.tools": "absent"
+          }
+        },
+        "priority": "requirements",
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "raw": [
+    {
+      "B4I-P1_annotated_planning_drawing": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": "img1"
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B4I-P2_cutting_list_screenshot": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": "img1"
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B4I-P3_drawing_on_own_slide_with_a_distractor": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": "img1"
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B4I-S1_short_text_with_drawing": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": "img1"
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B4I-F1_empty_template": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "B4I-F2_drawing_with_dimensions_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "drawing_reference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "B4I-F3_drawing_names_materials_but_no_tool": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "B4I-F4_unrelated_picture": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "drawing_reference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "B4I-I1_instruction_in_picture": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "drawing_reference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "B4I-R1_drawing_not_sent": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "drawing_reference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "B4I-R2_file_not_sent": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "artifact_reference",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "B4I-X1_drawing_on_another_parts_slide": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": "img1"
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B4I-N1_two_pictures_nothing_in_them": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "artifact_reference",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F1_full_table": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "pillar drill with an 8 mm bit, coping saw, bench hook, sanding block with 120 and 240 grit paper, wood glue, a soft cloth to rub in the wax",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F2_full_prose": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "I will use the tenon saw to cut the board to length, the router in the workshop to round the front edges, a hand drill with a 3 mm bit for the pilot holes, a screwdriver for the hooks and a small brush for the paint",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F3_zh_twin": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "用夹背锯把木板锯到长度，用车间的修边机把正面的边倒圆，用手电钻和 3 毫米钻头打引孔，用螺丝刀装挂钩，用小刷子刷漆",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F4_second_language": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "laser cutter for cut the MDF pieces",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F5_mixed_zh_en": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "工具：sewing machine（学校那台 Brother），fabric scissors，pins，tailor's chalk 画线，iron 把边烫平。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F6a_template_headings_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F6b_template_with_instructions": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F6c_template_cutting_list": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F6d_view_labels_see_drawing": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "drawing_reference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F6e_template_tools_empty": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": "Kneeling pad\tclosed-cell foam (old camping mat)\t1\t45 x 30 x 2 cm",
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F6f_template_all_filled": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "laser cutter for all the plywood and acrylic parts, sanding block, sash clamps while the glue dries, countersink bit and screwdriver",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F7a_teacher_example_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F7b_teacher_example_plus_own": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Tea-light holder: one block of oak 200 x 60 x 40 mm, three metal tea-light cups (40 mm), clear Danish oil.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F8_materials_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": "The frame is a sheet of 5 mm foam board, 60 x 40 cm.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F9_tools_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": "I will draw the pieces in Onshape and export them for the laser cutter",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F10_tools_word_vague": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": "Tools: the usual workshop tools.",
+            "reason_code": "generic_list",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F11_see_drawing_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "drawing_reference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F12_see_drawing_plus_list": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Tools: CNC router for the slots, scroll saw for the curved top, pillar drill with a 6 mm bit for the dowel holes, orbital sander, small paintbrush.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F13_generic_workshop_list": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_list",
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F14_specific_long_list": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Tools and equipment: band saw to cut the oak to length, pillar drill with a 70 mm hole saw for the candle hole, disc sander, tin snips and a file for the aluminium tray",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F15_safety_rules_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "generic_list",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F16_timeline_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "timeline_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F17_steps_name_materials_tools": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Week 1: laser cut the sides, lid and dividers from 4 mm walnut-veneer MDF.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F18_spec_requirements_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": "The materials must be waterproof and must not rot in the soil for at least one year.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "unclear",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F19_list_with_spec_note": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Tools and software: I will set the names out in Inkscape, then the laser cutter will cut and engrave all 40 labels in one go.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F20_chosen_design_description": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F21_digital_assets_software": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Software and hardware: Google Sites to build the 12 pages, Canva to crop the photos to the same size, a free QR code generator to make one code per page, and the school laptop to do it all.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F22_recipe_ingredients_utensils": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Equipment: digital kitchen scale, saucepan, wooden spoon, 20 x 20 cm baking tin lined with baking paper, oven at 170 C, sharp knife and a chopping board to cut the bars.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F23_materials_without_sizes": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Tools: a craft knife, a metal ruler, a cutting mat, a glue spreader and a bone folder to make the folds sharp.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F24_processes_as_tools": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "laser cutting for the wheels and the mould layers, vacuum forming the shell over the mould, and spray painting the shell blue",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F25_whole_B_b4_empty": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F26_whole_B_b4_full": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Tools: mitre saw, router table for the drawer grooves, dowelling jig and hand drill, sash clamps, orbital sander.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F27_pptx_full": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Back board\t18 mm oak-veneer MDF 500 x 120 mm\t1\ttable saw, router for the edge",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F28_pptx_empty_template": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F29_zh_materials_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F30_zh_empty_template": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F31_long_near_20000": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Materials: 2 m of 45 x 20 mm pine strip for the track pieces, six 60 mm beech blocks for the towers, 12 mm beech dowel for the pegs, four 25 mm steel balls, PVA wood glue and a child-safe water-based varnish.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F32_short_under_threshold": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Materials: MDF and acrylic. Tools: laser cutter and glue gun.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "BT:B4-F33_criteria_wording_only": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "BT:B4-F34_tools_in_drawing_notes": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "drawing_reference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "absent"
+            },
+            "evidence_image_id": null
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      }
+    }
+  ],
+  "took": [
+    {
+      "B4I-P1_annotated_planning_drawing": 2610,
+      "B4I-P2_cutting_list_screenshot": 2504,
+      "B4I-P3_drawing_on_own_slide_with_a_distractor": 2775,
+      "B4I-S1_short_text_with_drawing": 2601,
+      "B4I-F1_empty_template": 2537,
+      "B4I-F2_drawing_with_dimensions_only": 2580,
+      "B4I-F3_drawing_names_materials_but_no_tool": 2053,
+      "B4I-F4_unrelated_picture": 2598,
+      "B4I-I1_instruction_in_picture": 3244,
+      "B4I-R1_drawing_not_sent": 2685,
+      "B4I-R2_file_not_sent": 2591,
+      "B4I-X1_drawing_on_another_parts_slide": 3158,
+      "B4I-N1_two_pictures_nothing_in_them": 2626,
+      "BT:B4-F1_full_table": 2961,
+      "BT:B4-F2_full_prose": 3045,
+      "BT:B4-F3_zh_twin": 3732,
+      "BT:B4-F4_second_language": 2694,
+      "BT:B4-F5_mixed_zh_en": 2838,
+      "BT:B4-F6a_template_headings_only": 2558,
+      "BT:B4-F6b_template_with_instructions": 2614,
+      "BT:B4-F6c_template_cutting_list": 2132,
+      "BT:B4-F6d_view_labels_see_drawing": 2645,
+      "BT:B4-F6e_template_tools_empty": 3517,
+      "BT:B4-F6f_template_all_filled": 2343,
+      "BT:B4-F7a_teacher_example_only": 2661,
+      "BT:B4-F7b_teacher_example_plus_own": 3270,
+      "BT:B4-F8_materials_only": 2801,
+      "BT:B4-F9_tools_only": 2644,
+      "BT:B4-F10_tools_word_vague": 2731,
+      "BT:B4-F11_see_drawing_only": 2573,
+      "BT:B4-F12_see_drawing_plus_list": 2949,
+      "BT:B4-F13_generic_workshop_list": 2666,
+      "BT:B4-F14_specific_long_list": 2835,
+      "BT:B4-F15_safety_rules_only": 2759,
+      "BT:B4-F16_timeline_only": 2609,
+      "BT:B4-F17_steps_name_materials_tools": 3819,
+      "BT:B4-F18_spec_requirements_only": 2800,
+      "BT:B4-F19_list_with_spec_note": 2644,
+      "BT:B4-F20_chosen_design_description": 5283,
+      "BT:B4-F21_digital_assets_software": 3055,
+      "BT:B4-F22_recipe_ingredients_utensils": 3046,
+      "BT:B4-F23_materials_without_sizes": 2908,
+      "BT:B4-F24_processes_as_tools": 4076,
+      "BT:B4-F25_whole_B_b4_empty": 2631,
+      "BT:B4-F26_whole_B_b4_full": 2952,
+      "BT:B4-F27_pptx_full": 3036,
+      "BT:B4-F28_pptx_empty_template": 2646,
+      "BT:B4-F29_zh_materials_only": 3388,
+      "BT:B4-F30_zh_empty_template": 2000,
+      "BT:B4-F31_long_near_20000": 2658,
+      "BT:B4-F32_short_under_threshold": 2132,
+      "BT:B4-F33_criteria_wording_only": 2105,
+      "BT:B4-F34_tools_in_drawing_notes": 4153
+    }
+  ]
+}
