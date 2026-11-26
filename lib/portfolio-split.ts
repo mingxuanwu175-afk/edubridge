@@ -21,6 +21,8 @@ export interface StrandVocab {
   id: string;
   /** lower case; Chinese names need no word boundary */
   names: readonly string[];
+  /** this tool checks the strand; absent when the caller does not say (then a two-name heading sorts by its first name) */
+  scanned?: boolean;
 }
 
 /** One page of a .pptx, as lib/pptx.ts reads it (the fields this module needs). */
@@ -99,6 +101,29 @@ function nameBoundaryOk(after: string, name: string): boolean {
 
 /** The strand whose longest name the text starts with; a tie between strands is "not recognised". */
 function strandByName(after: string, vocab: readonly StrandVocab[]): string | null {
+  return strandAndLength(after, vocab)?.id ?? null;
+}
+
+/** "and", "&", "+", "/", 和, 与, 及, 、 between two names in one heading */
+const JOINER = /^\s*(?:and\b|&|\+|\/|和|与|及|、)\s*/;
+
+/**
+ * Persona fix round 2026-11-27, item 9: a heading that names two strands ("Final Product and
+ * Modifications"). When exactly one of the two is a strand this tool checks, the section goes
+ * there, so text the tool can check is not parked under a part it never opens. Both checked,
+ * neither checked, or a vocabulary that does not say: the first name, as before.
+ */
+function preferScanned(after: string, first: { id: string; length: number }, vocab: readonly StrandVocab[]): string {
+  const rest = after.slice(first.length);
+  const joined = JOINER.exec(rest);
+  if (!joined) return first.id;
+  const second = strandByName(rest.slice(joined[0].length), vocab);
+  if (!second || second === first.id) return first.id;
+  const scanned = (id: string) => vocab.find((v) => v.id === id)?.scanned;
+  return scanned(first.id) === false && scanned(second) === true ? second : first.id;
+}
+
+function strandAndLength(after: string, vocab: readonly StrandVocab[]): { id: string; length: number } | null {
   let best = 0;
   let found = new Set<string>();
   for (const s of vocab) {
@@ -110,7 +135,7 @@ function strandByName(after: string, vocab: readonly StrandVocab[]): string | nu
       } else if (name.length === best) found.add(s.id);
     }
   }
-  return found.size === 1 ? [...found][0] : null;
+  return found.size === 1 ? { id: [...found][0], length: best } : null;
 }
 
 /**
@@ -133,8 +158,8 @@ export function strandOfLine(rawLine: string, vocab: readonly StrandVocab[]): Li
     return { kind: "major", letter: major[1].toUpperCase() };
   }
   const after = line.replace(LABEL_BEFORE_NAME, "").replace(OTHER_LABEL, "");
-  const named = strandByName(after, vocab);
-  return named ? { kind: "strand", id: named } : null;
+  const named = strandAndLength(after, vocab);
+  return named ? { kind: "strand", id: preferScanned(after, named, vocab) } : null;
 }
 
 const nonSpace = (s: string) => s.replace(/\s+/g, "").length;

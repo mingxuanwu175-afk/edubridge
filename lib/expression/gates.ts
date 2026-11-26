@@ -30,6 +30,13 @@ const EXPLAINS_AFTER = /^\s*(?:\(|（|, an? |,an? | - | – | — |means\b|refer
 const NUMBER = /\d|[一二三四五六七八九十百千万两几]\s*(?:个|位|名|次|天|年|月|周|小时|分钟|岁|本|张|件|成|倍|元|块|公斤|千克|米|厘米|%|％)|[%％]/;
 const GENERIC = /\b(?:most|many|all|every|studies|research shows|experts|scientists|people)\b|大多数|大部分|很多|所有|研究|专家|数据|统计/i;
 const SOURCE = /according to|\bsurvey(?:ed)?\b|\binterview(?:ed)?\b|questionnaire|\bi asked\b|\bwe asked\b|\bsource\b|http|www\.|\([^)]*\b(?:19|20)\d\d\b[^)]*\)|\[\d+\]|根据|调查|问卷|采访|访谈|来源|引自|据.{0,12}(?:报道|统计)/i;
+/**
+ * Persona fix round 2026-11-27, item 10: the student's own view ("I thought … not much people
+ * use it") was shown as "a fact or number with no source given", because "people" is a generic
+ * word. A sentence the student marks as their own view, with no number in it, is not a claim
+ * about the world that needs a source. The host only ever drops a flag here.
+ */
+const OPINION = /\bi\s+(?:think|thought|believe|believed|feel|felt|guess|suppose)\b|\bin my (?:opinion|view)\b|我觉得|我认为|我想|我感觉|在我看来|个人认为/i;
 const BACK_EN = /\b(?:it|this|that|they|them|these|those|its|their)\b/i;
 const BACK_ZH = /它们?|这|那|他们|她们|其|此/;
 
@@ -89,6 +96,7 @@ export function checkAnchor(
   } else if (category === "unsourced_claim") {
     if (!NUMBER.test(sentence) && !GENERIC.test(sentence)) return null;
     if (SOURCE.test(sentence)) return null;
+    if (OPINION.test(sentence) && !NUMBER.test(sentence)) return null;
     if (confirmedSpans.some((c) => c.start < s.end && s.start < c.end)) return null;
   } else if (category === "unclear_reference") {
     if (!BACK_EN.test(sentence) && !BACK_ZH.test(sentence)) return null;

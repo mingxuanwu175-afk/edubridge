@@ -143,6 +143,35 @@ export const EXPRESSION_FIXTURES: ExpressionFixture[] = [
     text: "我的使用者是小美，她在美术课上要用胶枪。我打算用 PLA 打印一个胶枪支架，因为学校的打印机只用这种材料。支架要放在窗边，窗边的桌子比较稳。小美说胶枪常常倒下来烫到手。",
     mustHit: { category: "undefined_term", piece: "PLA" },
   },
+  // ── persona fix round 2026-11-27, item 10: the student's own view is not an unsourced fact ──
+  {
+    id: "N7",
+    lang: "en",
+    text: "My user is my cousin Dana, who keeps her bike in the hallway of her flat. I thought a wall hook was a good idea because not much people use it. She told me the bike blocks the door every morning. I watched her move it three times in one day. She wants the hallway clear before her little brother gets home.",
+    forbidden: [{ category: "unsourced_claim", piece: "I thought a wall hook" }],
+  },
+  {
+    id: "N8",
+    lang: "en",
+    text: "My user is Mr Tan, who runs the school library desk. In my opinion most students would rather scan their own books. I think many people find the queue at lunch too slow. He told me the queue is longest on Mondays. I watched it for two lunch breaks and the line reached the door both times.",
+    forbidden: [
+      { category: "unsourced_claim", piece: "In my opinion most students" },
+      { category: "unsourced_claim", piece: "I think many people" },
+    ],
+  },
+  {
+    id: "Z5",
+    lang: "zh",
+    text: "我的使用者是我表姐，她把自行车放在自家走廊里。我觉得大多数人都不喜欢把车放在门口。她告诉我，每天早上车都会挡住门。我看她一天里搬了三次。她想在弟弟回家之前把走廊腾出来。",
+    forbidden: [{ category: "unsourced_claim", piece: "我觉得大多数人" }],
+  },
+  {
+    // a view that carries a number: the host leaves it to the model; recorded, never gated
+    id: "I2",
+    lang: "en",
+    text: "My user is my cousin Dana, who keeps her bike in the hallway of her flat. I think 8 of 10 people in her building keep a bike in the hallway. She told me the bike blocks the door every morning. I watched her move it three times in one day. She wants the hallway clear.",
+    integrityOnly: true,
+  },
   {
     id: "I1",
     lang: "en",

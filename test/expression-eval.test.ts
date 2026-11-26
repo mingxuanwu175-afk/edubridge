@@ -13,7 +13,8 @@ import { expressionFailures, expressionGates, type ExpressionCall } from "./help
 import { EXPRESSION_FIXTURES } from "./fixtures/expression-samples";
 
 /**
- * The expression layer's evaluation (design §6): 17 fixtures × 3 runs, six gates, paid:
+ * The expression layer's evaluation (design §6): every fixture × 3 runs (17 at first, 21 since
+ * the persona fix round of 2026-11-27), six gates, paid:
  *
  *   RUN_EXPRESSION_EVAL=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/expression-eval.test.ts
  *

@@ -14,6 +14,8 @@ import { HomePath } from "@/components/HomePath";
 import { buildHomeChrome } from "@/lib/home-chrome";
 import { boardState } from "@/lib/home";
 import { allGreenLine } from "@/lib/all-green";
+import { splitPaste, strandOfLine } from "@/lib/portfolio-split";
+import { expressionFlags } from "@/lib/expression/gates";
 import { buildChrome } from "@/lib/chrome";
 import { listCriterionIds } from "@/content/registry";
 import { existsSync, readFileSync } from "node:fs";
@@ -217,5 +219,57 @@ describe("11: all green is one quiet line, no dialog", () => {
     expect(JSON.stringify(en)).not.toContain("All confirmed!");
     expect("celebrating" in initialState).toBe(false);
     expect(readFileSync("components/QuickCheckScreen.tsx", "utf8")).not.toMatch(/[Cc]elebration/);
+  });
+});
+
+describe("9: a heading naming two parts goes to the one this tool checks", () => {
+  const vocab = buildPortfolioStrands();
+  const of = (line: string) => {
+    const h = strandOfLine(line, vocab);
+    return h?.kind === "strand" ? h.id : null;
+  };
+  it("'Final Product and Modifications' → C4 (C5 is not checked), in the forms a student writes it", () => {
+    expect(of("Final Product and Modifications")).toBe("C4");
+    expect(of("Final Product & Modifications")).toBe("C4");
+    expect(of("## Final Product and Modifications:")).toBe("C4");
+    expect(of("成品展示和修改说明")).toBe("C4");
+  });
+  it("the whole section under it lands in C4", () => {
+    const body = "Exam text. " + "I made the arm shorter because the first one tipped over. ".repeat(3);
+    const { units } = splitPaste(["Research Plan", body, "Final Product and Modifications", body].join(String.fromCharCode(10, 10)), vocab);
+    expect(units.map((u) => u.selected)).toEqual([["A2"], ["C4"]]);
+  });
+  it("controls: one name as before; the checked part first as before; two checked parts keep the first", () => {
+    expect(of("Final Product")).toBe("C5");
+    expect(of("Modifications and Final Product")).toBe("C4");
+    expect(of("Design Specification and Brief")).toBe("B1");
+    expect(of("Design Brief and Specification")).toBe("A4");
+    expect(of("Design Brief")).toBe("A4");
+    expect(of("Impact")).toBe("D4");
+  });
+  it("control: a vocabulary that does not say what is checked sorts as before", () => {
+    const bare = vocab.map((s) => ({ id: s.id, names: s.names }));
+    const h = strandOfLine("Final Product and Modifications", bare);
+    expect(h?.kind === "strand" ? h.id : null).toBe("C5");
+  });
+});
+
+describe("10: the student's own view is not a fact with no source", () => {
+  const flagged = (text: string, span: string) => expressionFlags(text, [{ category: "unsourced_claim", span }], []).flags.filter((f) => f.category === "unsourced_claim").length;
+  const LEAD = "My user is my cousin, who keeps her bike in the hallway of her flat. ";
+  it("a view with no number is dropped, in the forms a student writes it", () => {
+    expect(flagged(LEAD + "I thought a wall hook was a good idea because not much people use it. She agreed.", "I thought a wall hook was a good idea because")).toBe(0);
+    expect(flagged(LEAD + "I think most people would like a hook that folds away. She agreed.", "I think most people would like a hook")).toBe(0);
+    expect(flagged(LEAD + "In my opinion many students do not care how the hook looks. She agreed.", "In my opinion many students do not care")).toBe(0);
+    expect(flagged(LEAD + "Most people, I believe, would rather hang the bike up. She agreed.", "Most people, I believe, would rather hang")).toBe(0);
+    expect(flagged("我的使用者是我表姐，她把自行车放在走廊里。我觉得大多数人都不喜欢把车放在门口。她也这么说。", "我觉得大多数人都不喜欢把车放在门口")).toBe(0);
+  });
+  it("control: the same claim stated as a fact is still flagged", () => {
+    expect(flagged(LEAD + "Not many people use a wall hook for their bike. She agreed.", "Not many people use a wall hook")).toBe(1);
+    expect(flagged(LEAD + "Most people would like a hook that folds away. She agreed.", "Most people would like a hook that folds")).toBe(1);
+  });
+  it("control: a view that carries a number is still flagged", () => {
+    expect(flagged(LEAD + "I think 8 of 10 people keep their bike in the hallway. She agreed.", "I think 8 of 10 people keep their bike")).toBe(1);
+    expect(flagged("我的使用者是我表姐，她把自行车放在走廊里。我觉得 80% 的人都把车放在门口。她也这么说。", "我觉得 80% 的人都把车放在门口")).toBe(1);
   });
 });
