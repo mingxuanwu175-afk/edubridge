@@ -22,9 +22,10 @@ interface Props {
 }
 
 // 16px: a form control under 16px makes iOS zoom the page on focus, which cut the right edge
-// off at 375 wide (persona fix round 2026-11-27, item 3)
+// off at 375 wide (persona fix round 2026-11-27, item 3). At 16px the longest option is wider
+// than a phone, so the dropdown takes its row's width there and never its own.
 const select =
-  "field max-w-full px-2 py-1 text-base";
+  "field w-full min-w-0 max-w-full truncate px-2 py-1 text-base sm:w-auto";
 const link = "text-sm text-link underline-offset-2 hover:underline";
 
 /**
@@ -96,7 +97,7 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
                 <p className="mt-0.5 text-sm text-muted">{[how, rowNote].filter(Boolean).join(" · ")}</p>
               </div>
               {!fixed && (
-                <div className="flex flex-col items-start gap-1">
+                <div className="flex min-w-0 max-w-full flex-col items-start gap-1">
                   {(picks.length ? picks : [""]).map((p, i) => (
                     <select key={i} aria-label={fillTemplate(u.segment === null ? c.slide_label : c.segment_label, { n: pageNo(u) })} className={select} value={p} onChange={(e) => onSelect(u.id, i, e.target.value)}>
                       <option value="">{c.option_none}</option>

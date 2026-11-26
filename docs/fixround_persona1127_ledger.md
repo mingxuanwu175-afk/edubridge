@@ -18,6 +18,7 @@ Pins: `test/fixround-persona1127.test.ts`. Exam text only.
 **3. Phone, 375 wide: the sort page zoomed in and cut off on the right.**
 - Reproduced at 375×812: no element is wider than the screen (scroll width 375), on the empty page and on the sort result. Cause: the part dropdowns on the sort result were 14px, and iOS zooms the page when a form control under 16px takes focus.
 - Fix: those dropdowns are 16px (`components/PortfolioSortTable.tsx`). The same cause on the classmate-reply page's two 14px fields, fixed too.
+- Found on the live check after the first push, fixed in the next commit: at 16px the longest option is wider than a phone, so the dropdown itself pushed the page to 406px at 375 wide, a real overflow the first fix introduced. The dropdown now takes its row's width on a phone (316px at 375; scroll width 375, nothing past the edge). I checked the first fix only on the empty page and by font size, not on the sort result at 16px; the live walk caught it.
 
 **4. The trophy dialog arriving late: void**, replaced by item 11.
 
