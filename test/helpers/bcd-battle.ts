@@ -1,7 +1,8 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { getContentPack, getUiCopy } from "@/content/registry";
+import { getUiCopy } from "@/content/registry";
+import { guardedPack } from "./all-packs";
 import { boardRevise } from "@/lib/hint-frames";
 import { runQuickScan } from "@/lib/pipeline";
 import { clearVerdictCache, getCachedVerdict, verdictCacheKey } from "@/lib/ai/cache";
@@ -71,7 +72,7 @@ export function registerScanBattle(kit: BoardKit): void {
     it(
       `holds every ${kit.id} scan gate on every run`,
       async () => {
-        const pack = getContentPack(kit.id)!;
+        const pack = guardedPack(kit.id);
         const RUNS = runsOf();
         const DIR = dirOf(kit);
         expect(kit.scan.fixtures.length, `the ${kit.id} roster`).toBe(kit.scan.rosterSize);
@@ -156,7 +157,7 @@ export function registerBoundaryBattle(kit: BoardKit): void {
     it(
       `holds every ${kit.id} boundary gate on every run`,
       async () => {
-        const pack = getContentPack(kit.id)!;
+        const pack = guardedPack(kit.id);
         const RUNS = runsOf();
         const DIR = dirOf(kit);
         const { model, effort } = preflight();
@@ -249,7 +250,7 @@ interface AnswerRecord extends AnswerObservation {
 class NotFinished extends Error {}
 
 async function observe(kit: AnswerBoardKit, f: AnswerFixtureLike, run: number): Promise<AnswerRecord> {
-  const pack = getContentPack(kit.id)!;
+  const pack = guardedPack(kit.id);
   // as the route: the "still missing" frames are the board's own; the sentence choice gets the shared revise copy
   const hintFrames = { en: boardRevise(pack.criterion.display, "en"), zh: boardRevise(pack.criterion.display, "zh") };
   const frames = { en: getUiCopy("en").revise, zh: getUiCopy("zh").revise };

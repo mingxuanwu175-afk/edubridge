@@ -1,4 +1,4 @@
-import { getContentPack } from "@/content/registry";
+import { guardedPack } from "./all-packs";
 import { selectPriority } from "@/lib/priority";
 import type { Verdict } from "@/lib/types";
 import { expectationAllows, type Fixture } from "../fixtures/student-samples";
@@ -42,7 +42,7 @@ export interface ScanRunGates {
   priorityInconsistent: string[];
 }
 
-const criterionOf = (kit: BoardKit) => getContentPack(kit.id)!.criterion;
+const criterionOf = (kit: BoardKit) => guardedPack(kit.id).criterion;
 const isRecordOnlyCell = (kit: BoardKit, fixtureId: string, point: string) => (kit.scan.recordOnlyCells[fixtureId] ?? []).includes(point);
 
 export function scanRunGates(kit: BoardKit, runNo: number, run: FixtureRun[], modelCalled: Record<string, boolean>): ScanRunGates {

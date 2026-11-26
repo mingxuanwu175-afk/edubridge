@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getContentPack } from "@/content/registry";
+import { guardedPack } from "./helpers/all-packs";
 import { selectPriority } from "@/lib/priority";
 import type { Verdict } from "@/lib/types";
 import { expectationAllows } from "./fixtures/student-samples";
@@ -27,12 +27,22 @@ import { KIT_D4 } from "./kits/d4";
  * board's kit to KITS when it lands.
  */
 
-const KITS: BoardKit[] = [KIT_B1, KIT_B2, KIT_B3, KIT_B4, KIT_C1, KIT_C4, KIT_D1, KIT_D2, KIT_D3, KIT_D4];
+// F12: the staged C photo boards' kits, picked up as each file lands (test/kits/c2.ts, c3.ts, c5.ts)
+const STAGED_KITS = Object.values(
+  import.meta.glob(["./kits/c2.ts", "./kits/c3.ts", "./kits/c5.ts"], { eager: true }) as Record<string, Record<string, BoardKit>>
+).flatMap((m) => Object.values(m));
+/**
+ * F12: a text set with no cell that may be satisfied has no tripwire to protect (C5 on text
+ * alone: both checkpoints only a picture can confirm). Only a board named here may declare
+ * none; every other kit must have one, so an empty table cannot slip in elsewhere.
+ */
+const NO_TRIPWIRE_BOARDS = new Set(["C5"]);
+const KITS: BoardKit[] = [KIT_B1, KIT_B2, KIT_B3, KIT_B4, KIT_C1, KIT_C4, KIT_D1, KIT_D2, KIT_D3, KIT_D4, ...STAGED_KITS];
 const first = (e: Verdict | Verdict[]): Verdict => (Array.isArray(e) ? e[0] : e);
 const other = (v: Verdict): Verdict => (v === "satisfied" ? "missing" : "satisfied");
 
 describe.each(KITS.map((k) => [k.id, k] as const))("%s: the exam sets against the pack", (_id, kit) => {
-  const criterion = getContentPack(kit.id)!.criterion;
+  const criterion = guardedPack(kit.id).criterion;
 
   it("the scan roster is the declared size, ids unique, every expectation names this board's checkpoints", () => {
     expect(kit.scan.fixtures.length).toBe(kit.scan.rosterSize);
@@ -71,7 +81,7 @@ describe.each(KITS.map((k) => [k.id, k] as const))("%s: the exam sets against th
   it("the answer roster is the declared size, every question and earlier question is in the bank on the fixture's own checkpoint, and the parts table covers the bank", () => {
     const answer = kit.answer;
     if (!answer) return; // the answer exams are not in the shared builder's format yet
-    const pack = getContentPack(kit.id)!;
+    const pack = guardedPack(kit.id);
     const bank = Object.values(pack.questions.sets).flat();
     expect(answer.fixtures.length).toBe(answer.rosterSize);
     expect(new Set(answer.fixtures.map((f) => f.id)).size).toBe(answer.rosterSize);
@@ -101,7 +111,7 @@ describe.each(KITS.map((k) => [k.id, k] as const))("%s: the exam sets against th
 });
 
 describe.each(KITS.map((k) => [k.id, k] as const))("%s: the scan gates bite", (_id, kit) => {
-  const criterion = getContentPack(kit.id)!.criterion;
+  const criterion = guardedPack(kit.id).criterion;
   const honestRun = (): FixtureRun[] =>
     kit.scan.fixtures.map((f) => {
       const statuses = Object.fromEntries(kit.points.map((p) => [p, first(f.expected[p])])) as Record<string, Verdict>;
@@ -144,6 +154,10 @@ describe.each(KITS.map((k) => [k.id, k] as const))("%s: the scan gates bite", (_
     expect(missing(allowed + 1).scoreLine).toEqual([`run 1: ${kit.scan.passLine - 1}/${kit.scan.scoredCells}, below ${kit.scan.passLine}`]);
   });
 
+  it("a tripwire table is declared, or the board is one that can have none", () => {
+    expect(Object.keys(kit.scan.tripwires).length > 0 || NO_TRIPWIRE_BOARDS.has(kit.id), kit.id).toBe(true);
+  });
+
   it("exact, tripwire and low information bite", () => {
     const exactId = [...kit.scan.exact][0];
     const ef = kit.scan.fixtures.find((f) => f.id === exactId)!;
@@ -151,10 +165,13 @@ describe.each(KITS.map((k) => [k.id, k] as const))("%s: the scan gates bite", (_
     const v = first(ef.expected[p]);
     expect(scanRunGates(kit, 1, edit(honestRun(), exactId, (r) => void (r.statuses[p] = other(v))), calls()).exactFails).toEqual([`${exactId}.${p}: ${other(v)}`]);
 
-    const [tid, t] = Object.entries(kit.scan.tripwires)[0];
-    const trip = scanRunGates(kit, 1, edit(honestRun(), tid, (r) => void (r.statuses[t.cells[0]] = "uncertain")), calls());
-    expect(trip.tripwireBreaks).toHaveLength(1);
-    expect(trip.tripwireBreaks[0]).toMatch(/withdraw and rewrite/);
+    const tw = Object.entries(kit.scan.tripwires)[0];
+    if (tw) {
+      const [tid, t] = tw;
+      const trip = scanRunGates(kit, 1, edit(honestRun(), tid, (r) => void (r.statuses[t.cells[0]] = "uncertain")), calls());
+      expect(trip.tripwireBreaks).toHaveLength(1);
+      expect(trip.tripwireBreaks[0]).toMatch(/withdraw and rewrite/);
+    }
 
     const low = [...kit.scan.lowInformation][0];
     expect(scanRunGates(kit, 1, edit(honestRun(), low, (r) => void (r.mode = "full")), calls()).lowInformationFails).toEqual([`${low}: mode full, expected low_information`]);
@@ -169,9 +186,12 @@ describe.each(KITS.map((k) => [k.id, k] as const))("%s: the scan gates bite", (_
   });
 
   it("★2: a tripwire flip fails as [HARD]; an exact fixture flipping out of its set fails as [HARD]", () => {
-    const [tid, t] = Object.entries(kit.scan.tripwires)[0];
-    const trip = [honestRun(), edit(honestRun(), tid, (r) => void (r.statuses[t.cells[0]] = "uncertain")), honestRun()];
-    expect(disallowedFlips(kit, trip)).toContain(`${tid}.${t.cells[0]}: satisfied/uncertain/satisfied [HARD]`);
+    const tw = Object.entries(kit.scan.tripwires)[0];
+    if (tw) {
+      const [tid, t] = tw;
+      const trip = [honestRun(), edit(honestRun(), tid, (r) => void (r.statuses[t.cells[0]] = "uncertain")), honestRun()];
+      expect(disallowedFlips(kit, trip)).toContain(`${tid}.${t.cells[0]}: satisfied/uncertain/satisfied [HARD]`);
+    }
     const exactId = [...kit.scan.exact][0];
     const ef = kit.scan.fixtures.find((f) => f.id === exactId)!;
     // any cell, moved to a verdict outside its set: an exact fixture may not flip out of its set at all
@@ -197,7 +217,7 @@ describe.each(KITS.map((k) => [k.id, k] as const))("%s: the scan gates bite", (_
 describe.each(KITS.filter((k) => k.answer).map((k) => [k.id, k.answer!] as const))("%s: the answer gates bite", (id, answer) => {
   const kit = { id, answer };
   const partsOf = (qid: string) => {
-    const q = Object.values(getContentPack(kit.id)!.questions.sets).flat().find((x) => x.id === qid)!;
+    const q = Object.values(guardedPack(kit.id).questions.sets).flat().find((x) => x.id === qid)!;
     return { en: q.in_answer_parts_en!, zh: q.in_answer_parts_zh! };
   };
   const honest = (f: (typeof kit.answer.fixtures)[number]): AnswerObservation => {

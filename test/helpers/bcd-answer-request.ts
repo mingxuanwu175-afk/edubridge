@@ -1,4 +1,4 @@
-import { getContentPack } from "@/content/registry";
+import { guardedPack } from "./all-packs";
 import type { AnswerRequest, PointStatus } from "@/lib/types";
 import type { GenerationAttempt } from "@/lib/orchestration";
 import type { AnswerFixtureLike, BoardKit } from "./bcd-kit";
@@ -18,7 +18,7 @@ import type { AnswerFixtureLike, BoardKit } from "./bcd-kit";
  * earlier answer's, so no earlier attempt is recorded as having lit anything.
  */
 
-const pack = (kit: BoardKit) => getContentPack(kit.id)!;
+const pack = (kit: BoardKit) => guardedPack(kit.id);
 
 /** A question's primary target, from the bank. */
 export function primaryTarget(kit: BoardKit, questionId: string): string {
