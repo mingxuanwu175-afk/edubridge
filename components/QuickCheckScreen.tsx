@@ -361,6 +361,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
       bodyRepeat={ui.errors.body_repeat}
       restartLabel={ui.errors.restart_button}
       clearLabel={ui.errors.clear_button}
+      ready={sessionChecked}
     >
     <div lang={state.lang} className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
       <SegmentBar rows={view ? view.rows : null} count={checkpointCount} />

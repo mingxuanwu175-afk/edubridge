@@ -147,12 +147,23 @@ describe("R50: the crash screen's button reloads and keeps the session; clearing
     return { store, reloads: () => reloads };
   }
   const props = { title: "T", body: "B", bodyRepeat: "BR", restartLabel: "R", clearLabel: "C", children: null };
-  async function crashed(): Promise<{ render: () => unknown; mount: () => void; catchIt: () => void }> {
+  async function crashed(ready = true): Promise<{ render: () => unknown; mount: () => void; restored: () => void; catchIt: () => void }> {
     const { ErrorBoundary } = await import("@/components/ErrorBoundary");
-    const b = new ErrorBoundary(props as never) as unknown as { state: { crashed: boolean }; render: () => unknown; componentDidMount?: () => void; componentDidCatch: (e: unknown) => void };
+    const b = new ErrorBoundary({ ...props, ready } as never) as unknown as {
+      state: { crashed: boolean };
+      props: Record<string, unknown>;
+      render: () => unknown;
+      componentDidMount?: () => void;
+      componentDidUpdate?: () => void;
+      componentDidCatch: (e: unknown) => void;
+    };
     return {
       render: () => b.render(),
       mount: () => b.componentDidMount?.(),
+      restored: () => {
+        b.props = { ...b.props, ready: true };
+        b.componentDidUpdate?.();
+      },
       catchIt: () => {
         b.state = { ...b.state, crashed: true };
         const err = console.error;
@@ -193,5 +204,29 @@ describe("R50: the crash screen's button reloads and keeps the session; clearing
     const later = await crashed();
     later.catchIt();
     expect(buttons(later.render())).toHaveLength(1);
+  });
+});
+
+describe("R50: the session is restored after the first mount, so a corrupt snapshot crashes a mounted page", () => {
+  it("mounted, not yet restored, then the restore crashes: still a repeat crash, both buttons", async () => {
+    const store = new Map<string, string>([["edubridge.crashed.v1", "1"]]);
+    (globalThis as Record<string, unknown>).sessionStorage = {
+      get length() { return store.size; },
+      key: (i: number) => [...store.keys()][i] ?? null,
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+    };
+    const { ErrorBoundary } = await import("@/components/ErrorBoundary");
+    const props = { title: "T", body: "B", bodyRepeat: "BR", restartLabel: "R", clearLabel: "C", children: null, ready: false };
+    const b = new ErrorBoundary(props as never) as unknown as { state: { crashed: boolean }; render: () => { props: { children: unknown } }; componentDidMount: () => void; componentDidCatch: (e: unknown) => void };
+    b.componentDidMount(); // the page mounts before its session is restored
+    expect(store.has("edubridge.crashed.v1")).toBe(true);
+    b.state = { crashed: true }; // the restore renders and breaks
+    const err = console.error;
+    console.error = () => {};
+    b.componentDidCatch(new Error("x"));
+    console.error = err;
+    expect(JSON.stringify(b.render(), (_k, v) => (typeof v === "function" ? "fn" : v))).toContain('"BR"');
   });
 });

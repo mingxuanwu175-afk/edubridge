@@ -11,6 +11,12 @@ interface Props {
   bodyRepeat: string;
   restartLabel: string;
   clearLabel: string;
+  /**
+   * The page has finished restoring its saved session. The session is restored in an
+   * effect after the first mount, so a corrupt snapshot breaks the page only after the
+   * boundary has mounted; the mark comes off only once the restored page has rendered.
+   */
+  ready?: boolean;
   children: ReactNode;
 }
 
@@ -19,9 +25,9 @@ interface State {
 }
 
 /**
- * Marks a crash in this tab. A page that mounts cleanly takes the mark off, so the
- * mark is only still there on a crash when the previous load crashed too and this
- * one never got as far as mounting.
+ * Marks a crash in this tab. A page that renders its restored session cleanly takes
+ * the mark off, so the mark is only still there on a crash when the previous load
+ * crashed too and this one never got as far as showing the restored page.
  */
 export const CRASH_MARK_KEY = "edubridge.crashed.v1";
 
@@ -41,7 +47,7 @@ function readMark(): boolean {
  * only reloads; the session stays (the page's save effect still runs, since the
  * crash is caught below the hook's owner). Clearing every board's session, the
  * caches and the selection is a second button, shown only when the reloaded page
- * crashes again before it mounts, so a corrupt snapshot can still be got rid of
+ * crashes again before it shows the restored session, so a corrupt snapshot can still be got rid of
  * without a reload loop.
  */
 export class ErrorBoundary extends Component<Props, State> {
@@ -54,7 +60,15 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidMount() {
-    if (this.state.crashed) return;
+    this.clearMarkIfReady();
+  }
+
+  componentDidUpdate() {
+    this.clearMarkIfReady();
+  }
+
+  private clearMarkIfReady() {
+    if (this.state.crashed || this.props.ready === false || !this.repeat) return;
     this.repeat = false;
     try {
       sessionStorage.removeItem(CRASH_MARK_KEY);
