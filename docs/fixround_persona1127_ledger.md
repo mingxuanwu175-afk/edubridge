@@ -33,3 +33,28 @@ Pins: `test/fixround-persona1127.test.ts`. Exam text only.
 - Ruling written into `docs/DESIGN_LAWS.md` §七.
 
 **What did not change in part one.** The four recordings, regenerated and compared with this round's starting commit: identical. Full suite, tsc, lint at its 16-warning baseline.
+
+## Part two · the three judgment items
+
+**8. A3, the G10 teacher's "a weakness and how to fix it": not reproduced, nothing changed.**
+- Exams added before firing (constructed, in the fixture's own product): three draft cards with a weakness and no fix (one line; with its consequence; as an opinion in prose), one declared either (a weakness and a bare "It should be shorter"), one positive control, and three answers. Prediction: `test/results/g10-teacher/prediction-persona1127-item8-baseline.md`.
+- Run (unchanged code, A3 only, draft and answer families, 3 runs; record `test/results/g10-teacher/g10-teacher-2026-11-26T19-35-02-242Z.json`): the weakness-only cards never lit, 0 of 9 on drafts and 0 of 6 on answers; the older card (weakness then strengths) 0 of 3. The control lit 3 of 3 on both paths. 90 of 90 must cells met. No false blue tick anywhere (H1, H2, H3, H5 empty).
+- The either card lit 2 of 3. The teacher material draws no line on whether a bare wish for another size is a fix; by the architect's ruling it stays either and is registered (ROADMAP §7).
+- One gate entry: H4, `A3-TF-9` run 3 came back unavailable, a failed call. Recorded, not fired again.
+- The prediction missed: it said the report would reproduce in at least one of three runs.
+
+**9. A heading that names two parts ("Final Product and Modifications").** The cause was not the one the order named.
+- Reproduced offline: the section went to C5, which this tool doesn't check, by the deterministic heading rule (`lib/portfolio-split.ts`: the longest name the heading starts with), with no model call. The tester reported C iii; C5 is what the code gives. "Modifications and Final Product" already went to C4.
+- Fix: when a heading names two strands joined by and, &, +, /, 和, 与, 及 or 、, and exactly the second is one this tool checks while the first is not, the section goes to the checked one. Both checked, neither, or a caller that does not say: as before.
+- Pins (red first): the heading in four forms and the whole section land in C4; a single name, the checked part first, and two checked parts are unchanged.
+- No paid run: this path makes no model call (the architect's ruling). "Design Brief" and "Impact" on a line of their own split correctly in every form tried (plain, ##, **, numbered, with a colon, upper case, "My Design Brief", "Impact of the Product", with and without blank lines): not reproduced.
+
+**10. A student's own view shown as "a fact or number with no source given".**
+- Now: `lib/expression/gates.ts` kept a reported `unsourced_claim` whenever the sentence held a number or a generic word; "people" is one, so "I thought … not much people use it" passed.
+- Fix, in the host only: a sentence marked as the student's own view, with no number in it, drops the flag. The prompt, schema, model and effort are unchanged.
+- Pins (red first): five view sentences dropped, English and Chinese; the same claim as a fact still flagged; a view with a number still flagged.
+- Offline replay before firing: the 51 archived calls of 2026-11-25 come out identical, 37 flags before and after.
+- Evaluation (21 fixtures × 3; record `test/results/expression/expression-eval-2026-11-26T19-43-57-563Z.json`; prediction `prediction-persona1127-item10.md`): all six gates held. Must-hit 21 of 21 (20 of 21 last time), no false positive, quiet clean, no unparsed reply, p95 4.8 s, no timeout.
+- The run also reproduced the report through the real model: it reported the view sentence as unsourced on N8 in 3 of 3 runs, Z5 in 3 of 3 and N7 (the report's own shape) in 1 of 3, and the host dropped every one. The view with a number (I2) was reported 3 of 3 and kept, as designed.
+
+**What did not change in part two.** No scan or answer prompt, schema or merge of any board; the teacher judgment (item 8 changed nothing); the expression request.
