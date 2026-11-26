@@ -8,7 +8,7 @@ import { buildAnswerSubBlock, buildAnswerSystemPrompt } from "@/lib/ai/answer";
 import { buildAnswerJsonSchema } from "@/lib/ai/answer-schema";
 import { createHash } from "node:crypto";
 import { getTeacherPack } from "@/content/tasks/loader";
-import { buildTeacherAnswerSystemPrompt, buildTeacherAnswerUserPrompt, teacherAnswerCacheKey } from "@/lib/ai/teacher";
+import { buildTeacherAnswerSystemPrompt, buildTeacherAnswerUserPrompt, buildTeacherSystemPrompt, teacherAnswerCacheKey, teacherCacheKey } from "@/lib/ai/teacher";
 import { buildTeacherAnswerJsonSchema } from "@/lib/ai/teacher-schema";
 import { buildAnswerHintJsonSchema, buildAnswerHintSystemPrompt, buildAnswerHintUserPrompt } from "@/lib/ai/answer-hint";
 
@@ -1046,5 +1046,30 @@ describe("what reaches the model on the expression check (not a judgment)", () =
       if (prev === undefined) delete process.env.ANALYSIS_MODEL;
       else process.env.ANALYSIS_MODEL = prev;
     }
+  });
+});
+
+/**
+ * G10 teacher order, step 1 (pinned on the code before the survey section moved into the
+ * pack): the G9 lighting pack's DRAFT-mode teacher prompt and cache key, byte for byte. The
+ * answer mode was already pinned above (T1); the draft mode was not. Both must stay as they
+ * are when a pack without a survey becomes possible: the G9 pack has not changed, so its
+ * judges must not either.
+ */
+describe("G10 step 1 pin: the G9 teacher draft judgment, byte for byte", () => {
+  const PIN = {
+    system: "54d95b5d46f9b1291440df374b6c8aa17753944996681a5059aae035c57c9e00",
+    key: "a27e427f5a83f1bb7e5f0ffbee5e91a06d7eceff46a04c7b4c46420e7f0a8e78",
+  };
+  const teacher = getTeacherPack("xcl-g9-lighting", "A1")!;
+  const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+  it("the draft-mode system prompt and its cache key are what they were", () => {
+    expect(sha(buildTeacherSystemPrompt(teacher))).toBe(PIN.system);
+    expect(teacherCacheKey(teacher, "PIN DRAFT")).toBe(PIN.key);
+  });
+  it("bites: one more space in a criterion moves both", () => {
+    const edited = { ...teacher, judge: { ...teacher.judge, criteria: { ...teacher.judge.criteria, tasks: teacher.judge.criteria.tasks + " " } } };
+    expect(sha(buildTeacherSystemPrompt(edited))).not.toBe(PIN.system);
+    expect(teacherCacheKey(edited, "PIN DRAFT")).not.toBe(PIN.key);
   });
 });
