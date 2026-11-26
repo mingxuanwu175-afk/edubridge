@@ -54,7 +54,7 @@ export interface RationaleContext {
    * this checkpoint may not be confirmed from a picture, so image_ref_invalid's line ("doesn't
    * match any picture sent") would be false. Each picks the pack's picture line when it has one.
    */
-  imageRefused?: "outside" | "not_allowed";
+  imageRefused?: "outside" | "not_allowed" | "text_only_quote";
 }
 
 export interface ResolvedRationale {
@@ -144,7 +144,9 @@ export function resolveRationale(
       ? "outside_own_section_image"
       : ctx.cause === "image_ref_invalid" && ctx.imageRefused === "not_allowed"
         ? "image_ref_not_allowed"
-        : null;
+        : ctx.cause === "span_verification_failed" && ctx.imageRefused === "text_only_quote"
+          ? "span_not_in_text_images_sent"
+          : null;
   if (refusedLine && pack.by_cause) {
     for (const k of [`${ctx.pointId}.${refusedLine}`, `*.${refusedLine}`]) {
       if (typeof pack.by_cause[k] === "string") return { key: `by_cause.${k}`, text: pack.by_cause[k] };

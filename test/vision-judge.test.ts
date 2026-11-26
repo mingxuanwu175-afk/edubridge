@@ -532,3 +532,21 @@ describe("what reaches the model on a B4 or D1 scan with pictures (dumped from t
     }
   });
 });
+
+describe("a quote the text doesn't hold, on a checkpoint only typed text can confirm (architect, 2026-11-26)", () => {
+  const D1 = getContentPack("D1")!;
+  const PHOTO_ONLY = "D1 Testing methods\nMy testing table for the book stand is in the photo.";
+  it("D1 photo only, target quotes the photo's words: the text-only line, not 'no sentence could be found'", () => {
+    const a = row(merge(D1, verdict(D1, { target: { v: "satisfied", span: "Holds 4 books (spec 3)" } }), [image(1)], PHOTO_ONLY), "target");
+    expect([a.status, a.cause, a.rationaleKey]).toEqual(["uncertain", "span_verification_failed", "by_cause.*.span_not_in_text_images_sent"]);
+    expect(a.rationale).toBe(D1.feedback.rationale.en.by_cause!["*.span_not_in_text_images_sent"]);
+  });
+  it("any one of the three missing keeps the old line: no pictures; a checkpoint a picture may confirm; a quote that is found", () => {
+    const noPics = row(merge(D1, verdict(D1, { target: { v: "satisfied", span: "Holds 4 books (spec 3)" } }), undefined, PHOTO_ONLY), "target");
+    expect(noPics.rationaleKey).toBe("by_cause.*.span_verification_failed");
+    const allowed = row(merge(D1, verdict(D1, { method: { v: "satisfied", span: "load 4 books, wait 10 min" } }), [image(1)], PHOTO_ONLY), "method");
+    expect([allowed.cause, allowed.rationaleKey]).toEqual(["span_verification_failed", "by_cause.*.span_verification_failed"]);
+    const found = row(merge(D1, verdict(D1, { target: { v: "uncertain" } }), [image(1)], PHOTO_ONLY), "target");
+    expect(found.rationaleKey).not.toBe("by_cause.*.span_not_in_text_images_sent");
+  });
+});

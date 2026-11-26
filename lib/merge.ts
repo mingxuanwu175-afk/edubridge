@@ -130,7 +130,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
      * can pick the sentence that is true of it: "outside" (its slide names another part) or
      * "not_allowed" (a real picture sent, on a checkpoint pictures may not confirm).
      */
-    imageRefused?: "outside" | "not_allowed";
+    imageRefused?: "outside" | "not_allowed" | "text_only_quote";
   }
   const working: Record<string, Working> = {};
 
@@ -161,6 +161,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     let image: EvidenceImage | undefined;
     let imageOutsideSection = false;
     let imageNotAllowed = false;
+    let textOnlyQuoteFailed = false;
 
     // F11 (design §2.4): a satisfied with no quote and a picture number. Reachable only on
     // a scan that sent pictures: without them `imageId` is null and the quote gate below
@@ -196,6 +197,9 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         source = "ai_downgraded";
         span = null;
         if (mayOverwrite(cause, "span_verification_failed")) cause = "span_verification_failed";
+        // architect, 2026-11-26: pictures were sent, this checkpoint takes typed text only, and the
+        // quote is not in that text. Said as exactly that: nothing claims the quote came from a picture.
+        if (input.images && criterion.input_images?.image_evidence_checkpoints.includes(cp.id) !== true) textOnlyQuoteFailed = true;
       }
     } else {
       span = null;
@@ -377,7 +381,13 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause,
       ...(outsideSection || imageOutsideSection ? { quoteOutsideSection: true } : {}),
       ...(image ? { image } : {}),
-      ...(imageOutsideSection ? { imageRefused: "outside" as const } : imageNotAllowed ? { imageRefused: "not_allowed" as const } : {}),
+      ...(imageOutsideSection
+        ? { imageRefused: "outside" as const }
+        : imageNotAllowed
+          ? { imageRefused: "not_allowed" as const }
+          : textOnlyQuoteFailed
+            ? { imageRefused: "text_only_quote" as const }
+            : {}),
     };
   }
 
