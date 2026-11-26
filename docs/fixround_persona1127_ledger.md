@@ -59,3 +59,17 @@ Pins: `test/fixround-persona1127.test.ts`. Exam text only.
 - The run also reproduced the report through the real model: it reported the view sentence as unsourced on N8 in 3 of 3 runs, Z5 in 3 of 3 and N7 (the report's own shape) in 1 of 3, and the host dropped every one. The view with a number (I2) was reported 3 of 3 and kept, as designed.
 
 **What did not change in part two.** No scan or answer prompt, schema or merge of any board; the teacher judgment (item 8 changed nothing); the expression request.
+
+## Go-live (2026-11-27)
+
+**The pushes.** `9894800..116afd1` (7 commits, plain fast-forward), then `116afd1..f6cfad9` (the dropdown overflow found on the live check). Before each: every outgoing commit privacy-scanned with zero hits; the full suite (11,512), tsc clean, lint at its 16-warning baseline; the four recordings byte-identical to the round's start.
+
+**The live check**, on the production site, exam text only, the `?mock` demo channel:
+- Item 1, C1 with the G10 teacher: 0 of 10 after the scan, with the answers-only line; two answered, 2 of 10; the Summary shows the line and no "insert and scan again"; scanned again: still 2 of 10.
+- Items 3, 5, 9 at 375 wide, the whole-portfolio page with four headed sections: scroll width 375, nothing past the edge; the dropdowns are 16px and 315px wide and list C2, C3, C5; "Final Product and Modifications" is preselected into C4, Design Brief into A4, Impact into D4.
+- Item 6: all 17 home nodes show their names at 375 wide, none past the edge.
+- Item 7: A3's explain page ends with a Start button to `/?board=A3`.
+- Item 11: the served page no longer carries "All confirmed!" and carries the new line. An all-green page was **not driven live** (the demo channel's scan doesn't confirm every checkpoint); the line and its condition are pinned offline.
+- Item 10 was not driven live; the evaluation above ran the production functions on the real model.
+
+This record goes out with the next push.
