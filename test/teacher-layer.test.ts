@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry";
-import { getTaskRegistry, getTeacherPack, listTeacherPacks } from "@/content/tasks/loader";
+import { getStagedTeacherPack, getTaskRegistry, getTeacherPack, listStagedTeacherPacks, listTeacherPacks } from "@/content/tasks/loader";
 import { runQuickScan } from "@/lib/pipeline";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { TeacherItemSchema } from "@/lib/types";
@@ -71,7 +71,8 @@ describe("task registry and teacher packs", () => {
   });
 
   it("the G10 reverse-engineering packs: every item kept (ruling 7), no survey, dashed boxes without a question", () => {
-    const slugs = (id: string) => getTeacherPack("xcl-g10-reverse-engineering", id)!.display.items.map((i) => [i.id.split(".").pop(), i.checkpoint, i.machine]);
+    const g10Pack = (id: string) => getTeacherPack("xcl-g10-reverse-engineering", id) ?? getStagedTeacherPack("xcl-g10-reverse-engineering", id);
+    const slugs = (id: string) => g10Pack(id)!.display.items.map((i) => [i.id.split(".").pop(), i.checkpoint, i.machine]);
     expect(slugs("A3")).toEqual([
       ["dimensions", "features", true], ["measure_drawing", "features", false], ["all_parts", "features", false], ["part_details", "features", true],
       ["part_purpose", "analysis", true], ["parts_together", "analysis", true], ["weakness_fix", "analysis", true], ["open_questions", "analysis", true], ["ppc_sheet", null, false],
@@ -86,7 +87,7 @@ describe("task registry and teacher packs", () => {
       ["success", "data", true], ["evidence", "data", true], ["success_before", "data", false],
     ]);
     for (const id of ["A3", "C1", "D1"]) {
-      const p = getTeacherPack("xcl-g10-reverse-engineering", id)!;
+      const p = g10Pack(id)!;
       expect(p.judge.survey, id).toEqual([]);
       expect(p.judge.written_responses, id).toEqual([]);
       for (const it of p.display.items) expect(it.question !== undefined, it.id).toBe(it.machine);
@@ -109,7 +110,11 @@ describe("task registry and teacher packs", () => {
     // G10 (the architect's ruling 1, 2026-11-26): the courseware is a year group's and names no teacher, so no surname at all
     const g10 = registry.schools[0].tasks[1];
     expect([g10.name_en, g10.name_zh]).toEqual(["G10 Design teacher (reverse engineering project)", "G10 Design 老师（逆向工程项目）"]);
-    expect(g10.packs).toEqual(["A3", "C1", "D1"]);
+    // the G10 ruling: A3 only this round; C1 and D1 loaded but staged (not listed, not served)
+    expect(g10.packs).toEqual(["A3"]);
+    expect(Object.keys(listStagedTeacherPacks()).sort()).toEqual(["xcl-g10-reverse-engineering/C1", "xcl-g10-reverse-engineering/D1"]);
+    expect(getTeacherPack("xcl-g10-reverse-engineering", "C1")).toBeNull();
+    expect(getTeacherPack("xcl-g10-reverse-engineering", "D1")).toBeNull();
   });
 });
 

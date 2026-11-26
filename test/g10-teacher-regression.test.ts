@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getContentPack } from "@/content/registry";
-import { getTeacherPack } from "@/content/tasks/loader";
+import { getStagedTeacherPack, getTeacherPack } from "@/content/tasks/loader";
+
+const g10Pack = (id: string) => getTeacherPack("xcl-g10-reverse-engineering", id) ?? getStagedTeacherPack("xcl-g10-reverse-engineering", id);
 import { analysisModel } from "@/lib/ai/client";
 import { analysisEffort } from "@/lib/ai/effort";
 import { isMockForced } from "@/lib/env";
@@ -57,7 +59,7 @@ function longDraft(b: Board): string {
 describe("the G10 exams fit their packs (offline)", () => {
   for (const b of BOARDS) {
     it(`${b.id}: every slug is a machine item of the pack; every judged card places each slug once; every answer names one`, () => {
-      const pack = getTeacherPack(TASK, b.id)!;
+      const pack = g10Pack(b.id)!;
       const machine = pack.display.items.filter((i) => i.machine).map((i) => i.id.slice(i.id.lastIndexOf(".") + 1)).sort();
       expect([...b.slugs].sort()).toEqual(machine);
       for (const c of b.drafts.filter((x) => x.state === "judged")) {
@@ -105,7 +107,7 @@ describe.runIf(enabled)("G10 teacher battle (real teacher calls)", () => {
       const allFailures: string[] = [];
       for (const b of BOARDS) {
         const criterion = getContentPack(b.id)!.criterion;
-        const pack = getTeacherPack(TASK, b.id)!;
+        const pack = g10Pack(b.id)!;
         const draftRuns: Array<Record<string, TeacherCheck>> = [];
         const answerRuns: Array<Record<string, TeacherAnswerCheck>> = [];
         const startedAt = Date.now();
