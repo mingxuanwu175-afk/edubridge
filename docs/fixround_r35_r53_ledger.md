@@ -46,3 +46,20 @@ Every pin is in `test/fixround-r35-r53.test.ts`; each was run red on the code be
 - Every live board's scan, answer and picture prompts and schemas, hashed on origin/main and on this tree (14 boards): identical. The prompt-dump pins pass.
 - The four recordings (A1 and A2, recording and replay), regenerated and compared with `scripts/recording-compare.mjs` against this round's starting commit: identical, so nothing to declare.
 - Registered in ROADMAP §7: the white screen when QuickCheckScreen's own body throws; the font and colour rows listing at most 5 slides with no count; the curly quotes still written in EvidenceLine, StructureMap and ExpressionPanel.
+
+## Go-live (2026-11-27)
+
+**The push.** `9a0d70d..9894800`, a plain fast-forward of 11 commits: the C line's nine (staged C2, C3, C5 code and exam results, by the architect's ruling of 2026-11-27) and this round's two. Before it: every outgoing commit privacy-scanned with zero hits; the full suite passed (11,499); tsc clean; lint at its 16-warning baseline.
+
+**The three checks the architect set for the C line, before the push:**
+1. Every live board's (14) scan, answer and picture prompts and schemas hashed on origin/main and on the pushed tree: identical. The prompt-dump pins pass.
+2. Live after the deploy: `/api/analyze` refuses C2, C3 and C5 (400), and their pages are not served as boards.
+3. The home page and C1: no file of theirs differs from origin/main.
+
+**The live check**, once, on the production site, with the `?mock` demo channel and exam text only:
+- R50 on A1: a corrupt row name written into the saved session. First crash: one button, the first line, the draft still saved. Reload: crashed again, both buttons and the repeat line. Clear: the page loads with an empty box.
+- Slides: the page served carries "slide {slides}" and "and {n} more slide". **Not driven end to end live**: the deck built from the layout tests' fixture is refused by the full reader ("This file couldn't be read"), so the panel was not opened; the display is pinned offline in both languages.
+- R52 (fixed in A2 fix round 3), once more: A1 and A2 each set one checkpoint aside, scanned the same draft again (a real request each time), and the row still reads Skipped.
+- R51 was not driven: it needs a failing model call (checked locally in A2 fix round 3).
+
+This record goes out with the next push.
