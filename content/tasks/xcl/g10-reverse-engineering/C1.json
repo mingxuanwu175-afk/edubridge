@@ -1,7 +1,7 @@
 {
   "task_id": "xcl-g10-reverse-engineering",
   "criterion_id": "C1",
-  "version": "2",
+  "version": "3",
   "display": {
     "_note": "DRAFT (architect, 2026-11-26), not approved. Student-visible. Source: the G10 reverse-engineering department courseware (page numbers in the staging table). Every item is one teacher requirement beyond the official layer; basis is always 'task'. No label, question or clause here has been approved word for word by the product owner.",
     "items": [
@@ -294,7 +294,7 @@
     ]
   },
   "judge": {
-    "_note": "G10 fix round (the architect's ruling, 2026-11-26): counts are checked by the host (each counted item quotes every instance; verified, distinct, at least min; more_than_half_of also needs more than half of that item's verified instances in the same reply; the answer path checks min only). template_lines are the department deck's own lines, word for word, with their slide; a quote made only of them is refused (teacher_template_echo). step_materials counts 'most of the making steps': the host cannot see how many steps use a material, so it checks a floor of two; the 'most' part stays the model's. call_groups: the original-product items and the plan items are judged in two calls (the ruling's split; item texts unchanged). Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
+    "_note": "G10 fix round 2 (the architect's ruling, 2026-11-26): draft_call per_item, one item per call (C1's two-call split falls away); template lines and host counting kept. G10 fix round (the architect's ruling, 2026-11-26): counts are checked by the host (each counted item quotes every instance; verified, distinct, at least min; more_than_half_of also needs more than half of that item's verified instances in the same reply; the answer path checks min only). template_lines are the department deck's own lines, word for word, with their slide; a quote made only of them is refused (teacher_template_echo). step_materials counts 'most of the making steps': the host cannot see how many steps use a material, so it checks a floor of two; the 'most' part stays the model's. Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
     "brief_en": "You check one teacher's extra requirements for the manufacturing plan of a Grade 10 reverse-engineering design task: the student remakes an existing product (the original) with the same function and approximate dimensions in a different material, using school-workshop processes. The text may hold a summary of the original product, a translation of each part into the new material, and a step-by-step plan table. For each listed item, decide whether the student's text meets it, and quote the student's own words as evidence. You never write, rewrite or suggest content. Judge only what the text says. If you cannot quote an exact, contiguous span of the student's text that shows the item, the item is not met.",
     "criteria": {
       "original_specs": "at least two functions or specifications of the original product are stated (what it does, or what it must do or hold), as the requirements the remade version has to keep. Functions of the student's own new idea: not counted.",
@@ -328,22 +328,6 @@
         "min": 2
       }
     },
-    "call_groups": [
-      [
-        "original_specs",
-        "original_dimensions",
-        "original_components",
-        "new_material",
-        "translation",
-        "joints",
-        "reasons"
-      ],
-      [
-        "quality_control",
-        "safety",
-        "step_materials"
-      ]
-    ],
     "template_lines": [
       {
         "text": "Grade 10 MYP Design",
@@ -1017,7 +1001,8 @@
         "text": "Annotated images",
         "slide": "41"
       }
-    ]
+    ],
+    "draft_call": "per_item"
   },
   "notes": {
     "_note": "Internal documentation. Never rendered, never sent to a model.",

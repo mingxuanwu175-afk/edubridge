@@ -22,6 +22,7 @@ import {
   type TeacherVerdict,
 } from "./teacher-schema";
 import { isTemplateWording } from "@/lib/teacher-template";
+import { isRetryable, retryClock, retryDelayMs } from "./attempts";
 import { hintPartIds, missingPartIndexes, renderHint, type HintLang } from "@/lib/teacher-hint-parts";
 import { getUiCopy } from "@/content/registry";
 
@@ -48,7 +49,7 @@ export interface TeacherItemResult {
 }
 
 /** G10 fix round: why the host turned a met into not met (battle reports only; never sent to the browser) */
-export type TeacherDowngradeCause = "span_not_found" | "teacher_template_echo" | "count_short";
+export type TeacherDowngradeCause = "span_not_found" | "teacher_template_echo" | "count_short" | "call_failed";
 
 export interface TeacherCheck {
   state: TeacherState;
@@ -130,8 +131,50 @@ when enough separate instances are quoted. When genuinely unsure, "unclear".
 No other text, in any field.`;
 }
 
-/** Every prompt the draft check sends, in order: one, or one per call group. */
+/**
+ * G10 fix round 2, per_item: the system prompt every item's call shares, word for word, so the
+ * calls of one check share it (and the draft block after it) as a cached prefix. The item comes
+ * last, in the user turn (buildTeacherItemTurn).
+ */
+export function buildTeacherPerItemSystemPrompt(pack: TeacherPack): string {
+  const j = pack.judge;
+  return `${j.brief_en}
+
+## ONE ITEM
+
+The student's text comes first; the ONE item to judge comes after it. Judge only
+that item.
+
+${surveySection(pack)}## OUTPUT
+
+Output one JSON object and nothing else:
+  "status": "met" | "not_met" | "unclear"
+and the evidence the item's line asks for:
+- an item marked (counted) counts separate instances: "evidence_spans", a list
+  with one EXACT, VERBATIM, CONTIGUOUS substring of student_text for EACH
+  separate instance of what the item counts (each test, each dimension, each
+  reason, each step, each part), a different instance in every entry and none
+  twice; an empty list when there is none;
+- any other item: "evidence_span", an EXACT, VERBATIM, CONTIGUOUS substring of
+  student_text that shows the item, or null.
+Evidence not found verbatim in student_text is rejected. A counted item is met
+only when enough separate instances of what it counts are quoted. When genuinely
+unsure, "unclear". No other text, in any field.`;
+}
+
+/** The item's line, after the draft block. */
+export function buildTeacherItemTurn(pack: TeacherPack, itemId: string): string {
+  return `## ITEM
+
+${itemId}${isCounted(pack, itemId) ? " (counted)" : ""}: ${pack.judge.criteria[slugOf(itemId)]}`;
+}
+
+/** Every prompt the draft check sends, in order: one, one per call group, or one per item. */
 export function teacherDraftPrompts(pack: TeacherPack): string[] {
+  if (pack.judge.draft_call === "per_item") {
+    const system = buildTeacherPerItemSystemPrompt(pack);
+    return machineItems(pack).map((i) => `${system}\0${buildTeacherItemTurn(pack, i.id)}`);
+  }
   const groups = pack.judge.call_groups;
   return groups ? groups.map((g) => buildTeacherSystemPrompt(pack, g)) : [buildTeacherSystemPrompt(pack)];
 }
@@ -309,6 +352,12 @@ export async function runTeacherCheck(input: {
       return hit;
     }
 
+    if (pack.judge.draft_call === "per_item") {
+      const result = await runPerItem(pack, text, input.signal);
+      // a check with an item that failed is not remembered: the next scan asks again
+      if (result.state === "judged" && !Object.values(result.causes ?? {}).includes("call_failed")) remember(key, result);
+      return result;
+    }
     // G10 fix round: a pack with call_groups is judged in one call per group, side by side
     // (each inside the same per-call timeout); one failed group fails the check.
     const groups: Array<readonly string[] | undefined> = pack.judge.call_groups ?? [undefined];
@@ -332,6 +381,90 @@ export async function runTeacherCheck(input: {
   } catch (err) {
     console.warn("[teacher] call failed:", err instanceof Error ? `${err.name}: ${err.message}` : String(err));
     return { state: "unavailable", items: [], downgraded: 0, raw: null };
+  }
+}
+
+/**
+ * G10 fix round 2 (the architect, 2026-11-26): the draft, one item per call, side by side, inside
+ * ONE deadline of TIMEOUT_MS for the whole check. An item whose call fails or runs out of time is
+ * not judged: it shows as not met (the "not confirmed yet" ring every unconfirmed item has) with
+ * the cause call_failed, never met; the other items stand. Only when every item fails is the
+ * check unavailable. A retryable error (429, 5xx, a dropped connection) is retried after the
+ * SDK's own wait while time is left.
+ */
+async function runPerItem(pack: TeacherPack, text: string, signal?: AbortSignal): Promise<TeacherCheck> {
+  const deadline = Date.now() + TIMEOUT_MS;
+  const system = buildTeacherPerItemSystemPrompt(pack);
+  const items = machineItems(pack);
+  const replies = await Promise.all(items.map((i) => callTeacherItem(pack, text, system, i.id, deadline, signal)));
+  if (replies.every((r) => r === null)) return { state: "unavailable", items: [], downgraded: 0, raw: null };
+  const raw: TeacherVerdict = {};
+  const failed: string[] = [];
+  items.forEach((i, n) => {
+    const r = replies[n];
+    if (r) raw[i.id] = r;
+    else {
+      failed.push(i.id);
+      raw[i.id] = isCounted(pack, i.id) ? { status: "not_met", evidence_spans: [] } : { status: "not_met", evidence_span: null };
+    }
+  });
+  const settled = settle(pack, text, raw);
+  const causes = { ...(settled.causes ?? {}) };
+  for (const id of failed) causes[id] = "call_failed";
+  console.info(
+    "[teacher] judged per item",
+    `${pack.task_id}/${pack.criterion_id}@${pack.version}`,
+    `met=${settled.items.filter((i) => i.status === "met").length}/${settled.items.length}`,
+    `downgraded=${settled.downgraded}`,
+    `failed=${failed.length}`
+  );
+  return { state: "judged", items: settled.items, downgraded: settled.downgraded, raw, causes };
+}
+
+/** One item's call. null when it failed or ran out of time; never rejects. */
+async function callTeacherItem(pack: TeacherPack, text: string, system: string, itemId: string, deadline: number, signal?: AbortSignal): Promise<TeacherVerdict[string] | null> {
+  const counted = isCounted(pack, itemId);
+  const schema = counted ? TeacherCountedAnswerVerdictSchema : TeacherAnswerVerdictSchema;
+  for (let attempt = 0; ; attempt++) {
+    const left = deadline - Date.now();
+    if (left < 1_000) return null;
+    try {
+      const response = await getAnthropicClient().messages.create(
+        {
+          model: analysisModel(),
+          max_tokens: MAX_TOKENS,
+          system: [{ type: "text" as const, text: system }],
+          output_config: {
+            effort: analysisEffort(),
+            format: { type: "json_schema" as const, schema: buildTeacherAnswerJsonSchema(counted) },
+          },
+          messages: [
+            {
+              role: "user" as const,
+              content: [
+                // the draft first, marked for caching: every item's call of this check shares it
+                { type: "text" as const, text: buildTeacherUserPrompt(text), cache_control: { type: "ephemeral" as const } },
+                { type: "text" as const, text: buildTeacherItemTurn(pack, itemId) },
+              ],
+            },
+          ],
+        },
+        { signal, timeout: left, maxRetries: 0 }
+      );
+      for (const block of response.content) {
+        if (block.type !== "text" || block.text.trim().length === 0) continue;
+        const parsed = schema.safeParse(safeJson(block.text));
+        if (parsed.success) return parsed.data as TeacherVerdict[string];
+      }
+      return null;
+    } catch (err) {
+      const wait = retryDelayMs(err);
+      if (attempt >= 2 || !isRetryable(err) || deadline - Date.now() - wait < 2_000) {
+        console.warn("[teacher] item call failed:", slugOf(itemId), err instanceof Error ? err.name : "error");
+        return null;
+      }
+      await retryClock.sleep(wait);
+    }
   }
 }
 

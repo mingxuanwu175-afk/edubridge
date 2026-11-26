@@ -113,37 +113,56 @@ describe.runIf(enabled)("G10 teacher battle (real teacher calls)", () => {
         const pack = g10Pack(b.id)!;
         const draftRuns: Array<Record<string, TeacherCheck>> = [];
         const answerRuns: Array<Record<string, TeacherAnswerCheck>> = [];
+        // fix round 2: G10_FAMILY=draft fires the draft family only (the answer family did not change)
+        const answersToo = process.env.G10_FAMILY !== "draft";
+        const draftMs: number[] = [];
         const startedAt = Date.now();
         let long: LongDraftTiming | null = null;
         try {
           for (let r = 0; r < RUNS; r++) {
             clearTeacherCache();
             const dr: Record<string, TeacherCheck> = {};
-            for (const c of b.drafts) dr[c.id] = await runTeacherCheck({ criterion, pack, text: c.text });
+            for (const c of b.drafts) {
+              const t0 = Date.now();
+              dr[c.id] = await runTeacherCheck({ criterion, pack, text: c.text });
+              if (c.state === "judged") draftMs.push(Date.now() - t0);
+            }
             draftRuns.push(dr);
             const ar: Record<string, TeacherAnswerCheck> = {};
-            for (const a of b.answers) ar[a.id] = await runTeacherAnswerCheck({ pack, itemId: `task:${TASK}.${a.slug}`, answer: a.answer, scannedText: b.background });
+            for (const a of answersToo ? b.answers : []) ar[a.id] = await runTeacherAnswerCheck({ pack, itemId: `task:${TASK}.${a.slug}`, answer: a.answer, scannedText: b.background });
             answerRuns.push(ar);
           }
           clearTeacherCache();
           const text = longDraft(b);
           let t0 = Date.now();
           const ld = await runTeacherCheck({ criterion, pack, text });
-          const draftMs = Date.now() - t0;
+          const longMs = Date.now() - t0;
           const met = b.answers.find((a) => a.should === "met")!;
           t0 = Date.now();
-          const la = await runTeacherAnswerCheck({ pack, itemId: `task:${TASK}.${met.slug}`, answer: met.answer, scannedText: text });
-          long = { chars: text.length, draftMs, draftState: ld.state, answerMs: Date.now() - t0, answerState: la.state };
+          const la = answersToo ? await runTeacherAnswerCheck({ pack, itemId: `task:${TASK}.${met.slug}`, answer: met.answer, scannedText: text }) : null;
+          long = { chars: text.length, draftMs: longMs, draftState: ld.state, answerMs: la ? Date.now() - t0 : 0, answerState: la ? la.state : "judged" };
         } catch (err) {
           writeFileSync(join(dir, `g10-teacher-${b.id}-PARTIAL-${stamp}.json`), JSON.stringify({ aborted: String(err), model, effort, draftRuns, answerRuns }, null, 2), { flag: "wx" });
           throw err;
         }
         const mockA = await runTeacherCheck({ criterion, pack, text: b.drafts[0].text, mock: true });
         const mockB = await runTeacherCheck({ criterion, pack, text: b.drafts[0].text, mock: true });
-        const gates = g10Gates(b.id, b.drafts, b.answers, draftRuns, answerRuns, [mockA, mockB], long, CALL_TIMEOUT_MS, new Set(Object.keys(pack.judge.counts ?? {})));
+        const gates = g10Gates(
+          b.id,
+          b.drafts,
+          answersToo ? b.answers : [],
+          draftRuns,
+          answerRuns,
+          [mockA, mockB],
+          long,
+          CALL_TIMEOUT_MS,
+          new Set(Object.keys(pack.judge.counts ?? {})),
+          draftMs,
+          pack.judge.draft_call === "per_item" ? 12_000 : null
+        );
         const failures = g10Failures(gates);
         allFailures.push(...failures.map((f) => `${b.id} ${f}`));
-        record[b.id] = { durationMs: Date.now() - startedAt, gates, failures, long, draftRuns, answerRuns };
+        record[b.id] = { durationMs: Date.now() - startedAt, family: answersToo ? "both" : "draft", draftMs, gates, failures, long, draftRuns, answerRuns };
       }
       const file = join(dir, `g10-teacher-${stamp}.json`);
       writeFileSync(file, JSON.stringify(record, null, 2), { flag: "wx" });

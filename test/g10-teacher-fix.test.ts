@@ -6,18 +6,21 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * test/prompt-dump.test.ts; here only the new behaviour, each rule shown to bite.
  */
 
-const calls: Array<{ system: string; schema: Record<string, unknown> }> = [];
-let reply: (system: string) => unknown = () => ({});
+type Block = { text: string; cache_control?: unknown };
+const calls: Array<{ system: string; schema: Record<string, unknown>; content?: Block[] }> = [];
+let reply: (system: string, call: { system: string; content?: Block[] }) => unknown = () => ({});
 vi.mock("@/lib/ai/client", async (importOriginal) => {
   const orig = await importOriginal<typeof import("@/lib/ai/client")>();
   return {
     ...orig,
     getAnthropicClient: () => ({
       messages: {
-        create: async (params: { system: Array<{ text: string }>; output_config: { format: { schema: Record<string, unknown> } } }) => {
+        create: async (params: { system: Array<{ text: string }>; output_config: { format: { schema: Record<string, unknown> } }; messages: Array<{ content: unknown }> }) => {
           const system = params.system[0].text;
-          calls.push({ system, schema: params.output_config.format.schema });
-          return { content: [{ type: "text", text: JSON.stringify(reply(system)) }], stop_reason: "end_turn", usage: { output_tokens: 1 } };
+          const c = params.messages[0].content;
+          const call = { system, schema: params.output_config.format.schema, content: Array.isArray(c) ? (c as Block[]) : undefined };
+          calls.push(call);
+          return { content: [{ type: "text", text: JSON.stringify(reply(system, call)) }], stop_reason: "end_turn", usage: { output_tokens: 1 } };
         },
       },
     }),
@@ -97,42 +100,64 @@ describe("counted items (host)", () => {
   });
 });
 
-describe("C1 in two calls; D1 in one", () => {
-  it("the groups cover every machine item once; counts name machine items; a 'more than half of' item counts and shares the call", () => {
+describe("C1 and D1 judge a draft one item per call (fix round 2)", () => {
+  const itemOf = (c: { system: string; content?: Array<{ text: string; cache_control?: unknown }> }) => /## ITEM\n\n(task:[^\s:(]+)/.exec(c.content!.at(-1)!.text)?.[1];
+  it("only C1 and D1 switch it on; counts name machine items; a 'more than half of' item names a counted one", () => {
+    expect(C1.judge.draft_call).toBe("per_item");
+    expect(D1.judge.draft_call).toBe("per_item");
+    expect(C1.judge.call_groups).toBeUndefined();
+    expect(getTeacherPack("xcl-g9-lighting", "A1")!.judge.draft_call).toBeUndefined();
+    expect(getTeacherPack(TASK, "A3")!.judge.draft_call).toBeUndefined();
     for (const p of [C1, D1]) {
-      const machine = machineItems(p).map((i) => slugOf(i.id)).sort();
-      if (p.judge.call_groups) expect(p.judge.call_groups.flat().sort()).toEqual(machine);
+      const machine = machineItems(p).map((i) => slugOf(i.id));
       for (const [slug, rule] of Object.entries(p.judge.counts ?? {})) {
         expect(machine).toContain(slug);
-        if (rule.more_than_half_of) {
-          expect(p.judge.counts![rule.more_than_half_of]).toBeDefined();
-          const groups = p.judge.call_groups ?? [machine];
-          expect(groups.some((g) => g.includes(slug) && g.includes(rule.more_than_half_of!))).toBe(true);
-        }
+        if (rule.more_than_half_of) expect(p.judge.counts![rule.more_than_half_of]).toBeDefined();
       }
     }
-    expect(C1.judge.call_groups).toHaveLength(2);
-    expect(D1.judge.call_groups).toBeUndefined();
   });
-  it("C1 makes two calls, each with its own items only, and the two replies make one result", async () => {
-    reply = (system) => {
-      const all = allNotMet(C1);
-      return Object.fromEntries(Object.entries(all).filter(([k]) => system.includes(`${k}:`)));
-    };
+  it("one call per machine item: the same system prompt and draft block every time (a shared, cached prefix), the item last", async () => {
+    reply = () => ({ status: "not_met", evidence_span: null, evidence_spans: [] });
     const text = "A long enough C1 draft. ".repeat(10);
     const r = await runTeacherCheck({ criterion: getContentPack("C1")!.criterion, pack: C1, text });
-    expect(calls).toHaveLength(2);
-    expect(calls[0].system).toContain(id("original_specs"));
-    expect(calls[0].system).not.toContain(`${id("safety")}:`);
-    expect(calls[1].system).toContain(`${id("safety")}:`);
     expect(r.state).toBe("judged");
-    expect(r.items).toHaveLength(10);
-    expect(teacherDraftPrompts(C1)).toHaveLength(2);
+    expect(calls).toHaveLength(10);
+    expect(new Set(calls.map((c) => c.system)).size).toBe(1);
+    expect(new Set(calls.map((c) => c.content![0].text)).size).toBe(1);
+    expect(calls.every((c) => c.content![0].cache_control !== undefined)).toBe(true);
+    expect(calls.map(itemOf).sort()).toEqual(machineItems(C1).map((i) => i.id).sort());
+    expect(teacherDraftPrompts(C1)).toHaveLength(10);
   });
-  it("bites: one failed group fails the check (no half result)", async () => {
-    reply = (system) => (system.includes(`${id("safety")}:`) ? { broken: true } : allNotMet(C1));
-    const r = await runTeacherCheck({ criterion: getContentPack("C1")!.criterion, pack: C1, text: "A long enough C1 draft. ".repeat(10) });
-    expect(r.state).toBe("unavailable");
+  it("one item's call failing leaves that item not met (call_failed, never met) and the rest standing; all failing is unavailable", async () => {
+    const amounts = id("amounts");
+    reply = (_s, c) => (itemOf(c) === amounts ? { broken: true } : itemOf(c) === id("compare_original") ? { status: "met", evidence_span: "the same test on the original" } : { status: "not_met", evidence_spans: [], evidence_span: null });
+    const text = "Test 1 runs the same test on the original stand and on mine, with a protractor, three times. ".repeat(3);
+    const r = await runTeacherCheck({ criterion: getContentPack("D1")!.criterion, pack: D1, text });
+    expect(r.state).toBe("judged");
+    expect(r.items.find((i) => i.itemId === amounts)!.status).toBe("not_met");
+    expect(r.causes?.[amounts]).toBe("call_failed");
+    expect(r.items.find((i) => i.itemId === id("compare_original"))!.status).toBe("met");
+    clearTeacherCache();
+    reply = () => ({ broken: true });
+    expect((await runTeacherCheck({ criterion: getContentPack("D1")!.criterion, pack: D1, text })).state).toBe("unavailable");
+  });
+  it("a rate-limited item call is retried after the SDK's wait and then judged", async () => {
+    const Anthropic = (await import("@anthropic-ai/sdk")).default;
+    const { retryClock } = await import("@/lib/ai/attempts");
+    const sleep = vi.spyOn(retryClock, "sleep").mockResolvedValue();
+    let first = true;
+    reply = (_s, c) => {
+      if (itemOf(c) === id("repeats") && first) {
+        first = false;
+        throw new Anthropic.APIError(429, undefined, "rate limited", new Headers());
+      }
+      return { status: "not_met", evidence_spans: [], evidence_span: null };
+    };
+    const r = await runTeacherCheck({ criterion: getContentPack("D1")!.criterion, pack: D1, text: "A long enough D1 draft. ".repeat(10) });
+    expect(r.state).toBe("judged");
+    expect(r.causes?.[id("repeats")]).toBeUndefined();
+    expect(sleep).toHaveBeenCalled();
+    sleep.mockRestore();
   });
   it("the counted output block appears only where an item counts; G9's prompts have no trace of it", () => {
     const g9 = getTeacherPack("xcl-g9-lighting", "A1")!;
@@ -170,5 +195,9 @@ describe("the fix round's withdrawal gates bite (offline)", () => {
     expect(f.some((x) => x.startsWith("WITHDRAW W2"))).toBe(true);
     // a pack that counts nothing (A3, G9) never withdraws on these
     expect(g10Failures(g10Gates("A3", [c], [], [{ "X-1": check }], [], null, null, 15_000)).some((x) => x.startsWith("WITHDRAW"))).toBe(false);
+    // fix round 2: a per-item pack's draft p95 over 12 s withdraws; under it does not
+    const slow = g10Gates("D1", [], [], [{}], [], null, null, 15_000, new Set(), [3_000, 4_000, 13_000], 12_000);
+    expect(g10Failures(slow).some((x) => x.startsWith("WITHDRAW W3"))).toBe(true);
+    expect(g10Failures(g10Gates("D1", [], [], [{}], [], null, null, 15_000, new Set(), [3_000, 4_000, 11_000], 12_000)).some((x) => x.startsWith("WITHDRAW W3"))).toBe(false);
   });
 });

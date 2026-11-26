@@ -22,6 +22,7 @@ import { normalizeForSpan } from "@/lib/rules/normalize";
  *   W2  the count rule lowering 2 or more cells the exam expects met: a must / should-met cell
  *       the model called met and the host turned to not met for count_short (draft), or for a
  *       counted item (answer: the host has no other reason to refuse a verbatim, non-template met)
+ *   W3  (fix round 2, per_item packs) the draft checks' p95 over 12 s
  */
 
 export interface DraftCase {
@@ -63,6 +64,8 @@ export interface G10Gates {
   /** W2's cells, listed whether or not the pack counts */
   countLowered: string[];
   withdraw: string[];
+  /** fix round 2: every draft check's time in this battle, and its p95 */
+  draftP95Ms?: number;
 }
 
 const slugOf = (id: string) => id.slice(id.lastIndexOf(".") + 1);
@@ -77,7 +80,9 @@ export function g10Gates(
   mock: [TeacherCheck, TeacherCheck] | null,
   long: LongDraftTiming | null,
   timeoutMs: number,
-  countedSlugs: ReadonlySet<string> = new Set()
+  countedSlugs: ReadonlySet<string> = new Set(),
+  draftMs: readonly number[] = [],
+  p95LimitMs: number | null = null
 ): G10Gates {
   const runs = draftRuns.length;
   const g: G10Gates = { board, runs, h1: [], h2: [], h3: [], h4: [], h5: [], h6: [], time: [], scoreMissed: [], mustCells: 0, mustMet: 0, downgraded: 0, countLowered: [], withdraw: [] };
@@ -128,6 +133,11 @@ export function g10Gates(
         if (countedSlugs.has(a.slug) && ch?.raw?.status === "met" && ch.item?.status !== "met") g.countLowered.push(`${a.id} run ${i + 1}: ${a.slug}`);
       });
     }
+  }
+  if (draftMs.length) {
+    const sorted = [...draftMs].sort((a, b) => a - b);
+    g.draftP95Ms = sorted[Math.min(sorted.length - 1, Math.ceil(0.95 * sorted.length) - 1)];
+    if (p95LimitMs !== null && g.draftP95Ms > p95LimitMs) g.withdraw.push(`W3 draft p95 ${g.draftP95Ms} ms over ${p95LimitMs}`);
   }
   if (countedSlugs.size > 0) {
     if (g.mustCells > 0 && g.mustMet / g.mustCells < 0.95) g.withdraw.push(`W1 must hit ${g.mustMet}/${g.mustCells}, below 95%`);
