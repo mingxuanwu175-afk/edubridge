@@ -172,8 +172,7 @@
       "rule_7": "7. reason_code — this board's answer path has no reason codes. Set\n   reason_code to null; any other value is discarded.",
       "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
       "rule_9": "9. There is no source classification on this board.",
-      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply. Use\n    only the ids listed in the request. Mark each \"present\", \"absent\", or\n    \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n    names every stated function, or a record through to the end, counts what\n    the draft's part already states together with what the answers add. These\n    never decide the verdict; rules 1-6 do. An answer that supplies one part\n    marks that part present and leaves the others absent — that is the point\n    of the field, and understating it makes the student re-answer something\n    they have already given.",
-      "function_list_rule": "FUNCTION LIST (target_checkpoint works_as_intended only). In \"functions\", list every\n   function the student states as intended for the finished solution, from the answers\n   or the draft's part about the finished solution, one entry per function, including\n   functions that have no evidence. function_quote: the exact words that state that\n   function, copied verbatim from the draft or one answer. evidence_quote: the exact\n   words of the student's own check of that function with what happened, copied\n   verbatim from one answer or from the draft's part about the finished solution; \"\"\n   when that function has no evidence. A \"satisfied\" with an empty list, a quote that\n   is not found verbatim, or any function whose evidence_quote is \"\" is rejected\n   automatically."
+      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply. Use\n    only the ids listed in the request. Mark each \"present\", \"absent\", or\n    \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n    names every stated function, or a record through to the end, counts what\n    the draft's part already states together with what the answers add. These\n    never decide the verdict; rules 1-6 do. An answer that supplies one part\n    marks that part present and leaves the others absent — that is the point\n    of the field, and understating it makes the student re-answer something\n    they have already given."
     }
   },
   "judgment_rules": {
@@ -282,9 +281,6 @@
       "checkpoints": [
         "followed_plan"
       ]
-    },
-    "answer_function_list": {
-      "checkpoint": "works_as_intended"
     }
   },
   "checkpoints": [
