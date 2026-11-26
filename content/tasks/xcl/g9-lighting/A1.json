@@ -178,6 +178,7 @@
       "majority": "taken as a whole, the persona agrees with the survey's most common answers: at least two stated details (age or school grade, tasks, problems) match the most common answers, and no stated detail matches only a rare answer. A grade matches as in the age requirement."
     },
     "survey_note": "Courseware slides 24-25, n=50. Clauses as given in the architect's order of 2026-09-22, one per line, not rewritten.",
+    "survey_intro_en": "The class survey the persona should be built from (n=50):",
     "survey": [
       "age 13–14: 72%, 15–16: 28%",
       "study location: bedroom desk 60%, study room 24%, classroom/shared space 16%",
@@ -189,6 +190,7 @@
       "light preference: soft white 64%, bright white 20%, adjustable brightness 12%, not sure 4%",
       "top priority: function 48%, appearance 32%, comfort for the eyes 12%, sustainability 8%"
     ],
+    "written_responses_intro_en": "Written responses the survey collected:",
     "written_responses": [
       "Less shadow when my hand is on the page",
       "Easier to move the light where I need it",

@@ -57,18 +57,20 @@ const TIMEOUT_MS = 15_000;
 
 const slugOf = (id: string) => id.slice(id.lastIndexOf(".") + 1);
 
-/** The survey section, shared by both modes so the two can never drift apart. */
+/**
+ * The survey section, shared by both modes so the two can never drift apart. Its two
+ * introducing lines come from the pack (G10 order: a pack may have no survey); with none it
+ * is empty, and the prompt goes straight from the items to the output rules. It ends in its
+ * own blank line, so a pack with a survey builds the prompt it always built, byte for byte
+ * (test/prompt-dump.test.ts pins both modes for G9).
+ */
 function surveySection(pack: TeacherPack): string {
   const j = pack.judge;
-  const survey = j.survey.map((l) => `- ${l}`).join("\n");
-  const responses = j.written_responses.map((r) => `- "${r}"`).join("\n");
-  return `## THE SURVEY
-
-The class survey the persona should be built from (n=50):
-${survey}
-
-Written responses the survey collected:
-${responses}`;
+  if (j.survey.length === 0 && j.written_responses.length === 0) return "";
+  const parts: string[] = [];
+  if (j.survey.length) parts.push(`${j.survey_intro_en}\n${j.survey.map((l) => `- ${l}`).join("\n")}`);
+  if (j.written_responses.length) parts.push(`${j.written_responses_intro_en}\n${j.written_responses.map((r) => `- "${r}"`).join("\n")}`);
+  return `## THE SURVEY\n\n${parts.join("\n\n")}\n\n`;
 }
 
 export function buildTeacherSystemPrompt(pack: TeacherPack): string {
@@ -84,9 +86,7 @@ Judge every item below. Each id is a key of your output object.
 
 ${items}
 
-${surveySection(pack)}
-
-## OUTPUT
+${surveySection(pack)}## OUTPUT
 
 Output one JSON object and nothing else. For every item id above give:
   "status": "met" | "not_met" | "unclear"
@@ -319,9 +319,7 @@ background only: evidence may come only from the answer, never from the draft.
 
 ${itemId}: ${j.criteria[slugOf(itemId)]}
 
-${surveySection(pack)}
-
-## OUTPUT
+${surveySection(pack)}## OUTPUT
 
 Output one JSON object and nothing else:
   "status": "met" | "not_met" | "unclear"

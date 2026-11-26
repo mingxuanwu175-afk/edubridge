@@ -746,15 +746,27 @@ export const TeacherPackSchema = z.object({
     _note: z.string().optional(),
     items: z.array(TeacherItemSchema),
   }),
-  judge: z.object({
-    _note: z.string().optional(),
-    brief_en: z.string(),
-    /** keyed by item slug; exactly the machine-judgeable items */
-    criteria: z.record(z.string(), z.string()),
-    survey_note: z.string().optional(),
-    survey: z.array(z.string()),
-    written_responses: z.array(z.string()),
-  }),
+  judge: z
+    .object({
+      _note: z.string().optional(),
+      brief_en: z.string(),
+      /** keyed by item slug; exactly the machine-judgeable items */
+      criteria: z.record(z.string(), z.string()),
+      survey_note: z.string().optional(),
+      /**
+       * G10 order (code_change.md): a pack may have no survey. Each list comes with the line
+       * that introduces it to the judge, from the pack, never written in code; a list without
+       * its line, or a line without its list, does not load.
+       */
+      survey: z.array(z.string()).default([]),
+      written_responses: z.array(z.string()).default([]),
+      survey_intro_en: z.string().optional(),
+      written_responses_intro_en: z.string().optional(),
+    })
+    .superRefine((j, ctx) => {
+      if ((j.survey.length > 0) !== (j.survey_intro_en !== undefined)) ctx.addIssue({ code: "custom", message: "survey and survey_intro_en come together or not at all" });
+      if ((j.written_responses.length > 0) !== (j.written_responses_intro_en !== undefined)) ctx.addIssue({ code: "custom", message: "written_responses and written_responses_intro_en come together or not at all" });
+    }),
   notes: z.record(z.string(), z.string()).optional(),
 });
 export type TeacherPack = z.infer<typeof TeacherPackSchema>;
