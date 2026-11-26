@@ -780,7 +780,8 @@ export const TeacherPackSchema = z.object({
        * G10 fix round 2 (the architect, 2026-11-26): "per_item" judges a draft one item per call,
        * the calls side by side, as the answer path always has. Absent: the one call it always was.
        */
-      draft_call: z.literal("per_item").optional(),
+      /** F13 wrap-up (2026-11-26): "off" judges this pack from answers only; a draft makes no call */
+      draft_call: z.enum(["per_item", "off"]).optional(),
     })
     .superRefine((j, ctx) => {
       if ((j.survey.length > 0) !== (j.survey_intro_en !== undefined)) ctx.addIssue({ code: "custom", message: "survey and survey_intro_en come together or not at all" });

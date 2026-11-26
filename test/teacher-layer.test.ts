@@ -110,11 +110,11 @@ describe("task registry and teacher packs", () => {
     // G10 (the architect's ruling 1, 2026-11-26): the courseware is a year group's and names no teacher, so no surname at all
     const g10 = registry.schools[0].tasks[1];
     expect([g10.name_en, g10.name_zh]).toEqual(["G10 Design teacher (reverse engineering project)", "G10 Design 老师（逆向工程项目）"]);
-    // the G10 ruling: A3 only this round; C1 and D1 loaded but staged (not listed, not served)
-    expect(g10.packs).toEqual(["A3"]);
-    expect(Object.keys(listStagedTeacherPacks()).sort()).toEqual(["xcl-g10-reverse-engineering/C1", "xcl-g10-reverse-engineering/D1"]);
-    expect(getTeacherPack("xcl-g10-reverse-engineering", "C1")).toBeNull();
-    expect(getTeacherPack("xcl-g10-reverse-engineering", "D1")).toBeNull();
+    // F13 wrap-up: C1 and D1 listed too, judged from answers only; nothing staged
+    expect(g10.packs).toEqual(["A3", "C1", "D1"]);
+    expect(Object.keys(listStagedTeacherPacks())).toEqual([]);
+    expect(getTeacherPack("xcl-g10-reverse-engineering", "C1")!.judge.draft_call).toBe("off");
+    expect(getTeacherPack("xcl-g10-reverse-engineering", "D1")!.judge.draft_call).toBe("off");
   });
 });
 

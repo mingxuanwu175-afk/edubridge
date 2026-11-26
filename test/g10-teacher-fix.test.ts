@@ -36,8 +36,15 @@ import type { TeacherPack } from "@/lib/types";
 
 const TASK = "xcl-g10-reverse-engineering";
 const pack = (b: string) => (getTeacherPack(TASK, b) ?? getStagedTeacherPack(TASK, b))!;
-const C1 = pack("C1");
-const D1 = pack("D1");
+/**
+ * F13 wrap-up: the live C1 and D1 packs no longer judge drafts (draft_call "off"). The draft
+ * mechanisms this file pins (one call per item, template lines, host counting) stay in the code
+ * and are pinned on copies that still judge drafts one item per call, so these tests keep
+ * reaching the code they guard instead of passing on a draft that is never judged.
+ */
+const judgingDrafts = (p: TeacherPack): TeacherPack => ({ ...p, judge: { ...p.judge, draft_call: "per_item" } });
+const C1 = judgingDrafts(pack("C1"));
+const D1 = judgingDrafts(pack("D1"));
 const id = (slug: string) => `task:${TASK}.${slug}`;
 const slugOf = (i: string) => i.slice(i.lastIndexOf(".") + 1);
 const allNotMet = (p: TeacherPack) =>
@@ -103,8 +110,9 @@ describe("counted items (host)", () => {
 describe("C1 and D1 judge a draft one item per call (fix round 2)", () => {
   const itemOf = (c: { system: string; content?: Array<{ text: string; cache_control?: unknown }> }) => /## ITEM\n\n(task:[^\s:(]+)/.exec(c.content!.at(-1)!.text)?.[1];
   it("only C1 and D1 switch it on; counts name machine items; a 'more than half of' item names a counted one", () => {
-    expect(C1.judge.draft_call).toBe("per_item");
-    expect(D1.judge.draft_call).toBe("per_item");
+    // live packs: answers only (F13 wrap-up); the per-item mechanism is pinned on the copies above
+    expect(pack("C1").judge.draft_call).toBe("off");
+    expect(pack("D1").judge.draft_call).toBe("off");
     expect(C1.judge.call_groups).toBeUndefined();
     expect(getTeacherPack("xcl-g9-lighting", "A1")!.judge.draft_call).toBeUndefined();
     expect(getTeacherPack(TASK, "A3")!.judge.draft_call).toBeUndefined();

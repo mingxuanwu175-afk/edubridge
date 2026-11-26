@@ -339,6 +339,12 @@ export async function runTeacherCheck(input: {
     if (normalizeText(text).wordCount < criterion.detection_policy.short_input_bypass.token_threshold) {
       return { state: "low_information", items: [], downgraded: 0, raw: null };
     }
+    // F13 wrap-up (teacher_g10_answer_only_order.md v1): a pack judged from answers only. A draft
+    // makes no model call and no host check; every item stays not confirmed yet (the blue ring)
+    // until its question is answered. Before mock, so a demo draft lights nothing either.
+    if (pack.judge.draft_call === "off") {
+      return { state: "judged", items: machineItems(pack).map((i) => ({ itemId: i.id, status: "not_met" as const, evidence: null })), downgraded: 0, raw: null };
+    }
     if (input.mock) {
       const raw = mockVerdict(pack, text);
       return { state: "mock", ...settle(pack, text, raw), raw };

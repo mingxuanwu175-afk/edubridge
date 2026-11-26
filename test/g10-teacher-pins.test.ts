@@ -45,7 +45,12 @@ import { D1_TEACHER_CASES } from "./fixtures/g10-teacher-d1";
 
 const TASK = "xcl-g10-reverse-engineering";
 const record = JSON.parse(readFileSync(join(process.cwd(), "test", "results", "g10-teacher", "g10-teacher-2026-11-26T00-45-55-049Z.json"), "utf8"));
-const pack = (b: string) => getTeacherPack(TASK, b) ?? getStagedTeacherPack(TASK, b)!;
+// F13 wrap-up: the live C1 and D1 packs judge answers only; these replays pin the host's draft
+// checks, so they run on a copy that still judges drafts (as the packs did when the battles ran)
+const pack = (b: string) => {
+  const p = getTeacherPack(TASK, b) ?? getStagedTeacherPack(TASK, b)!;
+  return { ...p, judge: { ...p.judge, draft_call: "per_item" as const } };
+};
 
 /** the archived reply, each item's quote sent both ways */
 function replayOf(board: string, caseId: string): Record<string, unknown> {

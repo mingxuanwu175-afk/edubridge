@@ -115,6 +115,8 @@ describe.runIf(enabled)("G10 teacher battle (real teacher calls)", () => {
         const answerRuns: Array<Record<string, TeacherAnswerCheck>> = [];
         // fix round 2: G10_FAMILY=draft fires the draft family only (the answer family did not change)
         const answersToo = process.env.G10_FAMILY !== "draft";
+        // F13 wrap-up: G10_FAMILY=answer fires the answer family only (C1 and D1 judge drafts no more)
+        const draftsToo = process.env.G10_FAMILY !== "answer";
         const draftMs: number[] = [];
         const startedAt = Date.now();
         let long: LongDraftTiming | null = null;
@@ -122,7 +124,7 @@ describe.runIf(enabled)("G10 teacher battle (real teacher calls)", () => {
           for (let r = 0; r < RUNS; r++) {
             clearTeacherCache();
             const dr: Record<string, TeacherCheck> = {};
-            for (const c of b.drafts) {
+            for (const c of draftsToo ? b.drafts : []) {
               const t0 = Date.now();
               dr[c.id] = await runTeacherCheck({ criterion, pack, text: c.text });
               if (c.state === "judged") draftMs.push(Date.now() - t0);
@@ -149,11 +151,11 @@ describe.runIf(enabled)("G10 teacher battle (real teacher calls)", () => {
         const mockB = await runTeacherCheck({ criterion, pack, text: b.drafts[0].text, mock: true });
         const gates = g10Gates(
           b.id,
-          b.drafts,
+          draftsToo ? b.drafts : [],
           answersToo ? b.answers : [],
           draftRuns,
           answerRuns,
-          [mockA, mockB],
+          draftsToo ? [mockA, mockB] : null,
           long,
           CALL_TIMEOUT_MS,
           new Set(Object.keys(pack.judge.counts ?? {})),
@@ -162,7 +164,7 @@ describe.runIf(enabled)("G10 teacher battle (real teacher calls)", () => {
         );
         const failures = g10Failures(gates);
         allFailures.push(...failures.map((f) => `${b.id} ${f}`));
-        record[b.id] = { durationMs: Date.now() - startedAt, family: answersToo ? "both" : "draft", draftMs, gates, failures, long, draftRuns, answerRuns };
+        record[b.id] = { durationMs: Date.now() - startedAt, family: !draftsToo ? "answer" : answersToo ? "both" : "draft", draftMs, gates, failures, long, draftRuns, answerRuns };
       }
       const file = join(dir, `g10-teacher-${stamp}.json`);
       writeFileSync(file, JSON.stringify(record, null, 2), { flag: "wx" });

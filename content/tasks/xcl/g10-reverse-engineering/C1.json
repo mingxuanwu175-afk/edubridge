@@ -294,7 +294,7 @@
     ]
   },
   "judge": {
-    "_note": "G10 fix round 2 (the architect's ruling, 2026-11-26): draft_call per_item, one item per call (C1's two-call split falls away); template lines and host counting kept. G10 fix round (the architect's ruling, 2026-11-26): counts are checked by the host (each counted item quotes every instance; verified, distinct, at least min; more_than_half_of also needs more than half of that item's verified instances in the same reply; the answer path checks min only). template_lines are the department deck's own lines, word for word, with their slide; a quote made only of them is refused (teacher_template_echo). step_materials counts 'most of the making steps': the host cannot see how many steps use a material, so it checks a floor of two; the 'most' part stays the model's. Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
+    "_note": "F13 wrap-up (the architect's order, 2026-11-26): draft_call off, this pack is judged from answers only; a draft makes no call (every false blue tick of three battles came from the draft check). G10 fix round 2 (the architect's ruling, 2026-11-26): draft_call per_item, one item per call (C1's two-call split falls away); template lines and host counting kept. G10 fix round (the architect's ruling, 2026-11-26): counts are checked by the host (each counted item quotes every instance; verified, distinct, at least min; more_than_half_of also needs more than half of that item's verified instances in the same reply; the answer path checks min only). template_lines are the department deck's own lines, word for word, with their slide; a quote made only of them is refused (teacher_template_echo). step_materials counts 'most of the making steps': the host cannot see how many steps use a material, so it checks a floor of two; the 'most' part stays the model's. Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
     "brief_en": "You check one teacher's extra requirements for the manufacturing plan of a Grade 10 reverse-engineering design task: the student remakes an existing product (the original) with the same function and approximate dimensions in a different material, using school-workshop processes. The text may hold a summary of the original product, a translation of each part into the new material, and a step-by-step plan table. For each listed item, decide whether the student's text meets it, and quote the student's own words as evidence. You never write, rewrite or suggest content. Judge only what the text says. If you cannot quote an exact, contiguous span of the student's text that shows the item, the item is not met.",
     "criteria": {
       "original_specs": "at least two functions or specifications of the original product are stated (what it does, or what it must do or hold), as the requirements the remade version has to keep. Functions of the student's own new idea: not counted.",
@@ -1002,7 +1002,7 @@
         "slide": "41"
       }
     ],
-    "draft_call": "per_item"
+    "draft_call": "off"
   },
   "notes": {
     "_note": "Internal documentation. Never rendered, never sent to a model.",
