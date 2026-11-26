@@ -43,6 +43,8 @@ import { POST as analyzePOST } from "@/app/api/analyze/route";
 import type { AnalyzeImage, EvidenceImage, FeedbackPack } from "@/lib/types";
 
 const BOARDS = ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C1", "C4", "D1", "D2", "D3", "D4"];
+/** the boards switched on for pictures: B2 (phase 1), B4 and D1 (supplement 1) */
+const ON = ["B2", "B4", "D1"];
 const FRAG = { inputs_line: "<<INPUTS LINE>>", rule_2_images: "<<RULE 2 IMAGES>>", rule_7_images: "<<RULE 7 IMAGES>>" };
 
 /** a board with pictures switched on here, never in content */
@@ -137,7 +139,7 @@ describe("the picture prompt: the text prompt with exactly three places changed"
     });
   }
   it("bites: a board without the picture fragments cannot build one", () => {
-    expect(() => buildImageSystemPrompt(getContentPack("B4")!.criterion)).toThrow(/scan_images/);
+    expect(() => buildImageSystemPrompt(getContentPack("B3")!.criterion)).toThrow(/scan_images/);
   });
   it("bites: an anchor that is not there throws instead of sending an unreviewed prompt", () => {
     const pack = withPictures("B2", []);
@@ -349,7 +351,7 @@ describe("words that would be false on a scan with pictures", () => {
     expect(resolveRationale(fb, "en", cold).key).toBe("cold_start.ideas");
   });
   it("a pack with no picture lines falls back to its own lines (nothing invented)", () => {
-    const plain = getContentPack("B4")!.feedback;
+    const plain = getContentPack("B3")!.feedback;
     expect(resolveRationale(plain, "en", { ...ctx, pointId: "materials", imagesSent: true }).key).not.toMatch(/images_sent/);
   });
 });
@@ -376,7 +378,7 @@ describe("what the student sees", () => {
 describe("the route", () => {
   const post = (body: unknown) => analyzePOST(new Request("http://x/api/analyze", { method: "POST", body: JSON.stringify(body) }));
   it("pictures to a board that takes none: 400, and no model call", async () => {
-    for (const id of BOARDS.filter((b) => b !== "B2")) {
+    for (const id of BOARDS.filter((b) => !ON.includes(b))) {
       const res = await post({ criterionId: id, text: DRAFT, images: [image(1)] });
       expect(res.status, id).toBe(400);
     }
@@ -389,8 +391,8 @@ describe("the route", () => {
 
 describe("phase 1: B2 takes pictures (the architect's order, item 1)", () => {
   const pack = getContentPack("B2")!;
-  it("only B2 is switched on, for ideas and features, at most six", () => {
-    for (const id of BOARDS) expect(Boolean(getContentPack(id)!.criterion.input_images?.enabled), id).toBe(id === "B2");
+  it("B2 is switched on, for ideas and features, at most six (B4 and D1 since supplement 1, below)", () => {
+    for (const id of BOARDS) expect(Boolean(getContentPack(id)!.criterion.input_images?.enabled), id).toBe(ON.includes(id));
     expect(pack.criterion.input_images).toEqual({ enabled: true, max_images: 6, image_evidence_checkpoints: ["ideas", "features"] });
   });
   it("its picture prompt builds, names both checkpoints a picture may confirm, and keeps feasibility out", () => {
@@ -436,5 +438,97 @@ describe("what reaches the model on a B2 scan with pictures (dumped from the rea
       "utf8"
     );
     expect(content).toHaveLength(6);
+  });
+});
+
+describe("phase 2: B4 and D1 take pictures (vision order, supplement 1)", () => {
+  const b4 = getContentPack("B4")!;
+  const d1 = getContentPack("D1")!;
+  it("B4 for requirements only, D1 for method and data only, at most six", () => {
+    expect(b4.criterion.input_images).toEqual({ enabled: true, max_images: 6, image_evidence_checkpoints: ["requirements"] });
+    expect(d1.criterion.input_images).toEqual({ enabled: true, max_images: 6, image_evidence_checkpoints: ["method", "data"] });
+  });
+  it("their picture prompts build; the text prompts still say TEXT-ONLY and are untouched", () => {
+    for (const pack of [b4, d1]) {
+      const p = buildImageSystemPrompt(pack.criterion);
+      expect(p).not.toContain("this is a TEXT-ONLY scan");
+      expect(p).toContain("reached you neither in the text nor in the pictures");
+      expect(buildSystemPrompt(pack.criterion)).toContain("this is a TEXT-ONLY scan");
+    }
+    // B4: the drawing itself is still not judged; a pointer to a drawing is the pattern only when the drawing was not sent
+    const r2 = b4.criterion.prompts.scan_images!.rule_2_images;
+    expect(r2).toMatch(/drawing itself[\s\S]*is still not judged/);
+    const r7 = b4.criterion.prompts.scan_images!.rule_7_images;
+    expect(r7).toMatch(/drawing_reference_only: on this scan, only a pointer to a drawing that is\s+NOT among the pictures sent/);
+    expect(r7.match(/drawing_reference_only:/g)).toHaveLength(1);
+    // D1: target is background only
+    expect(d1.criterion.prompts.scan_images!.rule_2_images).toMatch(/On target a picture is\s+background only/);
+  });
+  it("every line that would be false on a picture scan has its picture version, in both languages", () => {
+    for (const [pack, cold] of [[b4, "requirements"], [d1, "target"]] as const) {
+      for (const lang of ["en", "zh"] as const) {
+        const r = pack.feedback.rationale[lang];
+        for (const k of ["*.image_ref_invalid", "*.image_ref_not_allowed", "*.artifact_reference_images_sent", "*.outside_own_section_image"]) {
+          expect(r.by_cause?.[k]?.length, `${pack.criterion.criterion_id} ${lang} ${k}`).toBeGreaterThan(0);
+        }
+        expect(r.cold_start_images_sent?.[cold]?.length, `${lang} cold`).toBeGreaterThan(0);
+      }
+    }
+    for (const lang of ["en", "zh"] as const) {
+      const blk = b4.feedback.rationale[lang].requirements as { reason_codes_images_sent?: Record<string, string> };
+      expect(blk.reason_codes_images_sent?.drawing_reference_only?.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("the sentence a refused picture shows (supplement 1)", () => {
+  const D1 = getContentPack("D1")!;
+  const B4 = getContentPack("B4")!;
+  it("a picture on another part's slide: the picture line, not the 'written outside' line", () => {
+    const imgs = [image(1, { kind: "slide", slide: 12, heading: "D2 Evaluation", index: 1 })];
+    const a = row(merge(D1, verdict(D1, { method: { v: "satisfied", img: "img1" } }), imgs), "method");
+    expect([a.status, a.cause, a.rationaleKey]).toEqual(["uncertain", "outside_own_section", "by_cause.*.outside_own_section_image"]);
+    expect(a.rationale).toBe(D1.feedback.rationale.en.by_cause!["*.outside_own_section_image"]);
+  });
+  it("a real picture on a checkpoint pictures may not confirm: the not-allowed line, not 'doesn't match any picture'", () => {
+    const a = row(merge(D1, verdict(D1, { target: { v: "satisfied", img: "img1" } }), [image(1)]), "target");
+    expect([a.status, a.cause, a.rationaleKey]).toEqual(["uncertain", "image_ref_invalid", "by_cause.*.image_ref_not_allowed"]);
+    // a number beyond the pictures sent keeps the doesn't-match line
+    const b = row(merge(D1, verdict(D1, { method: { v: "satisfied", img: "img4" } }), [image(1)]), "method");
+    expect([b.cause, b.rationaleKey]).toEqual(["image_ref_invalid", "by_cause.*.image_ref_invalid"]);
+  });
+  it("a quote outside the section keeps the text line", () => {
+    const fb = D1.feedback;
+    const ctx = { pointId: "method", status: "uncertain" as const, anchorStatus: null, reasonCode: null, cause: "outside_own_section" as const, coldStart: false, coldStartReasonCode: null, textHasQuantifiedClaim: false, imagesSent: true };
+    expect(resolveRationale(fb, "en", ctx).key).toBe("by_cause.*.outside_own_section");
+    expect(resolveRationale(fb, "en", { ...ctx, imageRefused: "outside" }).key).toBe("by_cause.*.outside_own_section_image");
+  });
+  it("B4's drawing-pointer line: the picture version only on a scan that sent pictures", () => {
+    const ctx = { pointId: "requirements", status: "uncertain" as const, anchorStatus: null, reasonCode: "drawing_reference_only", cause: null, coldStart: false, coldStartReasonCode: null, textHasQuantifiedClaim: false };
+    expect(resolveRationale(B4.feedback, "en", ctx).key).toBe("requirements.reason_codes.drawing_reference_only");
+    expect(resolveRationale(B4.feedback, "en", { ...ctx, imagesSent: true }).key).toBe("requirements.reason_codes_images_sent.drawing_reference_only");
+  });
+  it("B2's off-slide picture shows its picture line too", () => {
+    const imgs = [image(1, { kind: "slide", slide: 4, heading: "B3 Chosen design", index: 1 })];
+    const a = row(merge(B2, verdict(B2, { ideas: { v: "satisfied", img: "img1" } }), imgs), "ideas");
+    expect(a.rationaleKey).toBe("by_cause.*.outside_own_section_image");
+  });
+});
+
+describe("what reaches the model on a B4 or D1 scan with pictures (dumped from the real builders)", () => {
+  it("writes each board's picture prompt, picture schema and a user turn with the pictures as placeholders", async () => {
+    const { writeFileSync } = await import("node:fs");
+    for (const [id, pt] of [["B4", "requirements"], ["D1", "method"]] as const) {
+      const pack = getContentPack(id)!;
+      const content = buildImageUserContent([image(1), image(2)], "<student_text>", [{ pointId: pt, prior: "unknown" }]).map((b) =>
+        b.type === "image" ? { ...b, source: { ...b.source, data: `<${b.source.media_type} bytes=${Buffer.from(b.source.data, "base64").length}>` } } : b
+      );
+      writeFileSync(
+        `test/results/${id.toLowerCase()}-image-model-inputs.txt`,
+        [`===== ${id} PICTURE SCAN SYSTEM PROMPT =====`, buildImageSystemPrompt(pack.criterion), "", `===== ${id} PICTURE SCAN JSON SCHEMA =====`, JSON.stringify(buildImageVerdictJsonSchema(pack.criterion), null, 2), "", "===== USER TURN (pictures as placeholders) =====", JSON.stringify(content, null, 2), ""].join("\n"),
+        "utf8"
+      );
+      expect(content).toHaveLength(6);
+    }
   });
 });

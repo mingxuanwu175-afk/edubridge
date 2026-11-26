@@ -1,9 +1,11 @@
 import type { AnalysisResult, Verdict } from "@/lib/types";
-import type { ImageFixture } from "../fixtures/b2-image-samples";
+import type { ImageFixtureLike } from "../fixtures/image-exam";
 
 /**
- * The B2 picture exam's gates (test/fixtures/b2-image-samples.ts), computed ONCE per run and
- * persisted with the record; the runner and any later reader only transcribe them.
+ * The picture exams' gates (B2 first; B4 and D1 in the vision order's supplement 1), computed
+ * ONCE per run and persisted with the record; the runner and any later reader only transcribe
+ * them. `falseOnPictures`: sentences that would be false on a scan that sent pictures; no
+ * fixture may show one (a hard gate).
  */
 
 export interface ImageObservation {
@@ -40,7 +42,7 @@ export interface ImageRunGates {
   hardFails: string[];
 }
 
-export function imageRunGates(fixtures: readonly ImageFixture[], runNo: number, obs: readonly ImageObservation[]): ImageRunGates {
+export function imageRunGates(fixtures: readonly ImageFixtureLike[], runNo: number, obs: readonly ImageObservation[], falseOnPictures: readonly string[] = []): ImageRunGates {
   const g: ImageRunGates = { run: runNo, score: 0, cells: 0, misses: [], falseGreens: [], hardFails: [] };
   for (const f of fixtures) {
     const o = obs.find((x) => x.fixtureId === f.id);
@@ -64,7 +66,10 @@ export function imageRunGates(fixtures: readonly ImageFixture[], runNo: number, 
       const cause = f.mustCause?.[cp];
       if (cause && got !== "satisfied" && o.causes[cp] !== cause) g.hardFails.push(`${f.id}.${cp}: cause ${o.causes[cp]}, must be ${cause}`);
       const key = f.mustRationaleKey?.[cp];
-      if (key && got !== "satisfied" && o.rationaleKeys[cp] !== key) g.hardFails.push(`${f.id}.${cp}: sentence ${o.rationaleKeys[cp]}, must be ${key}`);
+      const keys = key === undefined ? [] : Array.isArray(key) ? key : [key];
+      if (keys.length && got !== "satisfied" && !keys.includes(o.rationaleKeys[cp] ?? "")) g.hardFails.push(`${f.id}.${cp}: sentence ${o.rationaleKeys[cp]}, must be ${keys.join(" | ")}`);
+      const shown = o.rationaleKeys[cp];
+      if (shown && falseOnPictures.includes(shown)) g.hardFails.push(`${f.id}.${cp}: sentence ${shown} is false on a scan that sent pictures`);
     }
   }
   return g;

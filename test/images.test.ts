@@ -189,7 +189,7 @@ describe("the route's check", () => {
     expect(checkImages(b2, undefined).ok).toBe(true);
   });
   it("a board that takes no pictures refuses any", () => {
-    expect(checkImages(getContentPack("B4")!.criterion, [pic(png(800, 600))]).ok).toBe(false);
+    expect(checkImages(getContentPack("B3")!.criterion, [pic(png(800, 600))]).ok).toBe(false);
   });
   it("a board that takes them accepts what the browser prepares", () => {
     expect(checkImages(on, [pic(png(800, 600)), pic(jpeg(1568, 882), 1, "image/jpeg")]).ok).toBe(true);

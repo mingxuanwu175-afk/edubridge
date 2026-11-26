@@ -16,7 +16,8 @@
         "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the design ideas section of the draft you scanned, so this checkpoint isn't confirmed yet.",
         "*.artifact_reference_images_sent": "The text refers to a screenshot, image, attachment or link that isn't among the pictures sent with this scan, so what's inside it wasn't read.",
         "*.image_ref_invalid": "The evidence given for this checkpoint doesn't match any picture sent with this scan, so the checkpoint isn't confirmed yet.",
-        "_reuse_outside_own_section_images": "*.outside_own_section is reused, as declared here (DESIGN_LAWS 8), for a picture from a slide whose title names another part: that picture is also outside the design ideas section of what was scanned."
+        "*.image_ref_not_allowed": "The evidence given for this checkpoint is a picture, but this checkpoint can only be confirmed from the text in the box, so it isn't confirmed yet.",
+        "*.outside_own_section_image": "This image sits outside the design ideas section, so it doesn't count here."
       },
       "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
       "cold_start": {
@@ -85,7 +86,8 @@
         "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在设计构想那一段外面，所以这一格还没确认。",
         "*.artifact_reference_images_sent": "文字里提到了截图、图片、附件或链接，但它不在这次发送的图里，里面的内容没有读到。",
         "*.image_ref_invalid": "给这一格的依据对不上这次发送的任何一张图，所以这一格还不算确认。",
-        "_reuse_outside_own_section_images": "*.outside_own_section 按 DESIGN_LAWS 第八条在此显式复用于：图所在页的标题点名了别的部分，这张图同样在扫描内容的设计构想部分之外。"
+        "*.image_ref_not_allowed": "给这一格的依据是一张图，但这一格只能用输入框里的文字来确认，所以这一格还没确认。",
+        "*.outside_own_section_image": "这张图放在设计构想那一段外面，不算进这一格。"
       },
       "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
       "cold_start": {
@@ -248,6 +250,8 @@
     "by_cause.*.span_verification_failed": [],
     "by_cause.*.artifact_reference": [],
     "by_cause.*.outside_own_section": [],
+    "by_cause.*.image_ref_not_allowed": [],
+    "by_cause.*.outside_own_section_image": [],
     "by_cause.*.image_ref_invalid": [],
     "by_cause.*.artifact_reference_images_sent": [],
     "by_cause.answer.shared.span_verification_failed": [],

@@ -13,7 +13,11 @@
         "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
         "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
         "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
-        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the testing methods of the draft you scanned, so this checkpoint isn't confirmed yet."
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the testing methods of the draft you scanned, so this checkpoint isn't confirmed yet.",
+        "*.artifact_reference_images_sent": "The text refers to a screenshot, image, attachment or link that isn't among the pictures sent with this scan, so what's inside it wasn't read.",
+        "*.image_ref_invalid": "The evidence given for this checkpoint doesn't match any picture sent with this scan, so the checkpoint isn't confirmed yet.",
+        "*.image_ref_not_allowed": "The evidence given for this checkpoint is a picture, but this checkpoint can only be confirmed from the text in the box, so it isn't confirmed yet.",
+        "*.outside_own_section_image": "This image sits outside the testing methods section, so it doesn't count here."
       },
       "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
       "cold_start": {
@@ -21,6 +25,9 @@
         "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
         "method": "Nothing was detected about how your tests are done.",
         "data": "Nothing was detected about what your tests will record."
+      },
+      "cold_start_images_sent": {
+        "target": "No tests were detected in the text or in the pictures sent. If what you sent isn't your testing methods, tick the picture that holds them or paste their text and scan again."
       },
       "target": {
         "missing": {
@@ -75,7 +82,11 @@
         "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
         "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
         "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
-        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在测试方法那一段外面，所以这一格还没确认。"
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在测试方法那一段外面，所以这一格还没确认。",
+        "*.artifact_reference_images_sent": "文字里提到了截图、图片、附件或链接，但它不在这次发送的图里，里面的内容没有读到。",
+        "*.image_ref_invalid": "给这一格的依据对不上这次发送的任何一张图，所以这一格还不算确认。",
+        "*.image_ref_not_allowed": "给这一格的依据是一张图，但这一格只能用输入框里的文字来确认，所以这一格还没确认。",
+        "*.outside_own_section_image": "这张图放在测试方法那一段外面，不算进这一格。"
       },
       "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
       "cold_start": {
@@ -83,6 +94,9 @@
         "target": "没检测到测试。如果贴进来的不是测试方法的文字，或者它在截图里，把那部分的文字复制进来再扫描一次。",
         "method": "没检测到测试具体怎么做。",
         "data": "没检测到测试会记下什么。"
+      },
+      "cold_start_images_sent": {
+        "target": "文字和发送的图里都没有检测到测试。发的要不是你的测试方法，就勾上放着测试方法的图，或者粘贴写着它们的文字，再扫一次。"
       },
       "target": {
         "missing": {
@@ -234,6 +248,13 @@
     "by_cause.*.span_verification_failed": [],
     "by_cause.*.artifact_reference": [],
     "by_cause.*.outside_own_section": [],
+    "by_cause.*.image_ref_invalid": [],
+    "by_cause.*.artifact_reference_images_sent": [],
+    "by_cause.*.image_ref_not_allowed": [],
+    "by_cause.*.outside_own_section_image": [],
+    "cold_start_images_sent.target": [
+      "sub:target.two_spec_items"
+    ],
     "by_cause.answer.shared.span_verification_failed": [],
     "by_cause.answer.shared.artifact_reference": [],
     "low_information_row": [],

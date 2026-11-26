@@ -125,6 +125,12 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     quoteOutsideSection?: boolean;
     /** F11: the picture that holds this satisfied row; read only while the row stays satisfied */
     image?: EvidenceImage;
+    /**
+     * F11, vision supplement 1: how a picture offered as evidence was refused, so the copy layer
+     * can pick the sentence that is true of it: "outside" (its slide names another part) or
+     * "not_allowed" (a real picture sent, on a checkpoint pictures may not confirm).
+     */
+    imageRefused?: "outside" | "not_allowed";
   }
   const working: Record<string, Working> = {};
 
@@ -154,6 +160,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     let cause: DowngradeCause | null = null;
     let image: EvidenceImage | undefined;
     let imageOutsideSection = false;
+    let imageNotAllowed = false;
 
     // F11 (design §2.4): a satisfied with no quote and a picture number. Reachable only on
     // a scan that sent pictures: without them `imageId` is null and the quote gate below
@@ -168,6 +175,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       if (!sent || !mayConfirm) {
         status = "uncertain";
         source = "ai_downgraded";
+        imageNotAllowed = sent !== undefined;
         if (mayOverwrite(cause, "image_ref_invalid")) cause = "image_ref_invalid";
       } else if (jr.section_gate !== undefined && imageOutsideOwnSection(sent.origin, jr.section_gate)) {
         status = "uncertain";
@@ -369,6 +377,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause,
       ...(outsideSection || imageOutsideSection ? { quoteOutsideSection: true } : {}),
       ...(image ? { image } : {}),
+      ...(imageOutsideSection ? { imageRefused: "outside" as const } : imageNotAllowed ? { imageRefused: "not_allowed" as const } : {}),
     };
   }
 
@@ -585,6 +594,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       textHasQuantifiedClaim: numerals,
       templateEchoAfterBase: jr.template_echo_after_base,
       ...(input.images ? { imagesSent: true } : {}),
+      ...(!isCarryOrSkip && w.imageRefused ? { imageRefused: w.imageRefused } : {}),
     });
     // Carried points RETAIN their earned quote and sentence anchor (J3②) —
     // the judgment transports, not just the checkmark.

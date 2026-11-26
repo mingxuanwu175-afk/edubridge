@@ -41,6 +41,8 @@ export default defineConfig({
       "test/b2-boundary-regression.test.ts",
       "test/b2-answer-regression.test.ts",
       "test/b2-image-regression.test.ts",
+      "test/b4-image-regression.test.ts",
+      "test/d1-image-regression.test.ts",
       "test/expression-eval.test.ts",
       "test/b3-regression.test.ts",
       "test/b3-boundary-regression.test.ts",

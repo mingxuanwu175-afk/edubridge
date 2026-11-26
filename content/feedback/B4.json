@@ -12,12 +12,19 @@
         "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
         "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
         "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
-        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the planning and requirements section of the draft you scanned, so this checkpoint isn't confirmed yet."
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the planning and requirements section of the draft you scanned, so this checkpoint isn't confirmed yet.",
+        "*.artifact_reference_images_sent": "The text refers to a screenshot, image, attachment or link that isn't among the pictures sent with this scan, so what's inside it wasn't read.",
+        "*.image_ref_invalid": "The evidence given for this checkpoint doesn't match any picture sent with this scan, so the checkpoint isn't confirmed yet.",
+        "*.image_ref_not_allowed": "The evidence given for this checkpoint is a picture, but this checkpoint can only be confirmed from the text in the box, so it isn't confirmed yet.",
+        "*.outside_own_section_image": "This image sits outside the planning and requirements section, so it doesn't count here."
       },
       "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
       "cold_start": {
         "_when": "the one checkpoint missing on a draft that is not short; overrides every other row line and adds one conditional next step.",
         "requirements": "No materials or tools for making your chosen design were detected. If what you pasted isn't the text of your requirements for making, or they're only in a drawing, type their words in and scan again."
+      },
+      "cold_start_images_sent": {
+        "requirements": "No materials or tools for making your chosen design were detected in the text or in the pictures sent. If what you sent isn't your requirements for making, tick the picture that holds them or paste their text and scan again."
       },
       "requirements": {
         "missing": {
@@ -31,6 +38,9 @@
           "drawing_reference_only": "A pointer to a drawing (“see the drawing”) was detected; this tool doesn't read drawings, so it doesn't count.",
           "generic_list": "A general list that doesn't belong to your chosen design was detected (every tool in a workshop, or safety rules); a list like that doesn't count.",
           "timeline_only": "A timetable of when you'll do each step was detected; a timetable that names no material or tool doesn't count."
+        },
+        "reason_codes_images_sent": {
+          "drawing_reference_only": "A pointer to a drawing (“see the drawing”) was detected, but that drawing isn't among the pictures sent with this scan, so it doesn't count."
         }
       }
     },
@@ -44,12 +54,19 @@
         "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
         "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
         "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
-        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在规划图和制作要求那一段外面，所以这一格还没确认。"
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在规划图和制作要求那一段外面，所以这一格还没确认。",
+        "*.artifact_reference_images_sent": "文字里提到了截图、图片、附件或链接，但它不在这次发送的图里，里面的内容没有读到。",
+        "*.image_ref_invalid": "给这一格的依据对不上这次发送的任何一张图，所以这一格还不算确认。",
+        "*.image_ref_not_allowed": "给这一格的依据是一张图，但这一格只能用输入框里的文字来确认，所以这一格还没确认。",
+        "*.outside_own_section_image": "这张图放在规划图和制作要求那一段外面，不算进这一格。"
       },
       "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
       "cold_start": {
         "_when": "这一格还没完成、草稿又不算短时出这一句，盖过别的行句，多一句下一步。",
         "requirements": "没检测到制作选定设计要用的材料或工具。如果贴进来的不是制作要求的文字，或者它只写在规划图里，把文字打出来贴进来再扫描一次。"
+      },
+      "cold_start_images_sent": {
+        "requirements": "文字和发送的图里都没有检测到制作选定设计要用的材料或工具。发的要不是你的制作要求，就勾上写着材料和工具的图，或者粘贴写着它们的文字，再扫一次。"
       },
       "requirements": {
         "missing": {
@@ -63,6 +80,9 @@
           "drawing_reference_only": "检测到了“见图”这类指向规划图的字，本工具不读图，这样的字不算。",
           "generic_list": "检测到了和选定设计对不上的通用清单（整个车间的工具，或者安全守则），这样的清单不算。",
           "timeline_only": "检测到了什么时候做哪一步的时间安排，没点出材料或工具的时间安排不算。"
+        },
+        "reason_codes_images_sent": {
+          "drawing_reference_only": "检测到了“见图”这类指向规划图的字，但那张图不在这次发送的图里，这样的字不算。"
         }
       }
     }
@@ -136,6 +156,15 @@
     "by_cause.*.span_verification_failed": [],
     "by_cause.*.artifact_reference": [],
     "by_cause.*.outside_own_section": [],
+    "by_cause.*.image_ref_invalid": [],
+    "by_cause.*.artifact_reference_images_sent": [],
+    "by_cause.*.image_ref_not_allowed": [],
+    "by_cause.*.outside_own_section_image": [],
+    "cold_start_images_sent.requirements": [
+      "sub:requirements.materials",
+      "sub:requirements.tools"
+    ],
+    "requirements.reason_codes_images_sent.drawing_reference_only": [],
     "by_cause.answer.shared.span_verification_failed": [],
     "by_cause.answer.shared.artifact_reference": [],
     "low_information_row": [],

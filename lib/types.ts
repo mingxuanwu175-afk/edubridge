@@ -945,6 +945,9 @@ const RationalePerPointSchema = z.object({
   missing: z.record(z.string(), z.string()),
   uncertain: z.record(z.string(), z.string()),
   reason_codes: z.record(z.string(), ReasonCodeEntrySchema).optional(),
+  // F11, vision supplement 1: a reason line that would be false on a scan that sent pictures
+  // ("this tool doesn't read drawings") gives its picture version here; chosen only then.
+  reason_codes_images_sent: z.record(z.string(), z.string()).optional(),
 });
 
 // Round 4: language-level keys are fixed; every other key is one checkpoint's

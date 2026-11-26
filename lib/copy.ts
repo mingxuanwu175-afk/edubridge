@@ -47,6 +47,14 @@ export interface RationaleContext {
    * scan with no pictures, which therefore resolves exactly as before.
    */
   imagesSent?: boolean;
+  /**
+   * F11, vision supplement 1: the host refused a picture offered as this row's evidence.
+   * "outside": its slide's title names another part, so the row's outside_own_section line
+   * ("written outside …") would be false of a picture; "not_allowed": the picture was sent but
+   * this checkpoint may not be confirmed from a picture, so image_ref_invalid's line ("doesn't
+   * match any picture sent") would be false. Each picks the pack's picture line when it has one.
+   */
+  imageRefused?: "outside" | "not_allowed";
 }
 
 export interface ResolvedRationale {
@@ -131,6 +139,18 @@ export function resolveRationale(
     }
   }
 
+  const refusedLine =
+    ctx.cause === "outside_own_section" && ctx.imageRefused === "outside"
+      ? "outside_own_section_image"
+      : ctx.cause === "image_ref_invalid" && ctx.imageRefused === "not_allowed"
+        ? "image_ref_not_allowed"
+        : null;
+  if (refusedLine && pack.by_cause) {
+    for (const k of [`${ctx.pointId}.${refusedLine}`, `*.${refusedLine}`]) {
+      if (typeof pack.by_cause[k] === "string") return { key: `by_cause.${k}`, text: pack.by_cause[k] };
+    }
+  }
+
   if (ctx.cause && pack.by_cause) {
     const exact = `${ctx.pointId}.${ctx.cause}`;
     if (typeof pack.by_cause[exact] === "string") {
@@ -143,7 +163,7 @@ export function resolveRationale(
   }
 
   const point = pack[ctx.pointId] as
-    | { missing: Record<string, string>; uncertain: Record<string, string>; reason_codes?: Record<string, string | { default: string; quantified: string }> }
+    | { missing: Record<string, string>; uncertain: Record<string, string>; reason_codes?: Record<string, string | { default: string; quantified: string }>; reason_codes_images_sent?: Record<string, string> }
     | undefined;
   if (!point) return { key: null, text: "" };
 
@@ -158,6 +178,12 @@ export function resolveRationale(
       return { key: `by_cause.${uncertainKey}`, text: couldNotTell, after };
     }
     return { ...resolveRationale(feedback, lang, { ...ctx, reasonCode: null, templateEchoAfterBase: false }), after };
+  }
+
+  // F11: a reason line that says pictures are not read has a picture version for scans that sent them
+  if (ctx.reasonCode && ctx.imagesSent) {
+    const line = point.reason_codes_images_sent?.[ctx.reasonCode];
+    if (typeof line === "string") return { key: `${ctx.pointId}.reason_codes_images_sent.${ctx.reasonCode}`, text: line };
   }
 
   if (ctx.reasonCode && point.reason_codes) {
