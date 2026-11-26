@@ -14,7 +14,7 @@ export type TrayNotice = TickRefusal | "format" | "too_big";
 
 const extType = (path: string) => (/\.png$/i.test(path) ? "image/png" : /\.jpe?g$/i.test(path) ? "image/jpeg" : /\.gif$/i.test(path) ? "image/gif" : /\.webp$/i.test(path) ? "image/webp" : "");
 
-export function useImageTray(max: number) {
+export function useImageTray(max: number, budget?: number) {
   const [tray, setTray] = useState<TrayImage[]>([]);
   const [notice, setNotice] = useState<TrayNotice>(null);
   const seq = useRef(0);
@@ -42,12 +42,12 @@ export function useImageTray(max: number) {
           if (item.origin.kind === "pasted") setNotice(result.error);
           return cur.map((t) => (t.key === key ? { ...t, error: result.error as "format" | "too_big" } : t));
         }
-        const { tray: next, refused } = ready(cur, key, result, max);
+        const { tray: next, refused } = ready(cur, key, result, max, budget);
         if (refused) setNotice(refused);
         return next;
       });
     },
-    [max]
+    [max, budget]
   );
 
   const addFiles = useCallback(
@@ -86,12 +86,12 @@ export function useImageTray(max: number) {
   const toggleKey = useCallback(
     (key: string) => {
       setTray((cur) => {
-        const { tray: next, refused } = toggle(cur, key, max);
+        const { tray: next, refused } = toggle(cur, key, max, budget);
         setNotice(refused);
         return next;
       });
     },
-    [max]
+    [max, budget]
   );
 
   const clear = useCallback(() => {

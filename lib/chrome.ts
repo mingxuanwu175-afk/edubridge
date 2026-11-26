@@ -107,7 +107,14 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
     // A3: the .pptx picker, only where the board accepts one (A1, A2 get nothing more)
     ...(pack.criterion.input_pptx ? { pptx: ui.input.pptx } : {}),
     // F11: only where the board takes pictures (none does before B2 is switched on)
-    ...(pack.criterion.input_images?.enabled ? { images: { copy: ui.input.images, max: pack.criterion.input_images.max_images } } : {}),
+    ...(pack.criterion.input_images?.enabled ? {
+          images: {
+            copy: ui.input.images,
+            max: pack.criterion.input_images.max_images,
+            // C photo addendum 1: the "attach a picture" entry, only where the board allows it
+            ...(pack.criterion.input_images.answer_images === true && pack.criterion.input_images.image_evidence === "multi" ? { answer: true as const } : {}),
+          },
+        } : {}),
     oneProductNote: (zh ? d.one_product_note_zh : d.one_product_note_en) ?? null,
     title: zh ? d.label_zh : d.label_en,
     subtitle: zh ? d.subtitle_zh : d.subtitle_en,

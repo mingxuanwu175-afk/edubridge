@@ -32,3 +32,28 @@ export const NON_IMAGE_BODY_ALLOWANCE_BYTES = 200 * 1024;
 
 /** The ids a picture can carry, in order; the model may answer only with one of these. */
 export const IMAGE_IDS = ["img1", "img2", "img3", "img4", "img5", "img6"] as const;
+
+/** The most pictures any board takes (image_evidence "multi", C photo addendum 1). */
+export const MAX_IMAGES_MULTI = 10;
+
+/** C photo addendum 1: pictures one answer may attach, on a board with answer_images. */
+export const MAX_ANSWER_IMAGES = 3;
+
+/**
+ * Every id an answer request may carry: the scan's pictures still on the page first (img1..),
+ * then the ones attached to the answer, numbered on (architect, 2026-11-26): 10 + 3 at most.
+ */
+export const ANSWER_IMAGE_IDS = [
+  "img1", "img2", "img3", "img4", "img5", "img6", "img7", "img8", "img9", "img10", "img11", "img12", "img13",
+] as const;
+
+/** Every id a request may carry, on any board; which of them a board accepts is its max_images (lib/image-check.ts). */
+export const REQUEST_IMAGE_IDS = ["img1", "img2", "img3", "img4", "img5", "img6", "img7", "img8", "img9", "img10"] as const;
+
+/**
+ * C photo addendum 1: a board's own ids, img1 to img<max>. A board with one-picture evidence
+ * keeps IMAGE_IDS itself (the six ids its prompt and schema name), so its request is unchanged.
+ */
+export function imageIdsFor(max: number): string[] {
+  return Array.from({ length: max }, (_, i) => `img${i + 1}`);
+}

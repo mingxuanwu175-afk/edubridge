@@ -56,6 +56,43 @@ export const AnswerVerdictSchema = z.object({
 
 export type AnswerVerdict = z.infer<typeof AnswerVerdictSchema>;
 
+/** C photo addendum 1: the validator when pictures go with the answer; the ids are EVIDENCE, never defaulted. */
+export const AnswerImageVerdictSchema = AnswerVerdictSchema.extend({
+  evidence_image_ids: z.array(z.object({ id: z.string(), seen: z.string() })).nullable(),
+});
+
+/** C photo addendum 1: the pictures an answer verdict cites; null when it cites none or has no such field. */
+export function answerImageRefsOf(v: AnswerVerdict): Array<{ id: string; seen: string }> | null {
+  const refs = (v as { evidence_image_ids?: unknown }).evidence_image_ids;
+  if (!Array.isArray(refs)) return null;
+  return refs.filter((r): r is { id: string; seen: string } => typeof r?.id === "string").map((r) => ({ id: r.id, seen: typeof r.seen === "string" ? r.seen : "" }));
+}
+
+/**
+ * C photo addendum 1: the wire schema when pictures go with the answer: evidence_image_ids
+ * (required, ids of THIS request) just before evidence_span, which stays last on purpose.
+ */
+export function buildAnswerImageJsonSchema(
+  subElementIds: readonly string[],
+  opts: { evidenceRole?: boolean },
+  ids: readonly string[]
+): Record<string, unknown> {
+  const base = buildAnswerJsonSchema(subElementIds, opts) as { required: string[]; properties: Record<string, unknown> };
+  const ref = {
+    type: "object",
+    properties: { id: { type: "string", enum: [...ids] }, seen: { type: "string" } },
+    required: ["id", "seen"],
+    additionalProperties: false,
+  };
+  const properties: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(base.properties)) {
+    if (k === "evidence_span") properties.evidence_image_ids = { anyOf: [{ type: "array", items: ref }, { type: "null" }] };
+    properties[k] = v;
+  }
+  const required = base.required.flatMap((k) => (k === "evidence_span" ? ["evidence_image_ids", k] : [k]));
+  return { ...base, required, properties };
+}
+
 /**
  * The schema actually put on the wire. evidence_span stays free text on
  * purpose — it must be the student's own words, and the server's verbatim

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { ScanViewModel } from "@/lib/types";
 import { answerFocusScrolls } from "@/lib/focus";
 import { labelLine } from "@/lib/labelline";
@@ -32,6 +32,8 @@ interface Props {
   /** F8: absent on the short draft's one question */
   onSkip?: () => void;
   onEditDraft: () => void;
+  /** C photo addendum 1: the "attach a picture" entry, only on a board with answer_images */
+  attach?: ReactNode;
 }
 
 /**
@@ -61,6 +63,7 @@ export function FixNextCard({
   onToggleGapPicker,
   onSkip,
   onEditDraft,
+  attach,
 }: Props) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const why = labelLine(whyLineTemplate, "why", whyLabel);
@@ -119,6 +122,7 @@ export function FixNextCard({
             rows={3}
             className="field mt-3 w-full resize-y px-3 py-2.5 text-base leading-relaxed focus:border-focus"
           />
+          {attach}
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <button
               type="button"

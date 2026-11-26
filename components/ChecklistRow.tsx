@@ -24,6 +24,8 @@ interface Props {
   dotNames?: boolean;
   /** F11: this page's own thumbnail of the picture that confirmed the row, if it is still in memory */
   evidenceThumb?: string;
+  /** C photo addendum 1: the thumbnails of a multi-picture tick, those the page still holds */
+  evidenceThumbs?: string[];
 }
 
 function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
@@ -113,6 +115,7 @@ export function ChecklistRow({
   teacher,
   dotNames = false,
   evidenceThumb,
+  evidenceThumbs,
 }: Props) {
   const satisfied = row.status === "satisfied";
   const skipped = row.status === "skipped";
@@ -186,6 +189,16 @@ export function ChecklistRow({
                 <img src={evidenceThumb} alt="" className="h-10 w-14 shrink-0 rounded border border-line object-cover" />
               )}
               <span>{row.evidenceImage.label}</span>
+            </p>
+          )}
+          {satisfied && !row.evidenceQuote && !row.evidenceImage && row.evidenceImages && (
+            // C photo addendum 1: the host's one line for several pictures, with the thumbnails the page still holds
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm leading-relaxed text-muted">
+              {evidenceThumbs?.map((src) => (
+                // eslint-disable-next-line @next/next/no-img-element -- a blob: URL of this page's own memory, never fetched
+                <img key={src} src={src} alt="" className="h-10 w-14 shrink-0 rounded border border-line object-cover" />
+              ))}
+              <span>{row.evidenceImages.label}</span>
             </p>
           )}
           {skipped && onPick && (

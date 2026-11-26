@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Criterion } from "@/lib/types";
-import { IMAGE_IDS } from "@/lib/image-limits";
+import { IMAGE_IDS, imageIdsFor } from "@/lib/image-limits";
 
 /**
  * Structured-output schema for Layer 2 (A1_judgment_design §7 OUTPUT SCHEMA).
@@ -141,6 +141,26 @@ export function evidenceImageIdOf(v: AiVerdict["verdicts"][number] | undefined):
   return typeof id === "string" ? id : null;
 }
 
+/** C photo addendum 1: the pictures a multi-picture verdict cites, each with its line on what is seen; null otherwise. */
+export function evidenceImageRefsOf(v: AiVerdict["verdicts"][number] | undefined): Array<{ id: string; seen: string }> | null {
+  const refs = (v as { evidence_image_ids?: unknown } | undefined)?.evidence_image_ids;
+  if (!Array.isArray(refs)) return null;
+  return refs.filter((r): r is { id: string; seen: string } => typeof r?.id === "string").map((r) => ({ id: r.id, seen: typeof r.seen === "string" ? r.seen : "" }));
+}
+
+/**
+ * C photo addendum 1: the validator for a multi-picture scan. evidence_image_ids is EVIDENCE,
+ * never defaulted; whether each id was sent, cited once, carries a line on what is seen and
+ * reaches min_images is the host's check (lib/merge.ts).
+ */
+export function buildMultiImageVerdictSchema(criterion: Criterion) {
+  const base = buildVerdictSchema(criterion);
+  const item = base.shape.verdicts.element;
+  return base.extend({
+    verdicts: z.array(item.extend({ evidence_image_ids: z.array(z.object({ id: z.string(), seen: z.string() })).nullable() })),
+  });
+}
+
 /**
  * F11: the validator for a scan with pictures. `evidence_image_id` is EVIDENCE, so it is
  * never defaulted (no `.catch`): a corrupt value fails the response, and the retry and
@@ -259,6 +279,38 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
       priority_checkpoint_id: nullableString,
       next_question_id: nullableString,
     },
+  };
+}
+
+/**
+ * C photo addendum 1: the wire schema of a multi-picture board: the text schema with
+ * `evidence_image_ids` right after `evidence_span`, required, its id enum this board's own
+ * (img1 to img<max_images>). The one-picture schema below is not touched.
+ */
+export function buildMultiImageVerdictJsonSchema(criterion: Criterion): Record<string, unknown> {
+  const max = criterion.input_images?.max_images;
+  if (criterion.input_images?.image_evidence !== "multi" || max === undefined) {
+    throw new Error(`multi image schema: ${criterion.criterion_id} is not a multi-picture board`);
+  }
+  const base = buildVerdictJsonSchema(criterion) as {
+    properties: { verdicts: { items: { required: string[]; properties: Record<string, unknown> } } };
+  };
+  const items = base.properties.verdicts.items;
+  const ref = {
+    type: "object",
+    properties: { id: { type: "string", enum: imageIdsFor(max) }, seen: { type: "string" } },
+    required: ["id", "seen"],
+    additionalProperties: false,
+  };
+  const properties: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(items.properties)) {
+    properties[k] = v;
+    if (k === "evidence_span") properties.evidence_image_ids = { anyOf: [{ type: "array", items: ref }, { type: "null" }] };
+  }
+  const required = items.required.flatMap((k) => (k === "evidence_span" ? [k, "evidence_image_ids"] : [k]));
+  return {
+    ...base,
+    properties: { ...base.properties, verdicts: { ...base.properties.verdicts, items: { ...items, required, properties } } },
   };
 }
 

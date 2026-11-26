@@ -132,6 +132,9 @@ export function ProgressChecklist({
             teacher={teacherFor?.(row.pointId)}
             dotNames={dotNames}
             {...(row.evidenceImage && thumbs?.[row.evidenceImage.sha256] ? { evidenceThumb: thumbs[row.evidenceImage.sha256] } : {})}
+            {...(row.evidenceImages && thumbs
+              ? { evidenceThumbs: row.evidenceImages.items.map((i) => thumbs[i.sha256]).filter((s): s is string => typeof s === "string") }
+              : {})}
           />
         ))}
         {teacherTrailing}

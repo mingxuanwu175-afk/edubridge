@@ -3,7 +3,7 @@ import { normalizeReasonCode } from "./reason-code";
 import type { RulesReport } from "./rules/engine";
 import { normalizeForSpan, normalizeText } from "./rules/normalize";
 import { matchAny } from "./rules/signals";
-import { evidenceImageIdOf, type AiVerdict } from "./ai/schema";
+import { evidenceImageIdOf, evidenceImageRefsOf, type AiVerdict } from "./ai/schema";
 import {
   anchorStatusFor,
   hasQuantifiedClaim,
@@ -11,7 +11,7 @@ import {
   type Lang,
 } from "./copy";
 import { selectPriority } from "./priority";
-import { carriedEvidenceImage, carriedPointIds, sentenceContaining } from "./carry";
+import { carriedEvidenceImage, carriedEvidenceImages, carriedPointIds, sentenceContaining } from "./carry";
 import { draftHash } from "./frame";
 import { allSubElementsPresent } from "./subelements";
 import { mayOverwrite } from "./cause-priority";
@@ -125,6 +125,8 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     quoteOutsideSection?: boolean;
     /** F11: the picture that holds this satisfied row; read only while the row stays satisfied */
     image?: EvidenceImage;
+    /** C photo addendum 1: the pictures that hold a satisfied row on a multi-picture board */
+    images?: EvidenceImage[];
     /**
      * F11, vision supplement 1: how a picture offered as evidence was refused, so the copy layer
      * can pick the sentence that is true of it: "outside" (its slide names another part) or
@@ -159,6 +161,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     let span = modelVerdict?.evidence_span ?? null;
     let cause: DowngradeCause | null = null;
     let image: EvidenceImage | undefined;
+    let images: EvidenceImage[] | undefined;
     let imageOutsideSection = false;
     let imageNotAllowed = false;
     let textOnlyQuoteFailed = false;
@@ -169,7 +172,37 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     // quote fails as one, and no picture is allowed to rescue it.
     const imageId = input.images ? evidenceImageIdOf(modelVerdict) : null;
     const quoted = span !== null && span.trim().length > 0;
-    if (status === "satisfied" && !quoted && imageId !== null && input.images) {
+    // C photo addendum 1: a multi-picture board. Only reachable when the board says
+    // image_evidence "multi" and pictures were sent; every other board skips this branch.
+    const multiRefs =
+      input.images && criterion.input_images?.image_evidence === "multi" ? evidenceImageRefsOf(modelVerdict) : null;
+    if (status === "satisfied" && !quoted && multiRefs !== null && multiRefs.length > 0 && input.images) {
+      const sentImages = input.images;
+      // a picture cited without its line on what it shows counts as not cited
+      const cited = multiRefs.filter((r) => r.seen.trim().length > 0);
+      const found = cited.map((r) => sentImages.find((i) => i.id === r.id));
+      const mayConfirm = criterion.input_images?.image_evidence_checkpoints.includes(cp.id) === true;
+      const distinct = new Set(cited.map((r) => r.id)).size === cited.length;
+      const need = criterion.input_images?.min_images?.[cp.id] ?? 1;
+      span = null;
+      if (found.some((f) => f === undefined) || !distinct || !mayConfirm) {
+        status = "uncertain";
+        source = "ai_downgraded";
+        imageNotAllowed = !mayConfirm && cited.length > 0 && found.every((f) => f !== undefined);
+        if (mayOverwrite(cause, "image_ref_invalid")) cause = "image_ref_invalid";
+      } else if (jr.section_gate !== undefined && found.some((f) => imageOutsideOwnSection(f!.origin, jr.section_gate!))) {
+        status = "uncertain";
+        source = "ai_downgraded";
+        imageOutsideSection = true;
+        if (mayOverwrite(cause, "outside_own_section")) cause = "outside_own_section";
+      } else if (cited.length < need) {
+        status = "uncertain";
+        source = "ai_downgraded";
+        if (mayOverwrite(cause, "image_count_short")) cause = "image_count_short";
+      } else {
+        images = found.map((f) => ({ id: f!.id, sha256: f!.sha256, origin: f!.origin }));
+      }
+    } else if (status === "satisfied" && !quoted && imageId !== null && input.images) {
       const sent = input.images.find((i) => i.id === imageId);
       const mayConfirm = criterion.input_images?.image_evidence_checkpoints.includes(cp.id) === true;
       span = null;
@@ -381,6 +414,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause,
       ...(outsideSection || imageOutsideSection ? { quoteOutsideSection: true } : {}),
       ...(image ? { image } : {}),
+      ...(images ? { images } : {}),
       ...(imageOutsideSection
         ? { imageRefused: "outside" as const }
         : imageNotAllowed
@@ -616,6 +650,11 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       : status === "satisfied" && w.status === "satisfied"
         ? w.image
         : undefined;
+    const evidenceImages = carriedHere
+      ? carriedEvidenceImages(prev, input.images)
+      : status === "satisfied" && w.status === "satisfied"
+        ? w.images
+        : undefined;
     return {
       pointId: cp.id,
       status,
@@ -639,6 +678,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       rationaleKey: resolved.key,
       subElements: w.subElements,
       ...(evidenceImage ? { evidenceImage } : {}),
+      ...(evidenceImages ? { evidenceImages } : {}),
     };
   });
 

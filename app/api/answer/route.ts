@@ -20,6 +20,9 @@ import { callAnswerHint } from "@/lib/ai/answer-hint";
 import { renderAnswerHint, type RenderedAnswerHint } from "@/lib/answer-hint-parts";
 import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
 import { solidWhenSatisfied } from "@/lib/subdisplay";
+import { checkAnswerImages } from "@/lib/image-check";
+import { answerImageLabel } from "@/lib/viewmodel";
+import type { EvidenceImage } from "@/lib/types";
 
 export const maxDuration = 60;
 export const runtime = "nodejs";
@@ -57,6 +60,13 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
+  // C photo addendum 1: pictures only on a board with answer_images; anything else is a 400
+  if (!checkAnswerImages(pack.criterion, parsed.data.images).ok) {
+    return NextResponse.json({ error: "bad pictures" }, { status: 400 });
+  }
+  const answerImages = parsed.data.images;
+  const attachedIds = (answerImages ?? []).filter((i) => i.attached).map((i) => i.id);
+  let evidenceImages: EvidenceImage[] | undefined;
   const lang = parsed.data.lang ?? "en";
   const ui = getUiCopy(lang);
 
@@ -105,7 +115,8 @@ export async function POST(req: Request) {
         exchanges,
         draftText,
         parsed.data.projectFrame ?? null,
-        started + SERVER_DEADLINE_MS
+        started + SERVER_DEADLINE_MS,
+        ...(answerImages ? [answerImages] : [])
       );
       const assessed = applyAnswerGates({
         checkpointId: pointId,
@@ -117,8 +128,18 @@ export async function POST(req: Request) {
         subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
         knownStatuses: parsed.data.knownStatuses,
         boardSubElements: parsed.data.boardSubElements,
+        ...(answerImages
+          ? {
+              images: {
+                sent: answerImages.map(({ id, sha256, origin }) => ({ id, sha256, origin })),
+                mayConfirm: pack.criterion.input_images?.image_evidence_checkpoints.includes(pointId) === true,
+                min: pack.criterion.input_images?.min_images?.[pointId] ?? 1,
+              },
+            }
+          : {}),
       });
       status = assessed.status;
+      evidenceImages = assessed.images;
       span = assessed.span;
       cause = assessed.cause;
       sourceAnswerId = assessed.sourceAnswerId;
@@ -239,6 +260,15 @@ export async function POST(req: Request) {
     typeLabels: typeLabelsFor(pack.criterion, span).map(
       (k) => getUiCopy(l).submit.map_types[k]
     ),
+    // C photo addendum 1: an answer confirmed by pictures; the host's own line, no quote
+    ...(evidenceImages
+      ? {
+          evidenceImages: {
+            items: evidenceImages.map((i) => ({ id: i.id, sha256: i.sha256 })),
+            label: answerImageLabel(evidenceImages, attachedIds, getUiCopy(l)),
+          },
+        }
+      : {}),
     why: l === "zh" ? cp.why_it_matters_zh : cp.why_it_matters_en,
     estimatedMinutes: cp.estimated_minutes,
     question: null,
@@ -362,6 +392,7 @@ export async function POST(req: Request) {
                   )
                 : null,
             contentVersion: pack.criterion.content_version,
+            ...(evidenceImages ? { evidenceImageShas: evidenceImages.map((i) => i.sha256) } : {}),
           }
         : null,
     next: { en: nextFor("en"), zh: nextFor("zh") },

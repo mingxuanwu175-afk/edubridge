@@ -1,9 +1,12 @@
-import type { Checkpoint, Criterion, ProjectFrame } from "@/lib/types";
+import type { AnalyzeImage, Checkpoint, Criterion, ProjectFrame } from "@/lib/types";
+import { buildImageUserContent } from "./image-prompt";
 import { getAnthropicClient, analysisModel } from "./client";
 import { analysisEffort } from "./effort";
 import { checkpointDefinitions } from "./prompt";
 import {
   AnswerVerdictSchema,
+  AnswerImageVerdictSchema,
+  buildAnswerImageJsonSchema,
   buildAnswerJsonSchema,
   type AnswerVerdict,
 } from "./answer-schema";
@@ -200,6 +203,36 @@ ${draftText}
   return userPrompt;
 }
 
+/**
+ * C photo addendum 1: the answer prompt when pictures go with the answer. Built FROM
+ * buildAnswerSystemPrompt's output, never beside it, with two places changed (each anchor
+ * must occur exactly once, or this throws): the pack's picture lines after rule 2, and the
+ * evidence_image_ids line before evidence_span in the output schema.
+ */
+const ANSWER_RULE_2_ANCHOR = "whole — never stitched across two. Quote the single most decisive one.\n";
+const ANSWER_SCHEMA_ANCHOR = '  "evidence_span": string | null\n}';
+export function buildAnswerImageSystemPrompt(criterion: Criterion, ids: readonly string[]): string {
+  const fragments = criterion.prompts.answer_images;
+  if (!fragments) throw new Error(`answer image prompt: ${criterion.criterion_id} declares no prompts.answer_images`);
+  const once = (text: string, anchor: string, replacement: string, what: string) => {
+    const first = text.indexOf(anchor);
+    if (first === -1 || text.indexOf(anchor, first + 1) !== -1) throw new Error(`answer image prompt: the ${what} anchor must occur exactly once`);
+    return text.slice(0, first) + replacement + text.slice(first + anchor.length);
+  };
+  let p = buildAnswerSystemPrompt(criterion);
+  p = once(p, ANSWER_RULE_2_ANCHOR, `${ANSWER_RULE_2_ANCHOR}\n${fragments.inputs_line}\n${fragments.rule_2_images}\n`, "rule 2");
+  const idList = ids.map((id) => `"${id}"`).join(" | ");
+  p = once(
+    p,
+    ANSWER_SCHEMA_ANCHOR,
+    `  "evidence_image_ids": [{ "id": ${idList}, "seen": string }] | null,\n` +
+      `  // evidence_image_ids: every picture this verdict stands on, each once; "seen" is one English sentence of at most 25 words on what that picture shows. A picture without "seen" counts as not cited.\n` +
+      ANSWER_SCHEMA_ANCHOR,
+    "output schema"
+  );
+  return p;
+}
+
 export async function callAnswerJudgment(
   criterion: Criterion,
   checkpoint: Checkpoint,
@@ -207,12 +240,21 @@ export async function callAnswerJudgment(
   draftText: string,
   frame: ProjectFrame | null,
   /** epoch ms; the route passes its own (request start + SERVER_DEADLINE_MS) — fix round 3 */
-  deadline: number = Date.now() + SERVER_DEADLINE_MS
+  deadline: number = Date.now() + SERVER_DEADLINE_MS,
+  /**
+   * C photo addendum 1: pictures with the answer, checked by the route (only a board with
+   * answer_images). None: every value below is the one it was, built by the same calls.
+   */
+  images?: readonly (Pick<AnalyzeImage, "media_type" | "data"> & { id: string })[]
 ): Promise<AnswerVerdict> {
   const client = getAnthropicClient();
 
   const subIds = (checkpoint.sub_elements ?? []).map((se) => se.id);
-  const userPrompt = buildAnswerUserPrompt(checkpoint, exchanges, draftText, frame);
+  const withImages = images !== undefined && images.length > 0;
+  const textPrompt = buildAnswerUserPrompt(checkpoint, exchanges, draftText, frame);
+  const userPrompt = withImages ? buildImageUserContent(images, textPrompt) : textPrompt;
+  const ids = withImages ? images.map((i) => i.id) : [];
+  const verdictSchema = withImages ? AnswerImageVerdictSchema : AnswerVerdictSchema;
 
   // Same lessons as the scan path (see lib/ai/analyze.ts): create() + our own
   // per-block parsing so an empty sibling text block cannot poison a good
@@ -226,7 +268,9 @@ export async function callAnswerJudgment(
   // on this path (see answer-schema.ts).
   const format = {
     type: "json_schema" as const,
-    schema: buildAnswerJsonSchema(subIds, { evidenceRole: Boolean(criterion.judgment_rules.dual_role) }),
+    schema: withImages
+      ? buildAnswerImageJsonSchema(subIds, { evidenceRole: Boolean(criterion.judgment_rules.dual_role) }, ids)
+      : buildAnswerJsonSchema(subIds, { evidenceRole: Boolean(criterion.judgment_rules.dual_role) }),
   };
   // The request itself is unchanged, byte for byte; only when to give up is new.
   const request = () =>
@@ -236,7 +280,7 @@ export async function callAnswerJudgment(
       system: [
         {
           type: "text" as const,
-          text: buildAnswerSystemPrompt(criterion), // byte-stable → cacheable
+          text: withImages ? buildAnswerImageSystemPrompt(criterion, ids) : buildAnswerSystemPrompt(criterion), // byte-stable → cacheable
           cache_control: { type: "ephemeral" as const },
         },
       ],
@@ -251,7 +295,7 @@ export async function callAnswerJudgment(
       // must not poison a good response (same measured lesson as analyze.ts).
       for (const block of response.content) {
         if (block.type !== "text" || block.text.trim().length === 0) continue;
-        const parsed = AnswerVerdictSchema.safeParse(safeJson(block.text));
+        const parsed = verdictSchema.safeParse(safeJson(block.text));
         if (parsed.success) return parsed.data;
       }
       console.warn(

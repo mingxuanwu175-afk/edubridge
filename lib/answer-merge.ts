@@ -1,8 +1,8 @@
-import type { AnswerVerdict } from "./ai/answer-schema";
+import { answerImageRefsOf, type AnswerVerdict } from "./ai/answer-schema";
 import { normalizeReasonCode } from "./reason-code";
 import { frameIsUsable } from "./frame";
 import { normalizeForSpan } from "./rules/normalize";
-import type { DowngradeCause, JudgmentRules, ProjectFrame } from "./types";
+import type { DowngradeCause, EvidenceImage, JudgmentRules, ProjectFrame } from "./types";
 
 /**
  * Layer 2b for the ANSWER path (Sprint 2 Batch 0).
@@ -42,6 +42,9 @@ import type { DowngradeCause, JudgmentRules, ProjectFrame } from "./types";
 /** Answer-path order. Deliberately NOT lib/types.ts DOWNGRADE_CAUSE_PRIORITY. */
 export const ANSWER_CAUSE_PRIORITY = [
   "span_verification_failed",
+  // C photo addendum 1: only on a board with answer_images, and only for a verdict citing pictures
+  "image_ref_invalid",
+  "image_count_short",
   "coherence_mismatch",
   "artifact_reference",
   "label_domain",
@@ -103,10 +106,15 @@ export function pickAnswerCause(applied: readonly AnswerCause[]): AnswerCause | 
  */
 export function reachableAnswerCauses(
   checkpointIds: readonly string[],
-  rules: JudgmentRules
+  rules: JudgmentRules,
+  /** C photo addendum 1: the board's picture policy; the picture causes are reachable only with answer_images */
+  inputImages?: { answer_images?: boolean; image_evidence?: "multi" }
 ): Array<{ pointId: string; cause: DowngradeCause }> {
   const out: Array<{ pointId: string; cause: DowngradeCause }> = [];
   for (const pointId of checkpointIds) {
+    if (inputImages?.answer_images === true && inputImages.image_evidence === "multi") {
+      out.push({ pointId, cause: "image_ref_invalid" }, { pointId, cause: "image_count_short" });
+    }
     // Gate 1 applies everywhere: any checkpoint can be claimed satisfied with
     // a span that is not in the answer.
     out.push({ pointId, cause: "span_verification_failed" });
@@ -156,9 +164,17 @@ export interface AnswerGateInput {
   /** the request's statuses and board, for anchor_veto; without them that rule cannot fire */
   knownStatuses?: Record<string, string>;
   boardSubElements?: Record<string, Record<string, "present" | "absent" | "unclear">>;
+  /**
+   * C photo addendum 1: the pictures sent with this answer (the scan's still on the page,
+   * then the attached ones), whether a picture may confirm this checkpoint, and how many it
+   * needs. Absent on every board without answer_images: gate 1b then cannot run.
+   */
+  images?: { sent: readonly EvidenceImage[]; mayConfirm: boolean; min: number };
 }
 
 export interface AnswerAssessment {
+  /** C photo addendum 1: the pictures a satisfied stands on, when it stands on pictures */
+  images?: EvidenceImage[];
   status: "satisfied" | "missing";
   /** verified verbatim span from the answer, when satisfied */
   span: string | null;
@@ -314,7 +330,27 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
           .reverse()
           .find((a) => normalizeForSpan(a.text).includes(needle)) ?? null;
   const spanOk = source !== null;
-  if (ai.verdict === "satisfied" && !spanOk) {
+  // ── Gate 1b · pictures (C photo addendum 1) ──────────────────────────────
+  // A satisfied with no quote that cites pictures: the host's four checks, as on the
+  // scan path (each id sent, each once, each with its line on what it shows, at least
+  // min_images). Only reachable with input.images, so every other board runs gate 1 alone.
+  const refs = input.images && needle === null ? answerImageRefsOf(ai) : null;
+  let images: EvidenceImage[] | undefined;
+  if (ai.verdict === "satisfied" && refs !== null && refs.length > 0 && input.images) {
+    const sent = input.images.sent;
+    const cited = refs.filter((r) => r.seen.trim().length > 0);
+    const found = cited.map((r) => sent.find((i) => i.id === r.id));
+    const distinct = new Set(cited.map((r) => r.id)).size === cited.length;
+    if (found.some((f) => f === undefined) || !distinct || !input.images.mayConfirm) {
+      applied.push("image_ref_invalid");
+      veto = true;
+    } else if (cited.length < input.images.min) {
+      applied.push("image_count_short");
+      veto = true;
+    } else {
+      images = found.map((f) => ({ id: f!.id, sha256: f!.sha256, origin: f!.origin }));
+    }
+  } else if (ai.verdict === "satisfied" && !spanOk) {
     applied.push("span_verification_failed");
     veto = true;
   }
@@ -422,7 +458,7 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   // slot, once sub-elements can distinguish the two.
 
   const status: "satisfied" | "missing" =
-    ai.verdict === "satisfied" && !veto && spanOk ? "satisfied" : "missing";
+    ai.verdict === "satisfied" && !veto && (spanOk || images !== undefined) ? "satisfied" : "missing";
 
   const cause = status === "satisfied" ? null : pickAnswerCause(applied);
 
@@ -441,6 +477,7 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
     status,
     span: status === "satisfied" ? ai.evidence_span : null,
     sourceAnswerId: status === "satisfied" ? source?.id ?? null : null,
+    ...(status === "satisfied" && images ? { images } : {}),
     subElements,
     cause,
     applied,

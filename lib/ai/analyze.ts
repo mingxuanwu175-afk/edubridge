@@ -8,6 +8,8 @@ import {
   buildVerdictSchema,
   buildVerdictJsonSchema,
   type AiVerdict,
+  buildMultiImageVerdictSchema,
+  buildMultiImageVerdictJsonSchema,
 } from "./schema";
 import { buildImageSystemPrompt, buildImageUserContent } from "./image-prompt";
 import type { AnalyzeImage } from "@/lib/types";
@@ -68,12 +70,17 @@ export async function callAnalysis(
 ): Promise<AiVerdict> {
   const client = getAnthropicClient();
   const withImages = images !== undefined && images.length > 0;
-  const schema = withImages ? buildImageVerdictSchema(criterion) : buildVerdictSchema(criterion);
+  const multi = withImages && criterion.input_images?.image_evidence === "multi";
+  const schema = multi ? buildMultiImageVerdictSchema(criterion) : withImages ? buildImageVerdictSchema(criterion) : buildVerdictSchema(criterion);
   // Raw JSON Schema on the wire (real enums, actually enforced); the zod
   // schema validates what comes back. See schema.ts for why both exist.
   const format = {
     type: "json_schema" as const,
-    schema: withImages ? buildImageVerdictJsonSchema(criterion) : buildVerdictJsonSchema(criterion),
+    schema: multi
+      ? buildMultiImageVerdictJsonSchema(criterion)
+      : withImages
+        ? buildImageVerdictJsonSchema(criterion)
+        : buildVerdictJsonSchema(criterion),
   };
   const systemText = withImages ? buildImageSystemPrompt(criterion) : buildSystemPrompt(criterion);
   const content = withImages ? buildImageUserContent(images, studentText, priors) : buildUserPrompt(studentText, priors);

@@ -1,4 +1,4 @@
-import type { AnswerRequest, PointStatus, ProjectFrame, QuestionHistory } from "./types";
+import type { AnswerImage, AnswerRequest, PointStatus, ProjectFrame, QuestionHistory } from "./types";
 
 /**
  * The OFFICIAL /api/answer request body, built in one place (round 4, D5).
@@ -36,6 +36,8 @@ export interface OfficialAnswerInputs {
   questionHistory: QuestionHistory;
   lang: "en" | "zh";
   mock: boolean;
+  /** C photo addendum 1: only on a board with answer_images; absent, the body is the one it was */
+  images?: AnswerImage[];
   /** unreachable by construction: see above */
   teacher?: never;
 }
@@ -62,5 +64,6 @@ export function buildOfficialAnswerBody(i: OfficialAnswerInputs): AnswerRequest 
     questionHistory: i.questionHistory,
     lang: i.lang,
     mock: i.mock,
+    ...(i.images?.length ? { images: i.images } : {}),
   };
 }

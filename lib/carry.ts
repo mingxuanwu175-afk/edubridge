@@ -65,11 +65,26 @@ export function carriedPointIds(
       if (imageShas?.includes(prev.evidenceImageSha)) carried.add(prev.pointId);
       continue;
     }
+    // C photo addendum 1: a tick that cites several pictures carries only when every one is sent again
+    if (prev.evidenceImageShas !== undefined) {
+      if (prev.evidenceImageShas.length > 0 && prev.evidenceImageShas.every((s) => imageShas?.includes(s))) carried.add(prev.pointId);
+      continue;
+    }
     if (!prev.evidenceSentence) continue;
     if (!sentenceSurvives(prev.evidenceSentence, newText)) continue;
     carried.add(prev.pointId);
   }
   return carried;
+}
+
+/** C photo addendum 1: the pictures a carried multi-picture tick stands on in THIS scan; undefined unless all are here. */
+export function carriedEvidenceImages(
+  prev: PreviousAssessment | undefined,
+  images: readonly { id: string; sha256: string; origin: EvidenceImage["origin"] }[] | undefined
+): EvidenceImage[] | undefined {
+  if (!prev?.evidenceImageShas?.length) return undefined;
+  const found = prev.evidenceImageShas.map((sha) => images?.find((i) => i.sha256 === sha));
+  return found.every((f) => f !== undefined) ? found.map((img) => ({ id: img!.id, sha256: img!.sha256, origin: img!.origin })) : undefined;
 }
 
 /** F11: the picture a carried picture-earned tick stands on in THIS scan (its id may differ). */

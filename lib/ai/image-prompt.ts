@@ -1,4 +1,5 @@
 import type { AnalyzeImage, Criterion } from "@/lib/types";
+import { imageIdsFor } from "@/lib/image-limits";
 import { buildSystemPrompt, buildUserPrompt, type PriorInput } from "./prompt";
 
 /**
@@ -37,6 +38,18 @@ export function buildImageSystemPrompt(criterion: Criterion): string {
   p = replaceOnce(p, INPUTS_ANCHOR, `your entry for it will be ignored.\n${fragments.inputs_line}\n\nNothing else.`, "INPUTS");
   p = replaceOnce(p, RULE_2_ANCHOR, `${RULE_2_ANCHOR}\n${fragments.rule_2_images}\n`, "rule 2");
   p = replaceOnce(p, criterion.prompts.scan.rule_7, fragments.rule_7_images, "rule 7");
+  if (criterion.input_images?.image_evidence === "multi") {
+    // C photo addendum 1: several pictures per tick, each with one line on what it shows.
+    // The ids are this board's own (img1 to img<max_images>); a one-picture board never gets here.
+    const ids = imageIdsFor(criterion.input_images.max_images).map((id) => `"${id}"`).join(" | ");
+    return replaceOnce(
+      p,
+      SCHEMA_ANCHOR,
+      `${SCHEMA_ANCHOR}      "evidence_image_ids": [{ "id": ${ids}, "seen": string }] | null,\n` +
+        `      // evidence_image_ids: every picture this verdict stands on, each once; "seen" is one English sentence of at most 25 words on what that picture shows. A picture without "seen" counts as not cited.\n`,
+      "output schema"
+    );
+  }
   p = replaceOnce(
     p,
     SCHEMA_ANCHOR,
@@ -64,7 +77,11 @@ export type ImageUserContent = Array<TextBlock | ImageBlock>;
  * judgment change. The labels are ids only, never page numbers: the draft has no page
  * boundaries, so a number would be one more thing to misread and nothing to use.
  */
-export function buildImageUserContent(images: readonly AnalyzeImage[], studentText: string, priors: PriorInput[]): ImageUserContent {
+export function buildImageUserContent(
+  images: readonly (Pick<AnalyzeImage, "media_type" | "data"> & { id: string })[],
+  studentText: string,
+  priors?: PriorInput[]
+): ImageUserContent {
   const out: ImageUserContent = [{ type: "text", text: "images:" }];
   images.forEach((img, i) => {
     out.push({ type: "text", text: `[${img.id}]` });
@@ -72,6 +89,7 @@ export function buildImageUserContent(images: readonly AnalyzeImage[], studentTe
     if (i === images.length - 1) block.cache_control = { type: "ephemeral" };
     out.push(block);
   });
-  out.push({ type: "text", text: buildUserPrompt(studentText, priors) });
+  // C photo addendum 1: the answer path passes its own finished text prompt and no priors
+  out.push({ type: "text", text: priors === undefined ? studentText : buildUserPrompt(studentText, priors) });
   return out;
 }

@@ -180,6 +180,14 @@ const IMAGES_ON_A1: ContentPack = {
   criterion: { ...pack.criterion, input_images: { enabled: true, max_images: 6, image_evidence_checkpoints: ["context"] } },
 };
 const ONE_IMAGE = [{ id: "img1", sha256: "0".repeat(64), origin: { kind: "pasted" as const, index: 1 } }];
+// C photo addendum 1: the same, a multi-picture board whose context needs two pictures, and a verdict citing one.
+const MULTI_ON_A1: ContentPack = {
+  ...pack,
+  criterion: {
+    ...pack.criterion,
+    input_images: { enabled: true, max_images: 10, image_evidence_checkpoints: ["context"], image_evidence: "multi", min_images: { context: 2 } },
+  },
+};
 const QUESTION_TEXT = `${TEXT}\nWhere does my user do their homework?`;
 const OUTSIDE_SECTION_TEXT = `Research plan
 What I have to find out.
@@ -208,6 +216,9 @@ const SCENARIOS: Record<DowngradeCause, Array<{ target: string; s: Scenario }>> 
   outside_own_section: [{ target: "context", s: { text: OUTSIDE_SECTION_TEXT, pack: sectionGateOnA1, verdicts: {} } }],
   image_ref_invalid: [
     { target: "context", s: { pack: IMAGES_ON_A1, images: ONE_IMAGE, verdicts: { context: { evidence_span: null, evidence_image_id: "img2" } as Partial<V> } } },
+  ],
+  image_count_short: [
+    { target: "context", s: { pack: MULTI_ON_A1, images: ONE_IMAGE, verdicts: { context: { evidence_span: null, evidence_image_ids: [{ id: "img1", seen: "A photo of the joint." }] } as Partial<V> } } },
   ],
   question_without_use: [{ target: "context", s: { text: QUESTION_TEXT, pack: QUESTION_ON_CONTEXT, verdicts: { context: { evidence_span: "Where does my user do their homework?" } } } }],
   duplicate_span: [

@@ -119,7 +119,16 @@
       "slide_image_label": "Picture {n} on slide {slide}",
       "added_image_label": "Picture {n} you added",
       "evidence_slide_image": "Evidence: picture {n} on slide {slide}",
-      "evidence_added_image": "Evidence: picture {n} you added"
+      "evidence_added_image": "Evidence: picture {n} you added",
+      "evidence_added_images": "Evidence: pictures {list} you added",
+      "evidence_images": "Evidence: {list}",
+      "list_separator": ", ",
+      "answer_attach_button": "Attach a picture",
+      "answer_attach_note": "Up to {max} pictures can go with one answer. The ticked screenshots and photos are sent with it too.",
+      "answer_limit_reached": "You have attached {max}. Untick one before attaching another.",
+      "answer_remove": "Remove",
+      "answer_attached_label": "picture {n} attached to your answer",
+      "evidence_answer_images": "Evidence: pictures {list} attached to your answer"
     }
   },
   "board": {

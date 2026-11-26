@@ -14,6 +14,46 @@ import { solidWhenSatisfied } from "./subdisplay";
 import { labelOnlyCell } from "./label-only";
 import type { QuestionHistory } from "./types";
 import { originFill } from "./images";
+import type { EvidenceImage } from "./types";
+
+/**
+ * C photo addendum 1: one line for a tick that stands on several pictures, written by the host
+ * from where each picture came from (invariant 8: only what the pipeline knows). All added by
+ * the student: "pictures 1, 3 you added"; otherwise each picture's own short label.
+ */
+/**
+ * C photo addendum 1: the line for an answer confirmed by pictures. A picture attached to the
+ * answer is named as one (its number among the attached); a scan picture as on the scan path.
+ */
+export function answerImageLabel(
+  images: readonly EvidenceImage[],
+  attachedIds: readonly string[],
+  ui: { input: { images: Record<string, string> } }
+): string {
+  const t = ui.input.images;
+  const n = (i: EvidenceImage) => String(attachedIds.indexOf(i.id) + 1);
+  if (images.every((i) => attachedIds.includes(i.id))) {
+    return fillTemplate(t.evidence_answer_images, { list: images.map(n).join(t.list_separator) });
+  }
+  if (images.every((i) => !attachedIds.includes(i.id))) return multiImageLabel(images, ui);
+  const parts = images.map((i) =>
+    attachedIds.includes(i.id)
+      ? fillTemplate(t.answer_attached_label, { n: n(i) })
+      : fillTemplate(i.origin.kind === "slide" ? t.slide_image_label : t.added_image_label, originFill(i.origin))
+  );
+  return fillTemplate(t.evidence_images, { list: parts.join(t.list_separator) });
+}
+
+function multiImageLabel(images: readonly EvidenceImage[], ui: { input: { images: Record<string, string> } }): string {
+  const t = ui.input.images;
+  if (images.every((i) => i.origin.kind === "pasted")) {
+    return fillTemplate(t.evidence_added_images, { list: images.map((i) => originFill(i.origin).n).join(t.list_separator) });
+  }
+  const parts = images.map((i) =>
+    fillTemplate(i.origin.kind === "slide" ? t.slide_image_label : t.added_image_label, originFill(i.origin))
+  );
+  return fillTemplate(t.evidence_images, { list: parts.join(t.list_separator) });
+}
 
 /**
  * Server-side assembly of rendering-ready strings. Components receive this and
@@ -244,6 +284,9 @@ export function buildScanViewModel(
               ),
             },
           }
+        : {}),
+      ...(a?.evidenceImages?.length && status === "satisfied"
+        ? { evidenceImages: { items: a.evidenceImages.map((i) => ({ id: i.id, sha256: i.sha256 })), label: multiImageLabel(a.evidenceImages, ui) } }
         : {}),
       why: lang === "zh" ? cp.why_it_matters_zh : cp.why_it_matters_en,
       estimatedMinutes: cp.estimated_minutes,

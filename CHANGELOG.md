@@ -4,6 +4,12 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Several photos as evidence, ready for the C boards (2026-11-26)
+
+- A board can now say that one checkpoint needs several photos: a tick then stands on all the photos it cites. Each photo must be one that was sent, cited once, with a line on what it shows (never shown), and at least the number the board asks for; otherwise the row stays not confirmed. Up to 10 photos on such a board.
+- On such a board, an answer can also attach up to 3 photos, and these count as evidence together with the photos already sent with the scan.
+- No live board uses this yet: B2, B4 and D1 send exactly what they sent before (checked byte for byte). The C photo boards stay off until real photos arrive.
+
 ### G10 teacher requirements on C1 and D1 (2026-11-26)
 
 - For the G10 reverse-engineering teacher, C1 and D1 now show the teacher's requirements. They are confirmed from the student's answers to the teacher questions only; a pasted draft lights no blue tick there (every false blue tick in three earlier battles came from checking drafts). A3 and G9 unchanged.

@@ -34,7 +34,9 @@ import { IntegrityNotice } from "./IntegrityNotice";
 import { DraftInput } from "./DraftInput";
 import { ImageTray } from "./ImageTray";
 import { useImageTray } from "@/hooks/useImageTray";
-import { requestImages, thumbsBySha } from "@/lib/image-tray";
+import { answerRequestImages, requestImages, thumbsBySha, tickedBytes } from "@/lib/image-tray";
+import { AnswerImageAttach } from "./AnswerImageAttach";
+import { MAX_ANSWER_IMAGES, MAX_TOTAL_IMAGE_BYTES } from "@/lib/image-limits";
 import { readSlideImages } from "@/lib/pptx-images";
 import type { PptxSlide } from "@/lib/pptx";
 import { ScanningStages } from "./ScanningStages";
@@ -105,7 +107,7 @@ export interface ChromeCopy {
   /** A3: the .pptx picker's words, only on a board that accepts a .pptx */
   pptx?: UiCopy["input"]["pptx"];
   /** F11: the picture tray's words and the board's maximum, only on a board that takes pictures */
-  images?: { copy: UiCopy["input"]["images"]; max: number };
+  images?: { copy: UiCopy["input"]["images"]; max: number; answer?: true };
   /** A3: "analyse more than one product", shown all the time; null elsewhere */
   oneProductNote: string | null;
   boards: { id: string; label: string }[];
@@ -172,6 +174,10 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
   // F11: pictures in page memory only; a board that takes none never lists one
   const imageTray = useImageTray(images?.max ?? 0);
   const scanWithImages = () => scan(images ? requestImages(imageTray.tray) : undefined);
+  // C photo addendum 1: pictures attached to an answer, sent with the scan's ticked ones; the
+  // two together stay inside the one total the request can carry
+  const answerTray = useImageTray(images?.answer ? MAX_ANSWER_IMAGES : 0, MAX_TOTAL_IMAGE_BYTES - tickedBytes(imageTray.tray));
+  const submitWithImages = () => submitAnswer(images?.answer ? answerRequestImages(imageTray.tray, answerTray.tray) : undefined);
   // A2 fix round 2, L1: the board's own cap where it declares one (A2: 20,000), else 4,000
   const limit = charLimit ?? INPUT_CHAR_LIMIT;
   // the reducer records which request failed; it is worded here, in the
@@ -732,7 +738,21 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 answerDraft={state.answerDraft}
                 busy={state.phase === "verifying"}
                 onAnswerChange={(text) => dispatch({ type: "SET_ANSWER_DRAFT", text })}
-                onSubmit={submitAnswer}
+                onSubmit={submitWithImages}
+                {...(images?.answer
+                  ? {
+                      attach: (
+                        <AnswerImageAttach
+                          copy={images.copy}
+                          max={MAX_ANSWER_IMAGES}
+                          tray={answerTray.tray}
+                          notice={answerTray.notice}
+                          onAdd={answerTray.addFiles}
+                          onToggle={answerTray.toggleKey}
+                        />
+                      ),
+                    }
+                  : {})}
                 onToggleGapPicker={() => setGapPickerOpen((v) => !v)}
                 onSkip={() =>
                   active.priority &&
@@ -827,7 +847,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 evidencePrefix={ui.checklist.evidence_prefix}
                 evidencePrefixAnswer={ui.checklist.evidence_prefix_answer}
                 evidenceLineTemplate={ui.checklist.evidence_line_template}
-                {...(images ? { thumbs: thumbsBySha(imageTray.tray) } : {})}
+                {...(images ? { thumbs: { ...thumbsBySha(imageTray.tray), ...thumbsBySha(answerTray.tray) } } : {})}
                 skippedAction={ui.checklist.skipped_action}
                 activePointId={active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}

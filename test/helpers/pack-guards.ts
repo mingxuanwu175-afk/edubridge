@@ -274,7 +274,7 @@ export function allClearHits(pack: ContentPack): string[] {
 function answerTable(pack: ContentPack) {
   const table = pack.feedback.answer_copy_table ?? {};
   const ids = pack.criterion.checkpoints.map((c) => c.id);
-  const reachable = reachableAnswerCauses(ids, pack.criterion.judgment_rules);
+  const reachable = reachableAnswerCauses(ids, pack.criterion.judgment_rules, pack.criterion.input_images);
   const reachableSet = new Set(reachable.map(({ pointId, cause }) => `${pointId}.${cause}`));
   return { table, reachable, reachableSet };
 }

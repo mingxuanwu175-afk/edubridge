@@ -5,6 +5,7 @@ import type {
   AnalyzeImage,
   AnalyzeRequest,
   AnalyzeResponse,
+  AnswerImage,
   AnswerResponse,
   PointStatus,
   ProjectFrame,
@@ -100,6 +101,8 @@ export interface QuickCheckState {
       contentVersion: string;
       /** F11: the tick stands on this picture, not on a sentence */
       evidenceImageSha?: string;
+      /** C photo addendum 1: the tick stands on all of these pictures */
+      evidenceImageShas?: string[];
     }
   >;
   /**
@@ -451,6 +454,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
             evidenceSentence: a.evidenceSentence,
             contentVersion: result.contentVersion,
             ...(a.evidenceImage ? { evidenceImageSha: a.evidenceImage.sha256 } : {}),
+            ...(a.evidenceImages?.length ? { evidenceImageShas: a.evidenceImages.map((i) => i.sha256) } : {}),
           };
         } else {
           const label = a.reasonCode ?? a.cause;
@@ -1115,10 +1119,11 @@ export function previousAssessmentsOf(state: Pick<QuickCheckState, "carryAnchors
       evidenceSentence: a.evidenceSentence,
       contentVersion: a.contentVersion,
       ...(a.evidenceImageSha ? { evidenceImageSha: a.evidenceImageSha } : {}),
+      ...(a.evidenceImageShas?.length ? { evidenceImageShas: a.evidenceImageShas } : {}),
     }));
 }
 
-export function officialAnswerBody(state: QuickCheckState, criterionId: string, mock: boolean) {
+export function officialAnswerBody(state: QuickCheckState, criterionId: string, mock: boolean, images?: AnswerImage[]) {
   const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
   const pointId = active.priority?.pointId ?? "";
   return buildOfficialAnswerBody({
@@ -1138,6 +1143,7 @@ export function officialAnswerBody(state: QuickCheckState, criterionId: string, 
     questionHistory: state.questionHistory,
     lang: state.lang,
     mock,
+    ...(images ? { images } : {}),
   });
 }
 
@@ -1507,7 +1513,7 @@ export function useQuickCheck(
     await runScan(combined, { ...state.questionHistory, askedIds });
   }, [state.views, state.lang, state.lowInfoAsked, state.answerDraft, state.draft, state.questionHistory, initial.charLimit, runScan]);
 
-  const submitAnswer = useCallback(async () => {
+  const submitAnswer = useCallback(async (images?: AnswerImage[]) => {
     const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
     if (!active.question || !active.priority) return;
     const seq = ++seqRef.current;
@@ -1521,7 +1527,7 @@ export function useQuickCheck(
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(
-          officialAnswerBody(state, criterionId, new URLSearchParams(window.location.search).has("mock"))
+          officialAnswerBody(state, criterionId, new URLSearchParams(window.location.search).has("mock"), images)
         ),
         signal: controller.signal,
       });

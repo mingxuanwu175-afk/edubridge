@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IMAGE_IDS, MAX_IMAGES } from "./image-limits";
+import { ANSWER_IMAGE_IDS, MAX_ANSWER_IMAGES, MAX_IMAGES, MAX_IMAGES_MULTI, REQUEST_IMAGE_IDS } from "./image-limits";
 
 /**
  * Single source of truth for every shape in the system (TECH_SPEC §2).
@@ -66,6 +66,10 @@ export const DowngradeCauseSchema = z.enum([
   // the picture number is not one sent with this scan, or the checkpoint is not one the
   // board lets a picture confirm. A fact the host checked, ranked with a failed quote.
   "image_ref_invalid",
+  // C photo addendum 1 (multi-picture evidence): the pictures cited, once each was checked (sent,
+  // not cited twice, with a line on what is seen), are fewer than the checkpoint's min_images.
+  // A fact the host counted. Only a pack with image_evidence "multi" can produce it.
+  "image_count_short",
 ]);
 export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
 
@@ -82,6 +86,7 @@ export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
 export const DOWNGRADE_CAUSE_PRIORITY: DowngradeCause[] = [
   "span_verification_failed",
   "image_ref_invalid",
+  "image_count_short",
   "artifact_reference",
   "label_domain",
   "outside_own_section",
@@ -460,6 +465,16 @@ const PromptsSchema = z.object({
       rule_7_images: z.string(),
     })
     .optional(),
+  /**
+   * C photo addendum 1: the answer prompt's picture lines, read only when the board has
+   * input_images.answer_images and a picture goes with the answer; worded by the pack.
+   */
+  answer_images: z
+    .object({
+      inputs_line: z.string(),
+      rule_2_images: z.string(),
+    })
+    .optional(),
   scan: z.object({
     intro_scope: z.string(),
     definitions_heading: z.string(),
@@ -502,8 +517,26 @@ export const CriterionSchema = z.object({
   input_images: z
     .object({
       enabled: z.boolean(),
-      max_images: z.number().int().min(1).max(6),
+      /** 6 at most with one-picture evidence; up to 10 with image_evidence "multi" (C photo addendum 1) */
+      max_images: z.number().int().min(1).max(10),
       image_evidence_checkpoints: z.array(z.string()),
+      /**
+       * C photo addendum 1: "multi" lets a satisfied cite several pictures (evidence_image_ids, each
+       * with a line on what is seen); absent keeps one picture per satisfied, byte for byte.
+       */
+      image_evidence: z.literal("multi").optional(),
+      /** with "multi": the fewest distinct pictures a satisfied on that checkpoint must cite (default 1) */
+      min_images: z.record(z.string(), z.number().int().min(1).max(10)).optional(),
+      /** C photo addendum 1: answers to this board's questions may carry pictures (at most 3) */
+      answer_images: z.boolean().optional(),
+    })
+    .superRefine((v, ctx) => {
+      if (v.max_images > MAX_IMAGES && v.image_evidence !== "multi") ctx.addIssue({ code: "custom", message: "more than 6 pictures needs image_evidence multi (the one-picture prompt names img1-img6)" });
+      if (v.min_images && v.image_evidence !== "multi") ctx.addIssue({ code: "custom", message: "min_images needs image_evidence multi" });
+      for (const [cp, n] of Object.entries(v.min_images ?? {})) {
+        if (!v.image_evidence_checkpoints.includes(cp)) ctx.addIssue({ code: "custom", message: `min_images names ${cp}, which no picture may confirm` });
+        if (n > v.max_images) ctx.addIssue({ code: "custom", message: `min_images for ${cp} is more than max_images` });
+      }
     })
     .optional(),
   applied_addenda: z.array(z.string()).optional(),
@@ -1194,6 +1227,18 @@ export const UiCopySchema = z.object({
         added_image_label: z.string(),
         evidence_slide_image: z.string(),
         evidence_added_image: z.string(),
+        /** C photo addendum 1: several pictures, all added by the student: "{list}" is their numbers */
+        evidence_added_images: z.string(),
+        /** C photo addendum 1: several pictures from mixed places: "{list}" is their short labels */
+        evidence_images: z.string(),
+        list_separator: z.string(),
+        /** C photo addendum 1: the "attach a picture" entry on the answer box, and its lines */
+        answer_attach_button: z.string(),
+        answer_attach_note: z.string(),
+        answer_limit_reached: z.string(),
+        answer_remove: z.string(),
+        answer_attached_label: z.string(),
+        evidence_answer_images: z.string(),
       })
       .strict(),
   }),
@@ -1723,6 +1768,8 @@ export const PointAssessmentSchema = z.object({
    * scan with no pictures, so those results are what they were.
    */
   evidenceImage: EvidenceImageSchema.optional(),
+  /** C photo addendum 1: the pictures a multi-picture satisfied rests on, in the order cited */
+  evidenceImages: z.array(EvidenceImageSchema).optional(),
 });
 export type PointAssessment = z.infer<typeof PointAssessmentSchema>;
 
@@ -1862,6 +1909,10 @@ export const ChecklistRowVMSchema = z.object({
    * page show its own thumbnail, which never leaves the page. Absent on every other row.
    */
   evidenceImage: z.object({ id: z.string(), sha256: z.string(), label: z.string() }).optional(),
+  /** C photo addendum 1: the row is confirmed by several pictures; one host-written line for all of them */
+  evidenceImages: z
+    .object({ items: z.array(z.object({ id: z.string(), sha256: z.string() })), label: z.string() })
+    .optional(),
   why: z.string(),
   estimatedMinutes: z.number(),
   // Pre-resolved question so "Choose a different gap" needs no round-trip —
@@ -1964,11 +2015,13 @@ export const PreviousAssessmentSchema = z.object({
   contentVersion: z.string(),
   /** F11: a picture confirmed it; carry needs that same picture in the new scan (lib/carry.ts) */
   evidenceImageSha: z.string().optional(),
+  /** C photo addendum 1: a multi-picture tick stands on all of these; carry needs every one of them */
+  evidenceImageShas: z.array(z.string()).optional(),
 });
 export type PreviousAssessment = z.infer<typeof PreviousAssessmentSchema>;
 
 export const AnalyzeImageSchema = z.object({
-  id: z.enum(IMAGE_IDS),
+  id: z.enum(REQUEST_IMAGE_IDS),
   media_type: z.enum(["image/jpeg", "image/png"]),
   /** base64, no data: prefix */
   data: z.string().min(1),
@@ -1976,6 +2029,17 @@ export const AnalyzeImageSchema = z.object({
   origin: ImageOriginSchema,
 });
 export type AnalyzeImage = z.infer<typeof AnalyzeImageSchema>;
+
+/**
+ * C photo addendum 1: a picture on an answer request. The scan's pictures still on the page
+ * come first (attached false), then the ones attached to this answer (attached true), ids
+ * numbered on across both (lib/image-check.ts checkAnswerImages).
+ */
+export const AnswerImageSchema = AnalyzeImageSchema.extend({
+  id: z.enum(ANSWER_IMAGE_IDS),
+  attached: z.boolean(),
+});
+export type AnswerImage = z.infer<typeof AnswerImageSchema>;
 
 export const AnalyzeRequestSchema = z.object({
   criterionId: z.string(),
@@ -1995,7 +2059,8 @@ export const AnalyzeRequestSchema = z.object({
    * never an empty list, when there are none (lib/images.ts withImages): an absent key is
    * the request as it was before pictures existed. The route checks every field again.
    */
-  images: z.array(AnalyzeImageSchema).min(1).max(MAX_IMAGES).optional(),
+  // C photo addendum 1: up to 10 on the wire; each board's own max_images is the route's check
+  images: z.array(AnalyzeImageSchema).min(1).max(MAX_IMAGES_MULTI).optional(),
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 
@@ -2018,6 +2083,11 @@ export const AnalyzeResponseSchema = z.object({
 export type AnalyzeResponse = z.infer<typeof AnalyzeResponseSchema>;
 
 export const AnswerRequestSchema = z.object({
+  /**
+   * C photo addendum 1: pictures for this answer, only on a board with answer_images. Absent,
+   * never empty, otherwise: the request is then the one it was before pictures existed.
+   */
+  images: z.array(AnswerImageSchema).min(1).max(MAX_IMAGES_MULTI + MAX_ANSWER_IMAGES).optional(),
   criterionId: z.string(),
   pointId: z.string(),
   questionId: z.string(),
@@ -2180,6 +2250,8 @@ export const AnswerResponseSchema = z.object({
       evidenceQuote: z.string().nullable(),
       evidenceSentence: z.string().nullable(),
       contentVersion: z.string(),
+      /** C photo addendum 1: an answer confirmed by pictures; a re-scan carries it only with all of them sent */
+      evidenceImageShas: z.array(z.string()).optional(),
     })
     .nullable(),
   // Server-computed continuation for the reviewing state after ACK.

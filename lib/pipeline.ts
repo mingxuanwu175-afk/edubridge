@@ -11,7 +11,7 @@ import {
 } from "./ai/cache";
 import { mergeVerdicts } from "./merge";
 import { runMockScan } from "./mock";
-import { carriedEvidenceImage, carriedPointIds } from "./carry";
+import { carriedEvidenceImage, carriedEvidenceImages, carriedPointIds } from "./carry";
 import {
   anchorStatusFor,
   hasQuantifiedClaim,
@@ -218,6 +218,7 @@ function rulesOnlyResult(
     });
     const prev = carried.has(cp.id) ? prevById.get(cp.id) : undefined;
     const carriedImage = carriedEvidenceImage(prev, input.images);
+    const carriedImages = carriedEvidenceImages(prev, input.images);
     return {
       pointId: cp.id,
       status,
@@ -232,6 +233,7 @@ function rulesOnlyResult(
       // No L2 verdict here, so no sub-element description.
       subElements: {},
       ...(carriedImage ? { evidenceImage: carriedImage } : {}),
+      ...(carriedImages ? { evidenceImages: carriedImages } : {}),
     };
   });
 
