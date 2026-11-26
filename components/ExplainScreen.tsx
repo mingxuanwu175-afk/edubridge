@@ -127,6 +127,15 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
         )}
       </main>
 
+      {/* persona fix round 2026-11-27, item 7: a reader who reaches the foot can start the check from here */}
+      {v.checked && (
+        <div className="mt-8">
+          <a href={boardHref(v.id, v.lang)} className="btn btn-primary" data-explain-start>
+            {v.startLabel}
+          </a>
+        </div>
+      )}
+
       <footer className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 text-sm">
         {v.checked && (
           <a href={boardHref(v.id, v.lang)} className={link}>

@@ -109,7 +109,7 @@ export function PeerBoardTools({ copy, lang, boardId, boardName, boardNames, che
         <section className="flex flex-col gap-3">
           <label className="block text-sm font-bold text-ink">
             {copy.paste_reply_label}
-            <textarea rows={2} value={pasted} onChange={(e) => void read(e.target.value)} className="field mt-1.5 w-full px-3 py-2 text-sm" />
+            <textarea rows={2} value={pasted} onChange={(e) => void read(e.target.value)} className="field mt-1.5 w-full px-3 py-2 text-base" />
           </label>
           {reply?.kind === "broken" && <p className="rounded-xl bg-danger-tint px-3 py-2 text-sm text-danger-ink">{copy.link_broken}</p>}
           {reply?.kind === "other" && (

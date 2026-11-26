@@ -575,3 +575,22 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 | `errors.clear_button` | 清空记录并重新开始 | 第二个按钮，只在上一句那种情况出现 |
 | `input.pptx.layout.font_item_one`、`colour_item_one`、`more_slides_one` | 与 `font_item`、`colour_item`、`more_slides` 相同 | 中文不分单复数 |
 | `checklist.delta_name_separator`、`delta_remaining_line_template` | 「 · 」、「 · {remaining}」 | R35：从组件挪进内容，字不变 |
+
+
+---
+
+## 第十六批 · 修复轮（2026-11-27 全站角色测试）——**架构师裁定放行（2026-11-27），上线后统一审**
+
+来源：7 个 AI 角色的线上测试。①只从回答判的老师层（G10 在 C1、D1）：再扫描不再清掉答出来的蓝勾，并把叫学生"写进草稿"的几句换成在这两包上为真的说法。②全绿不再弹奖杯（产品负责人 2026-11-27 选「奖杯和字改低调」），页内一行＝本板全绿句第一句＋下面的共用句。③整份作业页的部分名改成首页的写法。
+
+`content/ui.zh.json`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `teacher.answers_only_note` | 老师的要求只从你的回答判：贴进来的草稿不会让蓝勾亮，答过的会一直留着。 | 只在 `draft_call: "off"` 的包出现（页面老师块上方、总结页老师块标题下） |
+| `teacher.answer_not_confirmed_answers_only` | 这一项还没确认。再答一次。 | 这两包上"写进草稿"不会让蓝勾亮 |
+| `teacher.answer_exhausted_answers_only` | 这一项这轮不再问了。再扫描一次，就能接着答。 | 扫描会重置每项的答题次数，所以为真 |
+| `teacher.hint_template_answers_only` | 还差：{parts}。再答一次。 | 同上；只换框，缺的部分照旧是产品负责人的原字 |
+| `all_green.note` | 写得好不好、够不够深，本工具判不了；交之前自己再读一遍。 | 接在本板全绿句第一句后面；取代奖杯弹窗和 `celebrate.title`、`celebrate.close`（两键已删） |
+| `portfolio.not_checked_note` | C2、C3、C5 看的是做出来的成品和制作过程，要老师看实物或照片，本工具不查。 | 只换编号写法（原 C ii、C iii、C v），其余字不动 |
+| `content/portfolio.json` C2、C3、C5 的 `label_zh` | C2 · 技术技能／C3 · 按计划制作／C5 · 展示成品 | 只换前缀，和首页一致 |

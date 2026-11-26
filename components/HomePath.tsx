@@ -42,7 +42,9 @@ interface Props {
 
 /**
  * The home page's path (restyle addendum 2): a banner per part that sticks to the top of the
- * column, then one round node per board, stepping left and right. No road, no labels: a node
+ * column, then one round node per board, stepping left and right. No road. Under each node
+ * its part's short name (persona fix round 2026-11-27, item 6: four of seven testers opened
+ * nodes one by one to find a part); the name is the board's own, no new words. A node
  * opens its pop-up when pressed, one at a time; a click outside or Esc closes it. Every
  * pop-up is in the document and hidden until opened, so a closed one is neither seen nor
  * reached with Tab. Ring, bubble and tick are pictures of what the label already says.
@@ -80,7 +82,7 @@ export function HomePath({ boards, states, lang, copy, progressTemplate, explain
               <span className="block text-[22px] font-black leading-tight">{copy[GROUP_KEY[letter]]}</span>
             </h2>
           </div>
-          <ol className="m-0 flex list-none flex-col items-center gap-[22px] p-0 pb-7 pt-[78px]">
+          <ol className="m-0 flex list-none flex-col items-center gap-[56px] p-0 pb-12 pt-[78px]">
             {boards
               .filter((b) => b.letter === letter)
               .map((b, i) => (
@@ -183,6 +185,16 @@ function Stop({
       >
         {board.id}
       </button>
+      {/* the part's short name; the button's own label already says it, so this one is for the eye */}
+      {!open && (
+        <span
+          aria-hidden="true"
+          data-node-name={board.id}
+          className={`pointer-events-none absolute left-1/2 top-full z-[1] mt-3 line-clamp-2 w-[136px] -translate-x-1/2 text-center text-[13px] font-bold leading-tight ${board.checked ? "text-muted" : "text-muted opacity-70"}`}
+        >
+          {name}
+        </span>
+      )}
       {done && (
         <span aria-hidden="true" className="absolute -right-1 -top-1.5 z-[3] flex size-6 items-center justify-center rounded-full border-[3px] border-page bg-ok text-[11px] font-black text-on-primary">
           ✓

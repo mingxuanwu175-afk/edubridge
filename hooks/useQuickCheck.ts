@@ -20,7 +20,6 @@ import { initialTeacher, type TeacherSlice } from "@/lib/teacher-view";
 import { TEACHER_ANSWER_CLIENT_TIMEOUT_MS } from "@/lib/teacher-timing";
 import { ANSWER_CLIENT_TIMEOUT_MS, SCAN_CLIENT_TIMEOUT_MS, TEACHER_CHECK_CLIENT_TIMEOUT_MS } from "@/lib/request-timing";
 import { mayCacheScan, scanCacheKey } from "@/lib/scan-cache";
-import { celebrationStep } from "@/lib/celebrate";
 import { DEFAULT_BOARD } from "@/lib/boards";
 import { LAST_BOARD_KEY } from "@/lib/home";
 import { track } from "@/lib/track";
@@ -220,14 +219,6 @@ export interface QuickCheckState {
    * has none, and shows no line.
    */
   scannedText?: string;
-  /**
-   * The all-green celebration's last known state (lib/celebrate.ts): it pops on
-   * the step from false to true only. In the session, so a reload of a page
-   * already green does not pop it again; Start over clears it.
-   */
-  lastAllGreen: boolean;
-  /** the celebration is open; never restored by a reload (loadSession) */
-  celebrating: boolean;
   /** first full-scan satisfied count, kept for a later Before/After read */
   firstScanCount: number | null;
   /** visible re-scan feedback: what a fresh explicit scan changed */
@@ -277,8 +268,6 @@ export const initialState: QuickCheckState = {
   answerInFlight: null,
   boardSubElements: {},
   insertedAnswers: [],
-  lastAllGreen: false,
-  celebrating: false,
   firstScanCount: null,
   delta: null,
   teacher: initialTeacher,
@@ -309,12 +298,9 @@ export type Action =
   | { type: "MARK_INSERTED"; key: string }
   | { type: "EDIT_DRAFT" }
   | { type: "RESET" }
-  /** the page's all-green state, as lib/celebrate.ts last read it */
-  | { type: "ALL_GREEN_SEEN"; green: boolean }
-  | { type: "CELEBRATION_CLOSED" }
   | { type: "RESTORE"; state: QuickCheckState }
   // round 4: the teacher layer's own cycle, with its own sequence numbers
-  | { type: "TEACHER_SET_TASK"; taskId: string | null }
+  | { type: "TEACHER_SET_TASK"; taskId: string | null; answersOnly?: boolean }
   | { type: "TEACHER_START"; seq: number }
   | { type: "TEACHER_OK"; seq: number; taskId: string; response: TeacherResponse }
   | { type: "TEACHER_FAIL"; seq: number }
@@ -507,7 +493,9 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           status: "idle",
           items: {},
           seq: state.teacher.seq + 1,
-          litByAnswer: {},
+          // Persona fix round 2026-11-27, item 1: a pack judged from answers only confirms
+          // nothing from the draft, so a scan must not end what the answers confirmed
+          litByAnswer: state.teacher.answersOnly ? state.teacher.litByAnswer : {},
           failedThisGen: {},
           answerSeq: state.teacher.answerSeq + 1,
           answerPending: null,
@@ -881,7 +869,11 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
     // priority, delta and the scan seq are the official judgment's alone.
 
     case "TEACHER_SET_TASK": {
-      if (action.taskId === state.teacher.taskId) return state;
+      if (action.taskId === state.teacher.taskId) {
+        // the same task: only its answers-only flag may need setting (a restored session)
+        const flag = action.answersOnly === true;
+        return (state.teacher.answersOnly ?? false) === flag ? state : { ...state, teacher: { ...state.teacher, answersOnly: flag } };
+      }
       // 10.1: changing teacher re-sends only the teacher request — the
       // official result stays and nothing is re-scanned. Addendum 三.6: the
       // teacher answers belonged to the old task's items, so they go.
@@ -890,6 +882,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         teacher: {
           ...initialTeacher,
           taskId: action.taskId,
+          answersOnly: action.answersOnly === true,
           scannedText: state.teacher.scannedText,
           pendingText: state.teacher.pendingText,
           seq: state.teacher.seq + 1,
@@ -986,18 +979,6 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       if (action.seq !== state.teacher.answerSeq) return state;
       return { ...state, teacher: { ...state.teacher, answerPending: null, answerFailed: action.itemId } };
 
-    case "ALL_GREEN_SEEN": {
-      // lib/celebrate.ts: it pops on the step from not-green to green only.
-      // A page that stops being green takes an open celebration with it: its
-      // title would no longer be true.
-      const step = celebrationStep(state.lastAllGreen, action.green);
-      const celebrating = step.pop || (step.lastAllGreen && state.celebrating);
-      if (step.lastAllGreen === state.lastAllGreen && celebrating === state.celebrating) return state;
-      return { ...state, lastAllGreen: step.lastAllGreen, celebrating };
-    }
-
-    case "CELEBRATION_CLOSED":
-      return state.celebrating ? { ...state, celebrating: false } : state;
 
     case "RESET":
       // F10: the language is the student's choice about the interface, not
@@ -1030,23 +1011,6 @@ export function parkedPointIds(state: QuickCheckState): Set<string> {
   return new Set(state.stoppedThisGen.filter((id) => state.statuses[id] !== "satisfied"));
 }
 
-export type CelebrationFocus =
-  | { kind: "teacherItem"; itemId: string }
-  | { kind: "progress" }
-  | { kind: "opener" }
-  | { kind: "none" };
-
-/**
- * Where focus goes when the all-green celebration closes (popup follow-up
- * order). On the teacher-answer path the page turns green on the answer that
- * confirmed the last requirement, and that requirement's answer form leaves
- * the page with it — so focus goes to the requirement itself: the latest
- * answer logged as met whose item is still lit by an answer (a scan opens a
- * new generation and clears those, so a scan's celebration never lands here).
- * Not on the page: the checklist's progress line. Any other path keeps the
- * element that had focus when the dialog opened; if that one has left the
- * page, the progress line again.
- */
 /**
  * What the miss card says comes next (A2 code order, item 11):
  *   "ladder"         the reply has no sameQuestionNext (a question without
@@ -1082,21 +1046,6 @@ export function reviseCardCopy(
     case "none":
       return { note: null, button: revise.try_next };
   }
-}
-
-export function celebrationFocusTarget(
-  teacher: TeacherSlice,
-  page: { itemOnPage: (itemId: string) => boolean; progressOnPage: boolean; openerConnected: boolean }
-): CelebrationFocus {
-  let latest: { itemId: string; at: string } | null = null;
-  for (const [itemId, log] of Object.entries(teacher.answers)) {
-    if (teacher.litByAnswer[itemId] === undefined) continue;
-    for (const a of log) if (a.status === "met" && (latest === null || a.at > latest.at)) latest = { itemId, at: a.at };
-  }
-  if (latest !== null && page.itemOnPage(latest.itemId)) return { kind: "teacherItem", itemId: latest.itemId };
-  if (latest === null && page.openerConnected) return { kind: "opener" };
-  if (page.progressOnPage) return { kind: "progress" };
-  return page.openerConnected ? { kind: "opener" } : { kind: "none" };
 }
 
 /**
@@ -1157,7 +1106,7 @@ const STORAGE_KEY = "edubridge.quickcheck.v4";
 
 /**
  * Each board keeps its own session (A2 code order, item 2): its draft, answers,
- * marks and whether its celebration has popped. The default board keeps the
+ * marks. The default board keeps the
  * key it always had, so an A1 tab open across the deploy restores as before;
  * every other board gets "<key>:<board>".
  */
@@ -1279,8 +1228,7 @@ export function loadSession(board: string, pageLang: Lang): QuickCheckState | nu
       answerPending: null,
     };
     // an answer in flight cannot survive a reload either
-    // and neither can an open celebration
-    return { ...initialState, ...parsed, phase, error: null, answerInFlight: null, teacher, celebrating: false, lang: pageLang };
+    return { ...initialState, ...parsed, phase, error: null, answerInFlight: null, teacher, lang: pageLang };
   } catch {
     return null;
   }

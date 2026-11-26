@@ -594,3 +594,22 @@ The crash screen said the draft was still there while its one button cleared eve
 | `input.pptx.layout.colour_item_one` | {hex}: slide {slides} | one slide |
 | `input.pptx.layout.more_slides_one` | and {n} more slide | exactly one more past the list |
 | `checklist.delta_name_separator`, `delta_remaining_line_template` | " · ", " · {remaining}" | R35: out of the component into the copy, characters unchanged |
+
+
+---
+
+## Batch 16 · Fix round (the 2026-11-27 persona test) — **released by the architect's ruling (2026-11-27), reviewed after go-live**
+
+From seven AI testers on the live site. (1) A teacher layer judged from answers only (G10 on C1 and D1): a scan no longer clears the ticks its answers earned, and the lines that sent the student to the draft are replaced by ones that are true there. (2) All green no longer pops a trophy (the product owner, 2026-11-27); the page shows one line: the board's all-clear lead and the shared line below. (3) The whole-portfolio page names parts as the home page does. Chinese: `docs/copy_batches_zh.md`, 第十六批.
+
+`content/ui.json`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `teacher.answers_only_note` | Your teacher's requirements are checked from your answers only: a pasted draft won't turn them blue, and ones you've answered stay confirmed. | only for a pack with `draft_call: "off"` |
+| `teacher.answer_not_confirmed_answers_only` | This one isn't confirmed yet. Answer again. | the draft can't confirm it on these packs |
+| `teacher.answer_exhausted_answers_only` | No more questions on this one this round. Scan again to answer it again. | a scan resets each item's tries, so this is true |
+| `teacher.hint_template_answers_only` | Still missing: {parts}. Answer again. | the frame only; the parts are the product owner's own words as before |
+| `all_green.note` | This tool can't judge how well or how deeply it's written, so read it through once more before you hand it in. | follows the board's all-clear lead; replaces the trophy dialog and `celebrate.title`, `celebrate.close` (both keys removed) |
+| `portfolio.not_checked_note` | C2, C3 and C5 are about the product you made and how you made it. Your teacher looks at the product or its photos, so this tool doesn't check them. | only the numbering changed (was C ii, C iii and C v) |
+| `content/portfolio.json` `label_en` of C2, C3, C5 | C2 · Technical Skills / C3 · Following the Plan / C5 · Presenting the Solution | prefix only, as on the home page |

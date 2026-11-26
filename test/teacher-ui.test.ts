@@ -293,6 +293,7 @@ describe("selection, catalog and the C12 fallback (decided from the catalog)", (
   const synthetic: TeacherCatalogVM = {
     schools: [{ id: "s", name: "School S", tasks: [{ id: "covered", name: "Covered task" }, { id: "elsewhere", name: "Other board only" }] }],
     items: { covered: [] },
+    answersOnly: [],
   };
 
   it("a stored selection is checked against the catalog; anything unknown falls back to official", () => {

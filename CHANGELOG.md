@@ -4,6 +4,15 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Fix round after the 2026-11-27 persona test
+
+Ledger: docs/fixround_persona1127_ledger.md
+
+- With a teacher whose requirements are checked from answers only (the G10 teacher on C1 and D1), scanning again no longer wipes the blue ticks the student's answers earned. A line says so, and the lines that told the student to put it in the draft are replaced there.
+- All green no longer pops a trophy and "All confirmed!". The page shows one line: the board's own sentence, then that the tool can't judge how well or how deeply it's written (the product owner's ruling).
+- Phone: the whole-portfolio sort result no longer zooms in and cuts off the right edge (its dropdowns were under 16px).
+- The whole-portfolio page names C2, C3 and C5 as the home page does. Home nodes show each part's short name. The explain page ends with a Start button.
+
 ### Fix round R35-R53 (2026-11-27)
 
 Ledger: docs/fixround_r35_r53_ledger.md

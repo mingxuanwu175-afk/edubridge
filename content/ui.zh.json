@@ -191,9 +191,8 @@
   "confirmation": {
     "continue_button": "回到清单"
   },
-  "celebrate": {
-    "title": "全部确认了！",
-    "close": "关闭"
+  "all_green": {
+    "note": "写得好不好、够不够深，本工具判不了；交之前自己再读一遍。"
   },
   "parked": {
     "body": "这一格可能需要回到草稿里补，而不是在快问快答里解决。它会留在清单上。",
@@ -335,6 +334,10 @@
     "answer_submit": "检查这条回答",
     "progress_template": "已确认 {met} 项，共 {total} 项老师要求（虚线框的不算）",
     "all_clear_insert_confirmed": "老师的要求都确认了。虚线框的你自己核对。",
+    "answer_not_confirmed_answers_only": "这一项还没确认。再答一次。",
+    "answer_exhausted_answers_only": "这一项这轮不再问了。再扫描一次，就能接着答。",
+    "hint_template_answers_only": "还差：{parts}。再答一次。",
+    "answers_only_note": "老师的要求只从你的回答判：贴进来的草稿不会让蓝勾亮，答过的会一直留着。",
     "all_clear_insert_answers": "老师的要求都确认了，有的是靠回答确认的，还没从草稿里确认：把回答插进草稿，再扫描一次。虚线框的你自己核对。",
     "hint_template": "还差：{parts}。再答一次，或者写进草稿。",
     "hint_part": "「{part}」",
@@ -373,7 +376,7 @@
     "option_not_checked_suffix": "（不查）",
     "add_part_button": "＋再放进一个部分",
     "not_live_note": "这一部分还没上线，这次不查。",
-    "not_checked_note": "C ii、C iii、C v 看的是做出来的成品和制作过程，要老师看实物或照片，本工具不查。",
+    "not_checked_note": "C2、C3、C5 看的是做出来的成品和制作过程，要老师看实物或照片，本工具不查。",
     "over_limit_template": "超过这一部分能查的 {limit} 个字，后面的不查。",
     "run_button_template": "查这 {n} 个部分",
     "run_button_one": "查这 1 个部分",

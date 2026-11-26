@@ -261,55 +261,11 @@ body {
   animation: confirm-pop 0.35s ease-out both;
 }
 
-/* All-green celebration: the trophy pops in, the confetti falls once. */
-@keyframes celebrate-trophy {
-  0% {
-    transform: scale(0.6) rotate(-8deg);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.08) rotate(3deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0);
-    opacity: 1;
-  }
-}
-.celebrate-trophy {
-  animation: celebrate-trophy 0.6s ease-out 0.1s both;
-}
-@keyframes celebrate-fall {
-  0% {
-    transform: translate3d(0, -12vh, 0) rotate(0);
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(var(--drift, 0), 105vh, 0) rotate(var(--spin, 360deg));
-    opacity: 0;
-  }
-}
-.celebrate-piece {
-  position: absolute;
-  top: 0;
-  animation-name: celebrate-fall;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .row-reveal,
   .row-check,
-  .confirm-pop,
-  .celebrate-trophy {
+  .confirm-pop {
     animation: none;
-  }
-  /* no confetti at all: only the still trophy */
-  .celebrate-confetti {
-    display: none;
   }
 }
 

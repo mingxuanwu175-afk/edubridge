@@ -15,12 +15,14 @@ import type { TeacherCatalogVM } from "./teacher-view";
  */
 export function buildTeacherCatalog(criterionId: string, lang: "en" | "zh"): TeacherCatalogVM {
   const items: TeacherCatalogVM["items"] = {};
+  const answersOnly: string[] = [];
   const schools = getTaskRegistry().schools.map((school) => ({
     id: school.id,
     name: lang === "zh" ? school.name_zh : school.name_en,
     tasks: school.tasks.map((task) => {
       const pack = task.packs.includes(criterionId) ? getTeacherPack(task.id, criterionId) : null;
       if (pack) {
+        if (pack.judge.draft_call === "off") answersOnly.push(task.id);
         items[task.id] = pack.display.items.map((it) => ({
           id: it.id,
           checkpoint: it.checkpoint,
@@ -37,7 +39,7 @@ export function buildTeacherCatalog(criterionId: string, lang: "en" | "zh"): Tea
       return { id: task.id, name: lang === "zh" ? task.name_zh : task.name_en };
     }),
   }));
-  return { schools, items };
+  return { schools, items, answersOnly };
 }
 
 /**

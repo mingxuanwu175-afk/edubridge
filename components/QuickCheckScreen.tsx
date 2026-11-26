@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { PageUiCopy, UiCopy } from "@/lib/types";
-import { celebrationFocusTarget, parkedPointIds, reviseCardCopy, useQuickCheck } from "@/hooks/useQuickCheck";
+import { parkedPointIds, reviseCardCopy, useQuickCheck } from "@/hooks/useQuickCheck";
 import { useTeacherSelection } from "@/hooks/useTeacherSelection";
 import {
   activeTeacher,
   confirmedTeacherAnswers,
   groupTeacherItems,
   teacherAllClearInsert,
+  teacherCopyFor,
   teacherAskable,
   teacherCopyOn,
   teacherJudged,
@@ -29,7 +30,7 @@ import { chineseAnswerInDraft } from "@/lib/langmix";
 import { reviseOpenNote } from "@/lib/open-note";
 import { buildSubmitReport } from "@/lib/submit";
 import { entryNoteKey, summaryHolds } from "@/lib/summary-entry";
-import { celebrationBody, pageAllGreenFor } from "@/lib/celebrate";
+import { allGreenLine } from "@/lib/all-green";
 import { IntegrityNotice } from "./IntegrityNotice";
 import { DraftInput } from "./DraftInput";
 import { ImageTray } from "./ImageTray";
@@ -57,7 +58,6 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { TeacherSelector } from "./TeacherSelector";
 import { TeacherItems } from "./TeacherItems";
 import { TeacherLegend } from "./TeacherLegend";
-import { CelebrationDialog } from "./CelebrationDialog";
 import { BoardPicker } from "./BoardPicker";
 import { languageHref } from "@/lib/boards";
 import { tabTitleFor } from "@/lib/tab-title";
@@ -190,10 +190,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
   const { selection, notListed, choose, chooseNotListed, ready } = useTeacherSelection(chrome.en.teacherCatalog);
   const { taskId: activeTaskId, noPack } = activeTeacher(selection, teacherCatalog);
   useEffect(() => {
-    if (ready && state.teacher.taskId !== activeTaskId) {
-      dispatch({ type: "TEACHER_SET_TASK", taskId: activeTaskId });
+    const answersOnly = activeTaskId !== null && teacherCatalog.answersOnly.includes(activeTaskId);
+    if (ready && (state.teacher.taskId !== activeTaskId || (state.teacher.answersOnly ?? false) !== answersOnly)) {
+      dispatch({ type: "TEACHER_SET_TASK", taskId: activeTaskId, answersOnly });
     }
-  }, [ready, activeTaskId, state.teacher.taskId, dispatch]);
+  }, [ready, activeTaskId, state.teacher.taskId, state.teacher.answersOnly, teacherCatalog, dispatch]);
   // Teacher-mode copy (C19, C21, C22, C24) only while a pack covers this board —
   // never in the C12 fallback, including the server's no_pack backstop.
   const teacherOn = state.teacher.taskId !== null;
@@ -211,8 +212,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
     view.rows.some(
       (r) => (state.statuses[r.pointId] ?? r.status) === "satisfied" && r.evidenceSource === "answer"
     );
-  // The Summary's report, built once: the Summary renders it, and the
-  // celebration reads its all-clear line rather than deciding again.
+  // The Summary's report, built once: the Summary renders it, and the page's
+  // all-green line reads its all-clear line rather than deciding again.
   const submitReport = view
     ? buildSubmitReport(
         view,
@@ -243,28 +244,6 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
     ? teacherSummaryData(teacherItems, state.teacher, { ...ui.teacher, no_pack: ui.selector.no_pack })
     : null;
   const summaryHas = submitReport ? summaryHolds(submitReport, teacherSummary) : null;
-  // The celebration (lib/celebrate.ts). No scan result is "not known yet",
-  // not "not green": a reload restores the session after the first render,
-  // and reading that first render as not-green would pop it again.
-  const greenNow = view ? pageAllGreenFor(submitReport?.allClear ?? null, teacherItems, state.teacher) : null;
-  useEffect(() => {
-    if (greenNow !== null) dispatch({ type: "ALL_GREEN_SEEN", green: greenNow });
-  }, [greenNow, dispatch]);
-  const celebrationText = celebrationBody(allClear);
-  // On close: the teacher requirement just confirmed, else the progress line,
-  // else where focus was (hooks/useQuickCheck.ts celebrationFocusTarget).
-  const celebrationReturnFocus = (opener: HTMLElement | null): HTMLElement | null => {
-    const itemEl = (id: string) => document.querySelector<HTMLElement>(`[data-teacher-item="${CSS.escape(id)}"]`);
-    const progressEl = document.querySelector<HTMLElement>("[data-progress-line]");
-    const f = celebrationFocusTarget(state.teacher, {
-      itemOnPage: (id) => itemEl(id) !== null,
-      progressOnPage: progressEl !== null,
-      openerConnected: opener?.isConnected ?? false,
-    });
-    if (f.kind === "teacherItem") return itemEl(f.itemId);
-    if (f.kind === "progress") return progressEl;
-    return f.kind === "opener" ? opener : null;
-  };
   // F12 (product owner's ruling 6): the draft and the answers go; the school
   // and teacher stay chosen (the hook keeps their storage key).
   const startOver = () => {
@@ -288,7 +267,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
       items={items}
       teacher={state.teacher}
       lang={state.lang}
-      copy={ui.teacher}
+      copy={teacherCopyFor(ui.teacher, state.teacher)}
       noPack={ui.selector.no_pack}
       answerCaption={ui.checklist.evidence_prefix_answer}
       evidenceLineTemplate={ui.checklist.evidence_line_template}
@@ -822,6 +801,9 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
             {!inSummary && (
               <div className="space-y-3">
                 {selector("chip")}
+                {teacherCopy && state.teacher.answersOnly && (
+                  <p className="text-sm leading-relaxed text-info-ink">{ui.teacher.answers_only_note}</p>
+                )}
                 {judgedTeacher && (
                   <TeacherLegend
                     green={ui.teacher.legend_green}
@@ -837,6 +819,12 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
             {!inSummary && pointerNotice(pointerTemplate, state.scannedText) && (
               <p className="rounded-xl bg-info-tint px-3 py-2 text-sm leading-relaxed text-info-ink">
                 {pointerNotice(pointerTemplate, state.scannedText)}
+              </p>
+            )}
+
+            {!inSummary && allGreenLine(submitReport?.allClear ?? null, allClear, ui.all_green.note) && (
+              <p data-all-green className="rounded-xl bg-ok-tint px-3 py-2 text-sm leading-relaxed text-ok-ink">
+                {allGreenLine(submitReport?.allClear ?? null, allClear, ui.all_green.note)}
               </p>
             )}
 
@@ -970,16 +958,6 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
           </>
         )}
       </main>
-
-      {state.celebrating && submitReport?.allClear && celebrationText && (
-        <CelebrationDialog
-          title={ui.celebrate.title}
-          body={celebrationText}
-          closeLabel={ui.celebrate.close}
-          onClose={() => dispatch({ type: "CELEBRATION_CLOSED" })}
-          returnFocus={celebrationReturnFocus}
-        />
-      )}
 
       <footer className="mt-12 space-y-1.5 border-t border-line pt-4">
         <p className="text-sm leading-relaxed text-muted">{teacherCopy && basedOnTeacher ? basedOnTeacher : basedOn}</p>

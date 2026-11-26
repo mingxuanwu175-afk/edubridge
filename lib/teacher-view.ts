@@ -24,6 +24,11 @@ export interface TeacherItemVM {
 export interface TeacherCatalogVM {
   schools: { id: string; name: string; tasks: { id: string; name: string }[] }[];
   items: Record<string, TeacherItemVM[]>;
+  /**
+   * Persona fix round 2026-11-27, item 1: the tasks whose pack for this board is judged from
+   * answers only (judge.draft_call "off"). A yes/no about the pack, never its judge block.
+   */
+  answersOnly: string[];
 }
 
 /** What the student picked. Ids only, so it survives a language switch. */
@@ -85,6 +90,12 @@ export interface TeacherSlice {
    * the language it is in. null when the server sent none.
    */
   answerHint: { itemId: string; text: string; lang: "en" | "zh" } | null;
+  /**
+   * Persona fix round 2026-11-27, item 1: this task's pack is judged from answers only, so a
+   * scan (whose draft check confirms nothing) must not end the answered ticks. Optional: a
+   * session saved before it reads as false until the page sets the task again.
+   */
+  answersOnly?: boolean;
 }
 
 export const initialTeacher: TeacherSlice = {
@@ -285,6 +296,8 @@ export function teacherBlockView(
 /** The Summary's teacher block (10.4), as data. */
 export interface TeacherSummaryData {
   heading: string;
+  /** item 1 (persona fix round 2026-11-27): the answers-only line, only for such a pack */
+  answersOnlyNote?: string | null;
   /** a sentence instead of boxes (checking, failed, too short, no pack); null = boxes */
   line: string | null;
   checkYourself: string;
@@ -311,6 +324,8 @@ export function teacherSummaryData(
     legend_blue_tick: string;
     legend_blue_ring: string;
     legend_dashed: string;
+    /** item 1: absent in callers that predate it */
+    answers_only_note?: string;
   }
 ): TeacherSummaryData | null {
   const view = teacherBlockView(t, copy);
@@ -323,6 +338,7 @@ export function teacherSummaryData(
   };
   return {
     heading: copy.heading,
+    answersOnlyNote: t.answersOnly && copy.answers_only_note ? copy.answers_only_note : null,
     line: view.kind === "line" ? view.text : null,
     checkYourself: copy.check_yourself,
     items: items.map((it) => {
@@ -351,8 +367,7 @@ export function teacherAskable(item: TeacherItemVM, t: TeacherSlice): boolean {
 /**
  * F4: where the teacher layer stands for the all-clear moment. A ring outranks
  * an answer-lit tick, which outranks all-confirmed; "unjudged" until the
- * judgment finished. One reading, two consumers: the Summary's teacher
- * sentence below and the all-green celebration (lib/celebrate.ts).
+ * judgment finished. Read by the Summary's teacher sentence below.
  */
 export type TeacherAllClearState = "unjudged" | "ring" | "answers" | "confirmed";
 
@@ -360,8 +375,24 @@ export function teacherAllClearState(items: TeacherItemVM[], t: TeacherSlice): T
   if (!teacherJudged(t)) return "unjudged";
   const marks = items.map((i) => teacherMark(i, t));
   if (marks.includes("ring")) return "ring";
-  if (marks.includes("tick_answer")) return "answers";
+  // an answers-only pack: a tick from an answer is all the confirmation there is, so the
+  // Summary must not ask for the answer to be inserted and scanned (item 1)
+  if (marks.includes("tick_answer") && !t.answersOnly) return "answers";
   return "confirmed";
+}
+
+/**
+ * Persona fix round 2026-11-27, item 1: the teacher copy as an answers-only pack reads it.
+ * The two lines that send the student to the draft are replaced by ones that don't; every
+ * other pack gets the copy unchanged.
+ */
+export function teacherCopyFor<T extends { answer_not_confirmed: string; answer_exhausted: string; answer_not_confirmed_answers_only: string; answer_exhausted_answers_only: string }>(
+  copy: T,
+  t: Pick<TeacherSlice, "answersOnly">
+): T {
+  return t.answersOnly
+    ? { ...copy, answer_not_confirmed: copy.answer_not_confirmed_answers_only, answer_exhausted: copy.answer_exhausted_answers_only }
+    : copy;
 }
 
 /** F4: the Summary's teacher sentence, read off teacherAllClearState. */

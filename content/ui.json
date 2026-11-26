@@ -191,9 +191,8 @@
   "confirmation": {
     "continue_button": "Back to the checklist"
   },
-  "celebrate": {
-    "title": "All confirmed!",
-    "close": "Close"
+  "all_green": {
+    "note": "This tool can't judge how well or how deeply it's written, so read it through once more before you hand it in."
   },
   "parked": {
     "body": "This one may need to be worked out in your draft rather than in a quick answer. It stays open on your checklist.",
@@ -335,6 +334,10 @@
     "answer_submit": "Check this answer",
     "progress_template": "{met} of {total} teacher requirements confirmed (dashed boxes not counted)",
     "all_clear_insert_confirmed": "All your teacher's requirements are confirmed. Dashed boxes are for you to check.",
+    "answer_not_confirmed_answers_only": "This one isn't confirmed yet. Answer again.",
+    "answer_exhausted_answers_only": "No more questions on this one this round. Scan again to answer it again.",
+    "hint_template_answers_only": "Still missing: {parts}. Answer again.",
+    "answers_only_note": "Your teacher's requirements are checked from your answers only: a pasted draft won't turn them blue, and ones you've answered stay confirmed.",
     "all_clear_insert_answers": "All your teacher's requirements are confirmed; some from your answers, not yet from your draft. Insert those answers into your draft and scan again. Dashed boxes are for you to check.",
     "hint_template": "Still missing: {parts}. Answer again, or put it in your draft.",
     "hint_part": "“{part}”",
@@ -373,7 +376,7 @@
     "option_not_checked_suffix": "(not checked)",
     "add_part_button": "+ Also put in another part",
     "not_live_note": "This part isn't available yet, so it won't be checked this time.",
-    "not_checked_note": "C ii, C iii and C v are about the product you made and how you made it. Your teacher looks at the product or its photos, so this tool doesn't check them.",
+    "not_checked_note": "C2, C3 and C5 are about the product you made and how you made it. Your teacher looks at the product or its photos, so this tool doesn't check them.",
     "over_limit_template": "Past the {limit} characters this part can check, the rest won't be checked.",
     "run_button_template": "Check these {n} parts",
     "run_button_one": "Check this 1 part",

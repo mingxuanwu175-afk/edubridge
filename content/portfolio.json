@@ -133,8 +133,8 @@
     },
     {
       "id": "C2",
-      "label_zh": "C ii · 技术技能",
-      "label_en": "C ii · Technical Skills",
+      "label_zh": "C2 · 技术技能",
+      "label_en": "C2 · Technical Skills",
       "names": [
         "technical skills",
         "demonstrate technical skills",
@@ -147,8 +147,8 @@
     },
     {
       "id": "C3",
-      "label_zh": "C iii · 按计划制作",
-      "label_en": "C iii · Following the Plan",
+      "label_zh": "C3 · 按计划制作",
+      "label_en": "C3 · Following the Plan",
       "names": [
         "following the plan",
         "follow the plan",
@@ -179,8 +179,8 @@
     },
     {
       "id": "C5",
-      "label_zh": "C v · 展示成品",
-      "label_en": "C v · Presenting the Solution",
+      "label_zh": "C5 · 展示成品",
+      "label_en": "C5 · Presenting the Solution",
       "names": [
         "final solution",
         "the solution as a whole",

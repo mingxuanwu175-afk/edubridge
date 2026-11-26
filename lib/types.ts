@@ -1364,11 +1364,11 @@ export const UiCopySchema = z.object({
   }),
   confirmation: z.object({ continue_button: z.string() }),
   /**
-   * The all-green celebration (lib/celebrate.ts). Its body is the Summary's
-   * all-clear line, reused as it stands; these are its only own words — the
-   * title (product owner, 2026-10-09, 「17可以」) and the close button's label.
+   * All green, said quietly (the product owner, 2026-11-27, docs/DESIGN_LAWS.md): no dialog,
+   * no trophy, no title. The board's own all-clear lead shows in the page, followed by this
+   * shared line on what the tool cannot judge.
    */
-  celebrate: z.object({ title: z.string(), close: z.string() }),
+  all_green: z.object({ note: z.string() }),
   parked: z.object({
     body: z.string(),
     skip_button: z.string(),
@@ -1568,6 +1568,12 @@ export const UiCopySchema = z.object({
     all_clear_insert: z.string(),
     /** fix round F4: the same sentence once nothing is left ringed, and when answers carried it */
     all_clear_insert_confirmed: z.string(),
+    // persona fix round 2026-11-27, item 1: above the teacher block, only for a pack judged from answers only
+    answers_only_note: z.string(),
+    // the three lines that point at the draft, as they read for a pack judged from answers only
+    answer_not_confirmed_answers_only: z.string(),
+    answer_exhausted_answers_only: z.string(),
+    hint_template_answers_only: z.string(),
     all_clear_insert_answers: z.string(),
     /** fix round F5: the teacher layer's own progress bar (product owner's ruling 3) */
     progress_template: z.string(),

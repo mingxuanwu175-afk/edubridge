@@ -21,8 +21,10 @@ interface Props {
   onAddPart: (unitId: string) => void;
 }
 
+// 16px: a form control under 16px makes iOS zoom the page on focus, which cut the right edge
+// off at 375 wide (persona fix round 2026-11-27, item 3)
 const select =
-  "field px-2 py-1 text-sm";
+  "field max-w-full px-2 py-1 text-base";
 const link = "text-sm text-link underline-offset-2 hover:underline";
 
 /**

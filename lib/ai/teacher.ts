@@ -876,9 +876,13 @@ function rememberHint(key: string, value: string[]): void {
 }
 
 /** The parts, in the frame of the student's language — or null for none, or a red-line hit. */
-function showHint(parts: readonly string[], lang: HintLang, tag: string[]): string | null {
+function showHint(parts: readonly string[], lang: HintLang, tag: string[], pack: TeacherPack): string | null {
   if (parts.length === 0) return null;
-  const { text, redline } = renderHint(getUiCopy(lang).teacher, parts);
+  const copy = getUiCopy(lang).teacher;
+  // Persona fix round 2026-11-27, item 1: a pack judged from answers only never confirms from
+  // the draft, so its frame does not send the student there. Display only, after the verdict.
+  const frame = pack.judge.draft_call === "off" ? { ...copy, hint_template: copy.hint_template_answers_only } : copy;
+  const { text, redline } = renderHint(frame, parts);
   if (text === null) console.warn("[teacher] hint rejected", ...tag, `redline=${redline.join(",")}`);
   return text;
 }
@@ -908,7 +912,7 @@ export async function runTeacherHint(input: {
 
     const key = teacherHintCacheKey(pack, itemId, answer, lang);
     const cached = hintCache.get(key);
-    if (cached) return showHint(cached, lang, tag);
+    if (cached) return showHint(cached, lang, tag, pack);
 
     const response = await getAnthropicClient().messages.create(
       {
@@ -943,7 +947,7 @@ export async function runTeacherHint(input: {
       }
       console.info(parts.length === 0 ? "[teacher] hint none" : "[teacher] hint", ...tag, ...counts);
       rememberHint(key, parts);
-      return showHint(parts, lang, tag);
+      return showHint(parts, lang, tag, pack);
     }
     console.warn("[teacher] hint: no text block validated:", ...tag, `stop_reason=${response.stop_reason}`);
     return null;

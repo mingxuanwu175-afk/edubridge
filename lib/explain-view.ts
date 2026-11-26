@@ -21,6 +21,8 @@ export interface ExplainView {
   template: { href: string; label: string } | null;
   /** F20: the walkthrough's scenes, generated from this page's own text */
   script: Scene[];
+  /** persona fix round 2026-11-27, item 7: the home page's own "Start" for the button at the foot */
+  startLabel: string;
 }
 
 export function boardName(id: string, lang: "en" | "zh"): string | null {
@@ -49,6 +51,7 @@ export function buildExplainView(id: string, lang: "en" | "zh"): ExplainView | n
     resources: resourcesFor(id).map((r: Resource) => ({ title: r.title, url: r.url, publisher: r.publisher, line: lang === "zh" ? r.line_zh : r.line_en, checkedOn: r.checked_on })),
     template: tpl ? { href: templateHref(id, lang), label: `${lang === "zh" ? tpl.title_zh : tpl.title_en} (.pptx)` } : null,
     script: buildExplainScript(page, lang, getUiCopy(lang).explain),
+    startLabel: getUiCopy(lang).home.action_start,
   };
 }
 
