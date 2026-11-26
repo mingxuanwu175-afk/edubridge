@@ -16,7 +16,8 @@
       "whole_solution": 2,
       "details": 2
     },
-    "answer_images": true
+    "answer_images": true,
+    "image_only_checkpoints": ["whole_solution", "details"]
   },
   "applied_addenda": [
     "C5 design result (architect's design agent, 2026-11-26): two checkpoints, dots 2-1, ids fixed; judged almost entirely from photos (screenshots for a digital solution); built under the C photo order (F12) and C photo addendum 1, option 甲 (multi-picture evidence, answer pictures)",
@@ -41,8 +42,8 @@
     "provenance_zh": "页面最上面那句标准，译自官方 MYP Design 指南里标准 C 的第五条目标；两个检查点是本工具按这一条拆出来的。",
     "based_on_en": "Based on the official MYP Design assessment criteria, Criterion C.",
     "based_on_zh": "依据官方 MYP Design 评估标准 C。",
-    "genre_note_en": "Upload photos of the solution you made: at least one showing the whole thing, at least two different angles, and two close-ups, each of a different part (joints, moving parts, switches). Keep them sharp and well lit. Renders and 3D models aren't photos of the solution. For a digital solution, upload screenshots. Crop out any faces first.",
-    "genre_note_zh": "传做出来的成品的照片：至少一张拍到整件，至少两个不同角度，再加两张特写，各拍一个不同的部分（连接处、会动的地方、开关这一类）。照片要清楚、光线够亮。渲染图和 3D 模型不算成品照片。数字产品就传截图。拍到人脸的请先裁掉。",
+    "genre_note_en": "Upload photos of the solution you made: at least one showing the whole thing, at least two different angles, and two close-ups, each of a different part (joints, moving parts, switches). Keep them sharp and well lit. Renders and 3D models aren't photos of the solution. Upload each photo on its own; photos laid out on one poster count as one. For a digital solution, upload screenshots. Crop out any faces first.",
+    "genre_note_zh": "传做出来的成品的照片：至少一张拍到整件，至少两个不同角度，再加两张特写，各拍一个不同的部分（连接处、会动的地方、开关这一类）。照片要清楚、光线够亮。渲染图和 3D 模型不算成品照片。每张照片单独传，排在一张海报里的只算一张。数字产品就传截图。拍到人脸的请先裁掉。",
     "no_pack_en": "For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet.",
     "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
     "limits_note_en": "This tool only looks at what the photos show: the whole solution, different angles and close-ups of details. It can't tell how well it is made, whether the sizes are right, whether the photos are of the solution you made, or how well your page is laid out. Videos, 3D model files and links aren't opened. All green doesn't mean your teacher gives it full credit.",

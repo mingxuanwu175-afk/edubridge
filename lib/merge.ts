@@ -238,6 +238,21 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       span = null;
     }
 
+    // Architect's ruling, 2026-11-26 (C packs only): a checkpoint only a picture can confirm
+    // does not stand on a typed quote. No checked picture holds it, so it is not confirmed;
+    // "fewer than N could be counted" is true of zero. A board that declares no
+    // image_only_checkpoints never enters this branch.
+    if (
+      status === "satisfied" &&
+      images === undefined &&
+      criterion.input_images?.image_only_checkpoints?.includes(cp.id) === true
+    ) {
+      status = "uncertain";
+      source = "ai_downgraded";
+      span = null;
+      if (mayOverwrite(cause, "image_count_short")) cause = "image_count_short";
+    }
+
     // A2 fix round 2, JM (R34): the quote is real but the draft's own headings
     // put it outside the part this board judges. Carry runs later, so an answer
     // the student confirmed and inserted anywhere keeps its tick.

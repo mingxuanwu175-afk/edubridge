@@ -15,7 +15,8 @@
     "min_images": {
       "making_evidence": 2
     },
-    "answer_images": true
+    "answer_images": true,
+    "image_only_checkpoints": ["making_evidence"]
   },
   "applied_addenda": [
     "C2 design result (architect's design agent, 2026-11-26): two checkpoints, dots 2-2, ids fixed; built under the product owner's 2026-11-26 ruling to read pictures on C ii, C iii and C v (C_photo/C2_design.md)",

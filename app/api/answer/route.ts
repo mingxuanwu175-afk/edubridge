@@ -128,6 +128,7 @@ export async function POST(req: Request) {
         subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
         knownStatuses: parsed.data.knownStatuses,
         boardSubElements: parsed.data.boardSubElements,
+        ...(pack.criterion.input_images?.image_only_checkpoints?.includes(pointId) ? { imageOnly: true } : {}),
         ...(answerImages
           ? {
               images: {

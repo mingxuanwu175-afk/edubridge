@@ -529,10 +529,20 @@ export const CriterionSchema = z.object({
       min_images: z.record(z.string(), z.number().int().min(1).max(10)).optional(),
       /** C photo addendum 1: answers to this board's questions may carry pictures (at most 3) */
       answer_images: z.boolean().optional(),
+      /**
+       * Architect's ruling, 2026-11-26 (C packs): checkpoints only a picture can confirm. A
+       * satisfied there needs at least one picture that passed the host's checks; a typed
+       * quote alone is lowered (cause image_count_short). Multi boards only.
+       */
+      image_only_checkpoints: z.array(z.string()).optional(),
     })
     .superRefine((v, ctx) => {
       if (v.max_images > MAX_IMAGES && v.image_evidence !== "multi") ctx.addIssue({ code: "custom", message: "more than 6 pictures needs image_evidence multi (the one-picture prompt names img1-img6)" });
       if (v.min_images && v.image_evidence !== "multi") ctx.addIssue({ code: "custom", message: "min_images needs image_evidence multi" });
+      if (v.image_only_checkpoints && v.image_evidence !== "multi") ctx.addIssue({ code: "custom", message: "image_only_checkpoints needs image_evidence multi" });
+      for (const cp of v.image_only_checkpoints ?? []) {
+        if (!v.image_evidence_checkpoints.includes(cp)) ctx.addIssue({ code: "custom", message: `image_only_checkpoints names ${cp}, which no picture may confirm` });
+      }
       for (const [cp, n] of Object.entries(v.min_images ?? {})) {
         if (!v.image_evidence_checkpoints.includes(cp)) ctx.addIssue({ code: "custom", message: `min_images names ${cp}, which no picture may confirm` });
         if (n > v.max_images) ctx.addIssue({ code: "custom", message: `min_images for ${cp} is more than max_images` });

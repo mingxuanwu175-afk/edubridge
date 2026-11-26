@@ -108,12 +108,14 @@ export function reachableAnswerCauses(
   checkpointIds: readonly string[],
   rules: JudgmentRules,
   /** C photo addendum 1: the board's picture policy; the picture causes are reachable only with answer_images */
-  inputImages?: { answer_images?: boolean; image_evidence?: "multi" }
+  inputImages?: { answer_images?: boolean; image_evidence?: "multi"; image_evidence_checkpoints?: readonly string[] }
 ): Array<{ pointId: string; cause: DowngradeCause }> {
   const out: Array<{ pointId: string; cause: DowngradeCause }> = [];
   for (const pointId of checkpointIds) {
     if (inputImages?.answer_images === true && inputImages.image_evidence === "multi") {
-      out.push({ pointId, cause: "image_ref_invalid" }, { pointId, cause: "image_count_short" });
+      out.push({ pointId, cause: "image_ref_invalid" });
+      // a checkpoint pictures may not confirm records image_ref_invalid before any count
+      if (inputImages.image_evidence_checkpoints?.includes(pointId)) out.push({ pointId, cause: "image_count_short" });
     }
     // Gate 1 applies everywhere: any checkpoint can be claimed satisfied with
     // a span that is not in the answer.
@@ -170,6 +172,8 @@ export interface AnswerGateInput {
    * needs. Absent on every board without answer_images: gate 1b then cannot run.
    */
   images?: { sent: readonly EvidenceImage[]; mayConfirm: boolean; min: number };
+  /** Architect's ruling, 2026-11-26: this checkpoint only a picture can confirm (image_only_checkpoints) */
+  imageOnly?: boolean;
 }
 
 export interface AnswerAssessment {
@@ -352,6 +356,12 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
     }
   } else if (ai.verdict === "satisfied" && !spanOk) {
     applied.push("span_verification_failed");
+    veto = true;
+  }
+  // Gate 1c (architect, 2026-11-26): on a checkpoint only a picture can confirm, a satisfied
+  // with no checked picture is refused, however good its quote. Only with input.imageOnly.
+  if (input.imageOnly === true && ai.verdict === "satisfied" && images === undefined) {
+    applied.push("image_count_short");
     veto = true;
   }
 

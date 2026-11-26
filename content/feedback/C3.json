@@ -179,10 +179,6 @@
       "image_ref_invalid": {
         "key": "answer.followed_plan.image_ref_invalid",
         "note": "followed_plan is text only, so on this checkpoint gate 1b records image_ref_invalid for any picture it cites (mayConfirm false); the sentence says exactly that."
-      },
-      "image_count_short": {
-        "key": "answer.followed_plan.image_ref_invalid",
-        "note": "Never produced in fact: followed_plan is not in image_evidence_checkpoints, so gate 1b (lib/answer-merge.ts) records image_ref_invalid for any picture cited there before the count is checked. reachableAnswerCauses still lists the pair for every checkpoint of an answer_images board, so the guard refuses an 'unreachable' declaration; the key names this checkpoint's own picture line instead, which is true of every picture cited on it."
       }
     }
   },
