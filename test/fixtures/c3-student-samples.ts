@@ -33,11 +33,6 @@ import type { Fixture } from "./student-samples";
  */
 
 // Shared pieces, so twins differ only where the fixture says they do.
-const LOG_SHOE_RACK =
-  "Production log\n" +
-  "Step 1 of my plan (cut the plywood panels) was done on 2 March and step 2 (drill the dowel holes) on 4 March. " +
-  "Step 3 (glue and clamp the frame) was on 9 March and step 4 (sand and paint) on 11 March, when the rack was finished.";
-
 const WAI_SHOE_RACK =
   "Final product\n" +
   "My shoe rack is meant to hold six pairs of school shoes on two shelves and stand by the front door without wobbling.\n" +
