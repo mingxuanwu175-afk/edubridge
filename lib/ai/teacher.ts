@@ -254,6 +254,26 @@ function countedInstances(spans: readonly string[] | undefined, source: string, 
   return { kept, template };
 }
 
+/** F13 fix: list separators inside one quote: commas, semicolons, "and", and their Chinese forms */
+const LIST_SEPARATOR = /\s*(?:[,;，；、]|and|以及|和|及)\s*/i;
+
+/**
+ * F13 fix (the architect's ruling, 2026-11-26), ANSWER path only: how many distinct items the
+ * verified quotes list. One quote listing several items with commas, semicolons or "and" counts
+ * as that many; every item is a piece of the verbatim quote, so it is in the answer. A piece that
+ * is inside another, or repeats one, counts once. A quote with no separator counts as one.
+ */
+export function listedCount(quotes: readonly string[]): number {
+  const parts: string[] = [];
+  for (const q of quotes)
+    for (const piece of q.split(LIST_SEPARATOR)) {
+      const n = normalizeForSpan(piece).replace(/[.。]+$/, "").trim();
+      if (!n || parts.some((k) => k.includes(n) || n.includes(k))) continue;
+      parts.push(n);
+    }
+  return parts.length;
+}
+
 /**
  * Verified: "met" survives only with a verbatim span; everything else is not_met. G10 fix
  * round, for a pack that declares them (a pack without changes nothing): a quote that is the
@@ -645,7 +665,8 @@ export function settleTeacherAnswer(pack: TeacherPack, itemId: string, answer: s
   if (rule) {
     if (raw.status !== "met") return { item: { itemId, status: "not_met", evidence: null }, downgraded: 0 };
     const got = countedInstances(raw.evidence_spans, answer, templates);
-    return got.kept.length >= rule.min ? { item: { itemId, status: "met", evidence: got.kept[0] }, downgraded: 0 } : { item: { itemId, status: "not_met", evidence: null }, downgraded: 1 };
+    // F13 fix: on the answer path a quote that lists items counts by its items (the draft path keeps one per quote)
+    return listedCount(got.kept) >= rule.min ? { item: { itemId, status: "met", evidence: got.kept[0] }, downgraded: 0 } : { item: { itemId, status: "not_met", evidence: null }, downgraded: 1 };
   }
   const span = raw.evidence_span ?? null;
   if (raw.status === "met" && span !== null && isTemplateWording(span, templates)) return { item: { itemId, status: "not_met", evidence: null }, downgraded: 1 };

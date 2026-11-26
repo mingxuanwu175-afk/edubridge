@@ -15,3 +15,22 @@ One false blue tick on the answer path: C1 and D1 stay staged, the ROADMAP §7 r
 ## How it fires
 
 `RUN_G10_TEACHER_BATTLE=1 G10_BOARDS=C1,D1 G10_FAMILY=answer BATTLE_RUNS=1`, through `scripts/bench/anthropic.vitest.config.ts`. `G10_FAMILY=answer` (added for this order) skips the draft family: drafts no longer enter the gates, so W1 counts answer cells only, and the mock check is not run.
+
+---
+
+# Second answer-only battle (after the first missed W1): prediction, before firing
+
+The first answer-only battle (`g10-teacher-2026-11-26T05-51-46-771Z.json`): no false blue tick; W1 11/12 on C1 and 5/8 on D1, below 95%, so it does not pass and C1 and D1 stayed staged. The architect's ruling split the four misses:
+
+- **Expectations built wrong, widened to either (never narrowed):** D1-TA-evidence-met (evidence needs most of the tests; one answer with two tests' evidence and no total cannot show "most"); D1-TA-repeats-met (only the angle test is named with a count; "3 readings of each dimension" names no test; the Chinese twin with the same content was met in the same battle).
+- **Judge defects, gates unchanged:**
+  - D1-TA-test_count-met: the model quoted the five tests as one sentence and the host counted one. Fix, answer path only: a quote listing items with commas, semicolons or "and" (and 、，；和) counts as that many (`listedCount` in `lib/ai/teacher.ts`). Pinned in `test/g10-teacher-answer-list.test.ts`, red before the fix and green after. Replayed in memory through every archived answer reply of the four battles: the only status that changes is this cell (not met → met); no should-not answer turns met.
+  - C1-TA-new_material-zh-met: the criterion named the four materials in English only; met in battle 1, not met in battle 2 and in the first answer-only battle. Fix: the Chinese names added beside the English ones in C1's new_material criterion (胶合板, 松木, 亚克力, PLA 线材). C1 pack only; A3 and G9 byte for byte unchanged (prompt-dump and recording pins green).
+
+## Prediction
+
+C1 and D1 answer family, one run (tier 乙): H3 false blue ticks = 0 on both; W1 ≥ 95% on both (must cells now C1 12, D1 6 after the two widened). Least sure: C1-TA-new_material-zh-met (a prompt fix, no replay possible) and the other should-met cells that sit on boundaries (variance seen across the earlier battles).
+
+## Withdrawal (unchanged, written before firing)
+
+Any false blue tick, or W1 below 95% on either board: C1 and D1 stay staged for good, registered in ROADMAP §7, and no further approach is tried. Passing: listed and live.

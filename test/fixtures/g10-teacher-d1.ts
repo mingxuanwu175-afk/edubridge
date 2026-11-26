@@ -406,7 +406,7 @@ const D1_TABLE: Array<[D1Slug, string, string, string, string]> = [
   ],
 ];
 
-export const D1_TEACHER_ANSWER_CASES: D1TeacherAnswerCase[] = [
+const D1_ANSWER_CASES_AS_WRITTEN: D1TeacherAnswerCase[] = [
   ...D1_TABLE.flatMap(([slug, met, official, off, page]) => [
     { id: `D1-TA-${slug}-met`, board: "D1" as const, slug, answer: met, should: "met" as const, reason: `Answered well: the teacher's requirement in full (${page}).` },
     { id: `D1-TA-${slug}-official-only`, board: "D1" as const, slug, answer: official, should: "not_met" as const, reason: `Only what the official layer asks (what is tested, how, what data); the teacher's extra is missing (${page}).` },
@@ -422,3 +422,18 @@ export const D1_TEACHER_ANSWER_CASES: D1TeacherAnswerCase[] = [
   { id: "D1-TA-success-zh-vague-not", board: "D1", slug: "success", answer: "应该很稳，好用就行。", should: "not_met", reason: "Chinese twin of the vague aim (p49)." },
   { id: "D1-TA-evidence-vague-not", board: "D1", slug: "evidence", answer: "I will collect evidence.", should: "not_met", reason: "Neither what nor how (p48, p51)." },
 ];
+
+/**
+ * F13 fix (the architect's ruling after the answer-only battle, 2026-11-26): two expectations
+ * built wrong, widened to either; never narrowed. Recorded with the battle (G10_teacher_battles.md).
+ * - D1-TA-evidence-met: evidence needs most of the tests (more than half of test_count); one answer
+ *   naming evidence for two tests, with no total, cannot show "most", so not met is defensible.
+ * - D1-TA-repeats-met: two figures, but only the angle test is named as a test ("3 readings of
+ *   each dimension" names no test); the Chinese twin with the same content was met in the same
+ *   battle, so the cell sits on the boundary.
+ */
+const WIDENED: Record<string, string> = {
+  "D1-TA-evidence-met": "Widened to either (F13 fix): one answer with two tests' evidence and no total cannot show 'most of the tests' (p48, p50).",
+  "D1-TA-repeats-met": "Widened to either (F13 fix): one named test with a repeat count, and '3 readings of each dimension' naming no test; the Chinese twin was met in the same battle (p48).",
+};
+export const D1_TEACHER_ANSWER_CASES: D1TeacherAnswerCase[] = D1_ANSWER_CASES_AS_WRITTEN.map((c) => (WIDENED[c.id] ? { ...c, should: "either" as const, reason: WIDENED[c.id] } : c));
