@@ -535,11 +535,22 @@ export const CriterionSchema = z.object({
        * quote alone is lowered (cause image_count_short). Multi boards only.
        */
       image_only_checkpoints: z.array(z.string()).optional(),
+      /**
+       * Architect's ruling, 2026-11-26 (C2, C5): dots only a picture can supply. On the scan and
+       * answer paths such a dot stays lit only with a valid picture citation (each id sent, once,
+       * with its line on what is seen, on a checkpoint pictures may confirm); otherwise the host
+       * clears it to absent, so typed text never lights it. Multi boards only.
+       */
+      image_only_dots: z.array(z.string()).optional(),
     })
     .superRefine((v, ctx) => {
       if (v.max_images > MAX_IMAGES && v.image_evidence !== "multi") ctx.addIssue({ code: "custom", message: "more than 6 pictures needs image_evidence multi (the one-picture prompt names img1-img6)" });
       if (v.min_images && v.image_evidence !== "multi") ctx.addIssue({ code: "custom", message: "min_images needs image_evidence multi" });
       if (v.image_only_checkpoints && v.image_evidence !== "multi") ctx.addIssue({ code: "custom", message: "image_only_checkpoints needs image_evidence multi" });
+      if (v.image_only_dots && v.image_evidence !== "multi") ctx.addIssue({ code: "custom", message: "image_only_dots needs image_evidence multi" });
+      for (const d of v.image_only_dots ?? []) {
+        if (!v.image_evidence_checkpoints.some((cp) => d.startsWith(`sub:${cp}.`))) ctx.addIssue({ code: "custom", message: `image_only_dots names ${d}, on a checkpoint no picture may confirm` });
+      }
       for (const cp of v.image_only_checkpoints ?? []) {
         if (!v.image_evidence_checkpoints.includes(cp)) ctx.addIssue({ code: "custom", message: `image_only_checkpoints names ${cp}, which no picture may confirm` });
       }

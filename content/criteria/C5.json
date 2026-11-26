@@ -17,7 +17,15 @@
       "details": 2
     },
     "answer_images": true,
-    "image_only_checkpoints": ["whole_solution", "details"]
+    "image_only_checkpoints": [
+      "whole_solution",
+      "details"
+    ],
+    "image_only_dots": [
+      "sub:whole_solution.complete",
+      "sub:whole_solution.angles",
+      "sub:details.close_up"
+    ]
   },
   "applied_addenda": [
     "C5 design result (architect's design agent, 2026-11-26): two checkpoints, dots 2-1, ids fixed; judged almost entirely from photos (screenshots for a digital solution); built under the C photo order (F12) and C photo addendum 1, option 甲 (multi-picture evidence, answer pictures)",

@@ -174,6 +174,8 @@ export interface AnswerGateInput {
   images?: { sent: readonly EvidenceImage[]; mayConfirm: boolean; min: number };
   /** Architect's ruling, 2026-11-26: this checkpoint only a picture can confirm (image_only_checkpoints) */
   imageOnly?: boolean;
+  /** Architect's ruling, 2026-11-26 (C2, C5): the pack's image_only_dots; lit only by a valid picture citation */
+  imageOnlyDots?: readonly string[];
 }
 
 export interface AnswerAssessment {
@@ -340,6 +342,8 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   // min_images). Only reachable with input.images, so every other board runs gate 1 alone.
   const refs = input.images && needle === null ? answerImageRefsOf(ai) : null;
   let images: EvidenceImage[] | undefined;
+  // set only by a picture citation that passed the host's checks (enough of them or not)
+  let validPictureRef = false;
   if (ai.verdict === "satisfied" && refs !== null && refs.length > 0 && input.images) {
     const sent = input.images.sent;
     const cited = refs.filter((r) => r.seen.trim().length > 0);
@@ -351,7 +355,9 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
     } else if (cited.length < input.images.min) {
       applied.push("image_count_short");
       veto = true;
+      validPictureRef = true;
     } else {
+      validPictureRef = true;
       images = found.map((f) => ({ id: f!.id, sha256: f!.sha256, origin: f!.origin }));
     }
   } else if (ai.verdict === "satisfied" && !spanOk) {
@@ -477,11 +483,17 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   // is exactly the case the rejection copy and the next question need. The
   // exception is a checkpoint whose only dot IS the checkpoint: a miss there
   // cannot light it (clearOnMiss).
-  const { subElements, cleared } = clearOnMiss(
+  const { subElements: afterMiss, cleared } = clearOnMiss(
     demoteOnCoherence(ai.sub_elements ?? {}, cause, rules.answer_coherence_demotes),
     status,
     rules.answer_miss_clears
   );
+  // Architect's ruling, 2026-11-26 (C2, C5): a dot only a picture can supply is lit only by a
+  // valid picture citation; typed text never lights it. Absent input (every other pack): untouched.
+  const subElements = { ...afterMiss };
+  for (const d of input.imageOnlyDots ?? []) {
+    if (d.startsWith(`sub:${checkpointId}.`) && subElements[d] !== undefined && !validPictureRef) subElements[d] = "absent";
+  }
 
   return {
     status,

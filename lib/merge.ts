@@ -165,6 +165,9 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     let imageOutsideSection = false;
     let imageNotAllowed = false;
     let textOnlyQuoteFailed = false;
+    // Architect's ruling, 2026-11-26: set only by a picture citation that passed the host's checks
+    // (enough of them or not); a picture-only dot stays lit only then (image_only_dots, below).
+    let validPictureRef = false;
 
     // F11 (design §2.4): a satisfied with no quote and a picture number. Reachable only on
     // a scan that sent pictures: without them `imageId` is null and the quote gate below
@@ -198,8 +201,10 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       } else if (cited.length < need) {
         status = "uncertain";
         source = "ai_downgraded";
+        validPictureRef = true;
         if (mayOverwrite(cause, "image_count_short")) cause = "image_count_short";
       } else {
+        validPictureRef = true;
         images = found.map((f) => ({ id: f!.id, sha256: f!.sha256, origin: f!.origin }));
       }
     } else if (status === "satisfied" && !quoted && imageId !== null && input.images) {
@@ -217,6 +222,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         imageOutsideSection = true;
         if (mayOverwrite(cause, "outside_own_section")) cause = "outside_own_section";
       } else {
+        validPictureRef = true;
         image = { id: sent.id, sha256: sent.sha256, origin: sent.origin };
       }
     } else if (status === "satisfied") {
@@ -288,6 +294,11 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     for (const [k, v] of Object.entries(modelVerdict?.sub_elements ?? {})) {
       // a dot the model lit from a quote the host just refused isn't confirmed either
       if (ownSubIds.has(k)) subElements[k] = (outsideSection || questionOnly || imageOutsideSection) && v === "present" ? "unclear" : v;
+    }
+    // Architect's ruling, 2026-11-26 (C2, C5): a dot only a picture can supply is lit only by a
+    // valid picture citation; typed text never lights it. A pack without image_only_dots skips this.
+    for (const d of criterion.input_images?.image_only_dots ?? []) {
+      if (ownSubIds.has(d) && subElements[d] !== undefined && !validPictureRef) subElements[d] = "absent";
     }
 
     // reason_code determinization (★2 ruling): when an L1 anti-signal fired,

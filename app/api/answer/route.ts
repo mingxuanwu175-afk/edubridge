@@ -129,6 +129,7 @@ export async function POST(req: Request) {
         knownStatuses: parsed.data.knownStatuses,
         boardSubElements: parsed.data.boardSubElements,
         ...(pack.criterion.input_images?.image_only_checkpoints?.includes(pointId) ? { imageOnly: true } : {}),
+        ...(pack.criterion.input_images?.image_only_dots ? { imageOnlyDots: pack.criterion.input_images.image_only_dots } : {}),
         ...(answerImages
           ? {
               images: {
