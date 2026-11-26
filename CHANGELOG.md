@@ -4,6 +4,12 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Pictures on B4 and D1 (2026-11-26)
+
+- **B4:** a planning drawing, cutting list or materials list with the materials and tools written on it can confirm "What You Need to Make It"; a drawing with only views and dimensions cannot (the drawing itself is still not judged).
+- **D1:** a photo or screenshot of a testing table can confirm "How You'll Test" and "What You'll Record"; "What Each Test Checks" still needs the typed text.
+- A picture refused because its slide belongs to another part, or because this checkpoint can only be confirmed from typed text, now gets a sentence that is true of a picture. Picture exams 13/13 and 36/36, no false green. With no pictures, both boards send the model exactly what they sent before.
+
 ### Pictures on B2; what may be hard to read (2026-11-26)
 
 - **Pictures with the text (F11), B2 first:** a student can tick pictures from their slides, paste a screenshot or add a photo; ticked pictures go to the AI with the text, and a picture alone can confirm "ideas" or "features". The evidence line under such a row is written by the tool ("Evidence: picture 2 on slide 3"); the model returns only a picture number. Pictures stay in page memory, are re-encoded in the browser (no EXIF), and the page says they are sent to an AI. Every other board, and B2 with no pictures, sends the model exactly what it sent before (pinned byte for byte). B2 picture exam 39/39, no false green.
