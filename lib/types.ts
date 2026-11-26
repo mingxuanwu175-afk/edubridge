@@ -1530,6 +1530,51 @@ export const UiCopySchema = z.object({
     player_falls_short: z.string(),
     player_end: z.string(),
   }),
+  /** F18 peer review (design §4.4): authorised to land, reviewed after go-live (the order v1) */
+  peer: z
+    .object({
+      share_button: z.string(),
+      share_heading: z.string(),
+      share_intro: z.string(),
+      include_draft: z.string(),
+      draft_moment: z.string(),
+      include_draft_note: z.string(),
+      integrity_author: z.string(),
+      no_draft_note: z.string(),
+      too_long: z.string(),
+      storage_note: z.string(),
+      copy_link: z.string(),
+      copied: z.string(),
+      copy_failed: z.string(),
+      review_heading_template: z.string(),
+      review_day_template: z.string(),
+      review_intro: z.string(),
+      review_intro_no_draft: z.string(),
+      draft_heading: z.string(),
+      draft_note: z.string(),
+      pick_found: z.string(),
+      pick_not_found: z.string(),
+      use_quote: z.string(),
+      quote_prompt: z.string(),
+      quote_needed: z.string(),
+      quote_too_long: z.string(),
+      make_reply: z.string(),
+      reply_note: z.string(),
+      not_teacher: z.string(),
+      paste_reply_button: z.string(),
+      paste_reply_label: z.string(),
+      reply_heading_template: z.string(),
+      reply_found: z.string(),
+      reply_not_found: z.string(),
+      reply_unpicked: z.string(),
+      reply_quote_label: z.string(),
+      reply_quote_missing: z.string(),
+      reply_open_in_board: z.string(),
+      reply_not_tool: z.string(),
+      reply_other_board_template: z.string(),
+      link_broken: z.string(),
+    })
+    .strict(),
   /** The home page's words (lib/home.ts, lib/chrome.ts buildHomeChrome); every key required, so a missing one fails the build. */
   home: z.object({
     title: z.string(),
@@ -2413,3 +2458,38 @@ export const LayoutFindingSchema = z.discriminatedUnion("id", [
   z.strictObject({ id: z.literal("many_boxes"), slides: z.array(z.strictObject({ slide: LayoutSlide, boxes: z.number().int().min(1) })).min(1) }),
 ]);
 export type LayoutFinding = z.infer<typeof LayoutFindingSchema>;
+
+// ---------- F18 peer review (the order v1, design §4.2): what a link carries ----------
+
+/**
+ * Author → classmate. No status field: a classmate never sees this tool's checks (design §2.3);
+ * strict, so a link with one is not read at all.
+ */
+export const PeerRequestSchema = z.strictObject({
+  v: z.literal(1),
+  board: z.string().min(1).max(16),
+  day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  draft: z.string().max(20_000).nullable(),
+});
+export type PeerRequest = z.infer<typeof PeerRequestSchema>;
+
+/**
+ * Classmate → author. Apart from `quote` there is no free text anywhere: no comment field can
+ * ride in (design §2.2). `pick` is the judgment the classmate made, so it is strict: a link
+ * with any other value is not read, never defaulted. A quote is shown only after it is found,
+ * word for word, in the author's own current draft.
+ */
+export const PeerReplySchema = z.strictObject({
+  v: z.literal(1),
+  board: z.string().min(1).max(16),
+  picks: z
+    .array(
+      z.strictObject({
+        cp: z.string().min(1).max(64),
+        pick: z.enum(["found", "not_found"]),
+        quote: z.string().min(1).max(200).nullable(),
+      })
+    )
+    .max(12),
+});
+export type PeerReply = z.infer<typeof PeerReplySchema>;

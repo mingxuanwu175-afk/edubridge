@@ -5,6 +5,7 @@ import { QuickCheckScreen } from "@/components/QuickCheckScreen";
 import { boardMetadata, buildChrome } from "@/lib/chrome";
 import { HomeScreen } from "@/components/HomeScreen";
 import { buildHomeChrome } from "@/lib/home-chrome";
+import { peerFor } from "@/lib/peer-view";
 
 /**
  * Server component: with lib/chrome.ts, the ONLY place criterion content (and
@@ -53,6 +54,7 @@ export default async function Home({
       chrome={{ en: buildChrome(pack, "en"), zh: buildChrome(pack, "zh") }}
       charLimit={pack.criterion.input_char_limit}
       checkpointCount={pack.criterion.checkpoints.length}
+      peer={peerFor(board)}
     />
   );
 }

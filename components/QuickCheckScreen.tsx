@@ -44,6 +44,8 @@ import { FixNextCard } from "./FixNextCard";
 import { lowInfoCard } from "@/lib/low-info";
 import { boardImageModel } from "@/lib/progress-image";
 import { SaveProgressImage } from "./SaveProgressImage";
+import { PeerBoardTools } from "./PeerBoardTools";
+import type { PeerBoards } from "@/lib/peer-link";
 import { GapPicker } from "./GapPicker";
 import { ConfirmationPanel } from "./ConfirmationPanel";
 import { DegradedBanner } from "./DegradedBanner";
@@ -125,9 +127,11 @@ interface Props {
   charLimit?: number;
   /** the restyle order v1: how many segments the bar at the top draws before a scan */
   checkpointCount?: number;
+  /** F18 peer review: every board's checkpoint ids (to read a reply) and this board's checkpoint names */
+  peer?: { links: PeerBoards; checkpoints: Record<"en" | "zh", Array<{ id: string; name: string }>> };
 }
 
-export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, charLimit: boardLimit, checkpointCount = 0 }: Props) {
+export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, charLimit: boardLimit, checkpointCount = 0, peer }: Props) {
   const { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, sendStarterAnswer, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
     criterionId,
     // A2 fix round 2, L1: the board's cap, for the text a scan reads (the same in both languages)
@@ -904,6 +908,19 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                     fileName={`edubridge-${criterionId}.png`}
                   />
                 </div>
+                {/* F18: a link for a classmate, and their reply; neither touches the checklist */}
+                {peer && (
+                  <PeerBoardTools
+                    copy={ui.peer}
+                    lang={state.lang}
+                    boardId={board}
+                    boardName={boards.find((b) => b.id === board)?.label ?? board}
+                    boardNames={Object.fromEntries(boards.map((b) => [b.id, b.label]))}
+                    checkpoints={peer.checkpoints[state.lang]}
+                    links={peer.links}
+                    draft={state.draft}
+                  />
+                )}
               </div>
             )}
 

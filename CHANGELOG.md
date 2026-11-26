@@ -4,6 +4,14 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Ask a classmate (2026-11-26)
+
+Walkthrough: docs/PEER_walkthrough.md
+
+- **A link for a classmate (F18):** after a scan, "Send to a classmate" makes a link to this part's checkpoints (and, if the student ticks it, the draft). The classmate picks "I found it" or "I couldn't find it" for each checkpoint; "I found it" with a draft takes words selected in that draft. There is no box to write in, and the classmate never sees this tool's checks. The reply is another link; pasted on the board page, it shows the picks and the quoted words, each found again in the author's current draft (words that are not there are never shown).
+- Everything travels in the link after `#`, which never reaches the server: nothing is stored, no request is made, the footer stays true. The checklist, progress and "can I submit" never change. A community wall is not done (no accounts, no one to moderate): registered for V3.
+- Judgment unchanged: no prompt, schema of judgment, merge, cache key, route or judgment content moved.
+
 ### Explain pages: a walkthrough (2026-11-26)
 
 Screenshots and checks: docs/explain_anim_walkthrough/
