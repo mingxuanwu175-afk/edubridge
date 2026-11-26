@@ -413,7 +413,19 @@
     "counts": "Counts",
     "doesnt_count": "Doesn't count",
     "template": "Template",
-    "resources": "Resources"
+    "resources": "Resources",
+    "player_open": "Watch the walkthrough",
+    "player_close": "Close the walkthrough",
+    "player_region": "Walkthrough of this part",
+    "player_note": "This plays the text on this page, one section at a time. It doesn't check your work.",
+    "player_play": "Play",
+    "player_pause": "Pause",
+    "player_back": "Back",
+    "player_next": "Next",
+    "player_restart": "Play from the start",
+    "player_reduced": "This device is set to reduce motion, so the steps don't change on their own. Press Next to go on.",
+    "player_falls_short": "Falls short",
+    "player_end": "That's the end. The full text is below."
   },
   "progress_image": {
     "button": "Save progress as an image",

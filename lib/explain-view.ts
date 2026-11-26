@@ -1,6 +1,7 @@
 import { getContentPack, getPortfolioStrands, getUiCopy } from "@/content/registry";
 import { getExplainPage, getTemplatePart, listMisconceptions, misconceptionsFor, resourcesFor } from "@/content/explain/loader";
 import type { ExplainPage, Misconception, Resource, UiCopy } from "./types";
+import { buildExplainScript, type Scene } from "./explain-script";
 
 /**
  * SERVER ONLY: what the explain pages render (app/explain). The board's name is the one
@@ -18,6 +19,8 @@ export interface ExplainView {
   misconceptions: { id: string; title: string }[];
   resources: { title: string; url: string; publisher: string; line: string; checkedOn: string }[];
   template: { href: string; label: string } | null;
+  /** F20: the walkthrough's scenes, generated from this page's own text */
+  script: Scene[];
 }
 
 export function boardName(id: string, lang: "en" | "zh"): string | null {
@@ -45,6 +48,7 @@ export function buildExplainView(id: string, lang: "en" | "zh"): ExplainView | n
     misconceptions: misconceptionsFor(id).map((m: Misconception) => ({ id: m.id, title: m.title[lang] })),
     resources: resourcesFor(id).map((r: Resource) => ({ title: r.title, url: r.url, publisher: r.publisher, line: lang === "zh" ? r.line_zh : r.line_en, checkedOn: r.checked_on })),
     template: tpl ? { href: templateHref(id, lang), label: `${lang === "zh" ? tpl.title_zh : tpl.title_en} (.pptx)` } : null,
+    script: buildExplainScript(page, lang, getUiCopy(lang).explain),
   };
 }
 

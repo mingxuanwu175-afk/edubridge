@@ -1,5 +1,6 @@
 import { boardHref, explainHref, homeHref, misconceptionsHref } from "@/lib/boards";
 import type { ExplainView } from "@/lib/explain-view";
+import { ExplainPlayer } from "./ExplainPlayer";
 
 const h2 = "text-base font-extrabold text-ink";
 const link = "text-link underline-offset-2 hover:underline";
@@ -34,6 +35,9 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
           </p>
         )}
       </header>
+
+      {/* F20: closed until pressed; above main, so "the full text is below" stays true */}
+      <ExplainPlayer copy={c} script={v.script} />
 
       <main className="mt-8 flex flex-col gap-8 text-base leading-relaxed text-ink">
         <section className="flex flex-col gap-2">

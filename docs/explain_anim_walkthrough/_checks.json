@@ -1,0 +1,170 @@
+[
+  {
+    "id": "A1",
+    "lang": "en",
+    "w": 1280,
+    "first": "What this part asks you to do",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "A1",
+    "lang": "en",
+    "w": 390,
+    "first": "What this part asks you to do",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "A1",
+    "lang": "zh",
+    "w": 1280,
+    "first": "这一部分要你做什么",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "A1",
+    "lang": "zh",
+    "w": 390,
+    "first": "这一部分要你做什么",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "C2",
+    "lang": "en",
+    "w": 1280,
+    "first": "What this part asks you to do",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "C2",
+    "lang": "en",
+    "w": 390,
+    "first": "What this part asks you to do",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "C2",
+    "lang": "zh",
+    "w": 1280,
+    "first": "这一部分要你做什么",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "C2",
+    "lang": "zh",
+    "w": 390,
+    "first": "这一部分要你做什么",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "D4",
+    "lang": "en",
+    "w": 1280,
+    "first": "What this part asks you to do",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "D4",
+    "lang": "en",
+    "w": 390,
+    "first": "What this part asks you to do",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "D4",
+    "lang": "zh",
+    "w": 1280,
+    "first": "这一部分要你做什么",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  },
+  {
+    "id": "D4",
+    "lang": "zh",
+    "w": 390,
+    "first": "这一部分要你做什么",
+    "struck": true,
+    "sideways": false,
+    "noTickAdded": true,
+    "reduced": {
+      "stayed": true,
+      "playShown": false,
+      "animation": "none"
+    }
+  }
+]

@@ -1516,6 +1516,19 @@ export const UiCopySchema = z.object({
     doesnt_count: z.string(),
     template: z.string(),
     resources: z.string(),
+    /** F20 the walkthrough player (design §6, the order v1): authorised to land, reviewed after go-live */
+    player_open: z.string(),
+    player_close: z.string(),
+    player_region: z.string(),
+    player_note: z.string(),
+    player_play: z.string(),
+    player_pause: z.string(),
+    player_back: z.string(),
+    player_next: z.string(),
+    player_restart: z.string(),
+    player_reduced: z.string(),
+    player_falls_short: z.string(),
+    player_end: z.string(),
   }),
   /** The home page's words (lib/home.ts, lib/chrome.ts buildHomeChrome); every key required, so a missing one fails the build. */
   home: z.object({

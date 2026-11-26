@@ -4,6 +4,14 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Explain pages: a walkthrough (2026-11-26)
+
+Screenshots and checks: docs/explain_anim_walkthrough/
+
+- **"Watch the walkthrough"** on every explain page plays that page's own text one scene at a time: what the part asks you to do, each thing to write (the current one marked in the list), and the first three "doesn't count" entries, each in two beats (the quote, then struck through with a stamp and the reason). Nothing is written for it: every word is the page's or a fixed key. No tick, no green, no count, no progress bar; it reads no draft and calls no route.
+- Next, Back, Play from the start and Close at any moment. Under reduced motion nothing moves on its own and nothing animates; Next goes on.
+- Played in the browser; no video file. Judgment unchanged: no prompt, schema, merge, cache key or judgment content moved.
+
 ### A new look for the whole site (2026-11-26)
 
 Screenshots and checks: docs/restyle_walkthrough/

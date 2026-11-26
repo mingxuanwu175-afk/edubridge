@@ -413,7 +413,19 @@
     "counts": "这样算",
     "doesnt_count": "这样不算",
     "template": "模板",
-    "resources": "资源"
+    "resources": "资源",
+    "player_open": "看动画讲解",
+    "player_close": "收起动画",
+    "player_region": "这一部分的动画讲解",
+    "player_note": "这段动画把本页的文字按顺序一段一段放出来，不检查你的作业。",
+    "player_play": "播放",
+    "player_pause": "暂停",
+    "player_back": "上一步",
+    "player_next": "下一步",
+    "player_restart": "从头再放",
+    "player_reduced": "这台设备设置了减少动态效果，画面不会自己往下换。按「下一步」接着看。",
+    "player_falls_short": "这样不够",
+    "player_end": "动画放完了，完整的文字就在下面。"
   },
   "progress_image": {
     "button": "把进度存成图片",

@@ -346,3 +346,55 @@ body {
     box-shadow: 0 8px 0 var(--edge-color);
   }
 }
+
+/* F20 the explain walkthrough: a scene fades in, a "doesn't count" quote is struck through
+   from left to right, the stamp lands. Under reduced motion all three are still. */
+@keyframes walk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes walk-strike {
+  from {
+    background-size: 0 2px;
+  }
+  to {
+    background-size: 100% 2px;
+  }
+}
+@keyframes walk-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.4) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-3deg);
+  }
+}
+.walk-fade {
+  animation: walk-fade 0.4s ease-out both;
+}
+.walk-strike {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 55%;
+  background-size: 100% 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: walk-strike 0.8s ease-out both;
+}
+.walk-stamp {
+  animation: walk-stamp 0.35s ease-out 0.6s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .walk-fade,
+  .walk-strike,
+  .walk-stamp {
+    animation: none;
+    transition: none;
+  }
+}
