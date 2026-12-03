@@ -44,3 +44,19 @@ Pins: `test/fixround-persona1204.test.ts`, `test/portfolio-run.test.ts`. Constru
 - Item 5: Start over is on its own line, 37 px below the main button.
 
 This record goes out with the next push.
+
+## Item 6, the new words (the architect, 2026-12-04; batch 18)
+
+`content/feedback/D4.json`, `impact.elements_unlinked`, both languages; wording only, the conditions that choose it untouched, so no battle.
+
+**Truth check, against every place the key renders** (three, not one):
+1. The scan row, when the merge writes the cause `elements_unlinked` (`lib/merge.ts`): the verdict is uncertain, every half is reported present, there are at least two halves, and the model gave no reason code.
+2. The scan row's all-lit line (`lib/viewmodel.ts rationaleAllLit`), which takes the place of a sentence that would deny a lit half.
+3. The answer card (`lib/answer-copy.ts`): the answer was not confirmed and every half is lit on the board (the scan's report and the answers' together).
+- In all three: both halves reported, the whole not confirmed. By the halves' own definitions a generic impact, the need written again and an impact on the student are each not a present half, so what is left is that the two are not said of the same impact, which is what this cause has meant since it was introduced ("every half detected, none confirmed as joined into one statement"). The second sentence asks for exactly what the checkpoint's definition asks for and names no content.
+- One limit, recorded: on the answer card the line is chosen without looking at the judge's reason code, and "reported present" is the model's own report. A reply that marks both halves present and withholds the checkpoint for some other reason would get this line too; "not in the same impact" would then say more than the pipeline found. Not seen in the records; the condition was left as it is by the ruling.
+- Red-line check: clean, both languages.
+
+**One pin moved with it.** `test/recording/vision-switch-off-baseline.json` hashes each board's whole reply, and D4's view model carries this sentence; D4's `reply` hash was updated by hand (the file refuses to be rewritten whole). D4's request, both cache keys and body hashes are unchanged, as are all four of every other board's. The four recordings are byte-identical.
+
+**Other boards that carry an `elements_unlinked` line, untouched:** A1 (persona, problem, context, justification, evidence), A2 (primary, secondary), A3 (analysis), A4 (findings), B1 (criteria), B3 (chosen, selection), B4 (requirements), C1 (steps, time_resources), C4 (design_change, plan_change), and the staged C2, C3, C5. B2, D1, D2 and D3 have none.

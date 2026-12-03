@@ -7,7 +7,7 @@
       "by_cause": {
         "impact.model_uncertain": "Something about impact was mentioned, but a specific change your product brings, and who it affects, weren't confirmed.",
         "reason.model_uncertain": "Something about a cause was mentioned, but which feature of your product brings the impact, or what shows it, wasn't confirmed.",
-        "impact.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "impact.elements_unlinked": "Both parts showed up, but not in the same impact. Say in one sentence who your product changes things for, and what changes.",
         "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
         "*.quote_missing": "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
         "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
@@ -55,7 +55,7 @@
       "by_cause": {
         "impact.model_uncertain": "提到了和影响有关的内容，但没能确认写出了产品带来的具体变化，以及受影响的是谁。",
         "reason.model_uncertain": "提到了和原因有关的内容，但没能确认写出了影响是产品的什么带来的，或者有什么依据。",
-        "impact.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "impact.elements_unlinked": "两样都写到了，但不在同一件事里。用一句话说清：你的产品让谁发生了什么变化。",
         "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
         "*.quote_missing": "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
         "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",

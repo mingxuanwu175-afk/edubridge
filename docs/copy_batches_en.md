@@ -633,3 +633,16 @@ From the entries ROADMAP §7 held for "the next fix round". One new sentence (R2
 |---|---|---|
 | `checklist.quote_template` | “{quote}” | the curly quotes three components used to write themselves |
 | `input.pptx.layout.more_join` | ", " | joins a font's or colour's slide list to "and {n} more slides" past five slides |
+
+
+---
+
+## Batch 18 · D4's "both parts" line (the 2026-12-04 persona test, item 6) — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+When both halves of D4's Impact (what changes, who is affected) were each found and the checkpoint as a whole wasn't confirmed, the old line said only that, with no why and no next step. Wording only; the conditions that choose the line are unchanged. Chinese: `docs/copy_batches_zh.md`, 第十八批.
+
+`content/feedback/D4.json` › `rationale.en`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `by_cause.impact.elements_unlinked` | Both parts showed up, but not in the same impact. Say in one sentence who your product changes things for, and what changes. | the checkpoint wants one impact with both the change and the people; with each half reported by its own definition and the whole not confirmed, what is left is that they are not said of the same impact |
