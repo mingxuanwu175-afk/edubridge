@@ -127,8 +127,6 @@ interface Props {
   /** A2 fix round 2, L1: the board's input cap (lib/limits.ts inputCharLimit), the same in both
    *  languages, for the text a scan reads; the site-wide one when not given */
   charLimit?: number;
-  /** the restyle order v1: how many segments the bar at the top draws before a scan */
-  checkpointCount?: number;
   /** F18 peer review: every board's checkpoint ids (to read a reply) and this board's checkpoint names */
   peer?: { links: PeerBoards; checkpoints: Record<"en" | "zh", Array<{ id: string; name: string }>> };
 }
@@ -154,7 +152,6 @@ function QuickCheckScreenBody({
   lang,
   chrome,
   charLimit: boardLimit,
-  checkpointCount = 0,
   peer,
   onSessionRendered,
 }: Props & { onSessionRendered?: () => void }) {
@@ -373,7 +370,7 @@ function QuickCheckScreenBody({
       ready={sessionChecked}
     >
     <div lang={state.lang} className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
-      <SegmentBar rows={view ? view.rows : null} count={checkpointCount} />
+      <SegmentBar rows={view ? view.rows : null} />
       <header className="mt-6 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-[28px] font-black leading-tight text-ink sm:text-3xl">

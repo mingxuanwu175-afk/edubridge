@@ -105,6 +105,13 @@ function SceneView({ scene, copy }: { scene: Scene; copy: UiCopy["explain"] }) {
       <h3 aria-live="polite" className="text-lg font-black text-ink">
         {scene.heading}
       </h3>
+      {scene.kind === "term" && (
+        <dl className="mt-2">
+          <dt className="font-extrabold text-ink">{scene.term}</dt>
+          <dd className="mt-1 text-base leading-relaxed text-ink">{scene.def}</dd>
+        </dl>
+      )}
+      {scene.kind === "closing" && <p className="mt-2 text-base leading-relaxed text-ink">{scene.text}</p>}
       {scene.kind === "pitfall" && <p className="mt-1 font-extrabold text-ink">{scene.title}</p>}
       {scene.kind === "intro" && <p className="mt-2 text-base leading-relaxed text-ink">{scene.text}</p>}
       {scene.kind === "item" && (

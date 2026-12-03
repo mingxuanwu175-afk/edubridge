@@ -1,0 +1,33 @@
+# Fix round · the 2026-12-04 persona test · ledger
+
+Order: `~/edubridge-staging/orders/fixround_persona1204_order.md`, version 1 (architect, 2026-12-04), six items. Source: three sub-agent testers on the live site at `3450d64`. The portfolio text used for items 1 and 2 is the architect's own constructed one (`test/fixtures/portfolio-sam.ts`). Released by the architect's ruling.
+
+Pins: `test/fixround-persona1204.test.ts`, `test/portfolio-run.test.ts`. Constructed text only.
+
+**1. The last heading of a pasted portfolio was not cut out, and its section was lost into the one above (severe).**
+- Reproduced with the order's text, offline, with no model call: 7 sections where the text has a title and seven headed ones. `lib/portfolio-split.ts splitPaste` cut only at lines that name a strand it knows; "Testing" on its own is in no part's heading list (D1 knows "testing methods", "test plan"), so the line was body text and its section stayed inside "Final Product and Modifications", sorted into C4, with nothing on the page saying so. Not because it is one word, and not because it is last.
+- Fix: in a paste that has headings the tool does know, a line that looks like a heading and names no known strand starts its own section. Shape only: a short line of its own (the existing heading test), at most five words, not a list item, a blank line above it (or the start), text directly under it. Such a section is placed by no rule of the tool's own: it goes to the existing sort call like any unheaded page, with no criterion hint, and if that gives nothing it shows as "Not recognised: pick a part". Its text enters no part's box until a part is chosen.
+- The cut is deterministic; the sort call's prompt and schema are unchanged, and it is not a judgment of any board. No paid run (there is no sort exam family; the same reading as on 2026-11-27).
+- What it costs: a short sub-heading inside a part ("Primary research" under a research plan, set off by a blank line) is now its own row, placed by the sort call or left for the student, where before it rode along with its part.
+- Pins (red first): the order's text cuts into 8 with Testing alone; that section is not in the one above, has no part chosen and no hint; left unplaced, its text is in no box; the known headings sort as before; a list item, a sentence, a short line with nothing under it and a line with no blank line above do not cut; a paste with no known heading is cut by paragraphs as before.
+
+**2. Checking the parts again cleared a part whose text had not changed (severe).**
+- Now: `lib/portfolio-run.ts runPart` scanned every part again on each run. A tick earned by an answer on that board is not in the draft, so the scan dropped it: D4 went from 1 of 2 back to 0 of 2 with its text unchanged.
+- Fix: a part that already holds this exact text and a scan result is left as it is: no request, no change to its session. The "will be replaced" line names only the parts whose saved draft differs from the text going in (`partsReplacing`; the existing template, no new words).
+- Pins (red first): the same text again sends no request and leaves the session, its answer included, byte for byte; changed text is scanned; the same text with no scan result yet is scanned; the replace list.
+- Real page, local, `?mock`: the order's text, six parts checked; one D4 question answered on D4's page, 1 of 2; back on the portfolio page D1 added to the seventh section, "CHECK THESE 7 PARTS": D4 still 1 of 2 with its answer, D1 newly scanned, no "will be replaced" line.
+
+**3. Two blank pills at the top of a part's page on a phone.** They are the segment bar (one segment per checkpoint), drawn grey before any scan. It is a drawing of the checklist's state and before a scan there is none, so it now draws nothing until a scan has landed; after a scan it is as before. The count passed in only for the pre-scan drawing is gone.
+
+**4. The walkthrough left blocks out while its first line says it plays the page's text section by section.** `lib/explain-script.ts` played the intro, the things to write and the first three pitfalls: no command terms, no pitfall after the third, no closing line. It now plays every block in the page's order, on all 17 pages in both languages: intro, command terms, what to write, every pitfall, the closing line. Next already goes no further once the last scene has been passed (pinned). The walkthroughs are longer than the first design's two and a half minutes; the student sets the pace with Next, and nothing is said on the page about how long it takes.
+- Pins (red first): per page and language, the number of blocks played equals the page's own, in order, each with its own words; D1 has its command terms and all its pitfalls.
+
+**5. "CHECK THESE N PARTS" and "Start over" side by side on a phone.** Start over is on its own line under a rule, 37 px below the main button at 375 wide, with a full-height touch target.
+
+**6. Truth check only: "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet." (D4, after an answer).**
+- Where it comes from: `content/feedback/D4.json`, `impact.elements_unlinked`, chosen in `lib/answer-copy.ts` when an answer was not confirmed AND every half of the checkpoint is lit on the board AND the checkpoint has at least two halves AND the scan did not mark it a different matter or refuse its quote. "Lit on the board" is the union of what the scan reported for the draft and what the judge reported for this checkpoint's answers (`lib/answer-continuation.ts`).
+- D4's Impact has two halves: "what changes for them" and "who is affected". Its definition wants one impact that states a specific change AND the people affected, and says the problem written again does not count.
+- In the reported case the answer was "rice not soggy, less food wasted": a change, with no one named. The draft's Impact section names students and their parents, but as the problem (their lunch gets soggy), not as the solution's impact. So each half was found somewhere in what the student wrote, and no single impact carries both. The sentence is true of that: both parts were reported, and the whole is not confirmed.
+- What it does not say is why, or what to do: that the two parts have to be said about the same impact. That is a matter for new words, which are the architect's.
+
+**What did not change.** The four recordings: byte-identical to the round's start. No prompt, schema or merge of any board; the sort call's request shape. Full suite, tsc, lint at its 16-warning baseline.

@@ -4,7 +4,7 @@ import { runMockScan } from "@/lib/mock";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { initialState, loadSession, reducer, scanRequestBody, type QuickCheckState } from "@/hooks/useQuickCheck";
 import { buildPortfolioStrands } from "@/lib/portfolio-chrome";
-import { partsToRun, rowStatus, runPart, runPool } from "@/lib/portfolio-run";
+import { partsReplacing, partsToRun, rowStatus, runPart, runPool } from "@/lib/portfolio-run";
 import type { AnalyzeResponse } from "@/lib/types";
 import { FIXTURES } from "./fixtures/student-samples";
 
@@ -133,5 +133,44 @@ describe("rowStatus", () => {
     const withViews = (degraded: boolean): QuickCheckState => ({ ...initialState, views: { en: { ...r.views.en, degraded }, zh: { ...r.views.zh, degraded } } });
     expect(rowStatus(withViews(true))).toBe("degraded");
     expect(rowStatus(withViews(false))).toBe("done");
+  });
+});
+
+// Persona fix round 2026-12-04, item 2: checking the parts again after adding one part to one
+// page re-scanned every part, and a part whose text had not changed lost what its answers had
+// confirmed (an answer that is not in the draft does not survive a scan).
+describe("a part whose text is the same as last time is left as it is", () => {
+  const sessionKey = () => [...store.keys()].find((k) => k.startsWith("edubridge.quickcheck"))!;
+  it("same text again: no request, and the session (an answer's tick included) is untouched", async () => {
+    const sent = stubFetch();
+    await runPart({ strand: A1, text: TEXT, lang: "en", mock: false });
+    // the student answers a question on the board's page: a tick from an answer, not in the draft
+    const s = JSON.parse(store.get(sessionKey())!) as QuickCheckState;
+    const open = Object.keys(s.statuses).find((id) => s.statuses[id] !== "satisfied") ?? Object.keys(s.statuses)[0];
+    s.statuses[open] = "satisfied";
+    s.answers = { ...s.answers, [open]: [{ text: "An exam answer written on the board's page.", outcome: "satisfied" }] } as never;
+    store.set(sessionKey(), JSON.stringify(s));
+    const before = store.get(sessionKey());
+    expect(await runPart({ strand: A1, text: TEXT, lang: "en", mock: false })).toBe("done");
+    expect(sent).toHaveLength(1);
+    expect(store.get(sessionKey())).toBe(before);
+  });
+  it("control: changed text is scanned again", async () => {
+    const sent = stubFetch();
+    await runPart({ strand: A1, text: TEXT, lang: "en", mock: false });
+    await runPart({ strand: A1, text: `${TEXT} More.`, lang: "en", mock: false });
+    expect(sent).toHaveLength(2);
+  });
+  it("control: the same text with no scan result yet is scanned", async () => {
+    const sent = stubFetch();
+    store.set("edubridge.quickcheck.v4", JSON.stringify({ ...initialState, lang: "en", draft: TEXT, criterionId: "A1" }));
+    await runPart({ strand: A1, text: TEXT, lang: "en", mock: false });
+    expect(sent).toHaveLength(1);
+  });
+  it("partsReplacing names only the parts whose saved draft differs from the text about to go in", () => {
+    const B = strands.find((s) => s.id === "A2")!;
+    const drafts: Record<string, string> = { A1: TEXT, A2: "an older draft" };
+    expect(partsReplacing([A1, B], { A1: TEXT, A2: "a new draft" }, (id) => drafts[id] ?? null)).toEqual(["A2"]);
+    expect(partsReplacing([A1, B], { A1: TEXT, A2: "a new draft" }, () => null)).toEqual([]);
   });
 });

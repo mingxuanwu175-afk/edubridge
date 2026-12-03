@@ -41,6 +41,23 @@ export async function runPool<T>(tasks: ReadonlyArray<() => Promise<T>>, n: numb
 export type PartOutcome = "done" | "failed";
 
 /**
+ * The parts whose saved draft this run would replace: a draft is there and it is not the
+ * text about to go in. A part holding the same text already is left as it is (runPart).
+ */
+export function partsReplacing(
+  parts: readonly PortfolioStrandVM[],
+  texts: Readonly<Record<string, string>>,
+  savedDraft: (id: string) => string | null
+): string[] {
+  return parts
+    .filter((p) => {
+      const saved = savedDraft(p.id) ?? "";
+      return saved.trim().length > 0 && saved !== (texts[p.id] ?? "");
+    })
+    .map((p) => p.id);
+}
+
+/**
  * Scan one part and write its session. A session the part already has is the base, so a
  * re-run behaves as the student pasting new text on that board and pressing scan (answers
  * kept or re-judged by the existing carry rules). A failed request writes nothing: the
@@ -49,6 +66,11 @@ export type PartOutcome = "done" | "failed";
 export async function runPart(args: { strand: PortfolioStrandVM; text: string; lang: Lang; mock: boolean }): Promise<PartOutcome> {
   const { strand, text, lang, mock } = args;
   const prior = loadSession(strand.id, lang);
+  // Persona fix round 2026-12-04, item 2: the same text as this part already holds, with a
+  // scan result: nothing to do. Scanning it again changed nothing in the text and dropped what
+  // the student's answers on that board had confirmed (an answer that is not in the draft does
+  // not survive a scan). Only a part whose text changed is scanned and replaced.
+  if (prior && prior.views && prior.draft === text) return "done";
   let state: QuickCheckState = prior ?? { ...initialState, lang };
   state = reducer(state, { type: "SET_DRAFT", draft: text, truncated: overInputLimit(text, strand.charLimit) });
   const body = scanRequestBody(state, strand.id, lang, mock);

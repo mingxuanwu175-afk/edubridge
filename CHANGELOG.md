@@ -4,6 +4,15 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Fix round after the 2026-12-04 persona test
+
+Ledger: docs/fixround_persona1204_ledger.md
+
+- Whole portfolio: a heading the tool doesn't know ("Testing") now starts its own section instead of being folded into the one above; the student picks its part if the sort can't.
+- Whole portfolio: checking the parts again leaves a part alone when its text hasn't changed, so answers given on that part are kept.
+- The walkthrough on each explain page now plays every block of the page, command terms and all the "doesn't count" entries included.
+- Phone: no blank bars at the top of a part's page before a scan; Start over sits apart from the main button on the whole-portfolio page.
+
 ### Section 7 close-out (2026-12-04)
 
 Ledger: docs/fixround_s7_1204_ledger.md

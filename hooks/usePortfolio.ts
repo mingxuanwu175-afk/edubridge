@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "r
 import { loadSession, type Lang } from "@/hooks/useQuickCheck";
 import { readPptx, type PptxError } from "@/lib/pptx";
 import { applySort, partTexts, sortPayload, splitPaste, splitSlides, type SplitResult, type Unit } from "@/lib/portfolio-split";
-import { partsToRun, rowStatus, runPart, runPool, type RowStatus } from "@/lib/portfolio-run";
+import { partsReplacing, partsToRun, rowStatus, runPart, runPool, type RowStatus } from "@/lib/portfolio-run";
 import { PORTFOLIO_CONCURRENCY, PORTFOLIO_SORT_CLIENT_TIMEOUT_MS } from "@/lib/request-timing";
 import type { PortfolioChrome, PortfolioStrandVM } from "@/lib/portfolio-view";
 import type { PortfolioSortResponse } from "@/lib/types";
@@ -241,9 +241,9 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
 
   /** the parts that already hold a draft this run would replace: read from their own sessions, in the browser only */
   const replacing = useMemo(
-    () => (typeof window === "undefined" ? [] : toRun.filter((p) => (loadSession(p.id, initialLang)?.draft ?? "").trim().length > 0).map((p) => p.id)),
+    () => (typeof window === "undefined" ? [] : partsReplacing(toRun, texts, (id) => loadSession(id, initialLang)?.draft ?? null)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [toRun, initialLang, screen]
+    [toRun, texts, initialLang, screen]
   );
 
   const rows: PartRow[] = useMemo(() => {

@@ -82,7 +82,31 @@ const OTHER_LABEL = /^(?:(?:task|part|section|strand)\s*\d\s*[:：.\-–—]?\s*
 /** "criterion b", "标准 B：": a criterion with no strand; what follows a separator may still name one. */
 const MAJOR_ONLY = /^(?:criterion|标准|准则)\s*([a-d])\s*(?:[:：.\-–—)、]+\s*(.*))?$/;
 
-export type LineHeading = { kind: "strand"; id: string } | { kind: "major"; letter: string };
+export type LineHeading =
+  | { kind: "strand"; id: string }
+  | { kind: "major"; letter: string }
+  /** a heading in a pasted portfolio that names no strand this tool knows ("Testing") */
+  | { kind: "other" };
+
+const UNKNOWN_HEADING_MAX_WORDS = 5;
+
+/**
+ * Persona fix round 2026-12-04, item 1: a pasted portfolio's own heading that names no known
+ * strand ("Testing") was not seen as a heading, so its whole section was folded into the one
+ * above and sorted with it, with nothing on the page saying so. Shape only, never meaning: a
+ * short line of its own (the same test as any heading), at most five words, not a list item,
+ * with a blank line above it (or the start of the text) and text directly under it.
+ */
+function looksLikeUnknownHeading(lines: readonly string[], i: number): boolean {
+  const text = headingText(lines[i]);
+  if (text === null) return false;
+  if (/^(?:\d+[.)、]|[-•·*]\s)/.test(lines[i].trim())) return false;
+  const words = text.split(/\s+/).filter(Boolean).length;
+  if (words > UNKNOWN_HEADING_MAX_WORDS || text.length > 40) return false;
+  const above = i === 0 || lines[i - 1].trim() === "";
+  const below = i + 1 < lines.length && lines[i + 1].trim() !== "";
+  return above && below;
+}
 
 /** The normalised heading text of a line, or null when the line cannot be a heading. */
 function headingText(rawLine: string): string | null {
@@ -234,6 +258,11 @@ function assign(raws: RawUnit[]): SplitResult {
     } else if (r.heading?.kind === "major") {
       carry = null;
       major = r.heading.letter;
+    } else if (r.heading?.kind === "other") {
+      // a heading that names no known strand ends the part above it, and says nothing of which
+      // criterion comes next: no carry, and no hint for the sort
+      carry = null;
+      major = null;
     }
     if (r.kind === "divider") {
       units.push({ ...shared, kind: "divider", selected: [], decidedBy: r.heading ? "heading" : "none", needsAi: false, hint: null });
@@ -267,6 +296,15 @@ export function splitPaste(text: string, vocab: readonly StrandVocab[]): SplitRe
     const h = strandOfLine(l, vocab);
     if (h) at.push({ i, h });
   });
+  // Only in a paste that has headings the tool does know: there, a heading it doesn't know
+  // starts its own section too, instead of being folded into the one above (item 1).
+  if (at.length > 0) {
+    const known = new Set(at.map((a) => a.i));
+    lines.forEach((_, i) => {
+      if (i > at[0].i && !known.has(i) && looksLikeUnknownHeading(lines, i)) at.push({ i, h: { kind: "other" } });
+    });
+    at.sort((a, b) => a.i - b.i);
+  }
   const sections: Array<{ text: string; heading: LineHeading | null }> = [];
   if (at.length === 0) {
     let pending = "";

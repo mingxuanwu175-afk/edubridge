@@ -5,7 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getUiCopy } from "@/content/registry";
 import { getExplainPage, listExplainPages } from "@/content/explain/loader";
-import { buildExplainScript, MIN_SCENE_MS, PITFALLS_SHOWN, sceneMs, scriptMs, splitPitfall, type Scene } from "@/lib/explain-script";
+import { buildExplainScript, MIN_SCENE_MS, sceneMs, scriptMs, splitPitfall, type Scene } from "@/lib/explain-script";
 import { buildExplainView } from "@/lib/explain-view";
 import { ExplainScreen } from "@/components/ExplainScreen";
 
@@ -21,21 +21,22 @@ const pages = listExplainPages().map((p) => getExplainPage(p.id)!);
 /** every string a scene puts on screen */
 function strings(s: Scene): string[] {
   if (s.kind === "intro") return [s.heading, s.text];
+  if (s.kind === "closing") return [s.text];
+  if (s.kind === "term") return [s.heading, s.term, s.def];
   if (s.kind === "item") return [s.heading, s.body, ...s.titles];
   return [s.heading, s.title, s.stamp, ...(s.parts ? [s.parts.lead, s.parts.quote, s.parts.reason] : [s.whole])];
 }
 
 describe("buildExplainScript", () => {
-  it("17 pages, both languages: the three parts in order, the first three pitfalls only", () => {
+  it("17 pages, both languages: every block in the page's order (since the persona fix round of 2026-12-04, item 4)", () => {
     expect(pages).toHaveLength(17);
     for (const page of pages)
       for (const lang of LANGS) {
         const body = page[lang];
         const s = buildExplainScript(page, lang, getUiCopy(lang).explain);
         const kinds = s.map((x) => x.kind);
-        const shown = body.pitfalls.slice(0, PITFALLS_SHOWN);
-        const pitfallScenes = shown.reduce((n, p) => n + (splitPitfall(p.body, lang) ? 2 : 1), 0);
-        expect(kinds, `${page.id} ${lang}`).toEqual([...body.intro.map(() => "intro"), ...body.items.map(() => "item"), ...Array(pitfallScenes).fill("pitfall")]);
+        const pitfallScenes = body.pitfalls.reduce((n, p) => n + (splitPitfall(p.body, lang) ? 2 : 1), 0);
+        expect(kinds, `${page.id} ${lang}`).toEqual([...body.intro.map(() => "intro"), ...body.terms.map(() => "term"), ...body.items.map(() => "item"), ...Array(pitfallScenes).fill("pitfall"), "closing"]);
       }
   });
 

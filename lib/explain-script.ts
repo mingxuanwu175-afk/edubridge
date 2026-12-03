@@ -2,14 +2,20 @@ import type { ExplainPage, UiCopy } from "./types";
 
 /**
  * F20 the explain walkthrough (design §4, the order v1): the scenes of one explain page,
- * generated from that page's own JSON. Three parts only: what this part asks you to do,
- * each thing to write (one at a time), and the first three "doesn't count" entries. Every
+ * generated from that page's own JSON. Every block of the page, in the page's order: what
+ * this part asks you to do, the command terms, each thing to write (one at a time), every
+ * "doesn't count" entry, and the closing line. (Persona fix round 2026-12-04, item 4: the
+ * first version left out the command terms and every pitfall after the third, while the
+ * player's first line says it plays the text on the page one section at a time.) Every
  * string in a scene is the page's own text (or a piece of a pitfall cut as §4.2 allows) or a
  * fixed key of ui.explain: nothing is written here. Pure; server only.
  */
 
 export type Scene =
   | { kind: "intro"; heading: string; text: string; ms: number; notChecked: boolean }
+  | { kind: "term"; heading: string; term: string; def: string; ms: number; notChecked: boolean }
+  /** the page's last line, which sits under no heading on the page either */
+  | { kind: "closing"; heading: ""; text: string; ms: number; notChecked: boolean }
   | { kind: "item"; heading: string; titles: string[]; current: number; body: string; ms: number; notChecked: boolean }
   | {
       kind: "pitfall";
@@ -25,7 +31,6 @@ export type Scene =
       notChecked: boolean;
     };
 
-export const PITFALLS_SHOWN = 3;
 export const MIN_SCENE_MS = 3000;
 
 const SPLIT = {
@@ -58,11 +63,12 @@ export function buildExplainScript(page: Pick<ExplainPage, "checked"> & { en: Ex
   const notChecked = !page.checked;
   const scenes: Scene[] = [];
   for (const p of body.intro) scenes.push({ kind: "intro", heading: copy.what_asks, text: p, ms: sceneMs(p, lang), notChecked });
+  for (const t of body.terms) scenes.push({ kind: "term", heading: copy.terms, term: t.term, def: t.def, ms: sceneMs(`${t.term} ${t.def}`, lang), notChecked });
   const titles = body.items.map((it) => it.title);
   const itemsHeading = page.checked ? copy.items : copy.items_unchecked;
   body.items.forEach((it, i) => scenes.push({ kind: "item", heading: itemsHeading, titles, current: i, body: it.body, ms: sceneMs(`${it.title} ${it.body}`, lang), notChecked }));
   const stamp = page.checked ? copy.doesnt_count : copy.player_falls_short;
-  for (const p of body.pitfalls.slice(0, PITFALLS_SHOWN)) {
+  for (const p of body.pitfalls) {
     const parts = splitPitfall(p.body, lang);
     if (!parts) {
       scenes.push({ kind: "pitfall", heading: copy.pitfalls, title: p.title, parts: null, whole: p.body, beat: 1, stamp, ms: sceneMs(`${p.title} ${p.body}`, lang), notChecked });
@@ -71,6 +77,7 @@ export function buildExplainScript(page: Pick<ExplainPage, "checked"> & { en: Ex
     scenes.push({ kind: "pitfall", heading: copy.pitfalls, title: p.title, parts, whole: p.body, beat: 1, stamp, ms: sceneMs(`${p.title} ${parts.quote}`, lang), notChecked });
     scenes.push({ kind: "pitfall", heading: copy.pitfalls, title: p.title, parts, whole: p.body, beat: 2, stamp, ms: sceneMs(parts.reason, lang), notChecked });
   }
+  scenes.push({ kind: "closing", heading: "", text: body.closing, ms: sceneMs(body.closing, lang), notChecked });
   return scenes;
 }
 

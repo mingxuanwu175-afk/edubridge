@@ -129,14 +129,9 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
             />
             {p.source === "pptx" && p.layoutFile && <PptxLayoutPanel copy={ui.pptx.layout} file={p.layoutFile} />}
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-3">
-                <button type="button" className={primary} disabled={p.toRun.length === 0} onClick={() => void p.run()}>
-                  {p.toRun.length === 1 ? c.run_button_one : fillTemplate(c.run_button_template, { n: String(p.toRun.length) })}
-                </button>
-                <button type="button" className="text-sm text-muted underline-offset-2 hover:underline" onClick={p.startOver}>
-                  {c.start_over_button}
-                </button>
-              </div>
+              <button type="button" className={primary} disabled={p.toRun.length === 0} onClick={() => void p.run()}>
+                {p.toRun.length === 1 ? c.run_button_one : fillTemplate(c.run_button_template, { n: String(p.toRun.length) })}
+              </button>
               {p.replacing.length > 0 && (
                 <p className="text-sm leading-relaxed text-muted">
                   {fillTemplate(c.replace_note_template, {
@@ -144,6 +139,14 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
                   })}
                 </p>
               )}
+            </div>
+            {/* Persona fix round 2026-12-04, item 5: the button that clears everything sits on its own
+                line, well below the main one, with a full-height touch target: on a phone the two were
+                side by side and a thumb's width apart. */}
+            <div className="mt-6 border-t border-line pt-3">
+              <button type="button" data-start-over className="py-2 text-sm text-muted underline-offset-2 hover:underline" onClick={p.startOver}>
+                {c.start_over_button}
+              </button>
             </div>
           </>
         )}
