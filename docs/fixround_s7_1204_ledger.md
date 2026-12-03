@@ -55,3 +55,17 @@ The order was written from the "A2 fix round 1" register, whose entries were nev
 **A2 scan** (`test/results/a2/a2-scan-2026-12-03T20-52-44-205Z.json`): 346, 347, 348 of 355 (pass line 320), no gate failure in any run, no disallowed flip, no degraded scan. 619 satisfied verdicts in the raw replies, none without a quote.
 
 **Against the prediction.** Statuses: nothing moved because of the change, as it cannot. Causes: 0 cells took the new cause on either board (predicted 0 to 2 on A1, 0 on A2). As written before firing, the battles show that nothing else moved; the new cause and its sentence are proven by the pins and by the two declared cells of the A1 recording. The withdrawal condition was not met.
+
+## Go-live (2026-12-04)
+
+**The push.** `f6cfad9..3450d64`, a plain fast-forward of 4 commits (the earlier go-live record `3df7200` with them). Before it: every outgoing commit privacy-scanned with zero hits; the full suite (11,571), tsc clean, lint at its 16-warning baseline; the recordings as stated above.
+
+**The live check**, on the production site, exam text only, the `?mock` demo channel:
+- Layout (item 2), driven end to end this time with a seven-slide test deck on A3: "Arial: slides 1, 2, 3, 4, 5, and 2 more slides"; the fonts on one slide read "slide 1".
+- Quote marks and the caption's space (items 3, 4) on an A1 result: "From your text: “My user is a Grade 9 student…", as before.
+- The demo channel's answer line (item 5, already live): "Demo mode: this answer wasn't judged, so it counts as complete."
+- The footer (item 7, not changed): "Your session is kept in this browser only."
+- White screen (item 1): the saved session made to break the page's body, then reload: the crash screen, and the draft still in storage.
+- Item 15 was not driven live: it needs a reply that says satisfied with no quote, which cannot be produced on demand (none in 766 satisfied verdicts of the two battles); the pins and the A1 recording's two declared cells show it.
+
+This record goes out with the next push.
