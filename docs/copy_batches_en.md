@@ -670,3 +670,15 @@ A tester could not read "Both parts were confirmed … but the checkpoint as a w
 | C1 · `time_resources` | Both showed up. This one needs a time for more than half of the making steps, and at least two named materials or tools. |
 | C4 · `design_change` | Both showed up. This one needs the reason written for that same change to the design. |
 | C4 · `plan_change` | Both showed up. This one needs the reason written for that same change to the plan. |
+
+
+---
+
+## Batch 19b · A3 `analysis` and C1 `steps`, made exact (2026-12-04) — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+Two of batch 19's lines said a little less or more than their checkpoints' definitions (the builder's truth check). These replace the two rows of the same name in batch 19. Wording only. Chinese: `docs/copy_batches_zh.md`, 第十九批之二.
+
+| board · checkpoint | new text (verbatim) | why |
+|---|---|---|
+| A3 · `analysis` | Both showed up. This one needs, for two existing products, a part linked to how it works, what it does or why it is made that way, and a conclusion that says what it rests on. | the definition counts all three links; the first wording named one |
+| C1 · `steps` | Both showed up. This one needs at least two making steps in an order that works, with more than half of them saying what is done and to which part or material, plus the tool where one is used. | the definition asks for the tool only where one is used, and "to what" is a part or a material |

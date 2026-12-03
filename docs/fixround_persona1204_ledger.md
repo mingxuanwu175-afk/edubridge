@@ -78,3 +78,9 @@ This record goes out with the next push.
 **Byte-level pins that moved, each shown to move only by these sentences.**
 - `test/recording/vision-switch-off-baseline.json`: the `reply` hash of the eight boards, and nothing else (every board's request, both cache keys and body hashes unchanged; the other six boards wholly unchanged). The file was rewritten whole and compared field by field with the old one.
 - A2's recording and replay: 92 and 860 lines, each one of these sentences (A2's two, both languages), with the same number of lines before and after; no status, cause, key or request line differs. Declared in `test/recording/declared-changes-copy-batch19-a2-recording.json` and `-a2-replay.json`; under them both files are byte-identical to the base. A1's recording and replay: byte-identical with no declaration.
+
+## Copy batch 19b (the architect, 2026-12-04): the two lines made exact
+
+A3 `analysis` and C1 `steps`, both languages, replacing batch 19's wording for them; checked word for word against the architect's updated order file. Red-line check clean. Held against the definitions again: A3 now names all three links the definition counts (how it works, what it does, why it is made that way) and the conclusion with what it rests on; C1 now says what is done and to which part or material, and the tool where one is used. Both exact.
+
+Pins: the `reply` hash of A3 and C1 in `test/recording/vision-switch-off-baseline.json`, and nothing else in it. The four recordings are byte-identical to the previous push (neither board is in them). Full suite 11,587.
