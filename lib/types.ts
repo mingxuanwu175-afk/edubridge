@@ -41,6 +41,9 @@ export type Prior = z.infer<typeof PriorSchema>;
 // pipeline did not detect — exactly the defect class this enum exists to kill.
 export const DowngradeCauseSchema = z.enum([
   "span_verification_failed",
+  // section 7 close-out, item 15 (R22): the model said satisfied and gave no quote at all; the
+  // sentence for span_verification_failed presumes a quote that was looked for (invariant 8)
+  "quote_missing",
   "artifact_reference",
   "label_domain",
   "duplicate_span",
@@ -85,6 +88,7 @@ export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
 // item 7: the execution-order inversions).
 export const DOWNGRADE_CAUSE_PRIORITY: DowngradeCause[] = [
   "span_verification_failed",
+  "quote_missing",
   "image_ref_invalid",
   "image_count_short",
   "artifact_reference",
@@ -1224,6 +1228,8 @@ export const UiCopySchema = z.object({
             font_item_one: z.string(),
             colour_item_one: z.string(),
             more_slides_one: z.string(),
+            /** section 7 close-out, item 2: what joins a font's or colour's slide list to its "and N more" */
+            more_join: z.string(),
             /** one per category, the same ten as LAYOUT_CATEGORIES (pinned by test/pptx-layout-copy.test.ts) */
             categories: z
               .object({
@@ -1312,6 +1318,8 @@ export const UiCopySchema = z.object({
     // A2 fix round 2, V8: "{label} {quote}" / "{label} {items}", so the space
     // after the caption is the language's own (none in Chinese)
     evidence_line_template: z.string(),
+    // section 7 close-out, item 3: the marks around a quoted excerpt, out of three components
+    quote_template: z.string(),
     delta_line_template: z.string(),
     // fix round R35-R53 (R35): the " · " between names, and " · {remaining}" before the count,
     // out of components/DeltaStrip.tsx; the characters are the ones it drew

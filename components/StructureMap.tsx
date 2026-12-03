@@ -1,7 +1,7 @@
 "use client";
 
 import type { MapNode } from "@/lib/submit";
-import { ownQuoteMarks } from "@/lib/quotes";
+import { quoted } from "@/lib/quotes";
 
 interface Props {
   heading: string;
@@ -12,6 +12,8 @@ interface Props {
   onPick: (pointId: string) => void;
   /** A2 fix round 1, U16: solid dots in the checklist's green, as on the board's checklist */
   greenDots?: boolean;
+  /** ui.checklist.quote_template */
+  quoteTemplate?: string;
 }
 
 /**
@@ -36,7 +38,7 @@ interface Props {
  * mobile. Wide content scrolls inside its own container so the page never
  * scrolls sideways.
  */
-export function StructureMap({ heading, root, nodes, legend, onPick, greenDots = false }: Props) {
+export function StructureMap({ heading, root, nodes, legend, onPick, greenDots = false, quoteTemplate }: Props) {
   return (
     <section>
       <p className="text-sm font-extrabold uppercase tracking-wide text-muted">
@@ -142,7 +144,7 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
                         title={n.quote}
                         className="mt-1 block text-sm leading-relaxed text-muted sm:truncate"
                       >
-                        {ownQuoteMarks(n.quote) ? n.quote : `“${n.quote}”`}
+                        {quoted(n.quote, quoteTemplate)}
                       </span>
                     )}
                   </>

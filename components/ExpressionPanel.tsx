@@ -5,6 +5,7 @@ import { ExpressionResponseSchema, type ExpressionResponse, type UiCopy } from "
 import { canPress, expressionReducer, expressionView, initialExpression, tooShortForExpression } from "@/lib/expression/state";
 import { expressionDisplay } from "@/lib/expression/display";
 import { EXPRESSION_CLIENT_TIMEOUT_MS } from "@/lib/request-timing";
+import { quoted } from "@/lib/quotes";
 
 interface Props {
   copy: UiCopy["expression"];
@@ -19,6 +20,8 @@ interface Props {
   /** this board's checkpoint names, by id; an id itself is never shown */
   names: Readonly<Record<string, string>>;
   mock: boolean;
+  /** ui.checklist.quote_template: the marks around each excerpt */
+  quoteTemplate?: string;
 }
 
 const UNAVAILABLE: ExpressionResponse = { state: "unavailable", truncated: false, more: false, flags: [] };
@@ -31,7 +34,7 @@ const NUMS = ["①", "②", "③", "④", "⑤", "⑥"];
  * it in the box" only selects. Every word shown is fixed copy, a checkpoint name, or a slice
  * of the draft as it was when the button was pressed (lib/expression/display.ts).
  */
-export function ExpressionPanel({ copy, criterionId, lang, draftValue, draftRef, scanning, confirmed, names, mock }: Props) {
+export function ExpressionPanel({ copy, criterionId, lang, draftValue, draftRef, scanning, confirmed, names, mock, quoteTemplate }: Props) {
   const [state, dispatch] = useReducer(expressionReducer, initialExpression);
   const seqRef = useRef(state.seq);
   useEffect(() => {
@@ -145,7 +148,7 @@ export function ExpressionPanel({ copy, criterionId, lang, draftValue, draftRef,
                       <span className="mr-1.5 text-mark-ink">{NUMS[it.n - 1]}</span>
                       {it.label}
                     </p>
-                    <p className="mt-0.5 text-muted">“{it.excerpt}”</p>
+                    <p className="mt-0.5 text-muted">{quoted(it.excerpt, quoteTemplate, { always: true })}</p>
                     <p className="mt-0.5 text-muted">{it.why}</p>
                     <button type="button" onClick={() => select(it.start, it.end)} className="mt-0.5 text-sm text-link underline-offset-2 hover:underline">
                       {copy.select_in_box}

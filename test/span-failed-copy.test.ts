@@ -84,11 +84,13 @@ describe("V4 · the scan: a satisfied verdict whose quote is missing", () => {
   for (const [what, span] of [["no quote", null], ["a quote not in the draft", "pupils keep their pens in a pile"]] as const) {
     it(what, () => {
       const s = scanRow(span);
-      expect(s.a.cause).toBe("span_verification_failed");
+      // section 7 close-out, item 15 (R22): no quote at all now has its own cause and sentence
+      const cause = span === null ? "quote_missing" : "span_verification_failed";
+      expect(s.a.cause).toBe(cause);
       expect(s.a.status).toBe("uncertain");
       for (const lang of ["en", "zh"] as const) {
         const shown = checklistRowRationale(s[lang]);
-        expect(shown).toBe(rationaleTextForKey(A2.feedback, lang, "by_cause.*.span_verification_failed"));
+        expect(shown).toBe(rationaleTextForKey(A2.feedback, lang, `by_cause.*.${cause}`));
         expect(shown).not.toContain(OLD[lang]);
       }
     });

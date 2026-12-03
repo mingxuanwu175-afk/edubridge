@@ -1418,9 +1418,14 @@ export function useQuickCheck(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Saved only once the restore check has been rendered (sessionChecked), never in the effect
+  // pass that starts the restore. Section 7 close-out, item 1: that pass still holds the empty
+  // initial state, and saving it overwrote the stored snapshot before the restored state had
+  // rendered; when that render then threw, the draft was gone while the crash screen said the
+  // text was still in this browser. Now a restore that throws leaves the snapshot as it was.
   useEffect(() => {
-    if (restored.current) saveSession(state, criterionId);
-  }, [state, criterionId]);
+    if (sessionChecked) saveSession(state, criterionId);
+  }, [state, criterionId, sessionChecked]);
 
   // F8: the scan takes its text and question history explicitly, so the short draft's
   // answer can be scanned in the same turn it is put into the draft (no stale closure).
@@ -1433,6 +1438,13 @@ export function useQuickCheck(
         scanRequestBody(
           { draft, statuses: state.statuses, carryAnchors: state.carryAnchors, questionHistory },
           criterionId,
+          // The language the page opened in, on purpose (section 7 close-out, item 13, diagnosed
+          // 2026-12-04). The route judges once and returns both languages' views; the screen
+          // renders views[state.lang], and nothing it shows is read from the reply's own
+          // language-rendered strings. So a scan after the toggle looks the same either way.
+          // Sending the current language instead would change the request, and with it the
+          // scan cache key: the same text would be judged again after a toggle, which is what
+          // the same-text guarantee (J3) forbids.
           initial.lang ?? "en",
           mock
         ),

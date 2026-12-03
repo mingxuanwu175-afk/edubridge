@@ -17,7 +17,12 @@ interface Props {
    * boundary has mounted; the mark comes off only once the restored page has rendered.
    */
   ready?: boolean;
-  children: ReactNode;
+  /**
+   * A function child is handed a callback and calls it once it has rendered its restored
+   * session; until then the boundary counts as not ready (section 7 close-out, item 1: the
+   * boundary around the whole screen cannot see the screen's own state).
+   */
+  children: ReactNode | ((ready: () => void) => ReactNode);
 }
 
 interface State {
@@ -54,6 +59,12 @@ export class ErrorBoundary extends Component<Props, State> {
   state: State = { crashed: false };
   /** the mark was there when this page loaded and nothing has mounted since */
   private repeat = readMark();
+  /** a function child has said it rendered its restored session */
+  private childReady = false;
+  private markChildReady = () => {
+    this.childReady = true;
+    this.clearMarkIfReady();
+  };
 
   static getDerivedStateFromError(): State {
     return { crashed: true };
@@ -69,6 +80,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   private clearMarkIfReady() {
     if (this.state.crashed || this.props.ready === false || !this.repeat) return;
+    if (typeof this.props.children === "function" && !this.childReady) return;
     this.repeat = false;
     try {
       sessionStorage.removeItem(CRASH_MARK_KEY);
@@ -101,7 +113,10 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   render() {
-    if (!this.state.crashed) return this.props.children;
+    if (!this.state.crashed) {
+      const c = this.props.children;
+      return typeof c === "function" ? c(this.markChildReady) : c;
+    }
     return (
       <main className="flex min-h-screen items-center justify-center p-6">
         <div className="max-w-md text-center">

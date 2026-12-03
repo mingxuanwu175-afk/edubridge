@@ -4,6 +4,16 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Section 7 close-out (2026-12-04)
+
+Ledger: docs/fixround_s7_1204_ledger.md
+
+- An error in the check page itself now shows the "something broke" screen instead of a white page. A crash while a saved session was being restored used to wipe the saved draft; the draft now stays.
+- When the check says a checkpoint is there but quotes no sentence, the row says exactly that, instead of saying a quoted sentence wasn't found. The status is the same as before.
+- Slide layout: a font or colour used on more than five slides now says how many more.
+- Quote marks around excerpts come from the copy files; the characters are unchanged.
+- Nine of the order's sixteen items were already fixed and live since 2026-11-05; the register is closed for them.
+
 ### Fix round after the 2026-11-27 persona test
 
 Ledger: docs/fixround_persona1127_ledger.md

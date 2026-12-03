@@ -10,6 +10,8 @@ interface Props {
   evidencePrefixAnswer: string;
   /** A2 fix round 2, V8: caption and quote, "{label} {quote}" when not given */
   evidenceLineTemplate?: string;
+  /** ui.checklist.quote_template */
+  quoteTemplate?: string;
   skippedAction: string;
   active: boolean;
   revealDelayMs?: number;
@@ -108,6 +110,7 @@ export function ChecklistRow({
   evidencePrefix,
   evidencePrefixAnswer,
   evidenceLineTemplate = "{label} {quote}",
+  quoteTemplate,
   skippedAction,
   active,
   revealDelayMs = 0,
@@ -175,6 +178,7 @@ export function ChecklistRow({
             <p className="mt-1 text-sm leading-relaxed text-muted">
               <EvidenceLine
                 template={evidenceLineTemplate}
+                quoteTemplate={quoteTemplate}
                 label={row.evidenceSource === "answer" ? evidencePrefixAnswer : evidencePrefix}
                 quote={row.evidenceQuote}
                 markClassName="rounded bg-ok-tint px-1 py-0.5 text-ok-ink"

@@ -61,6 +61,7 @@
         "font_item_one": "{font}: slide {slides}",
         "colour_item_one": "{hex}: slide {slides}",
         "more_slides_one": "and {n} more slide",
+        "more_join": ", ",
         "categories": {
           "small_text": {
             "label": "Text smaller than 12 pt",
@@ -164,6 +165,7 @@
     "start_over_note": "Clears your draft and answers and returns to the paste screen. Your school and teacher stay chosen.",
     "sub_element_whole_unconfirmed": "Confirmed from what you have written: {landed}. The checkpoint as a whole isn't confirmed yet.",
     "evidence_line_template": "{label} {quote}",
+    "quote_template": "“{quote}”",
     "delta_line_template": "{label} {items}",
     "delta_name_separator": " · ",
     "delta_remaining_line_template": " · {remaining}"

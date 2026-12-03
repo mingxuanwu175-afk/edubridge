@@ -31,6 +31,7 @@ export function TeacherItems({
   noPack,
   answerCaption,
   evidenceLineTemplate = "{label} {quote}",
+  quoteTemplate,
   inAnswerLabel,
   inAnswerLineTemplate,
   answerPlaceholder,
@@ -47,6 +48,7 @@ export function TeacherItems({
   answerCaption: string;
   /** A2 fix round 2, V8: ui.checklist.evidence_line_template, "{label} {quote}" when not given */
   evidenceLineTemplate?: string;
+  quoteTemplate?: string;
   inAnswerLabel: string;
   inAnswerLineTemplate: string;
   answerPlaceholder: string;
@@ -95,6 +97,7 @@ export function TeacherItems({
                     <p className="text-sm text-muted">
                       <EvidenceLine
                         template={evidenceLineTemplate}
+                        quoteTemplate={quoteTemplate}
                         label={answerCaption}
                         quote={teacher.litByAnswer[item.id]}
                         markClassName="rounded bg-info-tint px-1 py-0.5 text-info-ink"

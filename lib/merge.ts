@@ -234,11 +234,15 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       if (!ok) {
         status = "uncertain";
         source = "ai_downgraded";
+        // Section 7 close-out, item 15 (R22): no quote at all is its own cause. The status is
+        // the same; only the reason said is: nothing was looked for, so nothing "wasn't found".
+        const noQuote = span === null || span.trim().length === 0;
         span = null;
-        if (mayOverwrite(cause, "span_verification_failed")) cause = "span_verification_failed";
+        const why = noQuote ? "quote_missing" : "span_verification_failed";
+        if (mayOverwrite(cause, why)) cause = why;
         // architect, 2026-11-26: pictures were sent, this checkpoint takes typed text only, and the
         // quote is not in that text. Said as exactly that: nothing claims the quote came from a picture.
-        if (input.images && criterion.input_images?.image_evidence_checkpoints.includes(cp.id) !== true) textOnlyQuoteFailed = true;
+        if (!noQuote && input.images && criterion.input_images?.image_evidence_checkpoints.includes(cp.id) !== true) textOnlyQuoteFailed = true;
       }
     } else {
       span = null;

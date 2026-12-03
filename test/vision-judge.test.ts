@@ -260,7 +260,9 @@ describe("merge: a picture as the evidence (design §2.4)", () => {
   });
   it("bites: on a scan with no pictures a picture number is never read", () => {
     const a = row(merge(B2, verdict(B2, { ideas: { v: "satisfied", img: "img1" } })), "ideas");
-    expect([a.status, a.cause]).toEqual(["uncertain", "span_verification_failed"]);
+    // no quote at all, and no picture was sent to cite: since the section 7 close-out (item 15)
+    // that is quote_missing, not "the quoted sentence wasn't found"
+    expect([a.status, a.cause]).toEqual(["uncertain", "quote_missing"]);
     expect("evidenceImage" in a).toBe(false);
   });
   it("a picture-held row lowered by a later gate shows no picture", () => {

@@ -8644,7 +8644,7 @@ sha256: 015313fdcaabfc37b9e217b775626ff9648265a4e4dc96d2599da4a7695b4f61
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: b2aae16d5f6ea5e2b9161557607580b3a060d88feb0530b3dfaba27a6069aa03
+sha256: 6b8ba5a77614949a6ff67ad5f5662549c70b47d7fcddbc9858e0ff155f68a77c
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -8844,12 +8844,12 @@ sha256: b2aae16d5f6ea5e2b9161557607580b3a060d88feb0530b3dfaba27a6069aa03
         "status": "uncertain",
         "confidence": null,
         "source": "ai_downgraded",
-        "rationale": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
+        "rationale": "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
-        "cause": "span_verification_failed",
-        "rationaleKey": "by_cause.*.span_verification_failed",
+        "cause": "quote_missing",
+        "rationaleKey": "by_cause.*.quote_missing",
         "subElements": {}
       },
       {
@@ -8857,12 +8857,12 @@ sha256: b2aae16d5f6ea5e2b9161557607580b3a060d88feb0530b3dfaba27a6069aa03
         "status": "uncertain",
         "confidence": null,
         "source": "ai_downgraded",
-        "rationale": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
+        "rationale": "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
-        "cause": "span_verification_failed",
-        "rationaleKey": "by_cause.*.span_verification_failed",
+        "cause": "quote_missing",
+        "rationaleKey": "by_cause.*.quote_missing",
         "subElements": {}
       },
       {
@@ -8929,12 +8929,12 @@ sha256: b2aae16d5f6ea5e2b9161557607580b3a060d88feb0530b3dfaba27a6069aa03
         "status": "uncertain",
         "confidence": null,
         "source": "ai_downgraded",
-        "rationale": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
+        "rationale": "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
-        "cause": "span_verification_failed",
-        "rationaleKey": "by_cause.*.span_verification_failed",
+        "cause": "quote_missing",
+        "rationaleKey": "by_cause.*.quote_missing",
         "subElements": {}
       },
       {
@@ -8942,12 +8942,12 @@ sha256: b2aae16d5f6ea5e2b9161557607580b3a060d88feb0530b3dfaba27a6069aa03
         "status": "uncertain",
         "confidence": null,
         "source": "ai_downgraded",
-        "rationale": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
+        "rationale": "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
-        "cause": "span_verification_failed",
-        "rationaleKey": "by_cause.*.span_verification_failed",
+        "cause": "quote_missing",
+        "rationaleKey": "by_cause.*.quote_missing",
         "subElements": {}
       },
       {
@@ -13297,7 +13297,7 @@ sha256: b2aae16d5f6ea5e2b9161557607580b3a060d88feb0530b3dfaba27a6069aa03
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 4ad8740eb71a4068d86bcac734e8eaf8cba493162222972461c5882a995fe34b
+sha256: 721ba2220e85c8c66d0907dffe41da79d630195209c1050cc006761c3ce90616
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13845,7 +13845,7 @@ sha256: 4ad8740eb71a4068d86bcac734e8eaf8cba493162222972461c5882a995fe34b
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
-        "rationale": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
+        "rationale": "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -13881,7 +13881,7 @@ sha256: 4ad8740eb71a4068d86bcac734e8eaf8cba493162222972461c5882a995fe34b
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
-        "rationale": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
+        "rationale": "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -14024,8 +14024,8 @@ sha256: 4ad8740eb71a4068d86bcac734e8eaf8cba493162222972461c5882a995fe34b
   },
   "shown": [
     "",
-    "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
-    "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
+    "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
+    "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
     "Not yet confirmed: what happens if the problem stays unsolved.",
     "A claim that many people are affected was detected, but not where that number comes from."
   ]
@@ -14089,7 +14089,7 @@ sha256: 4ad8740eb71a4068d86bcac734e8eaf8cba493162222972461c5882a995fe34b
         "status": "uncertain",
         "statusLabel": "完成了一部分",
         "subElements": [],
-        "rationale": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
+        "rationale": "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -14125,7 +14125,7 @@ sha256: 4ad8740eb71a4068d86bcac734e8eaf8cba493162222972461c5882a995fe34b
         "status": "uncertain",
         "statusLabel": "完成了一部分",
         "subElements": [],
-        "rationale": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
+        "rationale": "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -14268,8 +14268,8 @@ sha256: 4ad8740eb71a4068d86bcac734e8eaf8cba493162222972461c5882a995fe34b
   },
   "shown": [
     "",
-    "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
-    "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
+    "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
+    "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
     "还没能确认：不解决会怎样。",
     "检测到了\"影响很多人\"这类说法，但没检测到这个数是怎么来的。"
   ]
@@ -33274,7 +33274,7 @@ sha256: ceaea178b382c0c4072727edca31b57e7bfd9cf8ad56700f8a125b3dfa70cd10
 }
 
 == coverage (merge rule  <-  where it fired) ==
-sha256: 69084a2cd83cd8f18630f8d4dcaab547c9ec89b435a3efe808be7f65b3e194c7
+sha256: d51c9c0cd02fae2eea7b523942a7a8b02b9039d88c37e7b929dcdb0159b65419
 answer copy:all lit, unconfirmed  <-  X-all-lit
 answer copy:cause-keyed  <-  FA-1_artifact_on_frame, FA-3_artifact_off_frame, FA-5_artifact_on_frame_variant, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame), FA-5_artifact_on_frame_variant (no frame), X-dual-role, X-all-lit-over-coherence-span, X-coherence-demotes
 answer copy:degraded  <-  X-degraded
@@ -33297,7 +33297,7 @@ cause:context.coherence_mismatch  <-  F11_narrative_consequence.context, F13_thr
 cause:context.duplicate_span  <-  F15_long_text.context
 cause:context.elements_unlinked  <-  F8_second_language.context
 cause:context.model_uncertain  <-  F3_selfrating_persona.context
-cause:context.span_verification_failed  <-  F2_causal_trap.context
+cause:context.quote_missing  <-  F2_causal_trap.context
 cause:elements_unlinked  <-  F7_sourced_but_faceless.problem
 cause:justification.anchor_missing  <-  F6_stakes_without_problem.justification
 cause:justification.anchor_unconfirmed  <-  FE_R2_role2_only.justification
@@ -33305,7 +33305,8 @@ cause:justification.duplicate_span  <-  F4_full_pass.justification
 cause:justification.model_uncertain  <-  F7_sourced_but_faceless.justification, F8_second_language.justification, F9_real_lowband_A.justification, F11_narrative_consequence.justification, B-24-words.justification
 cause:label_domain  <-  F3_selfrating_persona.problem
 cause:model_uncertain  <-  F8_second_language.persona, F9_real_lowband_A.evidence, F10_survey_attribution.persona, FE_R1_role1_only.persona, FE_R2_role2_only.problem, B-negation-only.problem, B-digits-only.evidence
-cause:span_verification_failed  <-  F2_causal_trap.problem, F4_full_pass.persona
+cause:quote_missing  <-  F2_causal_trap.problem
+cause:span_verification_failed  <-  F4_full_pass.persona
 coherence over elements_unlinked  <-  F11_narrative_consequence.context
 cold_start.persona.default@full  <-  F5_cause_not_stake, B-nouns-only
 cold_start.persona.if_solution_as_problem@full  <-  B-zh

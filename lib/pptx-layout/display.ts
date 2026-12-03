@@ -28,6 +28,14 @@ const swatches = (...hex: string[]) => hex.filter((h) => HEX.test(h));
 export function layoutDisplay(findings: readonly LayoutFinding[], copy: LayoutCopy, lang: "en" | "zh"): LayoutRow[] {
   // fix round R35-R53: one slide reads "slide 6", one more reads "1 more slide" (the *_one keys)
   const join = (slides: readonly number[]) => slides.slice(0, MAX_SLIDES_PER_FONT_OR_COLOUR).join(lang === "zh" ? "、" : ", ");
+  // section 7 close-out, item 2: a font or colour on more than five slides listed five and
+  // said nothing of the rest; the line now ends with how many more, in the words the capped
+  // lists already use
+  const usedOn = (template: string, one: string, key: "font" | "hex", name: string, slides: readonly number[]): string => {
+    const line = fillTemplate(slides.length === 1 ? one : template, { [key]: name, slides: join(slides) });
+    const more = slides.length - MAX_SLIDES_PER_FONT_OR_COLOUR;
+    return more > 0 ? line + copy.more_join + fillTemplate(more === 1 ? copy.more_slides_one : copy.more_slides, { n: more }) : line;
+  };
   return findings.map((f) => {
     const cat = copy.categories[f.id];
     let why = cat.why;
@@ -55,11 +63,11 @@ export function layoutDisplay(findings: readonly LayoutFinding[], copy: LayoutCo
         break;
       case "many_fonts":
         why = fillTemplate(why, { latin: f.latin, ea: f.ea });
-        items = f.fonts.map((u) => ({ text: fillTemplate(u.slides.length === 1 ? copy.font_item_one : copy.font_item, { font: u.font, slides: join(u.slides) }) }));
+        items = f.fonts.map((u) => ({ text: usedOn(copy.font_item, copy.font_item_one, "font", u.font, u.slides) }));
         break;
       case "many_colours":
         why = fillTemplate(why, { count: f.count });
-        items = f.colours.map((u) => ({ text: fillTemplate(u.slides.length === 1 ? copy.colour_item_one : copy.colour_item, { hex: u.hex, slides: join(u.slides) }), swatches: swatches(u.hex) }));
+        items = f.colours.map((u) => ({ text: usedOn(copy.colour_item, copy.colour_item_one, "hex", u.hex, u.slides), swatches: swatches(u.hex) }));
         break;
       case "crowded_slide":
         items = capped(f.slides, (s) =>

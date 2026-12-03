@@ -195,7 +195,8 @@ export function buildScanViewModel(
       rationaleAllLit:
         (cp.sub_elements ?? []).length >= 2 &&
         a?.cause !== "coherence_mismatch" &&
-        a?.cause !== "span_verification_failed"
+        a?.cause !== "span_verification_failed" &&
+        a?.cause !== "quote_missing"
           ? pack.feedback.rationale[lang].by_cause?.[`${cp.id}.elements_unlinked`] ?? null
           : null,
       // Fix round 4, items 4-5: what "every half" means, which halves the

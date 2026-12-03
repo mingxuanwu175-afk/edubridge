@@ -88,7 +88,10 @@ function pattern(template: string, lang: "en" | "zh", fonts: readonly string[]):
 
 /** Every rendered string that is not the copy with allowed values put in. */
 export function leaks(rows: readonly LayoutRow[], copy: LayoutCopy, lang: "en" | "zh", fonts: readonly string[]): string[] {
-  const itemTemplates = [copy.slide_item, copy.slide_item_size, copy.slide_item_contrast, copy.slide_item_list, copy.slide_item_words, copy.slide_item_chars, copy.slide_item_boxes, copy.font_item, copy.colour_item, copy.more_slides, copy.font_item_one, copy.colour_item_one, copy.more_slides_one];
+  const itemTemplates = [copy.slide_item, copy.slide_item_size, copy.slide_item_contrast, copy.slide_item_list, copy.slide_item_words, copy.slide_item_chars, copy.slide_item_boxes, copy.font_item, copy.colour_item, copy.more_slides, copy.font_item_one, copy.colour_item_one, copy.more_slides_one,
+    // a font or colour on more than five slides: its line, the joiner, then the count (section 7 close-out, item 2)
+    ...[copy.font_item, copy.colour_item].flatMap((t) => [copy.more_slides, copy.more_slides_one].map((m) => t + copy.more_join + m)),
+  ];
   const bad: string[] = [];
   for (const r of rows) {
     const cat = copy.categories[r.id];
@@ -124,7 +127,7 @@ describe("L5: only the copy, numbers, slide lists, hex and font names reach the 
   });
   it("a font name is shown as the file writes it, braces and all (red line 5: the student's own words are not filtered)", () => {
     const rows = layoutDisplay([{ id: "many_fonts", latin: 4, ea: 0, fonts: [{ font: "Font {n} with braces", slides: [1, 2, 3, 4, 5, 6, 7] }] }], copyOf("en"), "en");
-    expect(rows[0].items[0].text).toBe("Font {n} with braces: slides 1, 2, 3, 4, 5");
+    expect(rows[0].items[0].text).toBe("Font {n} with braces: slides 1, 2, 3, 4, 5, and 2 more slides");
     expect(layoutDisplay([{ id: "many_fonts", latin: 0, ea: 3, fonts: [{ font: "宋体", slides: [2, 9] }] }], copyOf("zh"), "zh")[0].items[0].text).toBe("宋体：第 2、9 页");
   });
   it("sizes are floored to half a point", () => {

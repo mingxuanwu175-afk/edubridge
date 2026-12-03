@@ -205,6 +205,11 @@ const SCENARIOS: Record<DowngradeCause, Array<{ target: string; s: Scenario }>> 
     target: t,
     s: { verdicts: { [t]: { evidence_span: "these words appear nowhere in the draft" } } },
   })),
+  // section 7 close-out, item 15: satisfied with no quote at all
+  quote_missing: ["context", "justification", "evidence"].map((t) => ({
+    target: t,
+    s: { verdicts: { [t]: { evidence_span: null } } },
+  })),
   artifact_reference: [
     { target: "context", s: { verdicts: { context: { verdict: "uncertain", evidence_span: null, reason_code: "artifact_reference" } } } },
     { target: "evidence", s: { verdicts: { evidence: { verdict: "uncertain", evidence_span: null, reason_code: "artifact_reference" } } } },

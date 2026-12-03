@@ -12,6 +12,7 @@ interface Props {
   evidencePrefixAnswer: string;
   /** A2 fix round 2, V8: ui.checklist.evidence_line_template (the row falls back to "{label} {quote}") */
   evidenceLineTemplate?: string;
+  quoteTemplate?: string;
   skippedAction: string;
   activePointId: string | null;
   animateReveal: boolean;
@@ -48,6 +49,7 @@ export function ProgressChecklist({
   evidencePrefix,
   evidencePrefixAnswer,
   evidenceLineTemplate,
+  quoteTemplate,
   skippedAction,
   activePointId,
   animateReveal,
@@ -124,6 +126,7 @@ export function ProgressChecklist({
             evidencePrefix={evidencePrefix}
             evidencePrefixAnswer={evidencePrefixAnswer}
             evidenceLineTemplate={evidenceLineTemplate}
+            quoteTemplate={quoteTemplate}
             skippedAction={skippedAction}
             active={row.pointId === activePointId}
             revealDelayMs={animateReveal ? i * 120 : 0}

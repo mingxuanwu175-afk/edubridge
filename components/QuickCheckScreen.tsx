@@ -133,7 +133,31 @@ interface Props {
   peer?: { links: PeerBoards; checkpoints: Record<"en" | "zh", Array<{ id: string; name: string }>> };
 }
 
-export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, charLimit: boardLimit, checkpointCount = 0, peer }: Props) {
+/**
+ * Section 7 close-out, item 1: the boundary inside the screen catches what its children
+ * throw, but an error in the screen's own body (its hooks, its view assembly) was above it and
+ * left a white page. This one sits outside every hook of the body and shows the same crash
+ * screen, in the language the page opened in. No hooks here, on purpose.
+ */
+export function QuickCheckScreen(props: Props) {
+  const e = props.chrome[props.lang].ui.errors;
+  return (
+    <ErrorBoundary title={e.title} body={e.body} bodyRepeat={e.body_repeat} restartLabel={e.restart_button} clearLabel={e.clear_button}>
+      {(ready) => <QuickCheckScreenBody {...props} onSessionRendered={ready} />}
+    </ErrorBoundary>
+  );
+}
+
+function QuickCheckScreenBody({
+  criterionId,
+  contentVersion,
+  lang,
+  chrome,
+  charLimit: boardLimit,
+  checkpointCount = 0,
+  peer,
+  onSessionRendered,
+}: Props & { onSessionRendered?: () => void }) {
   const { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, sendStarterAnswer, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
     criterionId,
     // A2 fix round 2, L1: the board's cap, for the text a scan reads (the same in both languages)
@@ -141,6 +165,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
     contentVersion
   );
   useUsage(PAGE.board, criterionId);
+  // the outer boundary takes its crash mark off only once the restored session has rendered:
+  // an effect runs after a render that did not throw
+  useEffect(() => {
+    if (sessionChecked) onSessionRendered?.();
+  }, [sessionChecked, onSessionRendered]);
   const openSummary = () => {
     track("summary_open", criterionId);
     dispatch({ type: "OPEN_SUBMIT" });
@@ -271,6 +300,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
       noPack={ui.selector.no_pack}
       answerCaption={ui.checklist.evidence_prefix_answer}
       evidenceLineTemplate={ui.checklist.evidence_line_template}
+      quoteTemplate={ui.checklist.quote_template}
       inAnswerLabel={ui.fixnext.in_answer_label}
       inAnswerLineTemplate={ui.fixnext.in_answer_line_template}
       answerPlaceholder={ui.fixnext.answer_placeholder}
@@ -523,9 +553,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                     .map((r) => ({ pointId: r.pointId, quote: r.evidenceQuote! })),
                   names: Object.fromEntries((view?.rows ?? []).map((r) => [r.pointId, r.name])),
                   mock: typeof window !== "undefined" && new URLSearchParams(window.location.search).has("mock"),
+                  quoteTemplate: ui.checklist.quote_template,
                 }}
                 mapHeading={ui.submit.map_heading}
                 mapLegend={ui.checklist.sub_element_legend}
+                quoteTemplate={ui.checklist.quote_template}
                 openHeading={ui.submit.open_heading}
                 copiedNote={ui.submit.copied_note}
                 backLabel={ui.submit.back_button}
@@ -840,6 +872,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 evidencePrefix={ui.checklist.evidence_prefix}
                 evidencePrefixAnswer={ui.checklist.evidence_prefix_answer}
                 evidenceLineTemplate={ui.checklist.evidence_line_template}
+                quoteTemplate={ui.checklist.quote_template}
                 {...(images ? { thumbs: { ...thumbsBySha(imageTray.tray), ...thumbsBySha(answerTray.tray) } } : {})}
                 skippedAction={ui.checklist.skipped_action}
                 activePointId={active.priority?.pointId ?? null}

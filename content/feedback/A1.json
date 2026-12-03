@@ -14,6 +14,7 @@
         "evidence.model_uncertain": "Something that might be evidence was detected, but it wasn't confirmed as evidence other people can check that shows the problem happening.",
         "justification.model_uncertain": "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
         "*.span_verification_failed": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
+        "*.quote_missing": "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
         "problem.label_domain": "The difficulty detected sits in a labelled field (“Frustrations:” or “Problems:”); this tool doesn't count that as a problem statement, and one elsewhere wasn't confirmed.",
         "evidence.benefit_source_only": "A source was detected, but it speaks to why the problem is worth solving, not to the problem happening.",
         "evidence.artifact_reference": "The text refers to a photo or attachment, but the photo itself isn't in the scanned text, so it can't be checked.",
@@ -128,6 +129,7 @@
         "evidence.model_uncertain": "检测到了可能算证据的东西，但没能确认它是别人能核实、又显示问题正在发生的证据。",
         "justification.model_uncertain": "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
         "*.span_verification_failed": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
+        "*.quote_missing": "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
         "problem.label_domain": "检测到的困难写在「Frustrations:」「Problems:」这类标签栏里，这个工具不把它算作问题陈述，也没能确认别处另有一句。",
         "evidence.benefit_source_only": "检测到了一个来源，但它说的是为什么值得解决，不是问题正在发生。",
         "evidence.artifact_reference": "文字里提到了照片或附件，但照片本身不在扫描的文字里，没法核实。",
@@ -387,6 +389,7 @@
       "sub:justification.consequence"
     ],
     "by_cause.*.span_verification_failed": [],
+    "by_cause.*.quote_missing": [],
     "by_cause.problem.label_domain": [],
     "by_cause.evidence.benefit_source_only": [
       "sub:evidence.supports_problem"

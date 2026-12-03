@@ -26,6 +26,8 @@ interface Props {
   oneProductNote?: string | null;
   mapHeading: string;
   mapLegend: string;
+  /** ui.checklist.quote_template, for the map's excerpts */
+  quoteTemplate?: string;
   openHeading: string;
   copiedNote: string;
   backLabel: string;
@@ -79,6 +81,7 @@ export function SubmitReadiness({
   zhInDraftNote = null,
   mapHeading,
   mapLegend,
+  quoteTemplate,
   openHeading,
   copiedNote,
   backLabel,
@@ -296,6 +299,7 @@ export function SubmitReadiness({
           root={report.map.root}
           nodes={report.map.nodes}
           legend={mapLegend}
+          quoteTemplate={quoteTemplate}
           onPick={onPickGap}
           greenDots={dotNames}
         />

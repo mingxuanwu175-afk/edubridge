@@ -613,3 +613,23 @@ From seven AI testers on the live site. (1) A teacher layer judged from answers 
 | `all_green.note` | This tool can't judge how well or how deeply it's written, so read it through once more before you hand it in. | follows the board's all-clear lead; replaces the trophy dialog and `celebrate.title`, `celebrate.close` (both keys removed) |
 | `portfolio.not_checked_note` | C2, C3 and C5 are about the product you made and how you made it. Your teacher looks at the product or its photos, so this tool doesn't check them. | only the numbering changed (was C ii, C iii and C v) |
 | `content/portfolio.json` `label_en` of C2, C3, C5 | C2 · Technical Skills / C3 · Following the Plan / C5 · Presenting the Solution | prefix only, as on the home page |
+
+
+---
+
+## Batch 17 · Section 7 close-out (2026-12-04) — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+From the entries ROADMAP §7 held for "the next fix round". One new sentence (R22); the rest moves punctuation out of components into copy keys, characters unchanged. Chinese: `docs/copy_batches_zh.md`, 第十七批.
+
+`content/feedback/<every board>.json` › `rationale.en` (the same sentence on all 17)
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `by_cause.*.quote_missing` | The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet. | only on the scan path, when the verdict is satisfied with no quote at all; the line it used to borrow spoke of a quoted sentence that wasn't found. The architect's first wording ("didn't point to") hit the score-word red line and was replaced |
+
+`content/ui.json`
+
+| key | text | why |
+|---|---|---|
+| `checklist.quote_template` | “{quote}” | the curly quotes three components used to write themselves |
+| `input.pptx.layout.more_join` | ", " | joins a font's or colour's slide list to "and {n} more slides" past five slides |

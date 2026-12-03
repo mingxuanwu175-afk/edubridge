@@ -61,6 +61,7 @@
         "font_item_one": "{font}：第 {slides} 页",
         "colour_item_one": "{hex}：第 {slides} 页",
         "more_slides_one": "另外还有 {n} 页",
+        "more_join": "，",
         "categories": {
           "small_text": {
             "label": "小于 12 pt 的字",
@@ -164,6 +165,7 @@
     "start_over_note": "会清空草稿和回答，回到粘贴草稿的那一屏。学校和老师的选择会保留。",
     "sub_element_whole_unconfirmed": "已从你写下的内容中确认：{landed}。这一格整体还没能确认。",
     "evidence_line_template": "{label}{quote}",
+    "quote_template": "“{quote}”",
     "delta_line_template": "{label}{items}",
     "delta_name_separator": " · ",
     "delta_remaining_line_template": " · {remaining}"

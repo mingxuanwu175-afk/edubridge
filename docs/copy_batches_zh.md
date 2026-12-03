@@ -594,3 +594,23 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 | `all_green.note` | 写得好不好、够不够深，本工具判不了；交之前自己再读一遍。 | 接在本板全绿句第一句后面；取代奖杯弹窗和 `celebrate.title`、`celebrate.close`（两键已删） |
 | `portfolio.not_checked_note` | C2、C3、C5 看的是做出来的成品和制作过程，要老师看实物或照片，本工具不查。 | 只换编号写法（原 C ii、C iii、C v），其余字不动 |
 | `content/portfolio.json` C2、C3、C5 的 `label_zh` | C2 · 技术技能／C3 · 按计划制作／C5 · 展示成品 | 只换前缀，和首页一致 |
+
+
+---
+
+## 第十七批 · §7 登记收口修复轮（2026-12-04）——**架构师裁定放行（2026-12-04），上线后统一审**
+
+来源：ROADMAP §7 里排给"下一轮修复轮"的登记。新字只有一句（R22），其余是把写死在组件里的符号挪进文案键，字不变。
+
+`content/feedback/<每块板>.json` › `rationale.zh`（17 块板同一句）
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `by_cause.*.quote_missing` | 检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。 | 只在扫描路径、判满足却一句引文都没给时出现；原来借用的"引用的那句话没找到"预设了一条不存在的引文 |
+
+`content/ui.zh.json`
+
+| key | text | why |
+|---|---|---|
+| `checklist.quote_template` | “{quote}” | 三个组件里写死的弯引号，字不变 |
+| `input.pptx.layout.more_join` | ， | 字体、颜色那一行超过 5 页时，接在页码后面、「另外还有 {n} 页」前面的连接符 |
