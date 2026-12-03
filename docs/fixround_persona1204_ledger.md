@@ -17,7 +17,7 @@ Pins: `test/fixround-persona1204.test.ts`, `test/portfolio-run.test.ts`. Constru
 - Pins (red first): the same text again sends no request and leaves the session, its answer included, byte for byte; changed text is scanned; the same text with no scan result yet is scanned; the replace list.
 - Real page, local, `?mock`: the order's text, six parts checked; one D4 question answered on D4's page, 1 of 2; back on the portfolio page D1 added to the seventh section, "CHECK THESE 7 PARTS": D4 still 1 of 2 with its answer, D1 newly scanned, no "will be replaced" line.
 
-**3. Two blank pills at the top of a part's page on a phone.** They are the segment bar (one segment per checkpoint), drawn grey before any scan. It is a drawing of the checklist's state and before a scan there is none, so it now draws nothing until a scan has landed; after a scan it is as before. The count passed in only for the pre-scan drawing is gone.
+**3. Two blank pills at the top of a part's page on a phone.** They are the segment bar (one segment per checkpoint), drawn grey before any scan. It is a drawing of the checklist's state and before a scan there is none, so it now draws nothing until a scan has landed; after a scan it is as before. The count passed in only for the pre-scan drawing is gone. Found on the live check and added: after a scan that confirmed nothing, every segment is an empty outline, the same row of blank pills, and that is the state a tester arriving from a whole-portfolio run sees first; with no segment filled the bar draws nothing either.
 
 **4. The walkthrough left blocks out while its first line says it plays the page's text section by section.** `lib/explain-script.ts` played the intro, the things to write and the first three pitfalls: no command terms, no pitfall after the third, no closing line. It now plays every block in the page's order, on all 17 pages in both languages: intro, command terms, what to write, every pitfall, the closing line. Next already goes no further once the last scene has been passed (pinned). The walkthroughs are longer than the first design's two and a half minutes; the student sets the pace with Next, and nothing is said on the page about how long it takes.
 - Pins (red first): per page and language, the number of blocks played equals the page's own, in order, each with its own words; D1 has its command terms and all its pitfalls.
@@ -31,3 +31,16 @@ Pins: `test/fixround-persona1204.test.ts`, `test/portfolio-run.test.ts`. Constru
 - What it does not say is why, or what to do: that the two parts have to be said about the same impact. That is a matter for new words, which are the architect's.
 
 **What did not change.** The four recordings: byte-identical to the round's start. No prompt, schema or merge of any board; the sort call's request shape. Full suite, tsc, lint at its 16-warning baseline.
+
+## Go-live (2026-12-04)
+
+**The pushes.** `3450d64..6e72682` (the round, with the earlier go-live record `499daba`), then one more commit for the segment bar's nothing-confirmed case found on the live check. Plain fast-forwards; every outgoing commit privacy-scanned with zero hits; the full suite (11,587), tsc clean, lint at its 16-warning baseline; recordings byte-identical.
+
+**The live check**, on the production site at 375 wide, the `?mock` demo channel, constructed text only:
+- Item 1: the order's text is cut into 8, "Testing" on its own row ("In no part" on the demo channel, for the student to choose); the six known headings sort as before.
+- Item 2: six parts checked; one D4 question answered on D4's page, 1 of 2; D1 added to the seventh section and "CHECK THESE 7 PARTS": D4 still 1 of 2 with its answer, D1 newly scanned.
+- Item 3: a part's page with no scan has no bar at its top.
+- Item 4: D1's walkthrough, stepped with Next to the end: 4 command-term scenes for the page's 4 terms, all 5 pitfalls, the closing line last, then "That's the end" and Next disabled.
+- Item 5: Start over is on its own line, 37 px below the main button.
+
+This record goes out with the next push.

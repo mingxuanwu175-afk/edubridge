@@ -19,6 +19,9 @@ const segment: Record<ChecklistRowVM["status"], string> = {
 export function SegmentBar({ rows }: { rows: readonly ChecklistRowVM[] | null }) {
   if (!rows) return null;
   const states = rows.map((r) => r.status);
+  // Found on the live check: after a scan that confirmed nothing, every segment is an empty
+  // outline, which is the same row of blank pills. With nothing filled it draws nothing.
+  if (!states.some((x) => x === "satisfied" || x === "skipped")) return null;
   return (
     <div aria-hidden="true" data-segment-bar className="flex gap-1.5">
       {states.map((s, i) => (

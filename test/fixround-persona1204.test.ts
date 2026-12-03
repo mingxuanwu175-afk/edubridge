@@ -72,6 +72,10 @@ describe("3: the segment bar draws nothing before a scan", () => {
   it("no rows yet: nothing at all", () => {
     expect(renderToStaticMarkup(createElement(SegmentBar, { rows: null }))).toBe("");
   });
+  it("a scan that confirmed nothing: every segment would be an empty outline, so nothing is drawn", () => {
+    const rows = [{ status: "missing" }, { status: "uncertain" }] as never;
+    expect(renderToStaticMarkup(createElement(SegmentBar, { rows }))).toBe("");
+  });
   it("control: after a scan, one segment per checkpoint", () => {
     const rows = [{ status: "satisfied" }, { status: "missing" }] as never;
     expect(renderToStaticMarkup(createElement(SegmentBar, { rows })).match(/<span/g)).toHaveLength(2);
