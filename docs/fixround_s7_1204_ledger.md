@@ -47,3 +47,11 @@ The order was written from the "A2 fix round 1" register, whose entries were nev
 - Pins (red first): null, empty, blank; a quote not in the text; a quote in the text; the sentence on A1 and A2; every live board carries it in both languages. Four existing pins moved with the rule (`coherence-priority`, `span-failed-copy`, `vision-judge`, the denial table).
 - Recordings: A1's recording changes in two cells, `F2_causal_trap` problem and context (a satisfied with no quote in the recorded reply): cause, key and sentence, in both languages, and the coverage section. No status changes (578 status lines identical). Declared in `test/recording/declared-changes-s7-item15.json`; under it the regenerated file is byte-identical. A1 replay, A2 recording and A2 replay: byte-identical with no declaration.
 - Prediction: `test/results/s7-1204/prediction-item15.md`.
+
+## The two scan battles for item 15 (unchanged requests; 3 runs each)
+
+**A1 scan** (`test/results/regression-2026-12-03T20-52-20-922Z.json`): 82, 82, 82 of 85 (gate 77). No false-positive satisfied; F2 and F8 5 of 5 in every run; no hard-gate failure; priority (A) clean on all 17 and (B) clean; no disallowed flip (two legal flips, `F3.evidence` and `F10.problem`). 147 satisfied verdicts in the raw replies, none without a quote, so no cell took `quote_missing`.
+
+**A2 scan** (`test/results/a2/a2-scan-2026-12-03T20-52-44-205Z.json`): every run over the pass line of 320 of 355, no gate failure in any run, no disallowed flip, no degraded scan. 619 satisfied verdicts in the raw replies, none without a quote.
+
+**Against the prediction.** Statuses: nothing moved because of the change, as it cannot. Causes: 0 cells took the new cause on either board (predicted 0 to 2 on A1, 0 on A2). As written before firing, the battles show that nothing else moved; the new cause and its sentence are proven by the pins and by the two declared cells of the A1 recording. The withdrawal condition was not met.
