@@ -7,8 +7,8 @@
       "by_cause": {
         "design_change.model_uncertain": "Something about changes was mentioned, but a change to your chosen design and why you made it weren't confirmed.",
         "plan_change.model_uncertain": "Something about your plan was mentioned, but what changed in it and why weren't confirmed.",
-        "design_change.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
-        "plan_change.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "design_change.elements_unlinked": "Both showed up. This one needs the reason written for that same change to the design.",
+        "plan_change.elements_unlinked": "Both showed up. This one needs the reason written for that same change to the plan.",
         "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
         "*.quote_missing": "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
         "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
@@ -56,8 +56,8 @@
       "by_cause": {
         "design_change.model_uncertain": "提到了和改动有关的内容，但没能确认写出了对选定设计改了什么、为什么改。",
         "plan_change.model_uncertain": "提到了和计划有关的内容，但没能确认写出了计划哪里变了、为什么变。",
-        "design_change.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
-        "plan_change.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "design_change.elements_unlinked": "两样都写到了。要确认这一格，理由要说的是这同一处对设计的改动。",
+        "plan_change.elements_unlinked": "两样都写到了。要确认这一格，理由要说的是这同一处对计划的改动。",
         "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
         "*.quote_missing": "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
         "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",

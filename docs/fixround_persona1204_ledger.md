@@ -60,3 +60,21 @@ This record goes out with the next push.
 **One pin moved with it.** `test/recording/vision-switch-off-baseline.json` hashes each board's whole reply, and D4's view model carries this sentence; D4's `reply` hash was updated by hand (the file refuses to be rewritten whole). D4's request, both cache keys and body hashes are unchanged, as are all four of every other board's. The four recordings are byte-identical.
 
 **Other boards that carry an `elements_unlinked` line, untouched:** A1 (persona, problem, context, justification, evidence), A2 (primary, secondary), A3 (analysis), A4 (findings), B1 (criteria), B3 (chosen, selection), B4 (requirements), C1 (steps, time_resources), C4 (design_change, plan_change), and the staged C2, C3, C5. B2, D1, D2 and D3 have none.
+
+## Copy batch 19 (the architect, 2026-12-04): the same line on 12 checkpoints of eight boards
+
+`~/edubridge-staging/orders/copy_batch19_unlinked.md`. A2 (primary, secondary), A3 (analysis), A4 (findings), B1 (criteria), B3 (chosen, selection), B4 (requirements), C1 (steps, time_resources), C4 (design_change, plan_change), both languages, landed word for word from the order's table by script. Wording only; the conditions that choose the line are unchanged, so no battle. A1 and the staged C2, C3, C5 untouched.
+
+**Red-line check:** all 24 clean.
+
+**Truth check.** Each line renders in the same three places as D4's (the scan row's cause, the scan row's all-lit line, the answer card), always with both halves reported and the whole not confirmed. "Both showed up" is that condition. The second sentence was held against the checkpoint's own `satisfied_test_en` and the two halves' notes, cell by cell:
+- Exact restatements: A2 primary, A2 secondary, A4 findings, B1 criteria, B3 chosen, B3 selection, B4 requirements, C1 time_resources, C4 design_change, C4 plan_change. The four with "at least two" (A4, B1, B3 selection, C1) match their definitions' counts and the halves' own counts.
+- Two that say a little less or more than the definition, landed and reported to the architect:
+  - A3 analysis says a part "linked to how it works". The definition also counts what the part does for the product or its user, and why it is made that way.
+  - C1 steps says each such step says "what is done, to what, and with what". The definition asks for the tool or machine only "where one is used", and "to what" is a part or a material.
+  Neither asserts anything about what the pipeline found; each understates or overstates the requirement by a clause.
+- The limit recorded for D4 holds here too: the answer card chooses the line without the judge's reason code.
+
+**Byte-level pins that moved, each shown to move only by these sentences.**
+- `test/recording/vision-switch-off-baseline.json`: the `reply` hash of the eight boards, and nothing else (every board's request, both cache keys and body hashes unchanged; the other six boards wholly unchanged). The file was rewritten whole and compared field by field with the old one.
+- A2's recording and replay: 92 and 860 lines, each one of these sentences (A2's two, both languages), with the same number of lines before and after; no status, cause, key or request line differs. Declared in `test/recording/declared-changes-copy-batch19-a2-recording.json` and `-a2-replay.json`; under them both files are byte-identical to the base. A1's recording and replay: byte-identical with no declaration.

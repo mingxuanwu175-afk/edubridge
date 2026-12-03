@@ -5636,7 +5636,7 @@ sha256: 510d5e4732939244d29d9ade4728223919bc41f4fdf0ee475cb031ce017b8b64
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: 9b2c51e05dbf17ad15f826e9d73d127eb6105d15a40991c1a040038be4f5e616
+sha256: 06d36494eab0ac2d1a8c748906fe5762cedf8e0cfcf892edc9904d8a2c5f4020
 {
   "input": "S-span",
   "lang": "en",
@@ -6686,7 +6686,7 @@ sha256: 9b2c51e05dbf17ad15f826e9d73d127eb6105d15a40991c1a040038be4f5e616
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationale": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -6702,7 +6702,7 @@ sha256: 9b2c51e05dbf17ad15f826e9d73d127eb6105d15a40991c1a040038be4f5e616
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationale": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -6777,7 +6777,7 @@ sha256: 9b2c51e05dbf17ad15f826e9d73d127eb6105d15a40991c1a040038be4f5e616
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationale": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -6793,7 +6793,7 @@ sha256: 9b2c51e05dbf17ad15f826e9d73d127eb6105d15a40991c1a040038be4f5e616
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationale": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -9063,7 +9063,7 @@ sha256: 9b2c51e05dbf17ad15f826e9d73d127eb6105d15a40991c1a040038be4f5e616
 }
 
 == scan.viewmodels (buildScanViewModel, and the sentence each row shows) ==
-sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
+sha256: 17c61afacec712ea7ff053e61d250d442c79ee5234390c71ff028bb58c554c2c
 {
   "input": "S-span",
   "lang": "en",
@@ -9121,7 +9121,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -9154,7 +9154,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -9350,7 +9350,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -9383,7 +9383,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -9586,7 +9586,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -9630,7 +9630,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Looking things up was mentioned, but one item that names both the kind of source and what you'll look for wasn't confirmed.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -9845,7 +9845,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -9889,7 +9889,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "提到了查资料，但没能确认有一项同时写出了去哪类资料里查、要查什么。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -10097,7 +10097,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Research results were detected; results don't count as research you plan to do.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -10134,7 +10134,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Research results were detected; results don't count as research you plan to do.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -10321,7 +10321,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了研究结果，这些不算打算做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -10358,7 +10358,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了研究结果，这些不算打算做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -10545,7 +10545,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A design requirement or a design step was detected; that doesn't count as research to do.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -10582,7 +10582,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -10775,7 +10775,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了设计要求或设计上要做的事，这些不算要去做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -10812,7 +10812,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -11005,7 +11005,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -11045,7 +11045,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -11241,7 +11241,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -11281,7 +11281,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -11477,7 +11477,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -11514,7 +11514,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -11701,7 +11701,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -11738,7 +11738,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -11938,8 +11938,8 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
             "present": true
           }
         ],
-        "rationale": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationale": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -11986,8 +11986,8 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
             "present": true
           }
         ],
-        "rationale": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationale": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -12117,8 +12117,8 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
   },
   "shown": [
     "Things that might need finding out were mentioned, but two things to find out through research weren't confirmed.",
-    "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
-    "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+    "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
+    "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
     "Nothing was detected about what the research answers will be used for in your design.",
     "This tool hasn't yet confirmed which research comes first or matters more."
   ]
@@ -12193,8 +12193,8 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
             "present": true
           }
         ],
-        "rationale": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationale": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -12241,8 +12241,8 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
             "present": true
           }
         ],
-        "rationale": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationale": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -12372,8 +12372,8 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
   },
   "shown": [
     "提到了可能要去弄清的事，但没能确认有两件要通过研究去弄清楚的事。",
-    "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
-    "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+    "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
+    "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
     "没检测到研究的答案拿来在设计里做什么。",
     "本工具还没确认哪项先做、哪项更要紧。"
   ]
@@ -12444,7 +12444,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No research you plan to do yourself was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -12484,7 +12484,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -12701,7 +12701,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算自己去做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -12741,7 +12741,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -12952,7 +12952,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No research you plan to do yourself was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -12992,7 +12992,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -13191,7 +13191,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算自己去做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -13231,7 +13231,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -13427,7 +13427,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -13464,7 +13464,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -13651,7 +13651,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -13688,7 +13688,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -13875,7 +13875,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -13912,7 +13912,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -14099,7 +14099,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "扫描的那份草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -14136,7 +14136,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "扫描的那份草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -14323,7 +14323,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -14360,7 +14360,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -14547,7 +14547,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "扫描的那份草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -14584,7 +14584,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "扫描的那份草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -14771,7 +14771,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -14808,7 +14808,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -14995,7 +14995,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "扫描的那份草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -15032,7 +15032,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "扫描的那份草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -15222,7 +15222,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No research you plan to do yourself was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -15262,7 +15262,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -15461,7 +15461,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算自己去做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -15501,7 +15501,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -15700,7 +15700,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No research you plan to do yourself was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -15740,7 +15740,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -15939,7 +15939,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算自己去做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -15979,7 +15979,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -16175,7 +16175,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -16212,7 +16212,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -16399,7 +16399,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "扫描的那份草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -16436,7 +16436,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "扫描的那份草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -16626,7 +16626,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No research you plan to do yourself was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -16666,7 +16666,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -16865,7 +16865,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算自己去做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -16905,7 +16905,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -17104,7 +17104,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No research you plan to do yourself was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -17144,7 +17144,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -17343,7 +17343,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算自己去做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -17383,7 +17383,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -17582,7 +17582,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No research you plan to do yourself was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -17622,7 +17622,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -17821,7 +17821,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算自己去做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -17861,7 +17861,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -18060,7 +18060,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No research you plan to do yourself was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -18100,7 +18100,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No plan to look things up was detected.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",
@@ -18299,7 +18299,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算自己去做的研究。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。",
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
@@ -18339,7 +18339,7 @@ sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到你打算去查的资料。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
         "subElementsDefined": [
           {
             "id": "sub:secondary.source_type",

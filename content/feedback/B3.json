@@ -7,8 +7,8 @@
       "by_cause": {
         "chosen.model_uncertain": "Something about your final design was mentioned, but which design you chose and its key features weren't confirmed.",
         "selection.model_uncertain": "Something about why you chose your design was mentioned, but two reasons, one of them tied to a requirement from your design specification, weren't confirmed.",
-        "chosen.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
-        "selection.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "chosen.elements_unlinked": "Both showed up. This one needs the features written about the one design you chose, not about ideas still left open.",
+        "selection.elements_unlinked": "Both showed up. This one needs at least two reasons, and one of them has to say what a specification requirement is and how this design meets it.",
         "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
         "*.quote_missing": "The check said this is there but didn't quote a sentence from your draft, so it isn't confirmed yet.",
         "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
@@ -57,8 +57,8 @@
       "by_cause": {
         "chosen.model_uncertain": "提到了和最终设计有关的内容，但没能确认你选定的是哪个设计，以及它的关键特征。",
         "selection.model_uncertain": "提到了和为什么选这个设计有关的内容，但没能确认有两条理由，而且其中一条对照了设计规格里的要求。",
-        "chosen.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
-        "selection.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "chosen.elements_unlinked": "两样都写到了。要确认这一格，写出的特征要属于你最后选定的那一个设计，而不是还没选定的几个想法。",
+        "selection.elements_unlinked": "两样都写到了。要确认这一格，至少要有两条理由，其中一条要写出规格里的哪一条要求，以及这个设计怎么达到它。",
         "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
         "*.quote_missing": "检查时说这一格写到了，但没指出是草稿里的哪一句，所以还不算确认。",
         "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",

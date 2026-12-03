@@ -1,0 +1,358 @@
+{
+ "_note": "Copy batch 19 (the architect, 2026-12-04): A2's two elements_unlinked sentences, primary and secondary, both languages. The old text was one string for both checkpoints and the new ones differ, so each swap is declared with the fewest lines above it that separate one checkpoint's occurrences from the other's; applied in order. Only these sentence lines differ: no status, cause, key or request. One file per recording, because the compare script holds every declared string against the file it is given.",
+ "base": "fcc0736",
+ "changes": [
+  {
+   "why": "copy batch 19: \"rationale\": \"Both parts were confirmed  -> \"rationale\": \"Both showed up. This one is confirmed when one",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"pointId\": \"primary\",\n        \"status\": \"uncertain\",\n        \"confidence\": null,\n        \"source\": \"ai\",\n        \"rationale\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"pointId\": \"primary\",\n        \"status\": \"uncertain\",\n        \"confidence\": null,\n        \"source\": \"ai\",\n        \"rationale\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationale\": \"Both parts were confirmed  -> \"rationale\": \"Both showed up. This one is confirmed when one",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"source\": \"ai\",\n        \"rationale\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"source\": \"ai\",\n        \"rationale\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"rationale\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确 -> \"rationale\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\"",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"pointId\": \"primary\",\n        \"status\": \"uncertain\",\n        \"confidence\": null,\n        \"source\": \"ai\",\n        \"rationale\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"pointId\": \"primary\",\n        \"status\": \"uncertain\",\n        \"confidence\": null,\n        \"source\": \"ai\",\n        \"rationale\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationale\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确 -> \"rationale\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\",",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"source\": \"ai\",\n        \"rationale\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"source\": \"ai\",\n        \"rationale\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 11
+   },
+   "from": "        \"rationale\": \"No plan to look things up was detected.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"No plan to look things up was detected.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
+   "count": {
+    "test/recording/a2-recording.txt": 11
+   },
+   "from": "        \"rationale\": \"没检测到你打算去查的资料。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"没检测到你打算去查的资料。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 2
+   },
+   "from": "        \"rationale\": \"Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"Looking things up was mentioned, but one item that names both the kind of source and what you'll look for wasn't confirmed.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"Looking things up was mentioned, but one item that names both the kind of source and what you'll look for wasn't confirmed.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什",
+   "count": {
+    "test/recording/a2-recording.txt": 2
+   },
+   "from": "        \"rationale\": \"提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"提到了查资料，但没能确认有一项同时写出了去哪类资料里查、要查什么。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"提到了查资料，但没能确认有一项同时写出了去哪类资料里查、要查什么。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"description\": \"Research you'll do yourself to get new information: what you'll do, and what it will find out or who you'll ask.\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"Partly complete\",\n        \"subElements\": [],\n        \"rationale\": \"Research results were detected; results don't count as research you plan to do.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"description\": \"Research you'll do yourself to get new information: what you'll do, and what it will find out or who you'll ask.\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"Partly complete\",\n        \"subElements\": [],\n        \"rationale\": \"Research results were detected; results don't count as research you plan to do.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"Research results were detected; results don't count as research you plan to do.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"Research results were detected; results don't count as research you plan to do.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"description\": \"你打算自己去做、亲自拿到新信息的研究：要做什么，以及它会得到什么（测什么、问谁或者数什么）。\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"完成了一部分\",\n        \"subElements\": [],\n        \"rationale\": \"检测到了研究结果，这些不算打算做的研究。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"description\": \"你打算自己去做、亲自拿到新信息的研究：要做什么，以及它会得到什么（测什么、问谁或者数什么）。\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"完成了一部分\",\n        \"subElements\": [],\n        \"rationale\": \"检测到了研究结果，这些不算打算做的研究。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"检测到了研究结果，这些不算打算做的研究。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"检测到了研究结果，这些不算打算做的研究。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"A design requirement or a design step was detected; that doesn't count as research to do.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"A design requirement or a design step was detected; that doesn't count as research to do.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"检测到了设计要求或设计上要做的事，这些不算要去做的研究。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"检测到了设计要求或设计上要做的事，这些不算要去做的研究。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"description\": \"Research you'll do yourself to get new information: what you'll do, and what it will find out or who you'll ask.\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"Partly complete\",\n        \"subElements\": [],\n        \"rationale\": \"The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"description\": \"Research you'll do yourself to get new information: what you'll do, and what it will find out or who you'll ask.\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"Partly complete\",\n        \"subElements\": [],\n        \"rationale\": \"The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"description\": \"你打算自己去做、亲自拿到新信息的研究：要做什么，以及它会得到什么（测什么、问谁或者数什么）。\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"完成了一部分\",\n        \"subElements\": [],\n        \"rationale\": \"文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"description\": \"你打算自己去做、亲自拿到新信息的研究：要做什么，以及它会得到什么（测什么、问谁或者数什么）。\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"完成了一部分\",\n        \"subElements\": [],\n        \"rationale\": \"文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  },
+  {
+   "why": "copy batch 19: \"rationale\": \"Both parts were confirmed  -> \"rationale\": \"Both showed up. This one is confirmed when one",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "            \"label\": \"what it will find out or who it will ask\",\n            \"present\": true\n          }\n        ],\n        \"rationale\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "            \"label\": \"what it will find out or who it will ask\",\n            \"present\": true\n          }\n        ],\n        \"rationale\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationale\": \"Both parts were confirmed  -> \"rationale\": \"Both showed up. This one is confirmed when one",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"Both parts were confirmed from what you -> \"Both showed up. This one is confirmed when one planned acti",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "    \"Things that might need finding out were mentioned, but two things to find out through research weren't confirmed.\",\n    \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "    \"Things that might need finding out were mentioned, but two things to find out through research weren't confirmed.\",\n    \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"Both parts were confirmed from what you -> \"Both showed up. This one is confirmed when one item names a",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "    \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "    \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"rationale\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确 -> \"rationale\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\"",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "            \"label\": \"会得到什么或问谁\",\n            \"present\": true\n          }\n        ],\n        \"rationale\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "            \"label\": \"会得到什么或问谁\",\n            \"present\": true\n          }\n        ],\n        \"rationale\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationale\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确 -> \"rationale\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\",",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  },
+  {
+   "why": "copy batch 19: \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\", -> \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\",",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "    \"提到了可能要去弄清的事，但没能确认有两件要通过研究去弄清楚的事。\",\n    \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "    \"提到了可能要去弄清的事，但没能确认有两件要通过研究去弄清楚的事。\",\n    \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\", -> \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\",",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "    \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "    \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 8
+   },
+   "from": "        \"rationale\": \"No research you plan to do yourself was detected.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"No research you plan to do yourself was detected.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什",
+   "count": {
+    "test/recording/a2-recording.txt": 8
+   },
+   "from": "        \"rationale\": \"没检测到你打算自己去做的研究。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"没检测到你打算自己去做的研究。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"description\": \"Research you'll do yourself to get new information: what you'll do, and what it will find out or who you'll ask.\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"Partly complete\",\n        \"subElements\": [],\n        \"rationale\": \"This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"description\": \"Research you'll do yourself to get new information: what you'll do, and what it will find out or who you'll ask.\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"Partly complete\",\n        \"subElements\": [],\n        \"rationale\": \"This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationale\": \"This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"description\": \"你打算自己去做、亲自拿到新信息的研究：要做什么，以及它会得到什么（测什么、问谁或者数什么）。\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"完成了一部分\",\n        \"subElements\": [],\n        \"rationale\": \"这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"description\": \"你打算自己去做、亲自拿到新信息的研究：要做什么，以及它会得到什么（测什么、问谁或者数什么）。\",\n        \"status\": \"uncertain\",\n        \"statusLabel\": \"完成了一部分\",\n        \"subElements\": [],\n        \"rationale\": \"这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
+   "count": {
+    "test/recording/a2-recording.txt": 1
+   },
+   "from": "        \"rationale\": \"这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationale\": \"这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 4
+   },
+   "from": "        \"description\": \"Research you'll do yourself to get new information: what you'll do, and what it will find out or who you'll ask.\",\n        \"status\": \"missing\",\n        \"statusLabel\": \"Not yet\",\n        \"subElements\": [],\n        \"rationale\": \"The draft you scanned is still too short, so this checkpoint hasn't been checked yet.\",\n        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"description\": \"Research you'll do yourself to get new information: what you'll do, and what it will find out or who you'll ask.\",\n        \"status\": \"missing\",\n        \"statusLabel\": \"Not yet\",\n        \"subElements\": [],\n        \"rationale\": \"The draft you scanned is still too short, so this checkpoint hasn't been checked yet.\",\n        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"Both parts were conf -> \"rationaleAllLit\": \"Both showed up. This one is confirmed wh",
+   "count": {
+    "test/recording/a2-recording.txt": 4
+   },
+   "from": "        \"rationaleAllLit\": \"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\",",
+   "to": "        \"rationaleAllLit\": \"Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together.\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什",
+   "count": {
+    "test/recording/a2-recording.txt": 4
+   },
+   "from": "        \"description\": \"你打算自己去做、亲自拿到新信息的研究：要做什么，以及它会得到什么（测什么、问谁或者数什么）。\",\n        \"status\": \"missing\",\n        \"statusLabel\": \"还没完成\",\n        \"subElements\": [],\n        \"rationale\": \"扫描的那份草稿还太短，这一格还没检查。\",\n        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"description\": \"你打算自己去做、亲自拿到新信息的研究：要做什么，以及它会得到什么（测什么、问谁或者数什么）。\",\n        \"status\": \"missing\",\n        \"statusLabel\": \"还没完成\",\n        \"subElements\": [],\n        \"rationale\": \"扫描的那份草稿还太短，这一格还没检查。\",\n        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项研究里要既写出你自己去做什么，也写出它会得到什么或问谁。\","
+  },
+  {
+   "why": "copy batch 19: \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格 -> \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。",
+   "count": {
+    "test/recording/a2-recording.txt": 4
+   },
+   "from": "        \"rationaleAllLit\": \"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\",",
+   "to": "        \"rationaleAllLit\": \"两样都写到了。要确认这一格，同一项里要既写出去哪类资料查，也写出要在里面查什么。\","
+  }
+ ]
+}

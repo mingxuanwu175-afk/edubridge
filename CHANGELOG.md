@@ -4,6 +4,10 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Copy batches 18 and 19 (2026-12-04)
+
+- When both halves of a checkpoint were found and the checkpoint as a whole wasn't confirmed, the line now says what the checkpoint needs, on D4 and on 12 checkpoints of A2, A3, A4, B1, B3, B4, C1 and C4. Wording only: when the line shows is unchanged.
+
 ### Fix round after the 2026-12-04 persona test
 
 Ledger: docs/fixround_persona1204_ledger.md

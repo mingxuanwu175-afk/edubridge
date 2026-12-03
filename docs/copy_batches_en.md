@@ -646,3 +646,27 @@ When both halves of D4's Impact (what changes, who is affected) were each found 
 | key | new text (verbatim) | why |
 |---|---|---|
 | `by_cause.impact.elements_unlinked` | Both parts showed up, but not in the same impact. Say in one sentence who your product changes things for, and what changes. | the checkpoint wants one impact with both the change and the people; with each half reported by its own definition and the whole not confirmed, what is left is that they are not said of the same impact |
+
+
+---
+
+## Batch 19 · the "both showed up" line on 12 checkpoints of eight boards (2026-12-04) — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+A tester could not read "Both parts were confirmed … but the checkpoint as a whole isn't confirmed yet." D4's was replaced in batch 18; this batch does the same for A2, A3, A4, B1, B3, B4, C1 and C4: the line now says what the checkpoint needs, as a restatement of its own definition. Wording only; the conditions that choose the line are unchanged. A1 and the staged C2, C3, C5 are not touched. Chinese: `docs/copy_batches_zh.md`, 第十九批.
+
+`content/feedback/<board>.json` › `rationale.en` › `by_cause.<checkpoint>.elements_unlinked`
+
+| board · checkpoint | new text (verbatim) |
+|---|---|
+| A2 · `primary` | Both showed up. This one is confirmed when one planned activity says what it will find out or who it will ask, in the same item. |
+| A2 · `secondary` | Both showed up. This one is confirmed when one item names a kind of source and what you will look for in it, together. |
+| A3 · `analysis` | Both showed up. This one needs a part linked to how it works for two existing products, and a conclusion that says what it rests on. |
+| A4 · `findings` | Both showed up. This one needs at least two findings, each with the research it came from. |
+| B1 · `criteria` | Both showed up. This one needs at least two criteria that can each be checked with a number, a limit or a test. |
+| B3 · `chosen` | Both showed up. This one needs the features written about the one design you chose, not about ideas still left open. |
+| B3 · `selection` | Both showed up. This one needs at least two reasons, and one of them has to say what a specification requirement is and how this design meets it. |
+| B4 · `requirements` | Both showed up. This one needs the materials and tools for making the design you chose, not a general list. |
+| C1 · `steps` | Both showed up. This one needs at least two making steps in an order that works, with more than half of them saying what is done, to what, and with what. |
+| C1 · `time_resources` | Both showed up. This one needs a time for more than half of the making steps, and at least two named materials or tools. |
+| C4 · `design_change` | Both showed up. This one needs the reason written for that same change to the design. |
+| C4 · `plan_change` | Both showed up. This one needs the reason written for that same change to the plan. |
