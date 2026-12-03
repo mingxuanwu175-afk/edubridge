@@ -52,6 +52,6 @@ The order was written from the "A2 fix round 1" register, whose entries were nev
 
 **A1 scan** (`test/results/regression-2026-12-03T20-52-20-922Z.json`): 82, 82, 82 of 85 (gate 77). No false-positive satisfied; F2 and F8 5 of 5 in every run; no hard-gate failure; priority (A) clean on all 17 and (B) clean; no disallowed flip (two legal flips, `F3.evidence` and `F10.problem`). 147 satisfied verdicts in the raw replies, none without a quote, so no cell took `quote_missing`.
 
-**A2 scan** (`test/results/a2/a2-scan-2026-12-03T20-52-44-205Z.json`): every run over the pass line of 320 of 355, no gate failure in any run, no disallowed flip, no degraded scan. 619 satisfied verdicts in the raw replies, none without a quote.
+**A2 scan** (`test/results/a2/a2-scan-2026-12-03T20-52-44-205Z.json`): 346, 347, 348 of 355 (pass line 320), no gate failure in any run, no disallowed flip, no degraded scan. 619 satisfied verdicts in the raw replies, none without a quote.
 
 **Against the prediction.** Statuses: nothing moved because of the change, as it cannot. Causes: 0 cells took the new cause on either board (predicted 0 to 2 on A1, 0 on A2). As written before firing, the battles show that nothing else moved; the new cause and its sentence are proven by the pins and by the two declared cells of the A1 recording. The withdrawal condition was not met.
