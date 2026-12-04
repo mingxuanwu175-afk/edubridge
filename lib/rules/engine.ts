@@ -109,7 +109,14 @@ export const RULE_FAMILIES: Record<string, RuleFamily> = {
       let reasonCode: string | null = null;
       const deficiency = matchAny(text, lex.DEFICIENCY);
       const negation = testRegex(text, "\\b(no|not|without|never)\\s+\\w+");
-      absent = !deficiency && !negation;
+      // Persona fix round 2026-12-04c, item 3 (the architect's ruling). "The sauce often leaks
+      // into the rice." held none of DEFICIENCY's words, so the row was locked at missing and
+      // the model's reading thrown away, three scans in three. DEFICIENCY_STATED is a second
+      // list of plain words for something going wrong; it is read HERE ONLY: it can stop this
+      // absence proof and does nothing else (not the score, not the wished-attribute code, not
+      // the evidence row), so the only thing it can do is lock fewer rows at missing.
+      const stated = matchAny(text, lex.DEFICIENCY_STATED ?? []);
+      absent = !deficiency && !negation && !stated;
       if (deficiency) score += 2;
       if (
         testRegex(

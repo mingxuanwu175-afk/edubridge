@@ -12,6 +12,7 @@ Ledger: docs/fixround_persona1204c_ledger.md
 - The Summary opens from its top; after "Insert into draft" the scan button is on screen; Start over sits apart from the Summary button.
 - When every checkpoint is green and some came from answers, a line over the checklist says to put those answers into the draft before handing it in.
 - The whole-portfolio page says "Checked." when its run is finished; A1's tab title follows the page's language.
+- A1, "what goes wrong": a draft that says it in plain words ("the sauce leaks into the rice") is no longer ruled out before the check reads it. A second word list can only stop that ruling-out; it confirms nothing by itself.
 
 ### Answer-reds round (2026-12-04)
 
