@@ -430,7 +430,7 @@ export const JudgmentRulesSchema = z
       .optional(),
     /**
      * A4 (the product owner's consent, 2026-11-21): on the answer path the
-     * artifact_reference reason counts only when some answer holds one of these
+     * artifact_reference reason counts only when the answer just written, or the one its quote came from, holds one of these
      * words (lower case, matched as substrings). Absent = the reason counts as
      * the model gives it.
      */

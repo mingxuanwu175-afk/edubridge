@@ -378,9 +378,17 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   // A4 (the product owner's consent, 2026-11-21): a picture or attachment
   // mention needs a word for one in the answers; without it the reason is
   // dropped, so a quoted teacher brief does not get the screenshot sentence.
+  // Persona fix round 2026-12-04 (second run), item 1: the word is looked for in the answer
+  // just written (the last one) and in the answer the quote came from, not in the whole run.
+  // Read over every answer, one early "it's in the picture" let the reason through on each
+  // typed answer after it, and the row could not be answered. The quoted answer stays in, so
+  // a satisfied that stands on the picture pointer itself is still refused.
   const artifactWords = rules.answer_artifact_words;
+  const newest = answers[answers.length - 1];
   const mentionsArtifact = (): boolean =>
-    answers.some((a) => artifactWords!.some((w) => a.text.toLowerCase().includes(w)));
+    [newest, source]
+      .filter((a): a is AnswerSource => a != null)
+      .some((a) => artifactWords!.some((w) => a.text.toLowerCase().includes(w)));
   const claimedCode = normalizeReasonCode(ai.reason_code, checkpointId);
   const reasonCode =
     claimedCode !== null &&
