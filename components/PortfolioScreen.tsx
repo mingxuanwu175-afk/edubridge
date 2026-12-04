@@ -30,6 +30,13 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
   const ui = chrome[p.lang];
   const c = ui.copy;
   const skipped = chrome.strands.filter((s) => !s.scanned && (p.texts[s.id] ?? "").trim().length > 0);
+  // The layout panel, on the sort table and on the run list alike: with the file while it is
+  // in memory, and with the result kept for this visit once it is not (after the page was left
+  // and opened again). Keyed by screen so each drawing starts from the kept result.
+  const layoutPanel =
+    p.source === "pptx" && (p.layoutFile || p.layoutResult) ? (
+      <PptxLayoutPanel key={p.screen} copy={ui.pptx.layout} file={p.layoutFile} saved={p.layoutResult} onResult={p.setLayoutResult} />
+    ) : null;
 
   return (
     <div lang={p.lang} className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
@@ -127,7 +134,7 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
               onSelect={p.setSelection}
               onAddPart={p.addPart}
             />
-            {p.source === "pptx" && p.layoutFile && <PptxLayoutPanel copy={ui.pptx.layout} file={p.layoutFile} />}
+            {layoutPanel}
             <div className="space-y-2">
               <button type="button" className={primary} disabled={p.toRun.length === 0} onClick={() => void p.run()}>
                 {p.toRun.length === 1 ? c.run_button_one : fillTemplate(c.run_button_template, { n: String(p.toRun.length) })}
@@ -154,6 +161,8 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
         {p.screen === "results" && (
           <PortfolioRunList chrome={ui} lang={p.lang} rows={p.rows} skipped={skipped} onRetry={p.retry} onBack={() => p.setScreen("preview")} onStartOver={p.startOver} />
         )}
+        {/* Persona fix round 2026-12-04b, item 3: the layout result stays under the run list too */}
+        {p.screen === "results" && layoutPanel}
       </main>
 
       <footer className="mt-12 border-t border-line pt-4 text-sm leading-relaxed text-muted">{ui.sessionNote}</footer>

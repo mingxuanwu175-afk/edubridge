@@ -2,6 +2,7 @@
 
 import { fillTemplate } from "@/lib/viewmodel";
 import { pageRanges, type Unit } from "@/lib/portfolio-split";
+import { slideList } from "@/lib/slide-list";
 import type { PortfolioLangChrome, PortfolioStrandVM } from "@/lib/portfolio-view";
 import type { Lang } from "@/hooks/useQuickCheck";
 
@@ -42,6 +43,12 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
     .filter((x) => x.units.length > 0);
   const unplaced = units.filter((u) => u.kind === "content" && selectionOf(u).filter(Boolean).length === 0).length;
   const pageNo = (u: Unit) => (u.segment === null ? String(u.page) : `${u.page}.${u.segment}`);
+  const pictureSlides = units.filter((u) => u.images > 0).map((u) => u.page);
+  // item 7: "this part has no words yet" is said only while this page is all its part holds
+  const aloneInItsPart = (u: Unit) => {
+    const picks = selectionOf(u).filter(Boolean);
+    return picks.length > 0 && picks.every((id) => !units.some((o) => o !== u && o.kind === "content" && o.text.trim() && selectionOf(o).includes(id)));
+  };
 
   return (
     <div className="space-y-4">
@@ -76,6 +83,12 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
         {images > 0 && (
           <li className="text-muted">{images === 1 ? chrome.pptx.images_note_one : fillTemplate(chrome.pptx.images_note_many, { images: String(images) })}</li>
         )}
+        {/* Persona fix round 2026-12-04b, item 6: which slides those pictures are on */}
+        {source === "pptx" && pictureSlides.length > 0 && (
+          <li className="text-muted" data-images-where>
+            {fillTemplate(chrome.pptx.images_where, { slides: slideList(pictureSlides, chrome.pptx.layout.list_join, chrome.pptx.layout.list_last_join) })}
+          </li>
+        )}
         {source === "pptx" && <li className="text-muted">{chrome.pptx.notes_not_read}</li>}
       </ul>
 
@@ -86,7 +99,7 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
           const yellow = u.kind === "content" && u.decidedBy === "none" && picks.filter(Boolean).length === 0 && !u.hidden;
           const how = u.hidden ? c.hidden_tag : fixed ? null : u.decidedBy === "heading" ? c.by_heading : u.decidedBy === "carry" ? c.by_carry : u.decidedBy === "ai" ? c.by_ai : c.by_none;
           const rowNote =
-            u.kind === "image_only" ? c.no_text_row : u.kind === "contents" ? c.contents_row : u.kind === "divider" ? c.divider_row : u.images > 0 ? fillTemplate(c.images_row_template, { images: String(u.images) }) : null;
+            u.kind === "image_only" ? c.no_text_row : u.kind === "contents" ? c.contents_row : u.kind === "divider" ? c.divider_row : u.headingPicture && aloneInItsPart(u) ? c.heading_picture_row : u.images > 0 ? fillTemplate(c.images_row_template, { images: String(u.images) }) : null;
           return (
             <li key={u.id} className={`flex flex-wrap items-start gap-x-4 gap-y-2 px-3 py-2 ${yellow ? "bg-info-tint" : ""} ${fixed ? "text-muted" : ""}`}>
               <div className="min-w-0 flex-1 min-w-[15rem]">

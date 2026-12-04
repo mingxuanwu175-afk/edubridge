@@ -7,8 +7,8 @@
       "设计构想（design ideas）是你动手做之前，为解决问题想出的几种不同的设计，后面要从中选一个来做。",
       "这一部分要你想出一系列构想，而且要让别人看了能看懂。",
       "每个构想都要可行（feasible）：在规定的时间里，用手边的工具和设施做得出来。",
-      "这一部分官方主要看草图和效果图，本工具不看图，只读你打出来的字。",
-      "画在草图上的标注读不到；想让标注也算进来，把标注的文字另外打出来贴进来。"
+      "这一部分主要看草图。本工具不评判草图画得好不好，只查每一项有没有。",
+      "勾选的图上写的字也能算。没算进去的，把它也打成文字。"
     ],
     "terms": [
       {
@@ -71,8 +71,8 @@
       "Design ideas are the different designs you come up with to solve the problem, before you make anything. Later you choose one of them to make.",
       "This part asks for a range of ideas that others can understand.",
       "Each one has to be feasible: possible to make in the time given, with the tools and facilities you have.",
-      "This part is mostly judged on sketches and drawings, and this tool doesn't look at them. It reads only the words you type.",
-      "Notes drawn on your sketches can't be read. To have them checked, type their words in as well."
+      "This part is mostly judged on sketches and drawings. This tool doesn't judge how good they are; it checks whether each item is there.",
+      "Words written on a picture you tick can count. If one didn't, type it in as well."
     ],
     "terms": [
       {

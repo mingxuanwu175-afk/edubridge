@@ -33,15 +33,56 @@ function intersection(a: Box, b: Box): number {
   return w > 0 && h > 0 ? w * h : 0;
 }
 
+/**
+ * The start of a paragraph, for saying which text a size was read from (persona fix round
+ * 2026-12-04b, item 5): its first six words, or its first twenty characters when it is mostly
+ * Chinese, with an ellipsis only when something was left off. The student's own words, shown
+ * as they are (red line 5); null when the paragraph has none.
+ */
+export function leadWords(text: string): string | null {
+  const flat = text.replace(/\s+/g, " ").trim();
+  if (!flat) return null;
+  const solid = flat.replace(/\s/g, "");
+  const cjk = (solid.match(/[一-鿿]/g) ?? []).length;
+  let lead: string;
+  if (cjk / solid.length >= 0.5) lead = [...flat].slice(0, T.LEAD_CHARS).join("");
+  else lead = [...flat.split(" ").slice(0, T.LEAD_WORDS).join(" ")].slice(0, T.LEAD_MAX).join("");
+  lead = lead.trim();
+  return lead.length < flat.length ? `${lead}…` : lead;
+}
+
 export function smallText(deck: DeckModel): LayoutFinding | null {
   const slides = visible(deck).flatMap((slide) => {
-    const sizes = textBoxes(slide).flatMap(runsOf).map((r) => r.size).filter((s): s is number => s !== null);
-    if (!sizes.length) return [];
-    const min = Math.min(...sizes);
+    // the first paragraph that holds the slide's smallest size, in reading order
+    let min: number | null = null;
+    let where: string | null = null;
+    for (const s of textBoxes(slide))
+      for (const p of s.paras)
+        for (const r of p.runs.filter(hasWords)) {
+          if (r.size === null || (min !== null && r.size >= min)) continue;
+          min = r.size;
+          where = p.runs.map((x) => x.text).join("");
+        }
+    if (min === null || min >= T.SMALL_TEXT_PT) return [];
+    const words = where === null ? null : leadWords(where);
     // floored to half a point, so "smallest X pt" is never larger than what was read
-    return min < T.SMALL_TEXT_PT ? [{ slide: slide.position, size: Math.floor(min * 2) / 2 }] : [];
+    return [{ slide: slide.position, size: Math.floor(min * 2) / 2, ...(words ? { words } : {}) }];
   });
   return slides.length ? { id: "small_text", slides } : null;
+}
+
+/** True when the only thing behind this text box is the slide's background (whatever that is). */
+function needsBackground(slide: SlideModel, index: number): boolean {
+  const shape = slide.shapes[index];
+  if (shape.fill !== "none") return false;
+  const box = shape.box;
+  if (!box) return false;
+  for (let j = 0; j < index; j++) {
+    const below = slide.shapes[j];
+    const blocks = below.kind !== "sp" || below.fill !== "none";
+    if (blocks && (!below.box || intersection(below.box, box) > 0)) return false;
+  }
+  return !slide.underlays.some((u) => !u || intersection(u, box) > 0);
 }
 
 /** What is behind a text box: its own fill, or the slide's background when nothing could sit between. */
@@ -49,15 +90,30 @@ function behind(slide: SlideModel, index: number): string | null {
   const shape = slide.shapes[index];
   if (shape.fill === null) return null;
   if (shape.fill !== "none") return shape.fill;
-  const box = shape.box;
-  if (!box) return null;
-  for (let j = 0; j < index; j++) {
-    const below = slide.shapes[j];
-    const blocks = below.kind !== "sp" || below.fill !== "none";
-    if (blocks && (!below.box || intersection(below.box, box) > 0)) return null;
-  }
-  if (slide.underlays.some((u) => !u || intersection(u, box) > 0)) return null;
-  return slide.background;
+  return needsBackground(slide, index) ? slide.background : null;
+}
+
+/**
+ * The slides where contrast was not measured at all because the background could not be worked
+ * out (persona fix round 2026-12-04b, item 4): a visible slide whose background is unknown, with
+ * at least one text box that has nothing behind it but that background, and no text box whose
+ * own fill gave something to measure against. A slide where some text was measured is left out:
+ * "wasn't checked on slide N" would not be true of it.
+ */
+export function contrastUnchecked(deck: DeckModel): number[] {
+  return visible(deck)
+    .filter((slide) => {
+      if (slide.background !== null) return false;
+      let onBackground = false;
+      let measured = false;
+      slide.shapes.forEach((shape, i) => {
+        if (shape.furniture || !isTextBox(shape)) return;
+        if (behind(slide, i) !== null) measured = true;
+        else if (needsBackground(slide, i)) onBackground = true;
+      });
+      return onBackground && !measured;
+    })
+    .map((slide) => slide.position);
 }
 
 export function lowContrast(deck: DeckModel): LayoutFinding | null {

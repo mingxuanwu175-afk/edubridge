@@ -7,7 +7,7 @@ import { applySort, partTexts, sortPayload, splitPaste, splitSlides, type SplitR
 import { partsReplacing, partsToRun, rowStatus, runPart, runPool, type RowStatus } from "@/lib/portfolio-run";
 import { PORTFOLIO_CONCURRENCY, PORTFOLIO_SORT_CLIENT_TIMEOUT_MS } from "@/lib/request-timing";
 import type { PortfolioChrome, PortfolioStrandVM } from "@/lib/portfolio-view";
-import type { PortfolioSortResponse } from "@/lib/types";
+import { LayoutResultSchema, type LayoutResult, type PortfolioSortResponse } from "@/lib/types";
 import { track } from "@/lib/track";
 
 /**
@@ -23,6 +23,25 @@ export type Screen = "entry" | "sorting" | "preview" | "results";
 export type RunState = "queued" | "running" | "failed" | "done";
 
 export const PORTFOLIO_KEY = "edubridge.portfolio.v1";
+/**
+ * Persona fix round 2026-12-04b, item 3: the last finished layout measurement of the deck in
+ * this portfolio, under a key of its own. After the parts were checked the result was gone,
+ * and once the page had been left and opened again there was not even a button (the file is
+ * only ever in memory). It is in no request and in no part's session; "start over", another
+ * file or pasted text clears it.
+ */
+export const PORTFOLIO_LAYOUT_KEY = "edubridge.portfolio.layout.v1";
+
+/** What is kept of a layout measurement, read back through its schema; anything else is nothing. */
+export function readLayoutResult(raw: string | null): LayoutResult | null {
+  if (!raw) return null;
+  try {
+    const parsed = LayoutResultSchema.safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
 
 interface Snapshot {
   screen: "preview" | "results";
@@ -104,6 +123,17 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
   const [reading, setReading] = useState(false);
   // F15: the chosen .pptx, in memory only, for the layout check; never stored, never sent
   const [layoutFile, setLayoutFile] = useState<File | null>(null);
+  // a reducer so the restore below may set it from an effect, as the snapshot is
+  const [layoutResult, setLayoutResultState] = useReducer((_: LayoutResult | null, next: LayoutResult | null) => next, null);
+  const setLayoutResult = useCallback((r: LayoutResult | null) => {
+    setLayoutResultState(r);
+    try {
+      if (r) sessionStorage.setItem(PORTFOLIO_LAYOUT_KEY, JSON.stringify(r));
+      else sessionStorage.removeItem(PORTFOLIO_LAYOUT_KEY);
+    } catch {
+      // storage unavailable: the result still shows while this page stays open
+    }
+  }, []);
   const [paste, setPaste] = useState("");
   const [runs, setRuns] = useState<Record<string, RunState>>({});
   // bumped when a part's session may have changed, so its row is read again
@@ -115,6 +145,12 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     restored.current = true;
     const s = readSnapshot();
     if (s) dispatch({ type: "RESTORE", snap: s });
+    try {
+      // only with the portfolio it was measured for
+      if (s?.source === "pptx") setLayoutResultState(readLayoutResult(sessionStorage.getItem(PORTFOLIO_LAYOUT_KEY)));
+    } catch {
+      // ignore
+    }
   }, []);
 
   useEffect(() => {
@@ -176,21 +212,23 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
           return;
         }
         setLayoutFile(file);
+        setLayoutResult(null);
         const pages = read.slides.map((s) => ({ position: s.position, text: s.text, title: s.title, images: s.images, hidden: s.hidden }));
         await place(splitSlides(pages, vocab), "pptx");
       } finally {
         setReading(false);
       }
     },
-    [place, vocab]
+    [place, vocab, setLayoutResult]
   );
 
   const sortPaste = useCallback(async () => {
     if (!paste.trim()) return;
     setError(null);
     setLayoutFile(null);
+    setLayoutResult(null);
     await place(splitPaste(paste, vocab), "paste");
-  }, [paste, place, vocab]);
+  }, [paste, place, vocab, setLayoutResult]);
 
   /** the student's choice for a page, or the sort's preselection where they made none */
   const selectionOf = useCallback((u: Unit) => selected[u.id] ?? u.selected, [selected]);
@@ -237,7 +275,8 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     setPaste("");
     setError(null);
     setLayoutFile(null);
-  }, []);
+    setLayoutResult(null);
+  }, [setLayoutResult]);
 
   /** the parts that already hold a draft this run would replace: read from their own sessions, in the browser only */
   const replacing = useMemo(
@@ -275,6 +314,8 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     setPaste,
     chooseFile,
     layoutFile,
+    layoutResult,
+    setLayoutResult,
     sortPaste,
     selectionOf,
     setSelection,

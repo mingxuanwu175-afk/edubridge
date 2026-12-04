@@ -4,6 +4,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Fix round after the second 2026-12-04 persona run (pictures, layout)
+
+Ledger: docs/fixround_persona1204b_ledger.md
+
+- Answers: saying "it's in the picture" once no longer puts the screenshot line on every typed answer after it. The line now needs a picture or attachment word in the answer just written, or in the answer the quote came from.
+- B2: the line over the box and the explain page now say that ticked pictures are checked and that words written on them can count; on B2, B4 and D1 the legend says a mark can come from a ticked picture.
+- Slide layout: the result stays on the whole-portfolio page after the parts are checked and after the page is opened again.
+- Slide layout: the background of a deck made from PowerPoint's own blank template is now worked out, so light text on it is reported; where a background can't be worked out, the result says on which slides contrast wasn't checked.
+- Slide layout: a small-text line now shows the first words of the text it is about.
+- Whole portfolio: the unread pictures' slides are named; a page with only a heading and a picture, followed by a page with its own heading, is now its part's own section and says why it has no words.
+
 ### Copy batches 18 and 19 (2026-12-04)
 
 - When both halves of a checkpoint were found and the checkpoint as a whole wasn't confirmed, the line now says what the checkpoint needs, on D4 and on 12 checkpoints of A2, A3, A4, B1, B3, B4, C1 and C4. Wording only: when the line shows is unchanged.

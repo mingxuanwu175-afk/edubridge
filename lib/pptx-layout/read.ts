@@ -23,7 +23,7 @@ import {
 
 /**
  * F15 design §3: reads the layout-related parts of a .pptx into plain data (no string of it is
- * ever shown, except a font name and a colour hex). It unzips the file itself with its own
+ * ever shown, except a font name, a colour hex and the start of a small-text paragraph). It unzips the file itself with its own
  * filter, so lib/pptx.ts, whose output is the scan's input, is not touched. Media files are
  * never unzipped. Never throws: any failure is { ok: false }.
  */

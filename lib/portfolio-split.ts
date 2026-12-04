@@ -56,6 +56,11 @@ export interface Unit {
   needsAi: boolean;
   /** the criterion letter a bare "criterion b" heading named, for the model call */
   hint: string | null;
+  /**
+   * Persona fix round 2026-12-04b, item 7: a page that is a strand's heading and a picture and
+   * nothing else, with no page after it to go under the heading. It is that part's own section.
+   */
+  headingPicture?: true;
 }
 
 export type SplitResult = {
@@ -242,7 +247,9 @@ function assign(raws: RawUnit[]): SplitResult {
   let major: string | null = null;
   const units: Unit[] = [];
   let blank = 0;
-  for (const r of raws) {
+  /** the next unit after k that holds text of its own: what a heading-only page's heading would carry into */
+  const nextWithText = (k: number): RawUnit | undefined => raws.slice(k + 1).find((n) => n.kind === "content" || n.kind === "divider");
+  for (const [k, r] of raws.entries()) {
     if (r.kind === "blank") {
       blank++;
       continue;
@@ -265,6 +272,15 @@ function assign(raws: RawUnit[]): SplitResult {
       major = null;
     }
     if (r.kind === "divider") {
+      // Persona fix round 2026-12-04b, item 7: "A heading only; the pages after it go under it"
+      // was said of a page holding a strand's heading and a picture when the next page had a
+      // heading of its own, so nothing went under it and the part stayed empty with no word of
+      // why. Such a page is its part's own section (its heading is all the text it gives).
+      const next = nextWithText(k);
+      if (r.heading?.kind === "strand" && r.images > 0 && !r.hidden && (next === undefined || next.heading !== null)) {
+        units.push({ ...shared, kind: "content", selected: [r.heading.id], decidedBy: "heading", needsAi: false, hint: null, headingPicture: true });
+        continue;
+      }
       units.push({ ...shared, kind: "divider", selected: [], decidedBy: r.heading ? "heading" : "none", needsAi: false, hint: null });
       continue;
     }

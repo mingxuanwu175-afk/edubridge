@@ -10,7 +10,10 @@ import { box, bullets, deck, para, run, slide, sp } from "./fixtures/pptx-layout
  * F15 design §7 L9: the layout check changes nothing that goes into a judgment. The text a
  * student puts in the box comes from lib/pptx.ts alone, and reading the layout neither
  * changes the bytes nor what readPptx returns; and nothing on the scan, answer or portfolio
- * path imports the layout code, so its result cannot reach a request body.
+ * path imports the layout code, so its result cannot reach a request body. (Since the persona
+ * fix round of 2026-12-04b the portfolio page's hook keeps a finished result for the visit under
+ * a key of its own; it imports only the result's type and schema from lib/types, and
+ * test/fixround-persona1204b.test.ts pins that the result is in no snapshot and no request.)
  */
 
 const IMPORTS_LAYOUT = /(from\s+|import\(\s*)["'][^"']*(pptx-layout|PptxLayoutPanel)[^"']*["']/;

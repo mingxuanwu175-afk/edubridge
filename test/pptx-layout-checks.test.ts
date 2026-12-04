@@ -27,12 +27,12 @@ const ids = async (slides: SlideDef[], o: DeckOpts = {}) => runLayoutChecks(awai
 describe("small_text (< 12 pt)", () => {
   it("positive: a 10 pt body run, reported with the slide's smallest size", async () => {
     const f = smallText(await model([slide([sp([para(run("a", { sz: 1000 })), para(run("b", { sz: 1100 }))])])]));
-    expect(f).toEqual({ id: "small_text", slides: [{ slide: 1, size: 10 }] });
+    expect(f).toEqual({ id: "small_text", slides: [{ slide: 1, size: 10, words: "a" }] });
   });
   it("boundary: 12 pt does not trigger; 13 pt at fontScale 90% (11.7 pt) does, floored to 11.5", async () => {
     expect(smallText(await model([slide([sp([para(run("a", { sz: 1200 }))])])]))).toBeNull();
     const f = smallText(await model([slide([sp([para(run("a", { sz: 1300 }))], { bodyPr: '<a:normAutofit fontScale="90000"/>' })])]));
-    expect(f).toEqual({ id: "small_text", slides: [{ slide: 1, size: 11.5 }] });
+    expect(f).toEqual({ id: "small_text", slides: [{ slide: 1, size: 11.5, words: "a" }] });
   });
   it("negative: a slide number at 8 pt; a run whose size isn't inherited; a hidden slide at 8 pt", async () => {
     expect(smallText(await model([slide([sp([para(run("3", { sz: 800 }))], { ph: { type: "sldNum", idx: "12" } })])]))).toBeNull();
@@ -41,7 +41,7 @@ describe("small_text (< 12 pt)", () => {
   });
   it("hidden slides keep their number", async () => {
     const f = smallText(await model([slide([sp([para(run("a", { sz: 800 }))])], { hidden: true }), slide([sp([para(run("b", { sz: 900 }))])])]));
-    expect(f).toEqual({ id: "small_text", slides: [{ slide: 2, size: 9 }] });
+    expect(f).toEqual({ id: "small_text", slides: [{ slide: 2, size: 9, words: "b" }] });
   });
 });
 

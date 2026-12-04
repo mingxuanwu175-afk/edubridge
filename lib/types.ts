@@ -1192,6 +1192,8 @@ export const UiCopySchema = z.object({
         inserted_note: z.string(),
         images_note_one: z.string(),
         images_note_many: z.string(),
+        /** persona fix round 2026-12-04b, item 6: which slides the unread pictures are on; {slides} */
+        images_where: z.string(),
         notes_not_read: z.string(),
         error_not_pptx: z.string(),
         error_old_or_locked: z.string(),
@@ -1216,6 +1218,13 @@ export const UiCopySchema = z.object({
             stale: z.string(),
             slide_item: z.string(),
             slide_item_size: z.string(),
+            /** persona fix round 2026-12-04b, item 5: the same line with the start of the text the size was read from; {n} {size} {words} */
+            slide_item_size_words: z.string(),
+            /** item 4: the slides where contrast was not measured because the background could not be worked out; {slides} */
+            contrast_unchecked: z.string(),
+            /** how a list of slide numbers is joined, and its last two */
+            list_join: z.string(),
+            list_last_join: z.string(),
             slide_item_contrast: z.string(),
             slide_item_list: z.string(),
             slide_item_words: z.string(),
@@ -1332,6 +1341,8 @@ export const UiCopySchema = z.object({
     start_over_note: z.string(),
     /** S2-P1 §2.2: what a filled vs hollow mark means. Never a count. */
     sub_element_legend: z.string(),
+    /** Persona fix round 2026-12-04b, item 2: the legend on a board that takes pictures, where a mark can stand on a ticked picture */
+    sub_element_legend_images: z.string(),
     /**
      * Fix round 4, item 5 (product owner, 2026-09-29: the legend's own words):
      * a row whose sentence would deny a lit mark says which halves are lit and
@@ -1736,6 +1747,8 @@ export const UiCopySchema = z.object({
     images_row_template: z.string(),
     contents_row: z.string(),
     divider_row: z.string(),
+    /** persona fix round 2026-12-04b, item 7: a page that is a heading and a picture, its part's own section */
+    heading_picture_row: z.string(),
     option_none: z.string(),
     option_not_live_suffix: z.string(),
     option_not_checked_suffix: z.string(),
@@ -2568,11 +2581,16 @@ const LayoutFontName = z.string().min(1).max(64);
 const LayoutUses = z.array(LayoutSlide).min(1);
 
 /**
- * One measured category. Only enums, integers, numbers, slide numbers, colour hex and font
- * names: nothing else from the file can reach the screen (test/pptx-layout-display.test.ts).
+ * One measured category. Only enums, integers, numbers, slide numbers, colour hex, font names
+ * and, on small text, the capped start of one paragraph: nothing else from the file can reach
+ * the screen (test/pptx-layout-display.test.ts).
  */
 export const LayoutFindingSchema = z.discriminatedUnion("id", [
-  z.strictObject({ id: z.literal("small_text"), slides: z.array(z.strictObject({ slide: LayoutSlide, size: z.number().positive() })).min(1) }),
+  z.strictObject({
+    id: z.literal("small_text"),
+    // words: the start of the paragraph the size was read from, the student's own text (red line 5), capped in checks.ts
+    slides: z.array(z.strictObject({ slide: LayoutSlide, size: z.number().positive(), words: z.string().min(1).max(64).optional() })).min(1),
+  }),
   z.strictObject({ id: z.literal("low_contrast"), slides: z.array(z.strictObject({ slide: LayoutSlide, text: LayoutHex, fill: LayoutHex })).min(1) }),
   z.strictObject({ id: z.literal("off_slide"), slides: z.array(z.strictObject({ slide: LayoutSlide })).min(1) }),
   z.strictObject({ id: z.literal("overlap"), slides: z.array(z.strictObject({ slide: LayoutSlide })).min(1) }),
@@ -2592,6 +2610,15 @@ export const LayoutFindingSchema = z.discriminatedUnion("id", [
   z.strictObject({ id: z.literal("many_boxes"), slides: z.array(z.strictObject({ slide: LayoutSlide, boxes: z.number().int().min(1) })).min(1) }),
 ]);
 export type LayoutFinding = z.infer<typeof LayoutFindingSchema>;
+
+/**
+ * One finished layout measurement: the findings, and the slides whose contrast was not measured
+ * because the background could not be worked out (persona fix round 2026-12-04b, items 3 and 4).
+ * The portfolio page keeps it under a key of its own for the visit, so it is still there after
+ * the parts are checked; it is in no request and in no part's session.
+ */
+export const LayoutResultSchema = z.strictObject({ findings: z.array(LayoutFindingSchema), contrastUnchecked: z.array(LayoutSlide) });
+export type LayoutResult = z.infer<typeof LayoutResultSchema>;
 
 // ---------- F18 peer review (the order v1, design §4.2): what a link carries ----------
 

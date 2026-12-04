@@ -30,6 +30,11 @@ export const LONG_LIST = 9;
 /** many_boxes: text boxes with words in them on one slide, at least */
 export const MANY_BOXES = 8;
 
+/** small_text: how much of the paragraph is shown to say where the size was read (words; characters when mostly Chinese) */
+export const LEAD_WORDS = 6;
+export const LEAD_CHARS = 20;
+export const LEAD_MAX = 60;
+
 /** display caps */
 export const MAX_SLIDES_LISTED = 10;
 export const MAX_SLIDES_PER_FONT_OR_COLOUR = 5;

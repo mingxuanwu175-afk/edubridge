@@ -16,6 +16,12 @@ export interface Theme {
   colours: Record<string, Known<string>>;
   major: { latin: string | null; ea: string | null };
   minor: { latin: string | null; ea: string | null };
+  /**
+   * a:bgFillStyleLst in order: true where the entry is a plain solid fill of the placeholder
+   * colour with no transform, the one kind of theme background this code works out
+   * (persona fix round 2026-12-04b, item 4).
+   */
+  bgFills: boolean[];
 }
 
 /** The parts one slide is drawn from. */
@@ -53,7 +59,11 @@ export function readTheme(root: El | null): Theme | null {
     };
     return { latin: face("a:latin"), ea: face("a:ea") };
   };
-  return { colours, major: font("a:majorFont"), minor: font("a:minorFont") };
+  const bgFills = (path(theme, "a:themeElements", "a:fmtScheme", "a:bgFillStyleLst")?.children ?? []).map((f) => {
+    const c = f.name === "a:solidFill" && f.children.length === 1 ? f.children[0] : null;
+    return !!c && c.name === "a:schemeClr" && c.attrs.val === "phClr" && c.children.length === 0;
+  });
+  return { colours, major: font("a:majorFont"), minor: font("a:minorFont"), bgFills };
 }
 
 /** The shape's own non-visual properties, whatever kind of shape it is. */
@@ -299,13 +309,28 @@ export function shapeFill(parts: Parts, shape: El, ph: Placeholder | null): Know
   return null;
 }
 
-/** The slide's background: the first of slide, layout, master that has one; a theme or picture background is unknown. */
+/**
+ * The slide's background: the first of slide, layout, master that has one. A picture, a gradient
+ * or no background stated anywhere is unknown.
+ *
+ * Persona fix round 2026-12-04b, item 4: a theme background (p:bgRef) was unknown too, and
+ * PowerPoint's own blank template states its background that way (bgRef idx 1001, colour bg1),
+ * so on most real decks contrast was never measured. A bgRef is now worked out in the one case
+ * that is a plain colour: idx 1001 or above points at entry (idx - 1000) of the theme's
+ * background fills, and when that entry is a solid fill of the placeholder colour with no
+ * transform, the background is the bgRef's own colour through the colour map. Anything else
+ * (idx 1 to 999, a tinted or gradient entry, a colour with a transform) stays unknown.
+ */
 export function background(parts: Parts): Known<string> {
   for (const el of [parts.slide, parts.layout, parts.master]) {
     const bg = path(el?.children[0], "p:cSld", "p:bg");
     if (!bg) continue;
     const solid = child(child(bg, "p:bgPr"), "a:solidFill");
-    return solid ? solidColour(parts, solid) : UNKNOWN;
+    if (solid) return solidColour(parts, solid);
+    const ref = child(bg, "p:bgRef");
+    const idx = num(ref?.attrs.idx);
+    if (ref && idx !== null && idx >= 1001 && parts.theme?.bgFills[idx - 1001] === true) return solidColour(parts, ref);
+    return UNKNOWN;
   }
   return UNKNOWN;
 }

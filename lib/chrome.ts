@@ -152,6 +152,12 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
         // A2 fix round 2, L1: the board's own cap line (A1 keeps the shared one)
         char_limit_note: (zh ? d.char_limit_note_zh : d.char_limit_note_en) ?? ui.input.char_limit_note,
       },
+      // Persona fix round 2026-12-04b, item 2: on a board that takes pictures a mark can stand
+      // on a ticked picture, so "confirmed from what you have written" alone would be false there
+      checklist: {
+        ...ui.checklist,
+        sub_element_legend: pack.criterion.input_images?.enabled ? ui.checklist.sub_element_legend_images : ui.checklist.sub_element_legend,
+      },
       submit: { ...ui.submit, draft_too_long: (zh ? d.draft_too_long_zh : d.draft_too_long_en) ?? ui.submit.draft_too_long },
       selector: { ...ui.selector, no_pack: (zh ? d.no_pack_zh : d.no_pack_en) ?? ui.selector.no_pack },
       degraded: { ...ui.degraded, banner_body: (zh ? d.degraded_note_zh : d.degraded_note_en) ?? ui.degraded.banner_body },

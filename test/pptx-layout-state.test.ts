@@ -12,7 +12,7 @@ describe("L10: the layout button", () => {
     expect(initialLayout.kind).toBe("idle");
     const running = step(initialLayout, { type: "PRESS" });
     expect(running).toEqual({ kind: "running", seq: 1 });
-    expect(step(running, { type: "RESULT", seq: 1, findings: F })).toEqual({ kind: "done", seq: 1, findings: F });
+    expect(step(running, { type: "RESULT", seq: 1, findings: F })).toEqual({ kind: "done", seq: 1, findings: F, contrastUnchecked: [] });
   });
   it("cannot be pressed again while it runs", () => {
     const running = step(initialLayout, { type: "PRESS" });

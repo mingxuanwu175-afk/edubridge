@@ -102,7 +102,15 @@ export interface DeckOpts {
   minorFont?: { latin: string; ea: string };
   /** slide file numbers in sldIdLst order; default 1..n */
   order?: number[];
+  /** inner XML of the theme's a:bgFillStyleLst; absent = the theme has no format scheme */
+  bgFills?: string;
 }
+
+/** a:bgFillStyleLst as PowerPoint 16's own blank template writes it (copied from a file it saved) */
+export const POWERPOINT_BG_FILLS =
+  '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"><a:tint val="95000"/><a:satMod val="170000"/></a:schemeClr></a:solidFill><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="93000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:shade val="63000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="5400000" scaled="0"/></a:gradFill>';
+/** the master background of that template */
+export const POWERPOINT_MASTER_BG = '<p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg>';
 
 const DEFAULT_SCHEME =
   '<a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="44546A"/></a:dk2><a:lt2><a:srgbClr val="E7E6E6"/></a:lt2><a:accent1><a:srgbClr val="4472C4"/></a:accent1><a:accent2><a:srgbClr val="ED7D31"/></a:accent2><a:accent3><a:srgbClr val="A5A5A5"/></a:accent3><a:accent4><a:srgbClr val="FFC000"/></a:accent4><a:accent5><a:srgbClr val="5B9BD5"/></a:accent5><a:accent6><a:srgbClr val="70AD47"/></a:accent6><a:hlink><a:srgbClr val="0563C1"/></a:hlink><a:folHlink><a:srgbClr val="954F72"/></a:folHlink>';
@@ -131,7 +139,7 @@ export function deck(slides: SlideDef[], o: DeckOpts = {}): Uint8Array {
     ),
     "ppt/slideMasters/_rels/slideMaster1.xml.rels": strToU8(rels([["rId1", "theme", "../theme/theme1.xml"]])),
     "ppt/theme/theme1.xml": strToU8(
-      `<?xml version="1.0"?><a:theme ${A} name="T"><a:themeElements><a:clrScheme name="c">${o.clrScheme ?? DEFAULT_SCHEME}</a:clrScheme><a:fontScheme name="f"><a:majorFont><a:latin typeface="${o.majorFont?.latin ?? "Calibri Light"}"/><a:ea typeface="${o.majorFont?.ea ?? ""}"/></a:majorFont><a:minorFont><a:latin typeface="${o.minorFont?.latin ?? "Calibri"}"/><a:ea typeface="${o.minorFont?.ea ?? ""}"/></a:minorFont></a:fontScheme></a:themeElements></a:theme>`
+      `<?xml version="1.0"?><a:theme ${A} name="T"><a:themeElements><a:clrScheme name="c">${o.clrScheme ?? DEFAULT_SCHEME}</a:clrScheme><a:fontScheme name="f"><a:majorFont><a:latin typeface="${o.majorFont?.latin ?? "Calibri Light"}"/><a:ea typeface="${o.majorFont?.ea ?? ""}"/></a:majorFont><a:minorFont><a:latin typeface="${o.minorFont?.latin ?? "Calibri"}"/><a:ea typeface="${o.minorFont?.ea ?? ""}"/></a:minorFont></a:fontScheme>${o.bgFills !== undefined ? `<a:fmtScheme name="m"><a:fillStyleLst/><a:lnStyleLst/><a:effectStyleLst/><a:bgFillStyleLst>${o.bgFills}</a:bgFillStyleLst></a:fmtScheme>` : ""}</a:themeElements></a:theme>`
     ),
   };
   slides.forEach((s, i) => {

@@ -1,12 +1,15 @@
 import { fillTemplate } from "../viewmodel";
 import type { LayoutFinding, UiCopy } from "../types";
 import { HEX } from "./colour";
+import { slideList } from "../slide-list";
 import { MAX_SLIDES_LISTED, MAX_SLIDES_PER_FONT_OR_COLOUR } from "./thresholds";
 
 /**
  * F15 design §5: the rows the panel renders. Every string is fixed copy with only these put
- * in: a number, a slide list, a font name as the file writes it, or a colour hex that has
- * passed HEX. Nothing else from the file reaches the screen (test/pptx-layout-display.test.ts).
+ * in: a number, a slide list, a font name as the file writes it, a colour hex that has
+ * passed HEX, or (small text only, persona fix round 2026-12-04b) the first few words of the
+ * paragraph a size was read from. Nothing else from the file reaches the screen
+ * (test/pptx-layout-display.test.ts).
  */
 
 export type LayoutCopy = UiCopy["input"]["pptx"]["layout"];
@@ -23,6 +26,11 @@ export interface LayoutRow {
 }
 
 const pt = (n: number) => String(Math.floor(n * 2) / 2);
+
+/** The line for slides whose contrast was not measured, or null when there is none (persona fix round 2026-12-04b, item 4). */
+export function contrastUncheckedLine(slides: readonly number[], copy: LayoutCopy): string | null {
+  return slides.length ? fillTemplate(copy.contrast_unchecked, { slides: slideList(slides, copy.list_join, copy.list_last_join) }) : null;
+}
 const swatches = (...hex: string[]) => hex.filter((h) => HEX.test(h));
 
 export function layoutDisplay(findings: readonly LayoutFinding[], copy: LayoutCopy, lang: "en" | "zh"): LayoutRow[] {
@@ -47,7 +55,9 @@ export function layoutDisplay(findings: readonly LayoutFinding[], copy: LayoutCo
     };
     switch (f.id) {
       case "small_text":
-        items = capped(f.slides, (s) => fillTemplate(copy.slide_item_size, { n: s.slide, size: pt(s.size) }));
+        items = capped(f.slides, (s) =>
+          s.words ? fillTemplate(copy.slide_item_size_words, { n: s.slide, size: pt(s.size), words: s.words }) : fillTemplate(copy.slide_item_size, { n: s.slide, size: pt(s.size) })
+        );
         break;
       case "low_contrast":
         items = capped(

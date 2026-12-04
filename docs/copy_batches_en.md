@@ -682,3 +682,27 @@ Two of batch 19's lines said a little less or more than their checkpoints' defin
 |---|---|---|
 | A3 · `analysis` | Both showed up. This one needs, for two existing products, a part linked to how it works, what it does or why it is made that way, and a conclusion that says what it rests on. | the definition counts all three links; the first wording named one |
 | C1 · `steps` | Both showed up. This one needs at least two making steps in an order that works, with more than half of them saying what is done and to which part or material, plus the tool where one is used. | the definition asks for the tool only where one is used, and "to what" is a part or a material |
+
+---
+
+## Batch 20 · pictures and layout, after the second 2026-12-04 persona run — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+The architect's words (order `fixround_persona1204b`, section 7), landed as written except where noted. Chinese: `docs/copy_batches_zh.md`, the batch of the same number.
+
+| where | new text (verbatim) |
+|---|---|
+| `content/criteria/B2.json` › `display.genre_note` | Pictures you tick are checked along with your text, and words written on them can count. A picture you don't tick isn't read. |
+| `content/explain/B2.json` › `intro[3]` | This part is mostly judged on sketches and drawings. This tool doesn't judge how good they are; it checks whether each item is there. |
+| `content/explain/B2.json` › `intro[4]` | Words written on a picture you tick can count. If one didn't, type it in as well. |
+| `ui` › `checklist.sub_element_legend_images` (B2, B4, D1) | Solid = confirmed from what you've written or a picture you ticked. Outline = not yet confirmed. |
+| `ui` › `input.pptx.layout.contrast_unchecked` | Contrast wasn't checked on slide {slides}: the tool couldn't tell the background colour there. |
+| `ui` › `input.pptx.layout.slide_item_size_words` | Slide {n}: smallest {size} pt, in "{words}" |
+| `ui` › `input.pptx.images_where` | Pictures not read: slide {slides}. |
+| `ui` › `portfolio.heading_picture_row` | A heading and a picture only. The picture isn't read, so this part has no words yet. |
+| `ui` › `input.pptx.layout.list_join` / `list_last_join` | `, ` / ` and ` |
+
+Notes on what differs from the order's table:
+- The legend keeps its approved second half ("Outline = not yet confirmed."); the order gave the first half only.
+- Small text: the slot is `{size}`, as in the line it extends, and the ellipsis is part of `{words}` (added only when the paragraph was cut), not of the template.
+- The two list joiners are new keys holding separators already in use elsewhere ("4, 6 and 8").
+- **Not landed:** B2 `display.coverage_note` and `display.limits_note`. Their Chinese holds a word the red-line table refuses (a praise word); neither language was landed, and the two notes stay as they were until the architect sends new Chinese.
