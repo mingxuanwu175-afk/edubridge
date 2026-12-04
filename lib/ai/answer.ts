@@ -197,7 +197,7 @@ ${exchangeBlock}
 
 ${subBlock}
 ${frameBlock}
-draft_context (background only — spans must NOT come from here):
+draft (counts together with the answers; spans must NOT come from here):
 """
 ${draftText}
 """`;
