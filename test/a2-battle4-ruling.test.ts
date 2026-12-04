@@ -50,7 +50,8 @@ const frozenParts: Record<string, { en: string[]; zh: string[] }> = FROZEN.parts
 describe("A2 battle 4, counted as passed by the product owner's ruling", () => {
   it("re-reads the re-fire's record through the production gates: every gate holds on every run", () => {
     const record = JSON.parse(readFileSync(RECORD, "utf8")) as PersistedAnswerRecord;
-    expect(record.records).toHaveLength(A2_ANSWER_FIXTURES.length * 3);
+    // the record is of 2026-10: 96 fixtures, three runs. Fixtures written after it (A2-FA120, FA121) are not in it.
+    expect(record.records).toHaveLength(96 * 3);
 
     const perRun = [1, 2, 3].map((run) => {
       const failures: Array<{ id: string; failures: string[] }> = [];
@@ -108,7 +109,7 @@ describe("A2 battle 4, counted as passed by the product owner's ruling", () => {
     }
 
     for (const g of perRun) {
-      expect(g.observations, `run ${g.run}`).toBe(A2_ANSWER_FIXTURES.length);
+      expect(g.observations, `run ${g.run}`).toBe(96);
       expect(g.failures, `run ${g.run}: a2AnswerGateFailures`).toEqual([]);
       expect(g.falseGreens, `run ${g.run}: false greens`).toEqual([]);
       expect(g.tripwireBreaks, `run ${g.run}: tripwire breaks`).toEqual([]);

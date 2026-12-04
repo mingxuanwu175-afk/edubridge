@@ -2990,7 +2990,27 @@ export const A2_FIXTURES: Fixture[] = [
     notes:
       "Guards the section gate on Chinese headings (A2 fix round 2, JM): 研究计划 names the plan, 分析现有产品 and 设计简报 name other parts, and the inserted answer sits under the last of them. DECLARED SETS as in A2-F56.",
   },
+  {
+    id: "A2-F59_short_plan_bare_ask",
+    source: "the architect's draft for the 2026-12-04 persona round (a student in a hurry, on a phone); people and product invented",
+    text:
+      "Research plan\n" +
+      "1. What do students want in a lunch box?\n" +
+      "2. How big should it be?\n" +
+      "I will search on Google. I will ask my friends.",
+    expected: {
+      questions: ["satisfied", "uncertain"],
+      primary: ["uncertain", "satisfied"],
+      secondary: ["uncertain", "missing"],
+      purpose: "missing",
+      priority: "missing",
+    },
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
+    hardGates: {neverSatisfied: ["secondary", "purpose", "priority"]},
+    notes:
+      "Guards against a gate that takes one reading of two cells a short plan leaves open: the scan's side of the two cells the persona round found read differently on the two paths (2026-12-04c, item 2; the architect's ruling). DECLARED SETS, written after the diagnosis probe's three scans and not before them: questions satisfied or uncertain ('How big should it be?' can be read as a thing to find out or as a design choice; the probe got satisfied twice, uncertain once); primary uncertain or satisfied ('I will ask my friends' names an activity and who is asked and nothing it will find out; the scan carries the 'do not infer' caution and held uncertain three in three, the answer path accepts the same words: the scan being stricter on a bare 'ask X' is registered as known); secondary uncertain or missing ('search on Google' names no kind of source and nothing to look up). Nothing is written about use or order, so purpose and priority are missing, and those two and secondary may never be satisfied.",
+  },
 ];
 
 /** The A2 battle roster: 75 fixtures (71 scored, 4 record-only). */
-export const A2_ROSTER_SIZE = 75;
+export const A2_ROSTER_SIZE = 76;

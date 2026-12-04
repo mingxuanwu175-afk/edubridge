@@ -119,7 +119,8 @@ describe("A2 replay of the accepted battles' raw replies", () => {
 
     const answer: string[] = [];
     const route: string[] = [];
-    expect(answerBattle.records.length).toBe(A2_ANSWER_FIXTURES.length * 3);
+    // the accepted record holds the 96 fixtures of its day; fixtures written after it (A2-FA120, FA121) are not in it
+    expect(answerBattle.records.length).toBe(96 * 3);
     for (const o of answerBattle.records) {
       const f = A2_ANSWER_FIXTURES.find((x) => x.id === o.id)!;
       const req = a2AnswerRequest(f);

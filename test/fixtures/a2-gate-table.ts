@@ -27,7 +27,7 @@
  * Record-only fixtures (A2_RECORD_ONLY) are fired and reported, outside the score line and every gate.
  */
 export const A2_POINTS = ["questions", "primary", "secondary", "purpose", "priority"];
-export const A2_ROSTER_SIZE = 75;
+export const A2_ROSTER_SIZE = 76;
 // A2 fix round 1, JA: A2-F44 (J6) is recorded only; primary's three runs go to the closing report.
 // A2 fix round 2, L2: A2-F51 (a plan cut by the 20,000 cap) is recorded only.
 export const A2_RECORD_ONLY = new Set<string>([
@@ -36,10 +36,10 @@ export const A2_RECORD_ONLY = new Set<string>([
   "A2-F44_interview_maybe_under_secondary",
   "A2-F51_cut_inside_plan_at_20000",
 ]);
-/** 71 scored fixtures x 5 checkpoints (A2 fix round 2: was 57 x 5 = 285, then L2 68 x 5 = 340; JM adds three). */
-export const A2_SCORED_CELLS = 355;
-/** ceil(0.9 x 355); heuristic (battle-skill default), judged on each run alone. Was 257 (of 285), then 306 (of 340), in A2 fix round 2. */
-export const A2_PASS_LINE = 320;
+/** 72 scored fixtures x 5 checkpoints (A2 fix round 2: was 57 x 5 = 285, then L2 68 x 5 = 340; JM adds three; persona round 2026-12-04c adds A2-F59). */
+export const A2_SCORED_CELLS = 360;
+/** ceil(0.9 x 360); heuristic (battle-skill default), judged on each run alone. Was 257 (of 285), then 306 (of 340), in A2 fix round 2; 320 (of 355) until 2026-12-04. */
+export const A2_PASS_LINE = 324;
 /** No anchor gate is declared in the A2 pack (judgment_rules.anchor_gate absent). */
 export const A2_ANCHORS: Record<string, string> = {};
 
@@ -164,6 +164,7 @@ export const A2_WORD_COUNTS: Record<string, number> = {
   "A2-F56_whole_a_answer_at_end": 2277,
   "A2-F57_whole_a_answer_in_plan": 2277,
   "A2-F58_whole_a_chinese_answer_at_end": 9117,
+  "A2-F59_short_plan_bare_ask": 27,
 };
 export const A2_BOUNDARY_WORD_COUNTS: Record<string, number> = {
   "B-A2-empty": 0,

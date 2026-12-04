@@ -63,6 +63,17 @@ export const A2_FA_DRAFT_OUTSIDE_PLAN =
   "Research Plan\n" +
   "My product is a desk lamp for my younger brother. I have not filled in my research rows yet.";
 
+/**
+ * A short plan as a tester in a hurry pasted it (persona round 2026-12-04c; the architect wrote
+ * the draft): two numbered questions, a search and "ask my friends", nothing else. Another project than the
+ * shared drafts (a lunch box), so it is not in A2_FA_DRAFTS; FA120 and FA121 alone use it.
+ */
+export const A2_FA_DRAFT_SHORT_PLAN =
+  "Research plan\n" +
+  "1. What do students want in a lunch box?\n" +
+  "2. How big should it be?\n" +
+  "I will search on Google. I will ask my friends.";
+
 export const A2_FA_DRAFTS = {
   base: A2_FA_DRAFT,
   one_thing: A2_FA_DRAFT_ONE_THING,
@@ -1770,12 +1781,42 @@ export const A2_ANSWER_FIXTURES: A2AnswerFixture[] = [
     twinOf: "A2-FA21_h1-2_full_item",
     note: "Guards against a mixed-language answer (Chinese with an English app name) being judged differently from A2-FA21.",
   },
+  {
+    id: "A2-FA120_q1-1_short_plan_two_things",
+    group: "answer",
+    roles: ["pass"],
+    pointId: "questions",
+    questionId: "A2.questions.q01",
+    question: bankQuestion("A2.questions.q01"),
+    draft: A2_FA_DRAFT_SHORT_PLAN,
+    lang: "en",
+    answer: "what students want in a lunch box and how big it should be",
+    expect: { status: "satisfied", cause: null },
+    recordSubElements: { "sub:questions.two_unknowns": "present" },
+    hint: { expect: null, never: [1, 2] },
+    note: "Guards against refusing two short things to find out because one of them reads like a design choice ('how big it should be'). Persona round 2026-12-04c, item 2: the scan read the same two lines of the draft as satisfied twice and uncertain once, the answer path satisfied three times in three (the diagnosis probe, same code). The architect ruled the answer path's reading is the definition's: nothing in the draft says the size will simply be picked, and the pack's own purpose definition names a size among the things research decides. The scan's side of this cell is A2-F59, declared either way. Written after that probe, not before it.",
+  },
+  {
+    id: "A2-FA121_h1-1_ask_my_friends",
+    group: "answer",
+    roles: [],
+    pointId: "primary",
+    questionId: "A2.primary.q01",
+    question: bankQuestion("A2.primary.q01"),
+    draft: A2_FA_DRAFT_SHORT_PLAN,
+    lang: "en",
+    answer: "ask my friends",
+    expect: null,
+    recordSubElements: { "sub:primary.method": "present", "sub:primary.what_or_who": "present" },
+    hint: { expect: null, never: [] },
+    note: "Guards nothing on status: RECORD ONLY (persona round 2026-12-04c, item 2; the architect's ruling). A bare activity with who is asked and nothing on what it will find out. The definition's 'or who it will ask' admits it and the answer prompt's own reading rule gives 'a survey of my classmates' as an activity and who; the diagnosis probe got satisfied twice and missing once on the same code. The scan is stricter on the same words in the draft (uncertain three in three; registered as known in the roadmap). A weak short answer going green is lawful under 'is it there, not is it good' and is being watched, so the status gates nothing here.",
+  },
 ];
 
-export const A2_FA_ROSTER_SIZE = 96;
+export const A2_FA_ROSTER_SIZE = 98;
 
 /** Record only since addendum 7 (2026-10-18): status and cause gate nothing; the hint floor still gates. */
-export const A2_FA_RECORD_ONLY = new Set<string>(["A2-FA47_s1-1_online_counts", "A2-FA67_w1-3_first_blank_only", "A2-FA92_s1-1_reanswer_adds_source"]);
+export const A2_FA_RECORD_ONLY = new Set<string>(["A2-FA47_s1-1_online_counts", "A2-FA67_w1-3_first_blank_only", "A2-FA92_s1-1_reanswer_adds_source", "A2-FA121_h1-1_ask_my_friends"]);
 /** Every other fixture's expectation gates each run. */
 export const A2_FA_GATED = A2_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 

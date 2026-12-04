@@ -12,6 +12,7 @@ import {
   A2_ANSWER_FIXTURES,
   A2_FA_DISCRIMINATORS,
   A2_FA_DRAFT,
+  A2_FA_DRAFT_SHORT_PLAN,
   A2_FA_DRAFTS,
   A2_FA_FALSE_GREEN_GUARDS,
   A2_FA_GATED,
@@ -146,7 +147,10 @@ describe("A2 FA bank: roster, bank references, drafts", () => {
       expect(text.length, name).toBeLessThanOrEqual(INPUT_CHAR_LIMIT);
       expect(text, name).toContain("desk lamp for my younger brother");
     }
-    expect(new Set(A2_ANSWER_FIXTURES.map((f) => f.draft)).size).toBe(Object.keys(A2_FA_DRAFTS).length);
+    // one draft of another project, a tester's short plan (persona round 2026-12-04c): FA120 and FA121 alone use it
+    expect(normalizeText(A2_FA_DRAFT_SHORT_PLAN).wordCount).toBeGreaterThanOrEqual(25);
+    expect(A2_ANSWER_FIXTURES.filter((f) => f.draft === A2_FA_DRAFT_SHORT_PLAN).map((f) => f.id)).toEqual(["A2-FA120_q1-1_short_plan_two_things", "A2-FA121_h1-1_ask_my_friends"]);
+    expect(new Set(A2_ANSWER_FIXTURES.map((f) => f.draft)).size).toBe(Object.keys(A2_FA_DRAFTS).length + 1);
   });
 
   it("the language tag matches the answer", () => {
