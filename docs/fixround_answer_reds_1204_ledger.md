@@ -85,3 +85,12 @@ By the architect's condition (every gate holds: push; a new red or a false green
 **The architect's ruling on the fire (2026-12-04): push.** The attribution is certain: the three changes moved only the diagnosed cells, closed five false-green cells and fifteen false causes (archives and this fire), and refused no positive control; the new cells on D1, A3, B1 and C4 were not touched by either change and holding the push would repair none of them. They are registered in ROADMAP section 7 as the next round.
 
 **Probe on the three false-green cells (30 judgment calls, the same day, for the rate only; nothing changed on its strength):** D1-FA25 satisfied 0 of 10; A3-FA14 1 of 10; A3-FA94 3 of 10.
+
+## Go-live (2026-12-04)
+
+**The pushes.** `73033c5..2dc2b2d` (the round and its records), then `2dc2b2d..6421061` (the registration and the probe rates). Plain fast-forwards; the outgoing ranges scanned for private strings. Full suite 11,654 passing, tsc clean, lint at its baseline, the four recordings byte-identical.
+
+**The live check**, on the production site's own answer route, with the exam set's requests as the battle builds them (invented text only):
+- B3 `selection`: "It's light because it's made of thin plastic." and "Criterion 3. The lid has a rubber seal all the way round." come back not confirmed, with no cause and the requirement dot not lit; the new control "It is supposed to survive a drop from the table, which is 75 cm high. …" comes back confirmed with its confirmation.
+- C1 `efficiency`: "I fold the canvas double and cut both panels at once." comes back not confirmed, with no cause and the dot not lit; the new control "While the glue on the cord channel dries I sew the pocket, so I am not waiting around for those fifteen minutes." comes back confirmed.
+- D4-FA28's answer ("The client/target audience."), three times: not confirmed with no cause each time, so the card cannot say that a quoted sentence was not found. Whether the model returned the no-quote shape on these three calls is not visible from outside; the cause that shape used to produce did not appear.
