@@ -2,8 +2,8 @@ import type { Criterion, DowngradeCause, PointStatus, Question, QuestionBank } f
 import { selectPriority } from "./priority";
 import { answerHintBudgetMs } from "./request-timing";
 import type { RenderedAnswerHint } from "./answer-hint-parts";
-import { selectQuestion, type TargetSignal } from "./questions";
-import { selectTarget, stopReason, type GenerationAttempt } from "./orchestration";
+import { askedPerTarget, selectQuestion, type TargetSignal } from "./questions";
+import { linkTarget, selectTarget, stopReason, type GenerationAttempt } from "./orchestration";
 import { mergeStates, type SubState } from "./subdisplay";
 
 /**
@@ -311,6 +311,11 @@ export function finishAnswerTurn(
     const pick = selectTarget(c, knownFor, plan.attempts);
     const sig: TargetSignal[] = [];
     if (pick) sig.push({ label: pick.subElement.id, from: "answer", kind: "sub_element" });
+    else if (criterion.orchestration?.alternate_dots_when_all_lit === true) {
+      // every dot lit and the checkpoint not confirmed: aim at the half asked about least
+      const link = linkTarget(c, knownFor, plan.attempts, askedPerTarget(questions, c.question_set, plan.askedIds));
+      if (link) sig.push({ label: link, from: "answer", kind: "sub_element" });
+    }
     const relayedFor = input.targetLabels?.[c.id];
     if (relayedFor) sig.push({ label: relayedFor, from: "scan", kind: "reason_code" });
     const rq = selectQuestion(questions, c.question_set, plan.askedIds, sig);

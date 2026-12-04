@@ -152,6 +152,40 @@ export function selectTarget(
 }
 
 /**
+ * The dot the next question is aimed at when selectTarget has none to give because EVERY dot
+ * of the checkpoint is already lit and the checkpoint is still not confirmed (persona fix
+ * round 2026-12-04c, item 1; the architect's ruling). With no target the next question was
+ * simply the next one in the bank's order: on A3's analysis that is three questions about
+ * parts in a row, the checkpoint closed for the sitting after the third, and the questions
+ * about the conclusion were never reached. The dot returned is the one whose questions have
+ * been asked least so far (`askedPerDot`: how many questions already asked have that dot as
+ * their primary target), declaration order on a tie; so the questions alternate between the
+ * halves. It only chooses which question is asked: it is in no request and decides no verdict.
+ * Null while any dot is not lit (selectTarget's business), on a one-dot checkpoint, and once
+ * the fuse has blown.
+ */
+export function linkTarget(
+  checkpoint: Pick<Checkpoint, "id" | "sub_elements">,
+  states: SubElementStates,
+  attempts: readonly GenerationAttempt[],
+  askedPerDot: Readonly<Record<string, number>>
+): string | null {
+  const subs = checkpoint.sub_elements ?? [];
+  if (subs.length < 2 || fuseBlown(attempts, checkpoint.id)) return null;
+  if (subs.some((se) => isNotLanded(states[se.id]))) return null;
+  let best: string | null = null;
+  let fewest = Infinity;
+  for (const se of subs) {
+    const n = askedPerDot[se.id] ?? 0;
+    if (n < fewest) {
+      fewest = n;
+      best = se.id;
+    }
+  }
+  return best;
+}
+
+/**
  * Why questioning stopped for a checkpoint, or null while it continues.
  *
  * The two reasons are kept apart HERE because the report and the tests need

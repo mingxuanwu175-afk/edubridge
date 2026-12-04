@@ -13,6 +13,7 @@ Ledger: docs/fixround_persona1204c_ledger.md
 - When every checkpoint is green and some came from answers, a line over the checklist says to put those answers into the draft before handing it in.
 - The whole-portfolio page says "Checked." when its run is finished; A1's tab title follows the page's language.
 - A1, "what goes wrong": a draft that says it in plain words ("the sauce leaks into the rice") is no longer ruled out before the check reads it. A second word list can only stop that ruling-out; it confirms nothing by itself.
+- A3, analysis: when both parts of the checkpoint are found and it still is not confirmed, the next question now goes to the part asked about least, so the questions about the conclusion are reached instead of three questions about product parts in a row. A3 only.
 
 ### Answer-reds round (2026-12-04)
 

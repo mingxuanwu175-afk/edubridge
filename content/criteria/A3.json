@@ -197,7 +197,7 @@
       "sub:products.two_named",
       "sub:features.main_features",
       "sub:inspiration.use_for_solution"
-    ],
+    ],
     "answer_draft_own_section": true,
     "answer_needs_words": [
       {
@@ -624,6 +624,7 @@
     "input_guidance_zh": "把作业里分析现有产品那部分的文字粘贴进来。如果分析是表格，就打开表格所在的原文件，复制表格里的文字；PPT 也能点「选一个 PPT 文件」直接读。"
   },
   "orchestration": {
-    "fuse_newly_lit_only": true
+    "fuse_newly_lit_only": true,
+    "alternate_dots_when_all_lit": true
   }
 }

@@ -7,9 +7,9 @@ import type {
   ScanViewModel,
   UiCopy,
 } from "./types";
-import { selectQuestion, type TargetSignal } from "./questions";
+import { askedPerTarget, selectQuestion, type TargetSignal } from "./questions";
 import { typeLabelsFor } from "./maptypes";
-import { selectTarget, type GenerationAttempt } from "./orchestration";
+import { linkTarget, selectTarget, type GenerationAttempt } from "./orchestration";
 import { solidWhenSatisfied } from "./subdisplay";
 import { labelOnlyCell } from "./label-only";
 import type { QuestionHistory } from "./types";
@@ -124,6 +124,10 @@ export function buildScanViewModel(
           from: "scan",
           kind: "sub_element",
         });
+      } else if (criterion.orchestration?.alternate_dots_when_all_lit === true) {
+        // every dot lit and the row not confirmed: aim at the half asked about least
+        const link = linkTarget(cp, a?.subElements ?? {}, attempts, askedPerTarget(questions, cp.question_set, history.askedIds));
+        if (link) signals.push({ label: link, from: "scan", kind: "sub_element" });
       }
       const code = a?.reasonCode ?? a?.cause ?? null;
       if (code) signals.push({ label: code, from: "scan", kind: "reason_code" });

@@ -62,6 +62,14 @@ export interface QuestionChoice {
   matched: string | null;
 }
 
+/** How many of the questions already asked have each dot as their primary target, for one question set (lib/orchestration.ts linkTarget). */
+export function askedPerTarget(bank: QuestionBank, questionSet: string, askedIds: ReadonlySet<string> | readonly string[]): Record<string, number> {
+  const asked = askedIds instanceof Set ? askedIds : new Set(askedIds as readonly string[]);
+  const out: Record<string, number> = {};
+  for (const q of bank.sets[questionSet] ?? []) if (asked.has(q.id)) out[q.primary_target] = (out[q.primary_target] ?? 0) + 1;
+  return out;
+}
+
 export function selectQuestion(
   bank: QuestionBank,
   questionSet: string,

@@ -9,6 +9,10 @@ import { runMockScan } from "@/lib/mock";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { buildSubmitReport } from "@/lib/submit";
 import { allDoneCopy } from "@/lib/alldone";
+import { finishAnswerTurn, planAnswerTurn, type AnswerTurnInput } from "@/lib/answer-continuation";
+import { linkTarget } from "@/lib/orchestration";
+import { askedPerTarget } from "@/lib/questions";
+import type { PointStatus } from "@/lib/types";
 
 /**
  * Persona fix round 2026-12-04, third run (D3, A3, A2; the architect's order v1), items 4 to 13:
@@ -155,5 +159,79 @@ describe("item 10: answers that were not confirmed are listed in a group of thei
   it("the Summary draws the group with the insert and copy buttons", () => {
     expect(summary).toMatch(/\{report\.unconfirmed && \(\s*<div className="mt-6" data-unconfirmed-answers>/);
     expect(summary).toMatch(/report\.unconfirmed\.groups\.map[\s\S]{0,900}onClick=\{\(\) => insert\(text, key\)\}/);
+  });
+});
+
+describe("item 1: every dot lit and the checkpoint not confirmed: the questions alternate between the halves", () => {
+  const A3 = getContentPack("A3")!;
+  const HOW = "sub:analysis.how_or_why";
+  const CONCLUSION = "sub:analysis.conclusion";
+  const both = { [HOW]: "present" as const, [CONCLUSION]: "present" as const };
+  const known: Record<string, PointStatus> = { products: "satisfied", features: "satisfied", analysis: "uncertain", inspiration: "satisfied" };
+  const analysis = A3.criterion.checkpoints.find((c) => c.id === "analysis")!;
+
+  it("A3's analysis bank is three questions on parts and then three on the conclusion", () => {
+    expect(A3.questions.sets.analysis.map((q) => q.primary_target)).toEqual([HOW, HOW, HOW, CONCLUSION, CONCLUSION, CONCLUSION]);
+  });
+  it("the tester's sitting, through the route's own continuation: q01, then q04, then q02, and the checkpoint closes after the third", () => {
+    let qid = "A3.analysis.q01";
+    const asked: string[] = [];
+    let attempts: AnswerTurnInput["generationAttempts"] = [];
+    const next: Array<string | undefined> = [];
+    const stopped: boolean[] = [];
+    for (let i = 0; i < 3; i++) {
+      const input: AnswerTurnInput = {
+        criterion: A3.criterion,
+        questions: A3.questions,
+        pointId: "analysis",
+        questionId: qid,
+        status: "missing",
+        cause: "elements_unlinked",
+        subElements: both,
+        knownStatuses: known,
+        boardSubElements: { analysis: both },
+        generationAttempts: attempts,
+        targetSubId: null,
+        questionHistory: { askedIds: [...asked], timesTargeted: {} },
+        priorQuestionIds: [...asked],
+      };
+      const plan = planAnswerTurn(input);
+      const fin = finishAnswerTurn(input, plan);
+      asked.push(qid);
+      attempts = plan.attempts;
+      next.push(fin.refreshed.analysis?.id);
+      stopped.push(plan.fusedCells.has("analysis"));
+      qid = fin.refreshed.analysis!.id;
+    }
+    expect(next.slice(0, 2)).toEqual(["A3.analysis.q04", "A3.analysis.q02"]);
+    expect(stopped).toEqual([false, false, true]);
+  });
+  it("linkTarget: null while a dot is not lit, on a one-dot checkpoint and after the fuse; the least-asked dot otherwise", () => {
+    const none: never[] = [];
+    expect(linkTarget(analysis, { [HOW]: "present", [CONCLUSION]: "absent" }, none, {})).toBeNull();
+    expect(linkTarget(analysis, both, none, {})).toBe(HOW);
+    expect(linkTarget(analysis, both, none, { [HOW]: 1 })).toBe(CONCLUSION);
+    expect(linkTarget(analysis, both, none, { [HOW]: 1, [CONCLUSION]: 1 })).toBe(HOW);
+    const products = A3.criterion.checkpoints.find((c) => c.id === "products")!;
+    expect(linkTarget(products, { "sub:products.two_named": "present" }, none, {})).toBeNull();
+    const dead = { checkpointId: "analysis", targetSubId: null, satisfied: false, litUp: false };
+    expect(linkTarget(analysis, both, [dead, dead, dead], {})).toBeNull();
+    expect(askedPerTarget(A3.questions, "analysis", ["A3.analysis.q01", "A3.analysis.q04", "A3.analysis.q02"])).toEqual({ [HOW]: 2, [CONCLUSION]: 1 });
+  });
+});
+
+describe("item 1, the switch: declared on A3 alone (the architect's ruling)", () => {
+  it("only A3 declares alternate_dots_when_all_lit; A1's order is the product owner's", () => {
+    const ids = ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4", "C5", "D1", "D2", "D3", "D4"];
+    const on = ids.filter((id) => getContentPack(id)?.criterion.orchestration?.alternate_dots_when_all_lit === true);
+    expect(on).toEqual(["A3"]);
+  });
+  it("both call sites read the switch before they aim", () => {
+    const fs = require("node:fs");
+    for (const f of ["lib/answer-continuation.ts", "lib/viewmodel.ts"]) {
+      const src = fs.readFileSync(f, "utf8") as string;
+      expect(src.match(/linkTarget\(/g)!.length, f).toBe(1);
+      expect(src, f).toMatch(/alternate_dots_when_all_lit === true\) \{\s+\/\/ every dot lit[^\n]*\s+const link = linkTarget\(/);
+    }
   });
 });

@@ -764,7 +764,11 @@ export const CriterionSchema = z.object({
   // the checkpoint, and stopped checkpoints step aside from "start here". Not
   // in judgment_rules: that block holds judgment rules and is pinned to its
   // keys. A1 does not set it, so A1 is byte-for-byte unchanged.
-  orchestration: z.object({ fuse_newly_lit_only: z.boolean().optional() }).strict().optional(),
+  // alternate_dots_when_all_lit (persona fix round 2026-12-04c, item 1): when every dot of a
+  // checkpoint is lit and it is still not confirmed, the next question is aimed at the dot asked
+  // about least (lib/orchestration.ts linkTarget). Declared on A3 alone; a board that does not
+  // declare it keeps the bank's order, and A1's order is the product owner's.
+  orchestration: z.object({ fuse_newly_lit_only: z.boolean().optional(), alternate_dots_when_all_lit: z.boolean().optional() }).strict().optional(),
 });
 export type Criterion = z.infer<typeof CriterionSchema>;
 
