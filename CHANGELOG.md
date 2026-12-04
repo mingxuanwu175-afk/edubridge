@@ -4,6 +4,14 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Answer-reds round (2026-12-04)
+
+Ledger: docs/fixround_answer_reds_1204_ledger.md
+
+- Answers: on "why this design" (B3), an answer that never writes out what the requirement is no longer gets confirmed; on "efficient use of time and resources" (C1), an answer that names an arrangement and never says what it saves no longer gets confirmed. Both checks can only take a confirmation away.
+- Answers: when the check called an answer complete without quoting anything and without finding every part, the card used to say a quoted sentence couldn't be found. It now gives the plain not-confirmed line and the hint.
+- Exam set: seven cells whose expectation had two readings are now either-way or recorded; eight new positive controls.
+
 ### Fix round after the second 2026-12-04 persona run (pictures, layout)
 
 Ledger: docs/fixround_persona1204b_ledger.md
