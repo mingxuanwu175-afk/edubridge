@@ -80,3 +80,26 @@ An unfinished start (a call that did not come back) is started again, as the run
 - **Item 3:** the design's L10 line is rewritten to what is now true, with the ruling's date (`edubridge-staging/layout/design.md`).
 - **Item 7 (batch 20c):** the row's line now ends "so this part has only its heading so far", which is exactly what the part's box holds.
 - **Item 8 (batch 20c):** behaviour unchanged; a line under each Start over on the portfolio page says what it clears and what stays. Start over also clears the kept layout result, so while one is kept the line names it ("this sorting and the layout result"); otherwise the architect's sentence as written. Pinned against the code of `startOver` (it removes the portfolio's own keys and touches no part's session).
+
+## The ten other families, fired (2026-12-04, three runs each, claude-sonnet-5 at low, clean tree at `a8faee3`)
+
+All ten finished on their first start. Records: `test/results/<board>/<board>-answer-2026-12-04T0*.json`.
+
+**Prediction 1, hit.** Every record of the ten families was run through the old check and the new one with its recorded raw reply: 1,623 records, no difference in whether the screenshot reason is kept. The same replay over B2's fire differs on nine records, the three new fixtures after "it's in the picture" on three runs each, and on no other.
+
+**Predictions 2 and 3, not hit: four families have false greens or cells red here that were green on their last fire.** The architect's condition for the push (each family against its own last fire: no new red, no false green) is met by six and not by four, so the push waits for the architect.
+
+| family | this fire (runs red) | against its own earlier fires |
+|---|---|---|
+| A4 | none; no false green | condition met (its last fire had FA48 red) |
+| B1 | FA30, FA42 (3 of 3 each); no false green | condition met: both red on all four earlier fires |
+| B4 | FA06 (2), FA07 (3), FA27 (2); no false green | condition met: the same three as its last fire |
+| C4 | FA27 (2); no false green | condition met: red on its last fire |
+| D1 | none; no false green | condition met |
+| D3 | FA33, FA34 (3 each); no false green | condition met: both red on all three earlier fires |
+| B3 | FA14, FA29, FA31, FA35 (3 each); false green FA31 (3), FA35 (2); tripwire FA29 (3) | FA31 green on its last fire, false green on the fire before; FA35 false green on two of the 11-21 fires |
+| C1 | FA19, FA21, FA35, FA49 (3 each), FA60 (2), FA39 (1), FA45 (1); false green FA35 (3), FA60 (2), FA39 (1) | FA35, FA45 green on its last fire and red on both before; FA39 never red before |
+| D2 | FA24 (3), FA38 (1); false green FA24 (3); tripwire FA38 (1) | FA24 false green on its last fire too; FA38 never red before |
+| D4 | FA13, FA38, FA39 (3 each), FA03, FA05, FA28 (2 each), FA18 (1), FA36 (1); false green FA18 (1); tripwire FA36 (1) | FA13, FA36 red on earlier 11-25 fires and green on its last; FA18 and FA28 never red before |
+
+Cells red here and on no earlier fire of their board: C1-FA39 (1 of 3), D2-FA38 (1 of 3), D4-FA18 (1 of 3), D4-FA28 (2 of 3). The earlier fires were one run each, so a cell that fails one time in three had a two-in-three chance of not showing on any one of them. By prediction 1 none of these cells can have been moved by this change: for each of their records the old and the new check return the same thing. They are what these families do today.
