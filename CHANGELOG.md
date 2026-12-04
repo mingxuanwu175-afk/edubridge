@@ -11,6 +11,8 @@ Ledger: docs/fixround_answer_reds_1204_ledger.md
 - Answers: on "why this design" (B3), an answer that never writes out what the requirement is no longer gets confirmed; on "efficient use of time and resources" (C1), an answer that names an arrangement and never says what it saves no longer gets confirmed. Both checks can only take a confirmation away.
 - Answers: when the check called an answer complete without quoting anything and without finding every part, the card used to say a quoted sentence couldn't be found. It now gives the plain not-confirmed line and the hint.
 - Exam set: seven cells whose expectation had two readings are now either-way or recorded; eight new positive controls.
+- A3 answers: an answer that names a part of an existing product and says nothing of what the student will do with it no longer gets confirmed (the same kind of check as on B3 and C1).
+- A3 answers: the check is now shown only the product-analysis part of a pasted draft, so a product named in another part (the need, the brief) is no longer counted towards the two products.
 
 ### Fix round after the second 2026-12-04 persona run (pictures, layout)
 
