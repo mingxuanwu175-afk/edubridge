@@ -81,3 +81,7 @@ All fourteen finished on their first start, in two streams side by side. Records
 None of these four families is reachable by gate 6e (not declared there), and V1 moved no record in them, so the two changes cannot have produced these cells. They are the judge and the hint picker, on inputs that are byte for byte what they were. Several point the same way as the morning's fires (B3-FA31 and D2-FA24 turning green, then D1-FA25, A3-FA14 and FA94 now): the judge reads more generously today than it did in November on a handful of boundary texts. Whether that is the model behind the alias or sampling, the records cannot say.
 
 By the architect's condition (every gate holds: push; a new red or a false green: stop and report), the push waits for the architect.
+
+**The architect's ruling on the fire (2026-12-04): push.** The attribution is certain: the three changes moved only the diagnosed cells, closed five false-green cells and fifteen false causes (archives and this fire), and refused no positive control; the new cells on D1, A3, B1 and C4 were not touched by either change and holding the push would repair none of them. They are registered in ROADMAP section 7 as the next round.
+
+**Probe on the three false-green cells (30 judgment calls, the same day, for the rate only; nothing changed on its strength):** D1-FA25 satisfied 0 of 10; A3-FA14 1 of 10; A3-FA94 3 of 10.
