@@ -39,9 +39,9 @@ function gate(f: A3AnswerFixture, ai: AnswerVerdict, rules: JudgmentRules = A3.c
   });
 }
 type Rec = { id: string; run: number; status: string; rawVerdict: AnswerVerdict; file: string };
-/** every archived A3 answer record made before this gate's own fire */
+/** every archived A3 answer record made before this gate's own first fire (04:27 UTC); later fires hold records the gate itself refused */
 const records: Rec[] = readdirSync("test/results/a3")
-  .filter((n) => /^a3-answer-2026-.*\.json$/.test(n) && n.slice(10) < "2026-12-04T05")
+  .filter((n) => /^a3-answer-2026-.*\.json$/.test(n) && n.slice(10) < "2026-12-04T04-2")
   .sort()
   .flatMap((file) => ((JSON.parse(readFileSync(`test/results/a3/${file}`, "utf8")).records ?? []) as Rec[]).filter((r) => r.rawVerdict).map((r) => ({ ...r, file })));
 
