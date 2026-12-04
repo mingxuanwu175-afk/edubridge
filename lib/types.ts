@@ -1421,7 +1421,7 @@ export const UiCopySchema = z.object({
    * no trophy, no title. The board's own all-clear lead shows in the page, followed by this
    * shared line on what the tool cannot judge.
    */
-  all_green: z.object({ note: z.string() }),
+  all_green: z.object({ note: z.string(), answers_note: z.string() }),
   parked: z.object({
     body: z.string(),
     skip_button: z.string(),

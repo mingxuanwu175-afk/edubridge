@@ -28,10 +28,13 @@ function synthetic(fields: Record<string, string>): ContentPack {
 describe("the tab title and page description (item 5)", () => {
   const search = (q: Record<string, string>) => ({ searchParams: Promise.resolve(q) });
 
-  it("A1 declares none: the page gives nothing, so the layout's two lines stand in both languages", async () => {
-    expect(await generateMetadata(search({ board: "A1" }))).toEqual({});
-    expect(await generateMetadata(search({ board: "A1", lang: "zh" }))).toEqual({});
-    expect(boardMetadata(getContentPack("A1")!, "en")).toEqual({});
+  // Persona fix round 2026-12-04c, item 12: A1 declared neither, so its tab read "A1 Quick Check"
+  // on the Chinese page too. It now declares the title in both languages (as A3 does) and still
+  // no description, so the layout's description line stands.
+  it("A1 declares its tab title in both languages and no description", async () => {
+    expect(await generateMetadata(search({ board: "A1" }))).toEqual({ title: "EduBridge — A1 Quick Check" });
+    expect(await generateMetadata(search({ board: "A1", lang: "zh" }))).toEqual({ title: "EduBridge — A1 快速检查" });
+    expect(boardMetadata(getContentPack("A1")!, "en")).toEqual({ title: "EduBridge — A1 Quick Check" });
   });
 
   it("the home page ('/', or a board id the registry does not know) is titled EduBridge with its own subtitle", async () => {

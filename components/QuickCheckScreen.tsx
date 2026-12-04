@@ -167,8 +167,13 @@ function QuickCheckScreenBody({
   useEffect(() => {
     if (sessionChecked) onSessionRendered?.();
   }, [sessionChecked, onSessionRendered]);
+  // Persona fix round 2026-12-04c, item 7: the Summary opened at whatever height the page
+  // was scrolled to, so a tester landed in its middle and never saw its first lines. A Summary
+  // the student opens starts from its top; a restored session is left where it is.
+  const summaryPressed = useRef(false);
   const openSummary = () => {
     track("summary_open", criterionId);
+    summaryPressed.current = true;
     dispatch({ type: "OPEN_SUBMIT" });
   };
   const {
@@ -310,6 +315,9 @@ function QuickCheckScreenBody({
   // panel or the Summary takes its place, so a card that mounts after one of
   // these actions must still bring its question into view (lib/focus.ts).
   const [studentMoved, setStudentMoved] = useState(false);
+  // Persona fix round 2026-12-04c, item 5: "Start here" stood over every question card. It is
+  // the first card's label: gone once the student has answered anything or chosen a checkpoint.
+  const startHere = state.generationAttempts.length === 0 && !studentMoved ? ui.fixnext.recommend_label : null;
   // F8: after a scan the results replace the paste screen further down the
   // page; on a phone the student was left looking at the old scroll position.
   // Only a scan the student pressed scrolls — never a restored session.
@@ -318,6 +326,10 @@ function QuickCheckScreenBody({
   useEffect(() => {
     if (state.phase === "reviewing" && scanPressed.current) {
       scanPressed.current = false;
+      mainRef.current?.scrollIntoView({ block: "start" });
+    }
+    if (state.phase === "submitReport" && summaryPressed.current) {
+      summaryPressed.current = false;
       mainRef.current?.scrollIntoView({ block: "start" });
     }
   }, [state.phase]);
@@ -592,7 +604,10 @@ function QuickCheckScreenBody({
             ) : state.phase === "confirmed" && confirmation ? (
               <ConfirmationPanel
                 text={confirmation}
-                continueLabel={ui.confirmation.continue_button}
+                // Persona fix round 2026-12-04c, item 5: the button said "Back to the checklist"
+                // and the next thing on screen was the next question. It says what it does:
+                // "Answer the next question" when one is waiting, the checklist otherwise.
+                continueLabel={active.priority !== null && active.question !== null && !activeParked ? ui.revise.try_next : ui.confirmation.continue_button}
                 onContinue={() => {
                   setStudentMoved(true);
                   dispatch({ type: "ACK_CONFIRM" });
@@ -686,7 +701,7 @@ function QuickCheckScreenBody({
               <FixNextCard
                 priority={starter.priority}
                 question={starter.question}
-                recommendLabel={ui.fixnext.recommend_label}
+                recommendLabel={startHere}
                 whyLabel={ui.fixnext.why_label}
                 whyLineTemplate={ui.fixnext.why_line_template}
                 questionLabel={ui.fixnext.question_label}
@@ -709,7 +724,7 @@ function QuickCheckScreenBody({
               <FixNextCard
                 priority={view.priority ?? { pointId: "", name: "", why: "", estimatedMinutes: 0 }}
                 question={null}
-                recommendLabel={ui.fixnext.recommend_label}
+                recommendLabel={startHere}
                 whyLabel={ui.fixnext.why_label}
                 whyLineTemplate={ui.fixnext.why_line_template}
                 questionLabel={ui.fixnext.question_label}
@@ -731,7 +746,7 @@ function QuickCheckScreenBody({
               <FixNextCard
                 priority={active.priority}
                 question={active.question}
-                recommendLabel={ui.fixnext.recommend_label}
+                recommendLabel={startHere}
                 whyLabel={ui.fixnext.why_label}
                 whyLineTemplate={ui.fixnext.why_line_template}
                 questionLabel={ui.fixnext.question_label}
@@ -910,6 +925,17 @@ function QuickCheckScreenBody({
               />
             )}
 
+            {/* Persona fix round 2026-12-04c, item 8: every row green, some of them from answers
+                that are not in the draft: a tester would have handed in the draft as it was. */}
+            {!inSummary && answersPending && view.rows.every((r) => (state.statuses[r.pointId] ?? r.status) === "satisfied") && (
+              <div data-answers-not-in-draft className="rounded-xl bg-info-tint px-3 py-2 text-sm leading-relaxed text-info-ink">
+                <p>{ui.all_green.answers_note}</p>
+                <button type="button" onClick={openSummary} className="mt-1 font-bold underline underline-offset-2">
+                  {ui.parked.summary_button}
+                </button>
+              </div>
+            )}
+
             {!inSummary && (
               <div className="border-t border-line pt-4">
                 <div className="flex flex-wrap items-center gap-4">
@@ -924,13 +950,6 @@ function QuickCheckScreenBody({
                   >
                     {ui.submit.entry_button}
                   </button>
-                  <button
-                    type="button"
-                    onClick={startOver}
-                    className="text-sm text-muted underline-offset-2 hover:underline"
-                  >
-                    {ui.checklist.start_over}
-                  </button>
                 </div>
                 {/* S2-P1 §2: both buttons were unlabelled jumps. Summary did not
                     say what was behind it, and Start over destroys the draft and
@@ -938,9 +957,21 @@ function QuickCheckScreenBody({
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">
                   {summaryHas ? ui.submit[entryNoteKey(summaryHas)] : ui.submit.entry_note}
                 </p>
-                <p className="mt-0.5 text-sm leading-relaxed text-muted">
-                  {ui.checklist.start_over_note}
-                </p>
+                {/* Item 9: the button that clears everything sits on a line of its own under a rule,
+                    apart from the Summary button (as on the whole-portfolio page, 2026-12-04). */}
+                <div className="mt-5 border-t border-line pt-3">
+                  <button
+                    type="button"
+                    data-start-over
+                    onClick={startOver}
+                    className="py-2 text-sm text-muted underline-offset-2 hover:underline"
+                  >
+                    {ui.checklist.start_over}
+                  </button>
+                  <p className="text-sm leading-relaxed text-muted">
+                    {ui.checklist.start_over_note}
+                  </p>
+                </div>
                 {/* F10 (PRD 4.4): the checklist as a picture, drawn in this browser */}
                 <div className="mt-3">
                   <SaveProgressImage

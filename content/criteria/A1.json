@@ -8,7 +8,9 @@
     "kickoff ruling C (short input threshold 20 -> 25 words)",
     "P5 fixture-forced gate corrections pending ★2 ratification: context absence weakened to no-situational-trace; SOURCE_MARKER witness verbs added; plural-tolerant ASCII matching"
   ],
-  "display": {
+  "display": {
+    "tab_title_en": "EduBridge — A1 Quick Check",
+    "tab_title_zh": "EduBridge — A1 快速检查",
     "label_en": "A1 · Identify a Need",
     "label_zh": "A1 · 识别需求",
     "subtitle_en": "Explain and justify the need for a solution to a problem for a specified client/target audience.",

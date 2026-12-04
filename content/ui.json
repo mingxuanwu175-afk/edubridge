@@ -201,7 +201,8 @@
     "continue_button": "Back to the checklist"
   },
   "all_green": {
-    "note": "This tool can't judge how well or how deeply it's written, so read it through once more before you hand it in."
+    "note": "This tool can't judge how well or how deeply it's written, so read it through once more before you hand it in.",
+    "answers_note": "Some ticks came from your answers, not your draft. Put those answers into your draft before you hand it in."
   },
   "parked": {
     "body": "This one may need to be worked out in your draft rather than in a quick answer. It stays open on your checklist.",
@@ -397,7 +398,7 @@
     "failed": "This part couldn't be checked.",
     "retry_button": "Check this part again",
     "not_run": "Not checked yet",
-    "all_done": "All done. Open each part to see its results and answer its questions.",
+    "all_done": "Checked. Open each part to see its results and answer its questions.",
     "open_button": "Open this part",
     "back_to_sort_button": "Change the sorting",
     "start_over_button": "Start over",

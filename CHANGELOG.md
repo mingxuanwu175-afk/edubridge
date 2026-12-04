@@ -4,6 +4,15 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Fix round after the third 2026-12-04 persona run (D3, A3, A2)
+
+Ledger: docs/fixround_persona1204c_ledger.md
+
+- After a confirmed answer the button says "Answer the next question" when one is waiting; "Start here" stands over the first question only.
+- The Summary opens from its top; after "Insert into draft" the scan button is on screen; Start over sits apart from the Summary button.
+- When every checkpoint is green and some came from answers, a line over the checklist says to put those answers into the draft before handing it in.
+- The whole-portfolio page says "Checked." when its run is finished; A1's tab title follows the page's language.
+
 ### Answer-reds round (2026-12-04)
 
 Ledger: docs/fixround_answer_reds_1204_ledger.md

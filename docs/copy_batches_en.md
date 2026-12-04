@@ -751,3 +751,15 @@ The second Start over line is the architect's conditional half-sentence: Start o
 |---|---|
 | `ui` › `input.pptx.layout.contrast_unchecked` (more than one slide; one slide keeps "slide") | Contrast wasn't checked on slides {slides}: the tool couldn't tell the background colour there. |
 | B2 feedback `features.label_only` (second half) | …a pointer or a label on its own, typed or written on a picture, doesn't count as a key feature. |
+
+
+---
+
+## Batch 21 · after the third 2026-12-04 persona run — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+| where | new text (verbatim) |
+|---|---|
+| `ui` › `portfolio.all_done` (only the first word changes; the second half is the approved one) | Checked. Open each part to see its results and answer its questions. |
+| `ui` › `all_green.answers_note` (over the checklist: every row confirmed, at least one from an answer not in the draft) | Some ticks came from your answers, not your draft. Put those answers into your draft before you hand it in. |
+
+Also, with no new words: the confirmation's button reads the existing "Answer the next question" when a question is waiting; A1's tab title is written as the other boards' ("EduBridge — A1 Quick Check" / "EduBridge — A1 快速检查").

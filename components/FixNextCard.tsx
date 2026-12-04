@@ -8,7 +8,8 @@ import { labelLine } from "@/lib/labelline";
 interface Props {
   priority: NonNullable<ScanViewModel["priority"]>;
   question: ScanViewModel["question"];
-  recommendLabel: string;
+  /** "Start here"; null on every card after the first */
+  recommendLabel: string | null;
   whyLabel: string;
   /** A2 fix round 1, U6: the why line, in the language's own punctuation */
   whyLineTemplate: string;
@@ -86,9 +87,11 @@ export function FixNextCard({
 
   return (
     <section className="card p-5">
-      <p className="text-sm font-extrabold uppercase tracking-wide text-link">
-        {recommendLabel}
-      </p>
+      {recommendLabel !== null && (
+        <p className="text-sm font-extrabold uppercase tracking-wide text-link">
+          {recommendLabel}
+        </p>
+      )}
       <h2 className="mt-1 text-lg font-extrabold text-ink">
         {priority.name}
       </h2>

@@ -26,10 +26,10 @@ describe("U7 · the tab title follows the language switch", () => {
     expect(tabTitleFor(chrome, "en")).toBe(d.tab_title_en);
   });
 
-  it("A1: no title declared, no key, nothing to switch to", () => {
+  // Persona fix round 2026-12-04c, item 12: A1 declared no title and had nothing to switch to
+  it("A1: its title follows the switch, like every other board's", () => {
     const chrome = chromeOf("A1");
-    expect("tabTitle" in chrome.en).toBe(false);
-    expect("tabTitle" in chrome.zh).toBe(false);
-    expect(tabTitleFor(chrome, "zh")).toBeNull();
+    expect(tabTitleFor(chrome, "zh")).toBe("EduBridge — A1 快速检查");
+    expect(tabTitleFor(chrome, "en")).toBe("EduBridge — A1 Quick Check");
   });
 });

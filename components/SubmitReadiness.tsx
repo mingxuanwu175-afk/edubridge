@@ -116,6 +116,7 @@ export function SubmitReadiness({
   // student who looked away never learned whether it had worked.
   const [copyStatus, setCopyStatus] = useState<{ key: string; ok: boolean } | null>(null);
   const draftRef = useRef<HTMLTextAreaElement>(null);
+  const scanRowRef = useRef<HTMLDivElement>(null);
   // A2 fix round 2, V10: the answers listed here, so the English reminder under
   // each judges the draft without the Chinese ones already inserted (lib/langmix.ts)
   const listedTexts = report.answers?.groups.flatMap((g) => g.entries.map((e) => e.text)) ?? [];
@@ -146,6 +147,10 @@ export function SubmitReadiness({
     // the box itself has to be on screen: the button that was pressed sits
     // further down the Summary, and focus alone does not always bring it back
     el.scrollIntoView({ block: "nearest" });
+    // Persona fix round 2026-12-04c, item 4: and the scan button under the box has to be on
+    // screen where it can be pressed. After an insert the page moved to the box and a tester's
+    // next press, aimed at where the button had been, landed in the box.
+    scanRowRef.current?.scrollIntoView({ block: "nearest" });
     // and the placed paragraph has to be inside the box's own scroll. Measured
     // by share of the text rather than by counting newlines: a long line wraps
     // into several rendered lines, and counting "\n" put the estimate short.
@@ -257,7 +262,7 @@ export function SubmitReadiness({
         {tooLongNote && (
           <p className="mt-1.5 text-sm leading-relaxed text-info-ink">{tooLongNote}</p>
         )}
-        <div className="mt-3 flex flex-wrap items-center gap-4">
+        <div ref={scanRowRef} className="mt-3 flex flex-wrap items-center gap-4">
           <button
             type="button"
             onClick={onFinalScan}

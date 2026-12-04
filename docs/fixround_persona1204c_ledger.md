@@ -1,0 +1,41 @@
+# Fix round · the 2026-12-04 third persona run (D3, A3, A2) · ledger
+
+Order: `~/edubridge-staging/orders/fixround_persona1204c_order.md`, version 1 (architect, 2026-12-04), thirteen items. Source: three sub-agent testers on the live site (D3 on a desktop; A3 in the Chinese interface with a whole portfolio pasted; A2 at 375 wide). Their drafts were written by the architect and are in the order. Released by the architect's ruling.
+
+## Items 1 to 3: diagnosed only, nothing changed
+
+Full reports (with file:line and the raw rows) are in `~/edubridge-staging/orders/diagnosis_answer_reds_1204_report/`: `a3_next_question.md`, `probes_1204c.md`.
+
+**1. A3 `analysis`: three questions in a row about parts, never the one about the conclusion.** Host selection code, not the hint picker (no hint call was made on that run). The next question is aimed at the heaviest dot not lit on the board (`lib/orchestration.ts selectTarget`); when every dot is lit and the checkpoint is still not confirmed, it returns no target, and the question taken is simply the next one not yet asked in the bank's order (`lib/questions.ts`). A3's analysis bank is q01 to q03 (parts) and then q04 to q06 (the conclusion and what it rests on), and the checkpoint is closed for the sitting after three answers that light nothing new. So with both dots lit, the three part questions are served and the conclusion questions are never reached. The bank already holds the right questions. In the scan archives 15 to 18 of 144 analysis cells per fire are uncertain with both dots lit, so the state is common. No test pins the all-lit state on a real pack's question order.
+
+**2. A2: one sentence, two paths.** Twelve model calls, three per probe, through the real paths.
+- "2. How big should it be?": the scan confirmed Research Questions on 2 of 3 and called it uncertain on 1 of 3 (no reason code; it never called the line a design requirement); the answer path confirmed 3 of 3. Not a stable disagreement: the scan varies on a line with two defensible readings.
+- "I will ask my friends" / "ask my friends": the scan left primary research uncertain on 3 of 3 (the activity found, "what or who" unclear); the answer path confirmed 2 of 3. Stable in direction. By the letter of the definition ("what it will find out or who it will ask") the answer path's reading holds: an activity and who is asked are both there. The two paths are given the same definition and different instructions: three verdicts and "when unsure, uncertain" on the scan against two verdicts on the answer path; and the answer prompt's rule 5 for A2 carries an example ("a survey of my classmates names a first-hand activity and who it will ask") that is nearly this answer's shape, which the scan prompt does not have. No host gate reads the content on either path for these two checkpoints.
+
+**3. A1: the difficulty in "The sauce often leaks into the rice." was not detected.** Reproduced 3 of 3, and it is the rules layer, not the model: the layer-1 absence proof for `problem` looks for a word of deficiency from the pack's lexicon, "leak" is not in it, and merge then holds the row at missing and sets the model's reading aside (the model reported the deficiency present on 3 of 3 and called the row satisfied once). The sentence shown, that no difficulty was detected, is an absence claim the text does not support. By the letter the row's fair range is uncertain to satisfied (the difficulty is stated; it is not tied to the user in the same sentence).
+
+## Items 4 to 13 (no judgment change)
+
+Pins: `test/fixround-persona1204c.test.ts` (10). The four recordings are byte-identical.
+
+**4. D3: after "Insert into draft" the page moved and the next press on "Scan this draft again" landed in the text box.** `components/SubmitReadiness.tsx`: after an insert the box is focused and scrolled to; the scan button sits under the box and was not itself brought on screen. It now is (the button's row is scrolled into view after the box). Local, 375 wide: an insert from the answers list moves the page so that the box and the button are both in view.
+
+**5. A2: the confirmation's button read "Back to the checklist" and showed the next question; every card said "Start here".** The button now reads "Answer the next question" (the existing line) when a question is waiting and "Back to the checklist" otherwise. "Start here" is passed to the card only before any answer of this scan and before the student has chosen a checkpoint.
+
+**6. Whole portfolio: "All done." beside "0 of 5 checkpoints complete".** The English line now opens "Checked." in front of its approved second half; the Chinese already said 查完了.
+
+**7. The Summary opened in its middle.** It kept the page's scroll position. A Summary the student opens now starts from the top; a restored session is left where it is.
+
+**8. Every row green, and a tester would have handed in the draft as it was.** When every row is confirmed and at least one stands on an answer that is not in the draft, a line over the checklist says so, with the way into the Summary (batch 21). The all-done card already says the same in its own words when it is on screen; the new line is by the checklist, where the green rows are.
+
+**9. Start over next to the Summary button.** Start over is on a line of its own, under a rule, 61 px below the Summary button at 375 wide, with its note under it. Read as the pair under the checklist; inside the Summary the two buttons are "Scan this draft again" and "Back to Quick Check", and no Start over is drawn there.
+
+**10. Answers that were not confirmed are not in the Summary's "Your answers from this session". By design, reported.** `lib/submit.ts`: the list holds the answers that carried a checkpoint or newly lit a dot when they were sent; an attempt that did neither is not collected (A2 fix round 1, U2b). The tester's three answers on `analysis` lit nothing new (the draft's scan had lit both dots already), so none is listed. Nothing changed.
+
+**11. After a miss, is the requirement shown twice? Not on one screen; nothing changed.** The miss panel lists what is still missing ("Still missing (any one will do): ..."); the question card that follows, when the same question comes again, shows the question with its "Your answer should include" line. They are two screens, one after the other. Taking the line off the second would leave the student answering with no statement of what to include, so both stay. Seen at 375 wide on the real path.
+
+**12. A1's tab title stayed "A1 Quick Check" on the Chinese page.** A1 declared no title, so the layout's English one stood. It now declares both, written as A3's are. Two older pins that held A1 to declaring none are rewritten to this.
+
+**13. The page zoomed and its right edge was cut on a phone. Not reproduced; suspected emulation.** At 375 wide on the A2 answer page, through a miss and a confirmation: the document is 375 wide, nothing overflows, and the only field is 16 px (below 16 px is what makes iOS zoom on focus). A real phone was not available here.
+
+**What did not change.** No prompt, schema, merge or gate. Full suite, tsc, lint at its baseline.
