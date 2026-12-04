@@ -355,6 +355,13 @@ export const JudgmentRulesSchema = z
      * already holds that dot (the draft wrote it). `clears`: this answer's dots set to absent
      * with the veto, so no line says the half was found.
      */
+    /**
+     * A3 FA14 (the architect's ruling, 2026-12-04): on the answer path the model is given only
+     * the board's own part of the draft, cut by the draft's own headings through section_gate
+     * (lib/section-gate.ts draftForAnswerModel). A judgment input: declaring it on a board
+     * changes that board's answer and hint requests and needs its answer battle.
+     */
+    answer_draft_own_section: z.literal(true).optional(),
     answer_needs_words: z
       .array(
         z

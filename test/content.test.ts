@@ -54,7 +54,7 @@ describe("content registry", () => {
     const raw = structuredClone(pack.criterion) as Record<string, unknown>;
     raw.judgment_rules = { ...(raw.judgment_rules as object), made_up_rule: ["persona"] };
     expect(CriterionSchema.safeParse(raw).success).toBe(false);
-    expect(Object.keys(JudgmentRulesSchema.shape).length).toBe(26); // + answer_needs_words (answer-reds round, 2026-12-04)
+    expect(Object.keys(JudgmentRulesSchema.shape).length).toBe(27); // + answer_needs_words, answer_draft_own_section (2026-12-04)
   });
 
   it("every checkpoint a judgment rule names exists in its pack", () => {

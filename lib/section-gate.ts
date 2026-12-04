@@ -92,9 +92,30 @@ export function imageOutsideOwnSection(origin: { kind: "slide"; heading: string 
 }
 
 /**
- * The draft as an answer-path model call is given it. STEP ONE (refactor only): the draft,
- * unchanged, on every board.
+ * The draft as an answer-path model call is given it (the judgment call and the hint call).
+ *
+ * A3 FA14 (the architect's ruling, 2026-12-04). The whole draft went to the judge as
+ * background, and A3's answer rule asked it to "read only the part of the draft that analyses
+ * existing products". On the day it counted a product named only in the A1 part 5 times in
+ * 16: one more prompt sentence that bought nothing. A board that declares
+ * judgment_rules.answer_draft_own_section is now not shown the other parts at all: the lines
+ * under a heading that names another part are cut, heading included. Unsure means untouched,
+ * as in quoteOutsideOwnSection: with no heading for the board's own part the draft goes
+ * whole, and text under no heading, or under a heading this cannot read, stays. The host's
+ * own gates still read the whole draft. Every board without the switch gets the same string
+ * back (test/answer-draft-own-section.test.ts holds every request of theirs to the byte).
  */
-export function draftForAnswerModel(_criterion: { judgment_rules: JudgmentRules }, draftText: string): string {
-  return draftText;
+export function draftForAnswerModel(criterion: { judgment_rules: JudgmentRules }, draftText: string): string {
+  const gate = criterion.judgment_rules.section_gate;
+  if (criterion.judgment_rules.answer_draft_own_section !== true || !gate) return draftText;
+  const lines = draftText.split(/\r?\n/);
+  const parts = lines.map((l) => headingPart(l, gate));
+  if (!parts.includes("own")) return draftText;
+  let current: DraftPart | null = null;
+  const kept: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    current = parts[i] ?? current;
+    if (current !== "other") kept.push(lines[i]);
+  }
+  return kept.join("\n");
 }

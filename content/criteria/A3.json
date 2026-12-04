@@ -197,7 +197,8 @@
       "sub:products.two_named",
       "sub:features.main_features",
       "sub:inspiration.use_for_solution"
-    ],
+    ],
+    "answer_draft_own_section": true,
     "answer_needs_words": [
       {
         "checkpoint": "inspiration",
