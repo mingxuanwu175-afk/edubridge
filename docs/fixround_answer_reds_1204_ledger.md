@@ -44,3 +44,40 @@ Measured first, on the archives: every earlier answer record of the ten B, C and
 3. **V1.** On the archives it takes `span_verification_failed` off 18 records and changes no status: B3-FA14 (6), FA11 (2), FA12, FA16, FA39 (1 each), C4-FA27 (4), C4-FA19 (1), D4-FA28 (2). A3 and A4 declare the same dots rule and have no such record in any of their fires. In the fire: no status moves through V1; wherever the model returns a satisfied with no quote and not every dot, the cause is null. Predicted to be seen on B3-FA14 and C4-FA27 at least once each. Not replayable, so listed apart: with the cause gone a hint call is now made on those records; each such hint is a model call whose floors are gated as usual. Predicted: between 3 and 12 new hint calls across the fire, and no more than 2 hint-floor failures among them.
 4. **The exam-set changes.** D2-FA24, C1-FA39, D4-FA36 gate nothing; D4-FA13 gates status only; B2-FA05 and FA32 no longer fail on the hint's part 1.
 5. **Everything else.** For every other cell the old and new gates return the same thing for any reply, so each family is as its own last fire up to sampling. The cells expected to stay red, registered: B2-FA06, FA08, FA19, FA20, FA25, FA40, FA42; B3-FA29, FA14 (its status), FA07 if it shows; C1-FA19, FA21, FA45, FA49; D2-FA38 if it slips; D3-FA33, FA34; D4-FA03, FA05, FA15, FA18, FA38, FA39, FA54 if they show; B1-FA30, FA42; B4-FA06, FA07, FA27; C4-FA27 (status, if it shows). A false green anywhere other than D4-FA15 and FA18 (registered, R61) is a stop.
+
+## The fire (2026-12-04, fourteen answer families, three runs each, claude-sonnet-5 at low, clean tree at `e0c53b7`)
+
+All fourteen finished on their first start, in two streams side by side. Records: `test/results/<board>/<board>-answer-2026-12-04T03*` and `T04*` (A1: `test/results/fa-battle-2026-12-04T03-59-35-607Z.json`).
+
+**Attribution, by replaying the fire's own raw replies through the gates with and without each change** (1,617 records of the ten B, C and D families; A2, A3 and A4 declare no word rule and hold no satisfied without a quote, so neither change can touch a record of theirs):
+- Gate 6e moved 8 records, each from satisfied to missing with no cause, all on the diagnosed cells: B3-FA31 (2), B3-FA35 (3), C1-FA35 (1), C1-FA60 (2). No fixture expected satisfied was touched.
+- V1 took the false cause off 10 records and changed no status: B3-FA11 (3), B3-FA14 (2), B3-FA16 (1), C4-FA22 (1), D4-FA28 (3).
+- Every other cell below is therefore neither change's doing.
+
+**Predictions.**
+1. Gate 6e: hit. B3-FA31, C1-FA35, C1-FA60 are missing with no cause on 3 of 3 and green; no false green on B3 `selection` or C1 `efficiency`. B3-FA35 is missing with no cause on 3 of 3 as predicted, and is still red for another reason: now that it is always refused, the hint is always asked for, and the hint lists part 2, which the answer gives (the fixture's hint floor). That is the hint picker, a defect the fixture already showed on its missing runs before this round.
+2. The eight new positive controls: hit (predicted at least 6 of 8 on 3 of 3). Seven are satisfied 3 of 3: B3-FA52, FA53, FA54; C1-FA63, FA64, FA65, FA66. B3-FA55 (Chinese) is satisfied 2 of 3; on run 2 the judge itself said missing with both dots present and no quote, the standing R60 shape, and the gate did not act.
+3. V1: hit. No status moved. Seen on B3-FA14 (predicted) and not on C4-FA27 (predicted; the model did not return that shape there this time, and the cell is green). Hint calls now made where the cause used to stop them: 9 (B3-FA11 three, B3-FA14 two, B3-FA16 one, D4-FA28 three), inside the predicted 3 to 12, with no hint-floor failure among them (predicted at most 2). D4-FA28 is green on 3 of 3. B3-FA14 is green on runs 1 and 3; on run 2 the model quoted words that are in no answer, and the cause stands as designed.
+4. The exam-set changes: hit. D2-FA24, C1-FA39, D4-FA36 gate nothing; D4-FA13 holds its status; B2-FA05 and FA32 are green.
+5. Everything else: **not hit.** A false green outside D4-FA15 and FA18 was named as a stop, and there are three, with cells red that were green on their family's last fire:
+
+| family | red in this fire (runs) | against its own earlier fires |
+|---|---|---|
+| A1 | none | holds every gate |
+| A2 | none | holds every gate |
+| A4 | none | holds every gate |
+| D2 | none | FA24 now recorded only; FA38 did not slip |
+| B4 | FA06 (2), FA07 (3), FA27 (2) | the same three as before |
+| D3 | FA33, FA34 (3 each) | as before (R60) |
+| B2 | FA06, FA08, FA19, FA20, FA40 (3 each), FA25 (2), FA42 (2) | as before; FA05 and FA32 green |
+| D4 | FA38, FA39 (3 each), FA03 (1), FA05 (1) | as before; FA13, FA18, FA28, FA36 green |
+| C1 | FA19, FA21, FA45 (3 each), FA49 (2) | as before; FA35, FA39, FA60 green. FA45 is the dot lit by a missing verdict (registered) |
+| B3 | FA29 (3), FA35 (3, hint floor), FA14 (1), FA55 (1) | FA31 green. FA55 is new this round (above) |
+| C4 | FA23 (1): a missing verdict with the "what changed" dot present, a banned state | never red before; FA27 green |
+| B1 | FA30, FA42 (3 each), **FA31 (3)**, FA20 (1, tripwire) | FA31 never red before: the hint lists parts 1 and 2 where all seven earlier records list part 2 only. FA20 red once before |
+| D1 | **FA25, false green on run 1** | never red before: the judge said satisfied; missing on the other two runs and on all six earlier records |
+| A3 | **FA14 and FA94, each a false green on run 1**; FA09 (2, hint floor) | each was a false green once before, in the board's first fire of 2026-11-12, and green on the ten records since; FA09's hint listed part 1 once before |
+
+None of these four families is reachable by gate 6e (not declared there), and V1 moved no record in them, so the two changes cannot have produced these cells. They are the judge and the hint picker, on inputs that are byte for byte what they were. Several point the same way as the morning's fires (B3-FA31 and D2-FA24 turning green, then D1-FA25, A3-FA14 and FA94 now): the judge reads more generously today than it did in November on a handful of boundary texts. Whether that is the model behind the alias or sampling, the records cannot say.
+
+By the architect's condition (every gate holds: push; a new red or a false green: stop and report), the push waits for the architect.
