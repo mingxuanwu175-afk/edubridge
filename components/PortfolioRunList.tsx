@@ -15,6 +15,8 @@ interface Props {
   onRetry: (id: string) => void;
   onBack: () => void;
   onStartOver: () => void;
+  /** what Start over clears and what it leaves (persona fix round 2026-12-04b, item 8) */
+  startOverNote: string;
 }
 
 const secondary =
@@ -26,7 +28,7 @@ const link = "text-sm text-link underline-offset-2 hover:underline";
  * session, a link into that part's page (where its session is already waiting), and a
  * button to scan a part again when it did not come back.
  */
-export function PortfolioRunList({ chrome, lang, rows, skipped, onRetry, onBack, onStartOver }: Props) {
+export function PortfolioRunList({ chrome, lang, rows, skipped, onRetry, onBack, onStartOver, startOverNote }: Props) {
   const c = chrome.copy;
   const busy = rows.some((r) => r.status === "queued" || r.status === "running");
   const text = (r: PartRow): string => {
@@ -85,6 +87,7 @@ export function PortfolioRunList({ chrome, lang, rows, skipped, onRetry, onBack,
           {c.start_over_button}
         </button>
       </div>
+      <p data-start-over-note className="text-sm leading-relaxed text-muted">{startOverNote}</p>
     </div>
   );
 }

@@ -33,6 +33,9 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
   // The layout panel, on the sort table and on the run list alike: with the file while it is
   // in memory, and with the result kept for this visit once it is not (after the page was left
   // and opened again). Keyed by screen so each drawing starts from the kept result.
+  // Item 8: Start over leaves every part's draft and answers; the page now says so. It clears
+  // the kept layout result too, so while there is one the line names it.
+  const startOverNote = p.layoutResult ? c.start_over_note_layout : c.start_over_note;
   const layoutPanel =
     p.source === "pptx" && (p.layoutFile || p.layoutResult) ? (
       <PptxLayoutPanel key={p.screen} copy={ui.pptx.layout} file={p.layoutFile} saved={p.layoutResult} onResult={p.setLayoutResult} />
@@ -154,12 +157,13 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
               <button type="button" data-start-over className="py-2 text-sm text-muted underline-offset-2 hover:underline" onClick={p.startOver}>
                 {c.start_over_button}
               </button>
+              <p data-start-over-note className="text-sm leading-relaxed text-muted">{startOverNote}</p>
             </div>
           </>
         )}
 
         {p.screen === "results" && (
-          <PortfolioRunList chrome={ui} lang={p.lang} rows={p.rows} skipped={skipped} onRetry={p.retry} onBack={() => p.setScreen("preview")} onStartOver={p.startOver} />
+          <PortfolioRunList chrome={ui} lang={p.lang} rows={p.rows} skipped={skipped} onRetry={p.retry} onBack={() => p.setScreen("preview")} onStartOver={p.startOver} startOverNote={startOverNote} />
         )}
         {/* Persona fix round 2026-12-04b, item 3: the layout result stays under the run list too */}
         {p.screen === "results" && layoutPanel}

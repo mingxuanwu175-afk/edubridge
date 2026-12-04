@@ -706,3 +706,38 @@ Notes on what differs from the order's table:
 - Small text: the slot is `{size}`, as in the line it extends, and the ellipsis is part of `{words}` (added only when the paragraph was cut), not of the template.
 - The two list joiners are new keys holding separators already in use elsewhere ("4, 6 and 8").
 - **Not landed:** B2 `display.coverage_note` and `display.limits_note`. Their Chinese holds a word the red-line table refuses (a praise word); neither language was landed, and the two notes stay as they were until the architect sends new Chinese.
+
+
+---
+
+## Batch 20b · the other lines that said pictures can't be read (2026-12-04) — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+The architect's words. The first two rows are the two B2 notes held back from batch 20 (their Chinese was rewritten). In each entry only the sentence or clause shown was replaced.
+
+| where | new text (verbatim) |
+|---|---|
+| B2 `display.coverage_note` | A green tick only means that item is there, not that it's done well. This part is mostly judged on sketches and drawings, and this tool doesn't judge how good they are. |
+| B2 `display.limits_note` | This tool doesn't judge how good a sketch, rendering or photo is. If a note on a picture didn't count, type its words in and check again. |
+| B2 explain `pitfalls[0].body` (from "Why it doesn't count") | Why it doesn't count: a number or a caption alone doesn't say what an idea is, even when it's written on a picture you ticked. |
+| B4 `display.genre_note` | A table, a list or steps all work. Words written on a picture you tick can count; the drawing itself isn't judged. |
+| B4 `display.coverage_note` (first sentence) | Half of this part is planning drawings, and this tool doesn't judge them: an all-green checklist only means the requirements for making are there, in your text or on a picture you ticked. |
+| B4 `display.limits_note` (first part) | This tool doesn't judge planning drawings at all: not the views, the lines, or whether the sizes are right. From a picture you tick, it reads only the words written on it. |
+| B4 explain `intro[3]` (first sentence) | This tool doesn't judge planning drawings, so it can't tell whether they're accurate. Words written on a picture you tick can still count. |
+| B4 explain `terms[0].def` (last clause) | …the planning drawings, which this tool doesn't judge. |
+| B4 explain `pitfalls[0].body` (one clause) | …this tool doesn't judge drawings, so words that only send the reader to a drawing don't name any material or tool. |
+| D1 `display.genre_note` (last sentence) | Text in a chart or screenshot counts only if you tick that picture; otherwise type it in. |
+| D1 `display.limits_note` (last sentence) | It doesn't judge how a chart is drawn, and it reads words in pictures only when you tick them. |
+| D1 explain `intro[4]` | A table or a few paragraphs both work. Text in a chart or screenshot counts only if you tick that picture; otherwise type it in. |
+
+
+---
+
+## Batch 20c · the portfolio page (2026-12-04) — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+| where | new text (verbatim) |
+|---|---|
+| `ui` › `portfolio.heading_picture_row` (replaces batch 20's) | A heading and a picture only. The picture isn't read, so this part has only its heading so far. |
+| `ui` › `portfolio.start_over_note` | Start over clears this sorting. Drafts and answers already in each part stay. |
+| `ui` › `portfolio.start_over_note_layout` (while a layout result is kept) | Start over clears this sorting and the layout result. Drafts and answers already in each part stay. |
+
+The second Start over line is the architect's conditional half-sentence: Start over clears the kept layout result too, so the line names it while there is one.

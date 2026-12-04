@@ -69,3 +69,14 @@ The architect ruled that "the old and new check agree on every existing fixture"
 2. No false green in any family.
 3. Each family compared with its own last fire: no fixture red here that was green there on every earlier fire of that board. If one is, it is listed, and prediction 1 says it is not this change; the push still waits for the architect.
 An unfinished start (a call that did not come back) is started again, as the runner's rule allows; every PARTIAL file is kept.
+
+## After the architect's replies (2026-12-04)
+
+- **Item 2, the two notes held back:** landed with the architect's new Chinese (English as in the order): B2 `coverage_note` and `limits_note`. Red lines clean.
+- **Batch 20b (the architect's words):** the other lines that said pictures can't be read, on the three live boards that take them. B2: the explain page's first "doesn't count" entry. B4: `genre_note`, the first sentence of `coverage_note`, the first part of `limits_note`, the explain page's `intro[3]` first sentence, the last clause of `terms[0].def`, one clause of `pitfalls[0].body`. D1: the last sentence of `genre_note` and of `limits_note`, the explain page's `intro[4]`. Only the sentence or clause the architect wrote was replaced; the rest of each entry is as it was.
+  - Truth checks: "only if you tick" against `lib/image-tray.ts requestImages`; "the drawing itself isn't judged" against B4's `rule_2_images` ("The drawing itself - its views, lines, dimensions and scale - is still not judged; only the materials and tools written on it are"); D1's and B2's rules give words on a sent picture the standing of written words and judge nothing of how a picture is drawn.
+  - Reported to the architect, not changed: (a) B4's new Chinese says 计划图纸 where the rest of the B4 pack says 规划图, so one entry now holds both names for the same thing; (b) one more line of the same kind, in a feedback pack: B2 `features.label_only` ("this tool reads only typed words"), which has no pictures-sent version (B4's has one).
+  - Pin: no display or explain string of B2, B4 or D1 holds any of the old phrases.
+- **Item 3:** the design's L10 line is rewritten to what is now true, with the ruling's date (`edubridge-staging/layout/design.md`).
+- **Item 7 (batch 20c):** the row's line now ends "so this part has only its heading so far", which is exactly what the part's box holds.
+- **Item 8 (batch 20c):** behaviour unchanged; a line under each Start over on the portfolio page says what it clears and what stays. Start over also clears the kept layout result, so while one is kept the line names it ("this sorting and the layout result"); otherwise the architect's sentence as written. Pinned against the code of `startOver` (it removes the portfolio's own keys and touches no part's session).

@@ -45,7 +45,7 @@
     "pitfalls": [
       {
         "title": "只有编号、图题或“见草图”",
-        "body": "看起来像这样：“构想 1：见草图。”为什么不算：本工具只读打出来的字，画在图上的东西读不到。光有编号或图题，不算说清了构想是什么。"
+        "body": "看起来像这样：“构想 1：见草图。”为什么不算：只有一个编号或一句图注，说不清这个想法是什么，就算写在勾选的图上也一样。"
       },
       {
         "title": "只换了颜色或大小",
@@ -109,7 +109,7 @@
     "pitfalls": [
       {
         "title": "Only numbers, captions or “see sketch”",
-        "body": "It looks like: “Idea 1: see sketch.” Why it doesn't count: this tool reads only typed words, and anything drawn on a picture can't be read. A number or a caption alone doesn't say what an idea is."
+        "body": "It looks like: “Idea 1: see sketch.” Why it doesn't count: a number or a caption alone doesn't say what an idea is, even when it's written on a picture you ticked."
       },
       {
         "title": "Only a new colour or size",

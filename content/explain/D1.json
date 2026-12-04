@@ -8,7 +8,7 @@
       "每个测试都对着设计规格（design specification，你给产品定下的一条条要求）里的某一条，看产品达到了没有。",
       "每个测试还要能产生数据（data），也就是测完记下来的数值、人数、使用者的原话或观察记录。",
       "页顶那句里，relevant（相关）说的是测的东西要对得上规格里的那一条；solution（方案）就是你做出来的产品。",
-      "写成表格还是几段话都行。图表和截图里的字读不到，要用文字写出来。"
+      "表格或几段文字都可以。图表或截图里的字，只有勾选了那张图才算；没勾选就打成文字。"
     ],
     "terms": [
       {
@@ -72,7 +72,7 @@
       "Each test checks one item of your design specification (the list of requirements you set for your product) to see whether your product meets it.",
       "Each test also needs to give you data: what you write down after testing, like numbers with units, how many people, users' own words, or observation notes.",
       "In the sentence at the top of the page, relevant means each test matches the item it checks, and solution means your finished product.",
-      "A table or a few paragraphs both work. Text in charts and screenshots can't be read, so type it in."
+      "A table or a few paragraphs both work. Text in a chart or screenshot counts only if you tick that picture; otherwise type it in."
     ],
     "terms": [
       {

@@ -1769,6 +1769,10 @@ export const UiCopySchema = z.object({
     open_button: z.string(),
     back_to_sort_button: z.string(),
     start_over_button: z.string(),
+    /** persona fix round 2026-12-04b, item 8: what the portfolio page's Start over clears and what it leaves */
+    start_over_note: z.string(),
+    /** the same while a layout result is kept, which Start over clears too */
+    start_over_note_layout: z.string(),
   }),
 });
 export type UiCopy = z.infer<typeof UiCopySchema>;

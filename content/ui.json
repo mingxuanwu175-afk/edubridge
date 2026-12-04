@@ -379,7 +379,7 @@
     "images_row_template": "{images} pictures on this slide were not read.",
     "contents_row": "Looks like a contents page, so it is in no part.",
     "divider_row": "A heading only; the pages after it go under it.",
-    "heading_picture_row": "A heading and a picture only. The picture isn't read, so this part has no words yet.",
+    "heading_picture_row": "A heading and a picture only. The picture isn't read, so this part has only its heading so far.",
     "option_none": "In no part",
     "option_not_live_suffix": "(not available yet)",
     "option_not_checked_suffix": "(not checked)",
@@ -399,7 +399,9 @@
     "all_done": "All done. Open each part to see its results and answer its questions.",
     "open_button": "Open this part",
     "back_to_sort_button": "Change the sorting",
-    "start_over_button": "Start over"
+    "start_over_button": "Start over",
+    "start_over_note": "Start over clears this sorting. Drafts and answers already in each part stay.",
+    "start_over_note_layout": "Start over clears this sorting and the layout result. Drafts and answers already in each part stay."
   },
   "home": {
     "title": "MYP Design portfolio check",

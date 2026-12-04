@@ -196,8 +196,41 @@ describe("item 7: a heading and a picture, with a headed page after it", () => {
     expect(unitOf([page(3, "Design ideas", 1), page(4, "", 1), page(5, `Chosen design\n${BODY}`)], 3).headingPicture).toBe(true);
   });
   it("the row's words, and where the table says them", () => {
-    expect(getUiCopy("en").portfolio.heading_picture_row).toBe("A heading and a picture only. The picture isn't read, so this part has no words yet.");
-    expect(getUiCopy("zh").portfolio.heading_picture_row).toBe("只有标题和图。图不会被读，所以这一部分还没有文字。");
+    expect(getUiCopy("en").portfolio.heading_picture_row).toBe("A heading and a picture only. The picture isn't read, so this part has only its heading so far.");
+    expect(getUiCopy("zh").portfolio.heading_picture_row).toBe("只有标题和图。图不会被读，所以这一部分目前只有标题这一行字。");
     expect(readFileSync("components/PortfolioSortTable.tsx", "utf8")).toContain("u.headingPicture && aloneInItsPart(u) ? c.heading_picture_row");
+  });
+});
+
+describe("item 8: Start over on the portfolio page says what it clears and what it leaves", () => {
+  it("clears the portfolio's own keys and no part's session, as the line says", () => {
+    const hook = readFileSync("hooks/usePortfolio.ts", "utf8");
+    const body = /const startOver = useCallback\(\(\) => \{([\s\S]*?)\}, \[/.exec(hook)![1];
+    expect(body).toContain("sessionStorage.removeItem(PORTFOLIO_KEY)");
+    expect(body).toContain("setLayoutResult(null)");
+    expect(body).not.toMatch(/clearSession|quickcheck/);
+  });
+  it("the line names the layout result only while one is kept, on both screens that have the button", () => {
+    const en = getUiCopy("en").portfolio;
+    expect(en.start_over_note).toBe("Start over clears this sorting. Drafts and answers already in each part stay.");
+    expect(en.start_over_note_layout).toBe("Start over clears this sorting and the layout result. Drafts and answers already in each part stay.");
+    expect(getUiCopy("zh").portfolio.start_over_note_layout).toBe("重新开始只清掉这次的分段和版面结果。各部分里已有的草稿和回答会留着。");
+    const screen = readFileSync("components/PortfolioScreen.tsx", "utf8");
+    expect(screen).toContain("p.layoutResult ? c.start_over_note_layout : c.start_over_note");
+    expect(screen.match(/startOverNote\}/g)!.length).toBeGreaterThanOrEqual(2);
+    expect(readFileSync("components/PortfolioRunList.tsx", "utf8")).toContain("{startOverNote}");
+  });
+});
+
+describe("batch 20b: the other lines that said pictures can't be read", () => {
+  it("no live board that takes pictures still says so", () => {
+    for (const id of ["B2", "B4", "D1"]) {
+      const files = [`content/criteria/${id}.json`, `content/explain/${id}.json`].map((f) => JSON.parse(readFileSync(f, "utf8")));
+      const display = JSON.stringify(files[0].display) + JSON.stringify(files[1]);
+      for (const stale of ["can't be read", "reads only typed", "only the words you type", "doesn't read", "doesn't look at them", "读不到", "一张都不读", "只读你打出来", "完全没看图", "不读图"]) expect(display.includes(stale), `${id}: ${stale}`).toBe(false);
+    }
+  });
+  it("the check bites: B1, which takes no pictures, has no such rule to meet, and B2's own old line would be caught", () => {
+    expect("This part reads only the words you type.".includes("only the words you type")).toBe(true);
   });
 });

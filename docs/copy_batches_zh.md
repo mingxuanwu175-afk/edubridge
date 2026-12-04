@@ -687,3 +687,38 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 - 小字那句的槽位用 `{size}`（和它接着的那句一致）；省略号放在 `{words}` 里，只有那段字被截短时才带，不写死在模板里。
 - 两个列表连接符是新键，内容是别处已在用的分隔符。
 - **没落地**：B2 `display.coverage_note`、`display.limits_note`。中文里有红线表拦下的词（夸奖类），中英都没落，这两句保持原样，等架构师换中文。
+
+
+---
+
+## 第二十批之二 · 其余写着"读不了图"的句子（2026-12-04）——**架构师裁定放行（2026-12-04），上线后统一审**
+
+架构师的字。头两行是第二十批里没落的两句 B2 说明（中文重写过）。每一条里只换了表里这一句或这一分句。
+
+| 位置 | new text (verbatim) |
+|---|---|
+| B2 `display.coverage_note` | 绿勾只说明这一项有了，不说明它的质量。这一部分主要看草图，本工具不评判草图画得好不好。 |
+| B2 `display.limits_note` | 本工具不评判草图、效果图或照片画得怎么样。图上的字如果没算进去，把它打成文字再查一次。 |
+| B2 explain `pitfalls[0].body` (from "Why it doesn't count") | 为什么不算：只有一个编号或一句图注，说不清这个想法是什么，就算写在勾选的图上也一样。 |
+| B4 `display.genre_note` | 表格、列表、步骤都可以。勾选的图上写的字也能算；图本身画得怎么样不判。 |
+| B4 `display.coverage_note` (first sentence) | 这一部分有一半是计划图纸，本工具不评判图纸：清单全绿只说明制作要求有了，写在你的文字里或勾选的图上。 |
+| B4 `display.limits_note` (first part) | 本工具完全不评判计划图纸：不看视图和线条，也不看尺寸对不对。勾选的图，它只读图上写着的字。 |
+| B4 explain `intro[3]` (first sentence) | 本工具不评判计划图纸，看不出画得准不准。勾选的图上写的字仍然能算。 |
+| B4 explain `terms[0].def` (last clause) | ……develop 说的是计划图纸，本工具不评判它们。 |
+| B4 explain `pitfalls[0].body` (one clause) | ……本工具不评判图，只把人指去看图的字，并没有写出任何材料或工具。 |
+| D1 `display.genre_note` (last sentence) | 图表或截图里的字，只有勾选了那张图才算；没勾选就打成文字。 |
+| D1 `display.limits_note` (last sentence) | 它不评判图表画得怎么样，图里的字只在你勾选那张图时才读。 |
+| D1 explain `intro[4]` | 表格或几段文字都可以。图表或截图里的字，只有勾选了那张图才算；没勾选就打成文字。 |
+
+
+---
+
+## 第二十批之三 · 整份作业页（2026-12-04）——**架构师裁定放行（2026-12-04），上线后统一审**
+
+| 位置 | new text (verbatim) |
+|---|---|
+| `ui` › `portfolio.heading_picture_row` (replaces batch 20's) | 只有标题和图。图不会被读，所以这一部分目前只有标题这一行字。 |
+| `ui` › `portfolio.start_over_note` | 重新开始只清掉这次的分段。各部分里已有的草稿和回答会留着。 |
+| `ui` › `portfolio.start_over_note_layout` (while a layout result is kept) | 重新开始只清掉这次的分段和版面结果。各部分里已有的草稿和回答会留着。 |
+
+第二句 Start over 的话是架构师给的条件半句：重新开始也会清掉留着的版面结果，所以留着结果的时候这句把它也说上。

@@ -7,13 +7,13 @@
       "这一部分有两半。",
       "前一半是动手做之前，画出准确的规划图（planning drawings）：照着就能把你选定的设计做出来的图。",
       "后一半是概述制作要求（requirements）：做出选定的设计，要用什么材料、拿什么工具。",
-      "规划图本工具一张都不读，画没画、准不准都判不了；规划图就算写成了文字（一份食谱的做法、写出来的网站导航），也不判。",
+      "本工具不评判计划图纸，看不出画得准不准。勾选的图上写的字仍然能算。规划图就算写成了文字（一份食谱的做法、写出来的网站导航），也不判。",
       "本工具只查后一半。写成表格、清单还是步骤都行。"
     ],
     "terms": [
       {
         "term": "develop（发展）",
-        "def": "一步一步改进、补充、展开，讲到够细，让它更完善、更有效。在这一部分，develop 说的是规划图，本工具不读。"
+        "def": "一步一步改进、补充、展开，讲到够细，让它更完善、更有效。在这一部分，develop 说的是计划图纸，本工具不评判它们。"
       },
       {
         "term": "outline（概述）",
@@ -37,7 +37,7 @@
     "pitfalls": [
       {
         "title": "只写“见图”",
-        "body": "看起来像这样：“材料和尺寸见三视图。”为什么不算：本工具不读图，“见图”这类字不算写出了材料或工具。"
+        "body": "看起来像这样：“材料和尺寸见三视图。”为什么不算：本工具不评判图，只把人指去看图的字，并没有写出任何材料或工具。"
       },
       {
         "title": "只写了一半",
@@ -63,13 +63,13 @@
       "This part has two halves.",
       "The first is accurate planning drawings: drawings you make before you build, showing how your chosen design will be made.",
       "The second is an outline of the requirements for making it: the materials your chosen design will be made from and the tools you'll use to make it.",
-      "This tool doesn't read planning drawings at all, so it can't tell whether they're drawn or accurate. Planning drawings written out as text (a recipe's method, a website map written out) aren't checked either.",
+      "This tool doesn't judge planning drawings, so it can't tell whether they're accurate. Words written on a picture you tick can still count. Planning drawings written out as text (a recipe's method, a website map written out) aren't checked either.",
       "This tool checks only the second half. A table, a list or steps all work."
     ],
     "terms": [
       {
         "term": "develop",
-        "def": "Improve something step by step, add to it and expand it with enough detail to follow, until it's more advanced or works better. In this part, develop is about the planning drawings, which this tool doesn't read."
+        "def": "Improve something step by step, add to it and expand it with enough detail to follow, until it's more advanced or works better. In this part, develop is about the planning drawings, which this tool doesn't judge."
       },
       {
         "term": "outline",
@@ -93,7 +93,7 @@
     "pitfalls": [
       {
         "title": "Only “see drawing”",
-        "body": "It looks like: “Materials and sizes: see the front, side and top views.” Why it doesn't count: this tool doesn't read drawings, so words that only send the reader to a drawing don't name any material or tool."
+        "body": "It looks like: “Materials and sizes: see the front, side and top views.” Why it doesn't count: this tool doesn't judge drawings, so words that only send the reader to a drawing don't name any material or tool."
       },
       {
         "title": "Only one half",

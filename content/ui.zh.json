@@ -379,7 +379,7 @@
     "images_row_template": "这一页有 {images} 张图没读。",
     "contents_row": "像是目录页，没放进任何部分。",
     "divider_row": "只有标题，下面的页跟着它分。",
-    "heading_picture_row": "只有标题和图。图不会被读，所以这一部分还没有文字。",
+    "heading_picture_row": "只有标题和图。图不会被读，所以这一部分目前只有标题这一行字。",
     "option_none": "不放进任何部分",
     "option_not_live_suffix": "（还没上线）",
     "option_not_checked_suffix": "（不查）",
@@ -399,7 +399,9 @@
     "all_done": "查完了。点进每一部分，看结果、接着回答问题。",
     "open_button": "打开这一部分",
     "back_to_sort_button": "改一下分法",
-    "start_over_button": "重新开始"
+    "start_over_button": "重新开始",
+    "start_over_note": "重新开始只清掉这次的分段。各部分里已有的草稿和回答会留着。",
+    "start_over_note_layout": "重新开始只清掉这次的分段和版面结果。各部分里已有的草稿和回答会留着。"
   },
   "home": {
     "title": "MYP Design 作品集检查",
