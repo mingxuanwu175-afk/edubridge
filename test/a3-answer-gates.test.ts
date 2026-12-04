@@ -90,7 +90,7 @@ describe("A3 FA bank: roster, references, drafts", () => {
   it("record-only, false-green, tripwire and parts sets are as the review counts them", () => {
     expect(A3_FA_RECORD_ONLY.size).toBe(7);
     for (const id of A3_FA_RECORD_ONLY) expect(A3_ANSWER_FIXTURES.find((f) => f.id === id)!.expect).toBeNull();
-    expect(A3_ANSWER_FIXTURES.filter((f) => f.expect !== null).length).toBe(91); // 87 + the four positive controls of the inspiration word gate (2026-12-04)
+    expect(A3_ANSWER_FIXTURES.filter((f) => f.expect !== null).length).toBe(92); // 87 + the four positive controls of the inspiration word gate + one R60 counter-control (2026-12-04)
     expect(Object.keys(A3_FA_TRIPWIRES).length).toBe(7);
     expect(A3_FA_PARTS_GROUP.size).toBe(61);
     expect(A3_FA_FALSE_GREEN_GUARDS.size).toBeGreaterThan(0);

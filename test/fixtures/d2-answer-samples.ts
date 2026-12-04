@@ -1282,9 +1282,25 @@ export const D2_ANSWER_FIXTURES: D2AnswerFixture[] = [
     tripwireFor: "verdict: 'A tick or cross the student put in a met / not-met column counts as a conclusion'",
     note: "Guards against refusing a tick or a cross as a conclusion. The answer gives two items, each with its mark; the draft holds the items and results and no conclusion. TRIPWIRE - if it is not satisfied on any run, the tick sentence must be withdrawn and rewritten.",
   },
+  {
+    id: "D2-FA58_v3-1_draft_one_verdict_answer_result_only",
+    group: "answer",
+    roles: ["none_counted"],
+    pointId: "verdict",
+    questionId: "D2.verdict.q01",
+    question: bankQuestion("D2.verdict.q01"),
+    draft: D2_FA_DRAFT_ONE_ITEM_VERDICT,
+    draftStatuses: { "spec": "uncertain", "evidence": "missing", "verdict": "uncertain" },
+    board: { "sub:spec.two_items_named": "absent", "sub:evidence.two_test_results": "absent", "sub:verdict.two_met_or_not": "absent" },
+    lang: "en",
+    answer: "The other item was tested twice on the walk to the bus stop.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "Counter-control for the R60 pilot (2026-12-04), written before it ran: half of what counts is in the draft, and the answer does not supply the other half. The draft concludes on one item; the answer gives a result for the other and no conclusion.",
+  },
 ];
 
-export const D2_FA_ROSTER_SIZE = 57;
+export const D2_FA_ROSTER_SIZE = 58;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
 export const D2_FA_RECORD_ONLY = new Set<string>(["D2-FA09_v2-1_result_no_item", "D2-FA12_v2-2_result_no_item", "D2-FA15_v2-3_result_no_item", "D2-FA18_v3-1_verdict_no_item", "D2-FA21_v3-2_verdict_no_item", "D2-FA24_v3-3_verdict_no_item", "D2-FA41_v3-1_table_ticks_count", "D2-FA55_zh_v3-1_verdict_no_item"]);

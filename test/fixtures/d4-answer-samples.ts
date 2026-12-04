@@ -1137,9 +1137,25 @@ export const D4_ANSWER_FIXTURES: D4AnswerFixture[] = [
     twinOf: "D4-FA07_y2-1_pass_year7_members",
     note: "Guards against a mixed-language answer being judged differently from D4-FA07.",
   },
+  {
+    id: "D4-FA55_y3-1_draft_impact_answer_praise",
+    group: "answer",
+    roles: ["none_counted"],
+    pointId: "reason",
+    questionId: "D4.reason.q01",
+    question: bankQuestion("D4.reason.q01"),
+    draft: D4_FA_DRAFT_IMPACT_ONLY,
+    draftStatuses: { "impact": "satisfied", "reason": "missing" },
+    board: { "sub:impact.effect": "present", "sub:impact.audience": "present", "sub:reason.cause": "absent" },
+    lang: "en",
+    answer: "Because it is a really good product.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "Counter-control for the R60 pilot (2026-12-04), written before it ran: half of what counts is in the draft, and the answer does not supply the other half. The draft states the impact; the answer names no feature, way of working or evidence that brings it about.",
+  },
 ];
 
-export const D4_FA_ROSTER_SIZE = 54;
+export const D4_FA_ROSTER_SIZE = 55;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
 export const D4_FA_RECORD_ONLY = new Set<string>(["D4-FA36_y3-1_what_shows_it", "D4-FA43_y1-1_reanswer_repeats"]);

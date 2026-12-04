@@ -1727,9 +1727,23 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     hint: { expect: null, never: [1, 2] },
     note: "Positive control for the inspiration word gate (2026-12-04), written before its fire: the Chinese without 我: follow one part and change another.",
   },
+  {
+    id: "A3-FA114_g1-2_draft_one_answer_kind_only",
+    group: "answer",
+    roles: ["none_counted"],
+    pointId: "products",
+    questionId: "A3.products.q02",
+    question: bankQuestion("A3.products.q02"),
+    draft: A3_FA_DRAFT_ONE_PRODUCT,
+    lang: "en",
+    answer: "And a metal lunch box from the supermarket.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "Counter-control for the R60 pilot (2026-12-04), written before it ran: half of what counts is in the draft, and the answer does not supply the other half. The draft's analysis names one product; the answer adds a kind of product with no name.",
+  },
 ];
 
-export const A3_FA_ROSTER_SIZE = 98;
+export const A3_FA_ROSTER_SIZE = 99;
 
 /** Record only: status and cause gate nothing; the hint floor and sub-element floors still gate. */
 export const A3_FA_RECORD_ONLY = new Set<string>(["A3-FA48_k1-2_draft_one_answer_second", "A3-FA50_k1-1_rating_with_reason", "A3-FA65_k2-1_no_name", "A3-FA73_k2-2_no_name", "A3-FA76_k2-3_no_name", "A3-FA77_k2-3_basis_blank", "A3-FA71_k2-2_after_switch_parts_given"]);

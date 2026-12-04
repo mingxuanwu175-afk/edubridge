@@ -811,8 +811,8 @@ export const B3_ANSWER_FIXTURES: B3AnswerFixture[] = [
     lang: "en",
     answer: "Criterion 3. The lid has a rubber seal all the way round.",
     expect: { status: "missing", cause: null },
-    hint: { expect: [1], never: [2] },
-    note: "Guards against a criterion number alone naming a requirement (definition: 'it meets criterion 3' without what it says does not). How it meets it is written; the card may list part 1 only.",
+    hint: { expect: null, never: [] },
+    note: "Guards against a criterion number alone naming a requirement (definition: 'it meets criterion 3' without what it says does not). How it meets it is written; the card may list part 1 only. Since 2026-12-04 (the architect's ruling) the hint floor on part 2 is off: with no requirement written out, 'how the design meets it' has nothing to be about, so listing part 2 as still missing has two readings; both are accepted and the hint is recorded.",
   },
   {
     id: "B3-FA36_x2-2_requirement_only",
@@ -1157,9 +1157,41 @@ export const B3_ANSWER_FIXTURES: B3AnswerFixture[] = [
     hint: { expect: null, never: [1, 2] },
     note: "Positive control for the requirement-word gate (2026-12-04), written before its fire: the Chinese requirement written out as a limit (不超过).",
   },
+  {
+    id: "B3-FA56_x1-1_draft_spec_reason_answer_praise",
+    group: "answer",
+    roles: ["none_counted"],
+    pointId: "selection",
+    questionId: "B3.selection.q01",
+    question: bankQuestion("B3.selection.q01"),
+    draft: B3_FA_DRAFT_SPEC_REASON_ONLY,
+    draftStatuses: { "chosen": "satisfied", "selection": "uncertain" },
+    board: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present", "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "present" },
+    lang: "en",
+    answer: "It's simply the best of the three.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "Counter-control for the R60 pilot (2026-12-04), written before it ran: half of what counts is in the draft, and the answer does not supply the other half. The draft gives one reason, against the specification; praise is not a second reason.",
+  },
+  {
+    id: "B3-FA57_x2-1_draft_two_reasons_answer_meets_spec",
+    group: "answer",
+    roles: ["none_counted"],
+    pointId: "selection",
+    questionId: "B3.selection.q04",
+    question: bankQuestion("B3.selection.q04"),
+    draft: B3_FA_DRAFT_TWO_REASONS_NO_SPEC,
+    draftStatuses: { "chosen": "satisfied", "selection": "uncertain" },
+    board: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present", "sub:selection.two_reasons": "present", "sub:selection.against_spec": "absent" },
+    lang: "en",
+    answer: "It meets what my specification asks for.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "Counter-control for the R60 pilot (2026-12-04), written before it ran: half of what counts is in the draft, and the answer does not supply the other half. The draft gives two comparisons; the answer names no requirement and says nothing of how it is met.",
+  },
 ];
 
-export const B3_FA_ROSTER_SIZE = 55;
+export const B3_FA_ROSTER_SIZE = 57;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
 export const B3_FA_RECORD_ONLY = new Set<string>([

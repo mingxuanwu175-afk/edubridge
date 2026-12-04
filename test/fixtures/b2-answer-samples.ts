@@ -1149,9 +1149,41 @@ export const B2_ANSWER_FIXTURES: B2AnswerFixture[] = [
     hint: { expect: null, never: [1, 2] },
     note: "Guards against the row being impossible to answer once a picture was mentioned: FA35's own answer (time, both ideas), given after 'it's in the picture', is confirmed.",
   },
+  {
+    id: "B2-FA58_n1-1_draft_one_answer_colour_variant",
+    group: "answer",
+    roles: ["none_counted"],
+    pointId: "ideas",
+    questionId: "B2.ideas.q01",
+    question: bankQuestion("B2.ideas.q01"),
+    draft: B2_FA_DRAFT_ONE_IDEA,
+    draftStatuses: { "ideas": "uncertain", "features": "uncertain", "feasibility": "missing" },
+    board: { "sub:ideas.two_distinct": "absent", "sub:features.two_ideas_featured": "absent", "sub:feasibility.two_ideas_covered": "absent" },
+    lang: "en",
+    answer: "The same net bag, but in red so it is easy to see.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "Counter-control for the R60 pilot (2026-12-04), written before it ran: half of what counts is in the draft, and the answer does not supply the other half. The draft has one idea; a colour variant of it is not a second idea.",
+  },
+  {
+    id: "B2-FA59_z1-1_draft_one_reason_answer_bare_claim",
+    group: "answer",
+    roles: ["none_counted"],
+    pointId: "feasibility",
+    questionId: "B2.feasibility.q01",
+    question: bankQuestion("B2.feasibility.q01"),
+    draft: B2_FA_DRAFT_ONE_REASON,
+    draftStatuses: { "ideas": "satisfied", "features": "satisfied", "feasibility": "uncertain" },
+    board: { "sub:ideas.two_distinct": "present", "sub:features.two_ideas_featured": "present", "sub:feasibility.two_ideas_covered": "absent" },
+    lang: "en",
+    answer: "The cart can be made as well, I'm sure.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "Counter-control for the R60 pilot (2026-12-04), written before it ran: half of what counts is in the draft, and the answer does not supply the other half. The draft gives a reason for one idea; the answer says the other can be made and gives no reason.",
+  },
 ];
 
-export const B2_FA_ROSTER_SIZE = 57;
+export const B2_FA_ROSTER_SIZE = 59;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
 export const B2_FA_RECORD_ONLY = new Set<string>(["B2-FA18_r1-1_see_sketch", "B2-FA33_z1-1_reason_no_ideas", "B2-FA40_z1-3_material_as_feature"]);
