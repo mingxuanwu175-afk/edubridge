@@ -123,9 +123,10 @@ describe("item 4: slides where contrast was not measured are said", () => {
   it("the line, in both languages, with the slide numbers put in", () => {
     const en = getUiCopy("en").input.pptx.layout;
     const zh = getUiCopy("zh").input.pptx.layout;
-    expect(contrastUncheckedLine([4, 6, 8], en)).toBe("Contrast wasn't checked on slide 4, 6 and 8: the tool couldn't tell the background colour there.");
+    expect(contrastUncheckedLine([4, 6, 8], en)).toBe("Contrast wasn't checked on slides 4, 6 and 8: the tool couldn't tell the background colour there.");
     expect(contrastUncheckedLine([8, 4, 6], zh)).toBe("第 4、6、8 页没查文字和背景的对比度：本工具读不出那里的背景颜色。");
-    expect(contrastUncheckedLine([1, 2, 3, 4, 5, 6, 7, 8], en)).toContain("on slide 1–8:");
+    expect(contrastUncheckedLine([1, 2, 3, 4, 5, 6, 7, 8], en)).toContain("on slides 1–8:");
+    expect(contrastUncheckedLine([4], en)).toBe("Contrast wasn't checked on slide 4: the tool couldn't tell the background colour there.");
     expect(contrastUncheckedLine([], en)).toBeNull();
   });
   it("slide lists: one, two, a run and a mix", () => {

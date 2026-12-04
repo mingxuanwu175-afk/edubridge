@@ -29,7 +29,7 @@ const pt = (n: number) => String(Math.floor(n * 2) / 2);
 
 /** The line for slides whose contrast was not measured, or null when there is none (persona fix round 2026-12-04b, item 4). */
 export function contrastUncheckedLine(slides: readonly number[], copy: LayoutCopy): string | null {
-  return slides.length ? fillTemplate(copy.contrast_unchecked, { slides: slideList(slides, copy.list_join, copy.list_last_join) }) : null;
+  return slides.length ? fillTemplate(new Set(slides).size === 1 ? copy.contrast_unchecked_one : copy.contrast_unchecked, { slides: slideList(slides, copy.list_join, copy.list_last_join) }) : null;
 }
 const swatches = (...hex: string[]) => hex.filter((h) => HEX.test(h));
 

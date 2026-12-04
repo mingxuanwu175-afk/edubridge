@@ -53,6 +53,7 @@
         "slide_item_size": "第 {n} 页：最小 {size} pt",
         "slide_item_size_words": "第 {n} 页：最小 {size} pt，在“{words}”这段",
         "contrast_unchecked": "第 {slides} 页没查文字和背景的对比度：本工具读不出那里的背景颜色。",
+        "contrast_unchecked_one": "第 {slides} 页没查文字和背景的对比度：本工具读不出那里的背景颜色。",
         "list_join": "、",
         "list_last_join": "、",
         "slide_item_contrast": "第 {n} 页：字 {text}，底 {fill}",

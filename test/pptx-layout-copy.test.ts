@@ -50,7 +50,7 @@ describe("L7: copy and thresholds", () => {
     const zh = getUiCopy("zh").input.pptx.layout;
     expect(keys(zh).sort()).toEqual(keys(en).sort());
     expect(Object.keys(en.categories).sort()).toEqual([...LAYOUT_CATEGORIES].sort());
-    expect(keys(en)).toHaveLength(27 + 2 * LAYOUT_CATEGORIES.length); // + the three *_one keys (fix round R35-R53) + more_join (section 7 close-out) + four of persona fix round 2026-12-04b (items 4, 5)
+    expect(keys(en)).toHaveLength(28 + 2 * LAYOUT_CATEGORIES.length); // + the three *_one keys (fix round R35-R53) + more_join (section 7 close-out) + four of persona fix round 2026-12-04b (items 4, 5)
   });
   it("each slot only where it is filled, the same in both languages", () => {
     const expected: Record<string, string[]> = {
@@ -58,6 +58,7 @@ describe("L7: copy and thresholds", () => {
       slide_item_size: ["n", "size"],
       slide_item_size_words: ["n", "size", "words"],
       contrast_unchecked: ["slides"],
+      contrast_unchecked_one: ["slides"],
       slide_item_contrast: ["fill", "n", "text"],
       slide_item_list: ["items", "n"],
       slide_item_words: ["n", "words"],

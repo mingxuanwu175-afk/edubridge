@@ -742,3 +742,12 @@ The architect's words. The first two rows are the two B2 notes held back from ba
 
 The second Start over line is the architect's conditional half-sentence: Start over clears the kept layout result too, so the line names it while there is one.
 | B2 feedback `features.label_only` (second half) | …a label on its own, typed or written on a picture, doesn't count as a key feature. |
+
+---
+
+## Batch 20d · two small lines (2026-12-04) — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+| where | new text (verbatim) |
+|---|---|
+| `ui` › `input.pptx.layout.contrast_unchecked` (more than one slide; one slide keeps "slide") | Contrast wasn't checked on slides {slides}: the tool couldn't tell the background colour there. |
+| B2 feedback `features.label_only` (second half) | …a pointer or a label on its own, typed or written on a picture, doesn't count as a key feature. |

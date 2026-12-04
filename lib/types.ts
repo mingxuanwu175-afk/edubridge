@@ -1222,6 +1222,8 @@ export const UiCopySchema = z.object({
             slide_item_size_words: z.string(),
             /** item 4: the slides where contrast was not measured because the background could not be worked out; {slides} */
             contrast_unchecked: z.string(),
+            /** the same for one slide (batch 20d) */
+            contrast_unchecked_one: z.string(),
             /** how a list of slide numbers is joined, and its last two */
             list_join: z.string(),
             list_last_join: z.string(),
