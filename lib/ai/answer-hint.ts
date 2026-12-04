@@ -1,3 +1,4 @@
+import { draftForAnswerModel } from "../section-gate";
 import { createHash } from "crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
@@ -198,6 +199,11 @@ function log(questionId: string, ms: number, result: string, picked: number, dro
  * contain. One call, no retry, `timeoutMs` at most (the route passes what is
  * left before its deadline, capped at ANSWER_HINT_TIMEOUT_MS).
  */
+/** The hint call's user message, built the one way callAnswerHint builds it (the draft as the model is given it). */
+export function answerHintUserPrompt(criterion: Criterion, question: Question, exchanges: readonly HintExchange[], draftText: string): string {
+  return buildAnswerHintUserPrompt(question.en, question.in_answer_en, question.in_answer_parts_en ?? [], exchanges, draftForAnswerModel(criterion, draftText));
+}
+
 export async function callAnswerHint(input: {
   criterion: Criterion;
   question: Question;
@@ -214,7 +220,7 @@ export async function callAnswerHint(input: {
       log(question.id, 0, "error", 0, 0, "-");
       return { ok: false, failure: "error" };
     }
-    const userPrompt = buildAnswerHintUserPrompt(question.en, question.in_answer_en, parts, input.exchanges, input.draftText);
+    const userPrompt = answerHintUserPrompt(criterion, question, input.exchanges, input.draftText);
     const key = answerHintCacheKey(criterion, userPrompt);
     const cached = hintCache.get(key);
     if (cached) {

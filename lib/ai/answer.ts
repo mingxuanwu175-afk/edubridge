@@ -1,3 +1,4 @@
+import { draftForAnswerModel } from "../section-gate";
 import type { AnalyzeImage, Checkpoint, Criterion, ProjectFrame } from "@/lib/types";
 import { buildImageUserContent } from "./image-prompt";
 import { getAnthropicClient, analysisModel } from "./client";
@@ -233,6 +234,21 @@ export function buildAnswerImageSystemPrompt(criterion: Criterion, ids: readonly
   return p;
 }
 
+/**
+ * The text the judgment call sends as its user message: the one place the route's draft
+ * becomes the model's draft. callAnswerJudgment builds its request from this and nothing
+ * else, so a test that reads it reads what is sent (test/answer-draft-own-section.test.ts).
+ */
+export function answerJudgmentUserPrompt(
+  criterion: Criterion,
+  checkpoint: Checkpoint,
+  exchanges: AnswerExchange[],
+  draftText: string,
+  frame: ProjectFrame | null
+): string {
+  return buildAnswerUserPrompt(checkpoint, exchanges, draftForAnswerModel(criterion, draftText), frame);
+}
+
 export async function callAnswerJudgment(
   criterion: Criterion,
   checkpoint: Checkpoint,
@@ -251,7 +267,7 @@ export async function callAnswerJudgment(
 
   const subIds = (checkpoint.sub_elements ?? []).map((se) => se.id);
   const withImages = images !== undefined && images.length > 0;
-  const textPrompt = buildAnswerUserPrompt(checkpoint, exchanges, draftText, frame);
+  const textPrompt = answerJudgmentUserPrompt(criterion, checkpoint, exchanges, draftText, frame);
   const userPrompt = withImages ? buildImageUserContent(images, textPrompt) : textPrompt;
   const ids = withImages ? images.map((i) => i.id) : [];
   const verdictSchema = withImages ? AnswerImageVerdictSchema : AnswerVerdictSchema;

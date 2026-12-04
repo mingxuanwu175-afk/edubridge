@@ -90,3 +90,11 @@ export function quoteOutsideOwnSection(text: string, span: string, gate: Section
 export function imageOutsideOwnSection(origin: { kind: "slide"; heading: string | null } | { kind: "pasted" }, gate: SectionGate): boolean {
   return origin.kind === "slide" && origin.heading !== null && headingPart(origin.heading, gate) === "other";
 }
+
+/**
+ * The draft as an answer-path model call is given it. STEP ONE (refactor only): the draft,
+ * unchanged, on every board.
+ */
+export function draftForAnswerModel(_criterion: { judgment_rules: JudgmentRules }, draftText: string): string {
+  return draftText;
+}
