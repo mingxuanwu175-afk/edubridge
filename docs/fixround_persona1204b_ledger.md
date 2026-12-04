@@ -105,3 +105,16 @@ All ten finished on their first start. Records: `test/results/<board>/<board>-an
 Cells red here and on no earlier fire of their board: C1-FA39 (1 of 3), D2-FA38 (1 of 3), D4-FA18 (1 of 3), D4-FA28 (2 of 3). The earlier fires were one run each, so a cell that fails one time in three had a two-in-three chance of not showing on any one of them. By prediction 1 none of these cells can have been moved by this change: for each of their records the old and the new check return the same thing. They are what these families do today.
 
 **The architect's ruling on the ten fires (2026-12-04): push.** The replay shows none of the four families' red cells is this change; they are how those families are on the live site today, and holding the push would repair none of them while leaving the row that cannot be answered. The cells are registered in ROADMAP section 7 as the next round, in three parts: false greens first, then banned states, tripwires and the cause mismatch, then B2's standing cells.
+
+## Go-live (2026-12-04)
+
+**The push.** `34905be..01b33c7`, a plain fast-forward of eight commits; the outgoing range scanned for private strings. Full suite 11,640 passing, tsc clean, lint at its 16-warning baseline, the four recordings byte-identical to `34905be`.
+
+**The live check**, on the production site. The testers' files cannot be handed to the live page from here, so two decks were built in the page itself with the same structure: one like the tester's (no background stated; a 10 pt body; a slide with only "Design ideas" and a picture, followed by "Chosen design"), one with the blank template's master background and theme fill list and light grey text.
+- Item 1, the real answer path (no demo channel), B2, an invented draft with two ideas and nothing on making them: "it's in the picture" gets the screenshot sentence; "idea 1 is easy because its just a clamp and a LED" and "I'm able to make idea 1 because we have 6 lessons left", in that order after it, do not: each says the answer is not confirmed and what is still open (a reason for one idea does not cover the range).
+- Item 2: B2's line over the box, its two notes and the legend ("…or a picture you ticked") show the new words; B4's and D1's lines and the explain pages serve the new sentences.
+- Item 3: measured, "CHECK THESE 3 PARTS", the result is under the run list; B2's page opened and the portfolio page opened again: the result is under the run list and on "Change the sorting", with no button.
+- Item 4: the template-background deck reports "Slide 1: text #C8C8C8 on #FFFFFF" and has no "wasn't checked" line; the other says "Contrast wasn't checked on slide 1–4".
+- Item 5: "Slide 2: smallest 10 pt, in "1. Fits a desk 60 cm…"". Item 6: "Pictures not read: slide 3."
+- Item 7: slide 3 is B2's, with "A heading and a picture only. The picture isn't read, so this part has only its heading so far."; B2 is in the run list at 0 of 3.
+- Item 8: the line under Start over names the layout result while one is kept, and not after Start over.
