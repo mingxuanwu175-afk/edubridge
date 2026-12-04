@@ -140,3 +140,8 @@ Pins, red first (10; 5 red without the declaration): the two baseline comparison
 1. FA14: missing with no cause on 3 of 3, and its dot not reported present by the model on any run (it no longer sees the A1 product; in the records so far it reported the dot present on most runs).
 2. The other 97 fixtures are sent the requests they were sent before, so each behaves at its own rate of the day: FA94 held by its word gate whatever the model says; FA09's hint floor may show (it did on 2 of 3 in the morning and 0 of 3 in the afternoon); the four new controls of the word gate satisfied.
 3. No false green anywhere. Any false green, or a cell red that was green in both of the day's earlier A3 fires and is not FA09, is a stop.
+
+**The A3 fire (2026-12-04, 98 fixtures, three runs, claude-sonnet-5 at low, clean tree at `795e0b2`; finished on its first start).** Record: `test/results/a3/a3-answer-2026-12-04T04-51-00-585Z.json`. **Every gate holds on all three runs: no failure of any kind, no false green, no tripwire.** It is the first A3 answer fire of the day with none.
+- Prediction 1, hit: FA14 is missing with no cause on 3 of 3, and the model reports its dot absent on 3 of 3 (it had reported it present on most runs while it could see the A1 part).
+- Prediction 2, hit: the rest of the family holds. FA12, FA14's pair (the draft's own analysis names one product, the answer the second), is satisfied 3 of 3. FA94: on runs 2 and 3 the model said satisfied and the word gate refused it, on run 1 the model said missing itself; missing with no cause on all three. That is the word gate seen acting in a fire, which the afternoon's fire had not shown. FA09's hint floor did not show.
+- Prediction 3, hit: no false green.
