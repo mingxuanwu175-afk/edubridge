@@ -362,7 +362,7 @@ function answerCoverage(run: AnswerRun, priorTexts: string[]) {
     // the judge quoted the DRAFT; only an answer can carry a span
     const judged = captured.filter((c) => c.kind === "judge").at(-1);
     const sent = JSON.stringify(judged?.params ?? {});
-    if (sent.includes("spans must NOT come from here")) cover("answer: a span from the draft is refused", label);
+    if (sent.includes("draft_context")) cover("answer: a span from the draft is refused", label);
   }
   if (j.carryAnchor?.evidenceQuote && priorTexts.some((t) => t.includes(j.carryAnchor!.evidenceQuote!))) {
     cover("answer:span from a prior answer", label);

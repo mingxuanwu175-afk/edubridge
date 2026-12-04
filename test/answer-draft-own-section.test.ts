@@ -55,15 +55,6 @@ function requestsOf(pack: ContentPack, f: Fx): { judgment: string; hint: string 
 
 const BOARDS = [...listCriterionIds(), ...listStagedCriterionIds()].sort();
 
-/**
- * R60 (2026-12-04): one sentence of the judgment request changed on every board, the line over
- * the draft. The baseline was written with the old line, so the comparison puts the old line back
- * before hashing: everything else in every request is still held to the byte, and the pin below
- * holds the new line itself.
- */
-const DRAFT_LABEL = "draft (counts together with the answers; spans must NOT come from here):";
-const DRAFT_LABEL_AT_BASELINE = "draft_context (background only — spans must NOT come from here):";
-
 async function current(): Promise<Record<string, Record<string, [string, string]>>> {
   const out: Record<string, Record<string, [string, string]>> = {};
   for (const b of BOARDS) {
@@ -71,7 +62,7 @@ async function current(): Promise<Record<string, Record<string, [string, string]
     const row: Record<string, [string, string]> = {};
     for (const f of await fixturesOf(b)) {
       const r = requestsOf(pack, f);
-      row[f.id] = [sha(r.judgment.replace(DRAFT_LABEL, DRAFT_LABEL_AT_BASELINE)), sha(r.hint)];
+      row[f.id] = [sha(r.judgment), sha(r.hint)];
     }
     if (Object.keys(row).length) out[b] = row;
   }
@@ -110,20 +101,6 @@ describe("the answer path's requests, against the baseline written before the sw
     const moved = Object.entries(now.A3).filter(([id, h]) => base.A3[id] && (h[0] !== base.A3[id][0] || h[1] !== base.A3[id][1])).map(([id]) => id);
     expect(moved).toEqual(["A3-FA14_g1-2_draft_product_outside_section"]);
     expect(Object.keys(base.A3).length).toBe(98);
-  });
-
-  it("R60: every judgment request carries the new line over the draft once, and the old line nowhere", async () => {
-    let n = 0;
-    for (const b of BOARDS) {
-      for (const f of await fixturesOf(b)) {
-        const r = requestsOf(packOf(b)!, f);
-        expect(r.judgment.split(DRAFT_LABEL).length - 1, `${b} ${f.id}`).toBe(1);
-        expect(r.judgment.includes("draft_context"), `${b} ${f.id}`).toBe(false);
-        expect(r.hint.includes(DRAFT_LABEL), `${b} ${f.id} hint`).toBe(false);
-        n++;
-      }
-    }
-    expect(n).toBeGreaterThan(900);
   });
 
   it("the check bites: a board given the switch in memory moves", async () => {

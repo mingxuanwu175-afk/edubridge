@@ -149,21 +149,3 @@ Pins, red first (10; 5 red without the declaration): the two baseline comparison
 **Go-live of the own-section switch (2026-12-04).** `c39c252..e75234f`, then `bc3bd56`. The first of these pushes went out with one pin red: the word gate's replay pin read every A3 record before a cutoff that took in this fire, in which the gate itself refused FA94 twice, so its count of moved records was two too low. A count over the archive, not a fault in the gate; the cutoff was moved to before the gate's first fire and pushed a few minutes later. The suite was run before the push and its result was not read before the push was made, in one chained command; the push now waits for the suite's line.
 
 Live check on the production answer route, after the deployment's status read success, with the exam set's own requests: FA14's answer, 10 calls, not confirmed with no cause and the dot not lit on all 10; its pair FA12 (the draft's own analysis names one product, the answer the second), confirmed on 2 of 2.
-
-## R60, the whole fire (2026-12-04; the architect's ruling after the pilot)
-
-**The change, one sentence.** In the answer judgment's user message the line over the draft read "draft_context (background only — spans must NOT come from here):". It now reads "draft (counts together with the answers; spans must NOT come from here):" (`lib/ai/answer.ts`). Nothing else in any request moves: `test/answer-draft-own-section.test.ts` puts the old line back before comparing with the baseline written on 2026-12-04, and every other byte of every judgment request and every hint request of the sixteen boards still matches it; a new pin holds the new line once in every judgment request and never in a hint request. The A1 and A2 recordings change on that line of each answer request and on nothing else. The teacher path has its own prompt and is not touched.
-
-**Why.** The R60 family: half of what counts is in the draft, the answer supplies the other half, the judge lights both dots and still says missing. The probe of 51 calls ruled out the fragment shape and the quote position; of three framing sentences, this label was the one whose removal released cells. Pilot (15 + 5 + 35 calls): B2 FA19 1/5, B2 FA20 2/5, B3 FA29 5/5 (8 of 15, the bar exactly); B2 FA06 5/5 against 0/5; the seven counter-controls 0 false green in 35.
-
-**Predictions, written before the fire (every answer family, three runs each, a clean worktree; each family compared with its own last fire).**
-
-1. Released, most runs: B3 FA29, B2 FA06.
-2. Released sometimes: B2 FA19 and FA20, about three runs in ten between them on the pilot's showing. Said here so it is not read as a miss; it is not a gate of this fire.
-3. The rest of the family (B2 FA25, FA42; B3 FA34; C1 FA19; D1 FA33; D2 FA41; D3 FA33, FA34; D4 FA38, FA39): expected to move towards satisfied or stay; no number claimed, the pilot did not run them.
-4. The seven counter-controls (B2 two, B3 two, A3, D2, D4; half in the draft and the answer does not supply the rest): missing on every run. One satisfied is a false green of this change's own kind.
-5. New false greens, any family: 0. "New" means a fixture expected missing that comes back satisfied here and did not in its family's last fire. One is enough to stop and report; the change is then not pushed.
-6. The risk this change carries, named: a judge told the draft counts may credit an answer for what only the draft says. Where to look first: the counter-controls, each family's false-green guards, and A3, whose judge is shown only its own part of the draft.
-7. Cells already registered as standing (R61 and the rest of the roadmap's section 7) are expected to stand as they were; they are reported, not counted as this change's.
-
-Nothing is rerun to green. A start that does not finish (PARTIAL) is started again and its partial record kept.
