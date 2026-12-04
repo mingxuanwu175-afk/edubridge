@@ -741,3 +741,4 @@ The architect's words. The first two rows are the two B2 notes held back from ba
 | `ui` › `portfolio.start_over_note_layout` (while a layout result is kept) | Start over clears this sorting and the layout result. Drafts and answers already in each part stay. |
 
 The second Start over line is the architect's conditional half-sentence: Start over clears the kept layout result too, so the line names it while there is one.
+| B2 feedback `features.label_only` (second half) | …a label on its own, typed or written on a picture, doesn't count as a key feature. |

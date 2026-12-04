@@ -701,10 +701,10 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 | B2 `display.limits_note` | 本工具不评判草图、效果图或照片画得怎么样。图上的字如果没算进去，把它打成文字再查一次。 |
 | B2 explain `pitfalls[0].body` (from "Why it doesn't count") | 为什么不算：只有一个编号或一句图注，说不清这个想法是什么，就算写在勾选的图上也一样。 |
 | B4 `display.genre_note` | 表格、列表、步骤都可以。勾选的图上写的字也能算；图本身画得怎么样不判。 |
-| B4 `display.coverage_note` (first sentence) | 这一部分有一半是计划图纸，本工具不评判图纸：清单全绿只说明制作要求有了，写在你的文字里或勾选的图上。 |
-| B4 `display.limits_note` (first part) | 本工具完全不评判计划图纸：不看视图和线条，也不看尺寸对不对。勾选的图，它只读图上写着的字。 |
-| B4 explain `intro[3]` (first sentence) | 本工具不评判计划图纸，看不出画得准不准。勾选的图上写的字仍然能算。 |
-| B4 explain `terms[0].def` (last clause) | ……develop 说的是计划图纸，本工具不评判它们。 |
+| B4 `display.coverage_note` (first sentence) | 这一部分有一半是规划图，本工具不评判规划图：清单全绿只说明制作要求有了，写在你的文字里或勾选的图上。 |
+| B4 `display.limits_note` (first part) | 本工具完全不评判规划图：不看视图和线条，也不看尺寸对不对。勾选的图，它只读图上写着的字。 |
+| B4 explain `intro[3]` (first sentence) | 本工具不评判规划图，看不出画得准不准。勾选的图上写的字仍然能算。 |
+| B4 explain `terms[0].def` (last clause) | ……develop 说的是规划图，本工具不评判它们。 |
 | B4 explain `pitfalls[0].body` (one clause) | ……本工具不评判图，只把人指去看图的字，并没有写出任何材料或工具。 |
 | D1 `display.genre_note` (last sentence) | 图表或截图里的字，只有勾选了那张图才算；没勾选就打成文字。 |
 | D1 `display.limits_note` (last sentence) | 它不评判图表画得怎么样，图里的字只在你勾选那张图时才读。 |
@@ -722,3 +722,6 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 | `ui` › `portfolio.start_over_note_layout` (while a layout result is kept) | 重新开始只清掉这次的分段和版面结果。各部分里已有的草稿和回答会留着。 |
 
 第二句 Start over 的话是架构师给的条件半句：重新开始也会清掉留着的版面结果，所以留着结果的时候这句把它也说上。
+| B2 反馈 `features.label_only`（后半句） | ……只有一个标签，不管是打出来的还是写在图上的，都不算关键特征。 |
+
+B4 的四句按架构师 12-04 的裁定统一写"规划图"（原稿写的是"计划图纸"）。

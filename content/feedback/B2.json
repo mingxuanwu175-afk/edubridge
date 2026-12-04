@@ -56,7 +56,7 @@
         },
         "reason_codes": {
           "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
-          "label_only": "A pointer to a sketch or picture (“see sketch”) was detected; this tool reads only typed words, so it doesn't count as a key feature.",
+          "label_only": "A pointer to a sketch or picture (“see sketch”) was detected; a label on its own, typed or written on a picture, doesn't count as a key feature.",
           "rating_only": "Ratings, ticks or stars were detected; a rating by itself doesn't count as a key feature."
         }
       },
@@ -128,7 +128,7 @@
         },
         "reason_codes": {
           "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
-          "label_only": "检测到了“见草图”这类指向图的字，本工具只读打出来的字，这样的字不算关键特征。",
+          "label_only": "检测到了“见草图”这类指向图的字，只有一个标签，不管是打出来的还是写在图上的，都不算关键特征。",
           "rating_only": "检测到了打分、打勾或星级，光有打分不算关键特征。"
         }
       },

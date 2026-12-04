@@ -79,7 +79,8 @@ describe("replay of every recorded answer reply", () => {
     }
     expect(seen).toBeGreaterThan(100);
     // D2 FA49, FA51 (fire 2, fire 3 and again the R55-R61 fire of 2026-11-26) and A3 FA18, FA107
-    // (2026-11-12): all eight are replies written with their own checkpoint prefix
-    expect(changed.length).toBe(8);
+    // (2026-11-12): all eight are replies written with their own checkpoint prefix. The D2 fire of
+    // 2026-12-04 (three runs) adds six of the same kind: FA49 three times, FA51 once, FA52 twice
+    expect(changed.length).toBe(14);
   });
 });
