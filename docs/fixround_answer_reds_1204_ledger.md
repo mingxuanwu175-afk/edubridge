@@ -112,3 +112,11 @@ Pins (`test/a3-inspiration-word-gate.test.ts`; the file does not load on the pac
 2. In the fire FA94 is missing with no cause on 3 of 3 whatever the model says, and the replay of the fire's raw replies shows the gate acting on FA94 alone: no record of a fixture expected satisfied is moved.
 3. The four new controls: the gate cannot refuse them (each holds a word). At least 3 of the 4 satisfied on 3 of 3; one the judge itself calls missing is a finding to report.
 4. A3-FA14 may show again (2 of 13 on the day): registered, not this gate's. A3-FA09's hint floor may show again: the hint picker, registered. Any other false green, or a cell red that was green on A3's last two fires and is not one of these, is a stop.
+
+**The A3 fire (2026-12-04, 98 fixtures, three runs, claude-sonnet-5 at low, clean tree at `4e005f2`; finished on its first start).** Record: `test/results/a3/a3-answer-2026-12-04T04-27-51-537Z.json`.
+- Prediction 1, checked before the fire: two archived records move, FA94's two false greens.
+- Prediction 2: FA94 is missing with no cause on 3 of 3. The model itself said missing on all three, so the gate had nothing to refuse: the replay of this fire's 294 raw replies shows it moving no record at all, and so no record of a fixture expected satisfied. What it does when the model says satisfied is in the pins (the two recorded replies) and not in this fire.
+- Prediction 3, hit: the four new controls are satisfied on 3 of 3 each, the imperative "Use the Yumbox tray, but make it deeper." among them.
+- Prediction 4: A3-FA14 is a false green on **3 of 3** (it was 1 of 3 in the morning's fire and 1 of 10 in the probe an hour before). It is the registered cell, `products` carries no word rule, and the answer prompt reads nothing of `judgment_rules` but the dual-role switch (`lib/ai/answer.ts`), so the request is byte for byte what it was; the rate on this cell is moving within the day. A3-FA09's hint floor did not show. No other gate failed: every other fixture of the family holds on all three runs.
+
+**Pushed** on the gate's own result (FA94 held, no control refused, no new red cell), with FA14's 3 of 3 reported to the architect as the one thing that got worse on the day.
