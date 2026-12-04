@@ -39,3 +39,15 @@ Pins: `test/fixround-persona1204c.test.ts` (10). The four recordings are byte-id
 **13. The page zoomed and its right edge was cut on a phone. Not reproduced; suspected emulation.** At 375 wide on the A2 answer page, through a miss and a confirmation: the document is 375 wide, nothing overflows, and the only field is 16 px (below 16 px is what makes iOS zoom on focus). A real phone was not available here.
 
 **What did not change.** No prompt, schema, merge or gate. Full suite, tsc, lint at its baseline.
+
+## Go-live (2026-12-04)
+
+**The push.** `4ed049c..b2c7a94`, a plain fast-forward; the full suite was run on the committed tree and its line read (11,681 passed, none failed) before the push was made as a step of its own; the outgoing diff scanned for private strings. The live check waited for the commit's deployment status to read success.
+
+**The live check**, on the production site at 375 wide, the demo channel, invented text:
+- Item 5: on A2 the first card says "Start here"; after a confirmed answer the button reads "Answer the next question" and the next card has no "Start here". On B4 (one checkpoint) the button reads "Back to the checklist".
+- Item 8: B4, every row green from an answer: "Some ticks came from your answers, not your draft. Put those answers into your draft before you hand it in." with "Go to Summary" under it.
+- Item 7: pressed from 1,200 px down the page, the Summary opens with the page's main at the top of the screen.
+- Item 4: "Insert into draft" pressed from the answers list: the scan button is on screen (593 to 637 px of 812).
+- Item 9: Start over is 61 px below the Summary button, on its own line.
+- Item 6: the portfolio page serves "Checked. Open each part to see its results and answer its questions." Item 12: the Chinese A1 page's title is "EduBridge — A1 快速检查".
