@@ -81,7 +81,7 @@ describe("replay of every recorded answer reply", () => {
     // D2 FA49, FA51 (fire 2, fire 3 and again the R55-R61 fire of 2026-11-26) and A3 FA18, FA107
     // (2026-11-12): all eight are replies written with their own checkpoint prefix. The D2 fire of
     // 2026-12-04 (three runs) adds six of the same kind: FA49 three times, FA51 once, FA52 twice;
-    // the answer-reds fire of the same day adds six more, all on D2 and all kept as the screenshot cause
+    // the answer-reds fire of the same day adds six more (D2 FA49 three times and FA51 twice, kept as the screenshot cause; D3 FA25 once, dropped for want of a picture word)
     expect(changed.length).toBe(20);
   });
 });
