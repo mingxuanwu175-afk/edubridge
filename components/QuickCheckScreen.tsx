@@ -243,6 +243,10 @@ function QuickCheckScreenBody({
     view.rows.some(
       (r) => (state.statuses[r.pointId] ?? r.status) === "satisfied" && r.evidenceSource === "answer"
     );
+  // Persona fix round 2026-12-04c, item 8: every row confirmed and at least one of them from an
+  // answer that is not in the draft: the line over the checklist says so.
+  const answersLineShown =
+    answersPending && view !== null && state.phase !== "submitReport" && view.rows.every((r) => (state.statuses[r.pointId] ?? r.status) === "satisfied");
   // The Summary's report, built once: the Summary renders it, and the page's
   // all-green line reads its all-clear line rather than deciding again.
   const submitReport = view
@@ -800,7 +804,9 @@ function QuickCheckScreenBody({
                 const done = allDoneCopy(ui.fixnext, ui.submit.final_scan_button, {
                   setAside: view.rows.some((r) => r.status === "skipped"),
                   teacherOpen,
-                  answersPending,
+                  // item 8 (the architect's ruling): while the line over the checklist says it,
+                  // the card does not say the same thing again on the same screen
+                  answersPending: answersPending && !answersLineShown,
                 });
                 return (
                   <AllDoneCard
@@ -927,7 +933,7 @@ function QuickCheckScreenBody({
 
             {/* Persona fix round 2026-12-04c, item 8: every row green, some of them from answers
                 that are not in the draft: a tester would have handed in the draft as it was. */}
-            {!inSummary && answersPending && view.rows.every((r) => (state.statuses[r.pointId] ?? r.status) === "satisfied") && (
+            {answersLineShown && (
               <div data-answers-not-in-draft className="rounded-xl bg-info-tint px-3 py-2 text-sm leading-relaxed text-info-ink">
                 <p>{ui.all_green.answers_note}</p>
                 <button type="button" onClick={openSummary} className="mt-1 font-bold underline underline-offset-2">

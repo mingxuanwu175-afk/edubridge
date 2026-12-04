@@ -253,6 +253,7 @@
     "skipped_note": "你选择先把这一格放在一边。",
     "stronger_template": "交之前还想改的话，先补 {name}。",
     "answers_heading": "本次会话中你的回答",
+    "unconfirmed_heading": "还没确认的回答",
     "answers_note": "这是你在这次里自己写下的话，一字未改。高亮的部分是让检查点通过的那一句。",
     "copy_button": "复制全部文本",
     "copied_note": "已复制。",

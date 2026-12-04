@@ -51,3 +51,13 @@ Pins: `test/fixround-persona1204c.test.ts` (10). The four recordings are byte-id
 - Item 4: "Insert into draft" pressed from the answers list: the scan button is on screen (593 to 637 px of 812).
 - Item 9: Start over is 61 px below the Summary button, on its own line.
 - Item 6: the portfolio page serves "Checked. Open each part to see its results and answer its questions." Item 12: the Chinese A1 page's title is "EduBridge — A1 快速检查".
+
+## After the architect's rulings on this round (2026-12-04)
+
+**Item 8, one line and not two.** The line over the checklist stays. While it is shown the all-done card no longer carries its own sentence about answers or its Summary button (`allDoneCopy` is handed `answersPending: false` then); in the set-aside state, where the line over the checklist is not shown, the card says it as before.
+
+**Item 10, the design changed (batch 21b).** The Summary now lists the answers that carried nothing and lit nothing new, in a group of their own under "Answers not confirmed yet" / "还没确认的回答", each once, as typed, with the same Insert and Copy buttons (`lib/submit.ts`, `report.unconfirmed`; `components/SubmitReadiness.tsx`). An answer already listed among the confirmed ones is not repeated. Truth check: the heading is said only of answers the session holds with no quote and no newly lit dot; an answer whose words were later confirmed in another answer of the same text is under the confirmed group only.
+
+**Item 1, written and set aside, waiting for a ruling.** The rule the architect chose (every dot lit and the checkpoint not confirmed: aim at the half asked about least) was written beside `selectTarget` and walks the tester's sitting as q01, q04, q02 through the route's own continuation. It changes which question is shown on every two-dot checkpoint, A1's five rows and A2's two among them: the A1 recording's view models and replies and the A2 replay's answer sections change (64 and 114 lines; the requests in both are byte-identical). A1's question order is the product owner's. Reported with two choices (a pack switch declared on A3 alone; or every board, with the recordings' changes declared line by line); the change is not committed.
+
+Pins: `test/fixround-persona1204c.test.ts`, now 15.

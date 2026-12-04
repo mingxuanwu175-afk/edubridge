@@ -763,3 +763,12 @@ The second Start over line is the architect's conditional half-sentence: Start o
 | `ui` › `all_green.answers_note` (over the checklist: every row confirmed, at least one from an answer not in the draft) | Some ticks came from your answers, not your draft. Put those answers into your draft before you hand it in. |
 
 Also, with no new words: the confirmation's button reads the existing "Answer the next question" when a question is waiting; A1's tab title is written as the other boards' ("EduBridge — A1 Quick Check" / "EduBridge — A1 快速检查").
+
+
+---
+
+## Batch 21b · the Summary's group of unconfirmed answers (2026-12-04) — **released by the architect's ruling (2026-12-04), reviewed after go-live**
+
+| where | new text (verbatim) |
+|---|---|
+| `ui` › `submit.unconfirmed_heading` | Answers not confirmed yet |

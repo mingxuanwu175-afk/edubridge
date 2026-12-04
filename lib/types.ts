@@ -1533,6 +1533,8 @@ export const UiCopySchema = z.object({
     skipped_note: z.string(),
     stronger_template: z.string(),
     answers_heading: z.string(),
+    /** persona fix round 2026-12-04c, item 10: the group of answers that were not confirmed */
+    unconfirmed_heading: z.string(),
     answers_note: z.string(),
     /** A2 fix round 1, U2b: the note when no listed answer has a highlight */
     answers_note_plain: z.string(),

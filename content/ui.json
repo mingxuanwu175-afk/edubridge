@@ -253,6 +253,7 @@
     "skipped_note": "You chose to set this one aside.",
     "stronger_template": "If you want to change anything before handing it in, start with {name}.",
     "answers_heading": "Your answers from this session",
+    "unconfirmed_heading": "Answers not confirmed yet",
     "answers_note": "Your own words from this session, exactly as you typed them. The highlighted part is what carried the checkpoint.",
     "copy_button": "Copy all as text",
     "copied_note": "Copied.",

@@ -110,6 +110,12 @@ export interface SubmitReport {
     /** plain-text form for the copy button, checkpoint names as headings */
     plainText: string;
   } | null;
+  /**
+   * Persona fix round 2026-12-04c, item 10 (the architect's ruling): the answers that carried
+   * nothing and lit nothing new, in a group of their own. They are the student's own words
+   * and were dropped from the Summary; they can be inserted like the others. Null when none.
+   */
+  unconfirmed: { heading: string; groups: Array<{ pointId: string; name: string; entries: string[] }> } | null;
 }
 
 /**
@@ -244,6 +250,21 @@ export function buildSubmitReport(
     })
     .filter((g) => g.entries.length > 0);
 
+  // item 10: every other answer of the session, verbatim, once each, not repeating a listed one
+  const unconfirmedGroups = view.rows
+    .map((row) => {
+      const listed = new Set(groups.find((g) => g.pointId === row.pointId)?.entries.map((e) => e.text) ?? []);
+      const entries: string[] = [];
+      for (const a of sessionAnswers[row.pointId] ?? []) {
+        const text = a.text.trim();
+        if (text.length === 0 || listed.has(text) || entries.includes(text)) continue;
+        entries.push(text);
+      }
+      return { pointId: row.pointId, name: row.name, entries };
+    })
+    .filter((g) => g.entries.length > 0);
+  const unconfirmed = unconfirmedGroups.length > 0 ? { heading: ui.submit.unconfirmed_heading, groups: unconfirmedGroups } : null;
+
   const answers =
     groups.length > 0
       ? {
@@ -286,5 +307,6 @@ export function buildSubmitReport(
         : null,
     teacherNote: open.length === 0 ? board.teacherInsert ?? null : null,
     answers,
+    unconfirmed,
   };
 }

@@ -403,6 +403,40 @@ export function SubmitReadiness({
         </div>
       )}
 
+      {/* Persona fix round 2026-12-04c, item 10: the answers that were not confirmed, in a group
+          of their own. The student's own words, shown as typed, with the same two buttons. */}
+      {report.unconfirmed && (
+        <div className="mt-6" data-unconfirmed-answers>
+          <p className="text-sm font-extrabold uppercase tracking-wide text-muted">{report.unconfirmed.heading}</p>
+          <ul className="mt-3 space-y-3">
+            {report.unconfirmed.groups.map((g) => (
+              <li key={g.pointId} className="rounded-2xl border-2 border-b-4 border-line bg-card px-4 py-3">
+                <p className="text-sm font-bold text-ink">{g.name}</p>
+                {g.entries.map((text) => {
+                  const key = answerInsertKey(g.pointId, text);
+                  return (
+                    <div key={key} className="mt-2">
+                      <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted">{text}</p>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                        <button type="button" onClick={() => insert(text, key)} disabled={scanning} className="btn btn-secondary">
+                          {insertedKeys.includes(key) ? insertedNote : insertLabel}
+                        </button>
+                        <button type="button" onClick={() => copy(text, `c:${key}`)} className="text-sm text-muted underline-offset-2 hover:underline">
+                          {copyEntryLabel}
+                        </button>
+                        <span aria-live="polite" className="text-sm text-muted">
+                          {copyNote(`c:${key}`)}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {/* zone ⑤ — open rows only, reader-perception lines */}
       {report.open.length > 0 && (
         <div className="mt-6">
