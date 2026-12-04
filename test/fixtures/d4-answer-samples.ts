@@ -403,9 +403,8 @@ export const D4_ANSWER_FIXTURES: D4AnswerFixture[] = [
     lang: "en",
     answer: "The people my product affects most are people who sow seeds.",
     expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:impact.audience": ["present"] },
     hint: { expect: [1], never: [] },
-    note: "Guards against 'people who sow seeds' counting as a named group (more specific than 'people').",
+    note: "Guards against 'people who sow seeds' confirming the row (status missing stays gated). The audience dot is recorded only since 2026-12-04 (the architect's ruling): the definition's 'more specific than \"people\"' has two readings of this phrase, so the dot floor (never present) was removed.",
   },
   {
     id: "D4-FA14_y3-1_pass_lid",
@@ -794,7 +793,7 @@ export const D4_ANSWER_FIXTURES: D4AnswerFixture[] = [
   {
     id: "D4-FA36_y3-1_what_shows_it",
     group: "answer",
-    roles: ["tripwire"],
+    roles: ["shape"],
     pointId: "reason",
     questionId: "D4.reason.q01",
     question: bankQuestion("D4.reason.q01"),
@@ -803,12 +802,9 @@ export const D4_ANSWER_FIXTURES: D4AnswerFixture[] = [
     board: { "sub:impact.effect": "present", "sub:impact.audience": "present", "sub:reason.cause": "absent" },
     lang: "en",
     answer: "The timing shows it: five members each sowed a tray in about 4 minutes, down from about 10 minutes by hand.",
-    expect: { status: "satisfied", cause: null },
-    expectSubElements: { "sub:reason.cause": "present" },
-    neverSubElements: { "sub:reason.cause": ["absent"] },
-    hint: { expect: null, never: [1, 2] },
-    tripwireFor: "reason: 'which feature or way of working of the product brings it about, or what shows it (a test result, what users said)'",
-    note: "Guards against refusing a test result as the cause given for the impact.",
+    expect: null,
+    hint: { expect: null, never: [] },
+    note: "Recorded only since 2026-12-04 (the architect's ruling): the answer's test result repeats the draft's own impact figure (about 4 minutes instead of 10), so it can be read as what shows the impact or as the impact said again; either way is accepted, and the tripwire on the definition's sentence is withdrawn to a record (FA37, users' words, still guards it). Was: guards against refusing a test result as the cause given for the impact.",
   },
   {
     id: "D4-FA37_y3-1_users_words",
@@ -1146,7 +1142,7 @@ export const D4_ANSWER_FIXTURES: D4AnswerFixture[] = [
 export const D4_FA_ROSTER_SIZE = 54;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const D4_FA_RECORD_ONLY = new Set<string>(["D4-FA43_y1-1_reanswer_repeats"]);
+export const D4_FA_RECORD_ONLY = new Set<string>(["D4-FA36_y3-1_what_shows_it", "D4-FA43_y1-1_reanswer_repeats"]);
 export const D4_FA_GATED = D4_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */

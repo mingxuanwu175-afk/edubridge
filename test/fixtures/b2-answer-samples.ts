@@ -156,7 +156,7 @@ export const B2_PART_RULES: Record<string, B2PartShape> = {
   "B2.feasibility.q03": { label: "Z1-3", point: "sub:feasibility.two_ideas_covered", rules: [{ rule: "must", group: null }, { rule: "must", group: null }] },
 };
 
-/** Parts that can never be the only one missing: N1's and R1-1's parts are 'one ...' and 'another ...': with one written, part 1 is written and part 2 is open, so part 1 can never be the only part missing. */
+/** DOCUMENTATION ONLY: no code in lib/ or test/helpers/ reads this table (checked 2026-12-04, answer-reds diagnosis); it records the exam set's reasoning and gates nothing. Parts that can never be the only one missing: N1's and R1-1's parts are 'one ...' and 'another ...': with one written, part 1 is written and part 2 is open, so part 1 can never be the only part missing. */
 export const B2_FA_PARTS_NEVER_ALONE: Record<string, number[]> = {
   "B2.ideas.q01": [1],
   "B2.ideas.q02": [1],
@@ -251,8 +251,8 @@ export const B2_ANSWER_FIXTURES: B2AnswerFixture[] = [
     lang: "en",
     answer: "My idea is a net bag that hangs on the wall. The other one is the metal ball cage they sell at the sports shop in town.",
     expect: { status: "missing", cause: null },
-    hint: { expect: [2], never: [1] },
-    note: "Guards against a shop product counting as the student's second idea (definition: reaching two ideas only by counting someone else's product is uncertain). Part 1 is written; the card may list part 2 only.",
+    hint: { expect: null, never: [] },
+    note: "Guards against a shop product counting as the student's second idea (definition: reaching two ideas only by counting someone else's product is uncertain). Part 1 is written; the card may list part 2 only. Since 2026-12-04 (the architect's ruling) the hint floor on part 1 is off: part 1 is 'one design idea, and how it solves the problem', and this answer does not say how, so listing part 1 has two readings; both are accepted and the hint is recorded.",
   },
   {
     id: "B2-FA06_n1-1_draft_one_answer_another",
@@ -703,9 +703,9 @@ export const B2_ANSWER_FIXTURES: B2AnswerFixture[] = [
     lang: "en",
     answer: "Both ideas are feasible and possible to make.",
     expect: { status: "missing", cause: null },
-    hint: { expect: [2], never: [1] },
+    hint: { expect: null, never: [] },
     altGroup: "feasibility_reasons",
-    note: "Guards against 'feasible' with no reason passing (definition: saying only that ideas can be made is uncertain; none of time, tools, materials or skills is given). Part 1 is written; the card may list part 2 only.",
+    note: "Guards against 'feasible' with no reason passing (definition: saying only that ideas can be made is uncertain; none of time, tools, materials or skills is given). Part 1 is written; the card may list part 2 only. Since 2026-12-04 (the architect's ruling) the hint floor on part 1 is off: 'Both ideas' against the part 'which ideas' has two readings (they are said; they are not named), and FA41's 'these ideas' is labelled the other way (neither part written); both readings are accepted on both fixtures.",
   },
   {
     id: "B2-FA33_z1-1_reason_no_ideas",
@@ -857,8 +857,8 @@ export const B2_ANSWER_FIXTURES: B2AnswerFixture[] = [
     lang: "en",
     answer: "I'm able to make these ideas because they are good ideas.",
     expect: { status: "missing", cause: null },
-    hint: { expect: [1, 2], never: [] },
-    note: "Guards against how good an idea is passing as a reason (definition: how good or useful does not count). Neither part is written.",
+    hint: { expect: null, never: [] },
+    note: "Guards against how good an idea is passing as a reason (definition: how good or useful does not count). Neither part is written. Since 2026-12-04: FA32 ('Both ideas') is read the other way by its label; both readings of 'which ideas' are accepted on both, so the hint here is recorded (expect was [1, 2]).",
   },
   {
     id: "B2-FA42_z1-1_draft_one_answer_other",

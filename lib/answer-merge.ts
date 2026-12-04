@@ -319,6 +319,18 @@ export function clearOnMiss(
   return { subElements: out, cleared };
 }
 
+type WordRule = NonNullable<JudgmentRules["answer_needs_words"]>[number];
+
+/**
+ * True when the text holds one of the rule's words: a word or phrase bounded by non-letters
+ * (so "must" is not found in "mustard"), case-insensitive, or one of its substrings anywhere.
+ */
+export function holdsAnyWord(text: string, rule: Pick<WordRule, "words" | "substrings">): boolean {
+  if (rule.substrings.some((s) => text.includes(s))) return true;
+  const padded = ` ${text.toLowerCase().replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N}']+/gu, " ")} `;
+  return rule.words.some((w) => padded.includes(` ${w.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, " ").trim()} `));
+}
+
 export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   const { checkpointId, ai, answers, draftText, frame, rules } = input;
 
@@ -339,6 +351,13 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
           .reverse()
           .find((a) => normalizeForSpan(a.text).includes(needle)) ?? null;
   const spanOk = source !== null;
+  // The model's own dots, read here because gate 1 below needs gate 6b's answer (see V1).
+  const ownDots =
+    input.subElementIds ?? Object.keys(ai.sub_elements ?? {}).filter((id) => id.startsWith(`sub:${checkpointId}.`));
+  const dotsRefuse =
+    ai.verdict === "satisfied" &&
+    (rules.satisfied_needs_present_dots ?? []).includes(checkpointId) &&
+    ownDots.some((id) => ai.sub_elements?.[id] !== "present");
   // ── Gate 1b · pictures (C photo addendum 1) ──────────────────────────────
   // A satisfied with no quote that cites pictures: the host's four checks, as on the
   // scan path (each id sent, each once, each with its line on what it shows, at least
@@ -364,7 +383,12 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
       images = found.map((f) => ({ id: f!.id, sha256: f!.sha256, origin: f!.origin }));
     }
   } else if (ai.verdict === "satisfied" && !spanOk) {
-    applied.push("span_verification_failed");
+    // Answer-reds round, 2026-12-04 (V1; the architect's ruling). A satisfied that offers no
+    // quote at all, on a reply gate 6b refuses anyway (the model did not see every half), used
+    // to take the cause "the quoted sentence could not be found", which is false (nothing was
+    // quoted) and skipped the hint that gate 6b's own comment promises. Such a reply is vetoed
+    // with no cause. A satisfied that did quote something not in any answer keeps the cause.
+    if (!(needle === null && dotsRefuse)) applied.push("span_verification_failed");
     veto = true;
   }
   // Gate 1c (architect, 2026-11-26): on a checkpoint only a picture can confirm, a satisfied
@@ -456,13 +480,22 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   // uncertain tier, and model_uncertain is deliberately never produced here):
   // the student gets the plain-miss sentence and the hint. Only takes
   // satisfied away; the dots decide nothing else.
-  const ownDots =
-    input.subElementIds ?? Object.keys(ai.sub_elements ?? {}).filter((id) => id.startsWith(`sub:${checkpointId}.`));
-  const dotsRefuse =
-    ai.verdict === "satisfied" &&
-    (rules.satisfied_needs_present_dots ?? []).includes(checkpointId) &&
-    ownDots.some((id) => ai.sub_elements?.[id] !== "present");
   if (dotsRefuse) veto = true;
+
+  // ── Gate 6e · the word the definition asks to be written out (answer-reds round,
+  // 2026-12-04; the architect's ruling) ─────────────────────────────────────────
+  // On a checkpoint the pack lists, a satisfied needs one of the pack's words in the
+  // answers: the judge confirmed "It's light because it's made of thin plastic" as a
+  // requirement met, and "cut both panels at once" as a saving. Like gates 6 and 6b it
+  // names no cause and only takes satisfied away; it stands aside when the board already
+  // holds the dot the words stand for.
+  const wordRule = (rules.answer_needs_words ?? []).find((r) => r.checkpoint === checkpointId);
+  const wordsRefuse =
+    wordRule !== undefined &&
+    ai.verdict === "satisfied" &&
+    !(wordRule.unless_board_dot !== undefined && input.boardSubElements?.[checkpointId]?.[wordRule.unless_board_dot] === "present") &&
+    !answers.some((a) => holdsAnyWord(a.text, wordRule));
+  if (wordsRefuse) veto = true;
 
   // ── Gate 6c · the anchor holds nothing (A4; the product owner's consent,
   // 2026-11-21) ─────────────────────────────────────────────────────────────
@@ -515,6 +548,8 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   // Architect's ruling, 2026-11-26 (C2, C5): a dot only a picture can supply is lit only by a
   // valid picture citation; typed text never lights it. Absent input (every other pack): untouched.
   const subElements = { ...afterMiss };
+  // gate 6e's dots: the half its words stand for was not written, so this answer does not light it
+  if (wordsRefuse) for (const d of wordRule!.clears ?? []) if (subElements[d] !== undefined) subElements[d] = "absent";
   for (const d of input.imageOnlyDots ?? []) {
     if (d.startsWith(`sub:${checkpointId}.`) && subElements[d] !== undefined && !validPictureRef) subElements[d] = "absent";
   }

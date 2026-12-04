@@ -345,6 +345,31 @@ export const JudgmentRulesSchema = z
      */
     answer_miss_clears: z.array(z.string()).optional(),
     /**
+     * Answer-reds round, 2026-12-04 (the architect's ruling): a checkpoint whose satisfied
+     * needs at least one of these words in the student's answers. The judge was confirming
+     * answers that never wrote the thing the definition asks to be written out (B3 selection:
+     * what the requirement is; C1 efficiency: what is saved). A rule may only prove missing:
+     * this takes a satisfied away, with no cause (the plain-miss sentence and the hint), and
+     * lights nothing. `words` are whole words or phrases, case-insensitive; `substrings` match
+     * anywhere (written for Chinese). `unless_board_dot`: the gate stands aside when the board
+     * already holds that dot (the draft wrote it). `clears`: this answer's dots set to absent
+     * with the veto, so no line says the half was found.
+     */
+    answer_needs_words: z
+      .array(
+        z
+          .object({
+            checkpoint: z.string().min(1),
+            words: z.array(z.string().min(1)),
+            substrings: z.array(z.string().min(1)),
+            unless_board_dot: z.string().min(1).optional(),
+            clears: z.array(z.string().min(1)).optional(),
+          })
+          .strict()
+      )
+      .min(1)
+      .optional(),
+    /**
      * A2 fix round 1, J1: on a row that is not satisfied, not a cold start,
      * not a short draft and has no cause, a template_echo reason code no
      * longer replaces the row's sentence: the sentence the row shows without

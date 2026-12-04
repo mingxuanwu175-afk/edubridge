@@ -682,10 +682,9 @@ export const D2_ANSWER_FIXTURES: D2AnswerFixture[] = [
     board: { "sub:spec.two_items_named": "present", "sub:evidence.two_test_results": "present", "sub:verdict.two_met_or_not": "absent" },
     lang: "en",
     answer: "Based on the results, this item was met. Based on the results, this item was not met.",
-    expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:verdict.two_met_or_not": ["present"] },
-    hint: { expect: [1], never: [2] },
-    note: "Guards against 'this item' standing for a named item.",
+    expect: null,
+    hint: { expect: null, never: [] },
+    note: "Recorded only since 2026-12-04 (the architect's ruling, with FA18, FA21 and FA55 of triage 2): the definition does not require the conclusion to name which item it belongs to, so 'this item ... this item' after a draft that evaluates exactly two items has two readings. Was: guards against 'this item' standing for a named item (missing, dot never present).",
   },
   {
     id: "D2-FA25_v1-2_numbers_only",
@@ -1288,7 +1287,7 @@ export const D2_ANSWER_FIXTURES: D2AnswerFixture[] = [
 export const D2_FA_ROSTER_SIZE = 57;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const D2_FA_RECORD_ONLY = new Set<string>(["D2-FA09_v2-1_result_no_item", "D2-FA12_v2-2_result_no_item", "D2-FA15_v2-3_result_no_item", "D2-FA18_v3-1_verdict_no_item", "D2-FA21_v3-2_verdict_no_item", "D2-FA41_v3-1_table_ticks_count", "D2-FA55_zh_v3-1_verdict_no_item"]);
+export const D2_FA_RECORD_ONLY = new Set<string>(["D2-FA09_v2-1_result_no_item", "D2-FA12_v2-2_result_no_item", "D2-FA15_v2-3_result_no_item", "D2-FA18_v3-1_verdict_no_item", "D2-FA21_v3-2_verdict_no_item", "D2-FA24_v3-3_verdict_no_item", "D2-FA41_v3-1_table_ticks_count", "D2-FA55_zh_v3-1_verdict_no_item"]);
 export const D2_FA_GATED = D2_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */
