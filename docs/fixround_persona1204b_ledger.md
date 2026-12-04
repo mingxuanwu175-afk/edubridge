@@ -59,3 +59,13 @@ Pins: `test/fixround-persona1204b.test.ts` (24; 20 red on the code before). Cons
 - The tester's deck, local: slide 3 is B2's, and B2 is in the run list with 0 of 3.
 
 **8. After "Start over", choosing the deck again said "The draft already in B1 ... will be replaced." Reported, nothing changed.** The portfolio page's Start over clears the portfolio's own state (the sort table, and now the kept layout result) and leaves every part's saved draft and answers, by design (`hooks/usePortfolio.ts`, the header comment and `startOver`). The page has no words saying what Start over clears: the button stands alone. So the line was true: B1's saved draft was still there, and the second sort put the cover page into B1, which made the text going in differ from it. Not a clearing fault and not words that say too much; the page says nothing. Whether Start over should say what it keeps, or clear the parts too, is the architect's.
+
+## Item 1, the other answer families (the architect's ruling, 2026-12-04)
+
+The architect ruled that "the old and new check agree on every existing fixture" is an inertness argument and does not excuse the battle: every live board with `answer_artifact_words` fires its answer family, three runs each, before the push. B2's fire above stands (the check has not changed since). The ten others: A4, B1, B3, B4, C1, C4, D1, D2, D3, D4. The architect also ruled on B2's fire: its red cells are the family's account from before this change and do not hold item 1 back.
+
+**Predictions, written before any of the ten is fired:**
+1. On every record of every family, the old check and the new one give the same status and cause when the recorded raw reply is run through both (replayed after the fire from the persisted records; the old check is `answers.some`).
+2. No false green in any family.
+3. Each family compared with its own last fire: no fixture red here that was green there on every earlier fire of that board. If one is, it is listed, and prediction 1 says it is not this change; the push still waits for the architect.
+An unfinished start (a call that did not come back) is started again, as the runner's rule allows; every PARTIAL file is kept.
