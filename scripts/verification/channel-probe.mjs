@@ -22,10 +22,13 @@ const evidence = {
 };
 assert.ok(evidence.modelKeyAvailable, "Preview has no existing model key");
 assert.ok(evidence.operationPointMatches, "Existing preview operation point differs");
-const payload=gzipSync(Buffer.from(JSON.stringify(evidence)));
+const sourceFile="test/results/a2/fixround3/a2-scan-2026-11-12T13-14-07-740Z.json";
+const original=readFileSync(sourceFile);
+const payload=gzipSync(original);
 const digest=createHash("sha256").update(payload).digest("hex");
 const encoded=payload.toString("base64");
-console.log("EDUBRIDGE_PROBE_BEGIN "+JSON.stringify({sha256:digest,bytes:payload.length,commit:evidence.commit,modelCalls:0}));
-for(let i=0;i<encoded.length;i+=512) console.log("EDUBRIDGE_PROBE_DATA "+encoded.slice(i,i+512));
+const chunks=Math.ceil(encoded.length/768);
+console.log("EDUBRIDGE_PROBE_BEGIN "+JSON.stringify({sha256:digest,bytes:payload.length,plainBytes:original.length,plainSha256:createHash("sha256").update(original).digest("hex"),chunks,sourceFile,commit:evidence.commit,modelCalls:0}));
+for(let i=0;i<encoded.length;i+=768) console.log("EDUBRIDGE_PROBE_DATA "+(i/768+1)+"/"+chunks+" "+encoded.slice(i,i+768));
 console.log("EDUBRIDGE_PROBE_END "+digest);
 
