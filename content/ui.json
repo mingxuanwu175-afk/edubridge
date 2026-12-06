@@ -38,6 +38,10 @@
       "error_old_or_locked": "This file is an older .ppt, or it's locked with a password, so it can't be read here. Copy its text into the box, or save it as .pptx and choose it again.",
       "error_unreadable": "This file couldn't be read. Open it, copy the text and paste it into the box.",
       "error_too_big": "This file is over 50 MB, which is too big to read here. Copy the text into the box instead.",
+      "image_only_insert_button": "List pictures from the ticked slides",
+      "image_only_inserted_note": "The text in the box hasn't changed. Tick the pictures to check below, then scan.",
+      "image_only_no_usable_images": "No usable pictures were read from the ticked slides. Choose different slides, or copy your work's text into the box.",
+      "empty_content": "No text or usable pictures were read from this PPT. Choose a different file.",
       "error_no_text": "No text was found on these slides. If your work is in pictures, type it into the box.",
       "layout": {
         "heading": "Slide layout",

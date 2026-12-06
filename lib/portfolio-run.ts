@@ -1,5 +1,6 @@
-import { initialState, loadSession, reducer, requestScan, saveSession, scanRequestBody, type Lang, type QuickCheckState } from "@/hooks/useQuickCheck";
-import { overInputLimit } from "./limits";
+import { initialState, loadSession, reducer, requestScan, saveSession, scanRequestBody, sessionRevision, type Lang, type QuickCheckState } from "@/hooks/useQuickCheck";
+import { ScanViewModelSchema } from "./types";
+import { INPUT_CHAR_LIMIT, overInputLimit } from "./limits";
 import type { PortfolioStrandVM } from "./portfolio-view";
 
 /**
@@ -21,11 +22,11 @@ export function partsToRun(strands: readonly PortfolioStrandVM[], texts: Readonl
  * At most `n` tasks at a time, started in order; a task that throws is a null and does not
  * stop the others; resolves when every task has finished.
  */
-export async function runPool<T>(tasks: ReadonlyArray<() => Promise<T>>, n: number): Promise<Array<T | null>> {
+export async function runPool<T>(tasks: ReadonlyArray<() => Promise<T>>, n: number, signal?: AbortSignal): Promise<Array<T | null>> {
   const results: Array<T | null> = new Array(tasks.length).fill(null);
   let next = 0;
   const worker = async () => {
-    while (next < tasks.length) {
+    while (!signal?.aborted && next < tasks.length) {
       const i = next++;
       try {
         results[i] = await tasks[i]();
@@ -57,29 +58,38 @@ export function partsReplacing(
     .map((p) => p.id);
 }
 
-/**
- * Scan one part and write its session. A session the part already has is the base, so a
- * re-run behaves as the student pasting new text on that board and pressing scan (answers
- * kept or re-judged by the existing carry rules). A failed request writes nothing: the
- * part's earlier session stays as it was.
- */
-export async function runPart(args: { strand: PortfolioStrandVM; text: string; lang: Lang; mock: boolean }): Promise<PartOutcome> {
+/** Answering a question changes progress, but keeps the identity of the original scan. */
+function reusable(prior: QuickCheckState | null, strand: PortfolioStrandVM, text: string): boolean {
+  const scanned = prior?.scanInput;
+  if (!prior?.views || !scanned || scanned.hasImages !== false || scanned.degraded !== false) return false;
+  if (prior.draft !== text || scanned.text !== text || scanned.board !== strand.id ||
+      scanned.version !== strand.contentVersion || scanned.limit !== (strand.charLimit ?? INPUT_CHAR_LIMIT)) return false;
+  const { en, zh } = prior.views;
+  if (![en, zh].every((view) =>
+    ScanViewModelSchema.safeParse(view).success && view.criterionId === strand.id && !view.degraded)) return false;
+  return en.mode === zh.mode && en.totalCount === zh.totalCount && en.satisfiedCount === zh.satisfiedCount &&
+    en.rows.length === zh.rows.length && en.rows.every((row, i) =>
+      row.pointId === zh.rows[i].pointId && row.status === zh.rows[i].status);
+}
+
+export async function runPart(args: { strand: PortfolioStrandVM; text: string; lang: Lang; mock: boolean; signal?: AbortSignal }): Promise<PartOutcome> {
   const { strand, text, lang, mock } = args;
-  const prior = loadSession(strand.id, lang);
-  // Persona fix round 2026-12-04, item 2: the same text as this part already holds, with a
-  // scan result: nothing to do. Scanning it again changed nothing in the text and dropped what
-  // the student's answers on that board had confirmed (an answer that is not in the draft does
-  // not survive a scan). Only a part whose text changed is scanned and replaced.
-  if (prior && prior.views && prior.draft === text) return "done";
+  const revision = sessionRevision(strand.id);
+  if (!revision || args.signal?.aborted) return "failed";
+  const prior = loadSession(strand.id, lang, true);
+  // A successful current scan can keep the ticks earned in later answers.
+  if (reusable(prior, strand, text)) return "done";
   let state: QuickCheckState = prior ?? { ...initialState, lang };
   state = reducer(state, { type: "SET_DRAFT", draft: text, truncated: overInputLimit(text, strand.charLimit) });
   const body = scanRequestBody(state, strand.id, lang, mock);
-  const result = await requestScan({ body, contentVersion: strand.contentVersion ?? "", charLimit: strand.charLimit });
-  if (!result.ok) return "failed";
+  const result = await requestScan({ body, contentVersion: strand.contentVersion ?? "", charLimit: strand.charLimit, signal: args.signal, accept: revision, deferCache: true });
+  if (!result.ok || args.signal?.aborted || !revision()) return "failed";
   const seq = state.seq + 1;
   state = reducer(state, { type: "SCAN_START", seq, text });
-  state = reducer(state, { type: "SCAN_OK", seq, response: result.response, scannedText: result.scannedText });
-  saveSession(state, strand.id);
+  state = reducer(state, { type: "SCAN_OK", seq, response: result.response, scannedText: result.scannedText, scanInput: result.scanInput });
+  if (result.response.result.degraded && prior) state = { ...state, answerDraft: prior.answerDraft };
+  if (!saveSession(state, strand.id)) return "failed";
+  result.persistCache?.();
   return "done";
 }
 

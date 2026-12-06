@@ -204,7 +204,14 @@ function QuickCheckScreenBody({
   } = chrome[state.lang];
   // F11: pictures in page memory only; a board that takes none never lists one
   const imageTray = useImageTray(images?.max ?? 0);
-  const scanWithImages = () => scan(images ? requestImages(imageTray.tray) : undefined);
+  const selectedImages = images ? requestImages(imageTray.tray) : undefined;
+  const answerPending = state.answerInFlight?.seq === state.seq;
+  const canScan = !answerPending && (!!state.draft.trim() || !!selectedImages?.length);
+  const scanWithImages = () => { if (canScan) return scan(selectedImages); };
+  const trayPanel = images && (
+    <ImageTray copy={images.copy} max={images.max} tray={imageTray.tray} notice={imageTray.notice}
+      onAdd={imageTray.addFiles} onToggle={imageTray.toggleKey} />
+  );
   // C photo addendum 1: pictures attached to an answer, sent with the scan's ticked ones; the
   // two together stay inside the one total the request can carry
   const answerTray = useImageTray(images?.answer ? MAX_ANSWER_IMAGES : 0, MAX_TOTAL_IMAGE_BYTES - tickedBytes(imageTray.tray));
@@ -213,7 +220,7 @@ function QuickCheckScreenBody({
   const limit = charLimit ?? INPUT_CHAR_LIMIT;
   // the reducer records which request failed; it is worded here, in the
   // language on screen now, so a toggle after the failure re-words it too
-  const errorText = state.error ? ui.errors[state.error] : null;
+  const errorText = state.error === "answer_unavailable" ? ui.teacher.answer_failed : state.error ? ui.errors[state.error] : null;
 
   // Round 4: the teacher selection. Ids only, so one catalog validates it for
   // both languages. A chosen teacher with no pack for this board is the C12
@@ -453,29 +460,19 @@ function QuickCheckScreenBody({
                 ? {
                     images: {
                       copy: images.copy,
-                      tray: (
-                        <ImageTray
-                          copy={images.copy}
-                          max={images.max}
-                          tray={imageTray.tray}
-                          notice={imageTray.notice}
-                          onAdd={imageTray.addFiles}
-                          onToggle={imageTray.toggleKey}
-                        />
-                      ),
-                      ticked: requestImages(imageTray.tray).length,
+                      tray: trayPanel,
                       onPaste: imageTray.addFiles,
-                      onSlides: (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[]) => {
-                        void (async () => {
-                          const { unzip } = await import("fflate");
-                          const found = await readSlideImages(bytes, (data, opts) =>
-                            new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))), ticked);
-                          imageTray.setSlideImages(found, new Map(slides.map((sl) => [sl.position, sl.title ?? sl.preview])));
-                        })();
+                      onSlides: async (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[], signal: AbortSignal) => {
+                        const { unzip } = await import("fflate");
+                        const found = await readSlideImages(bytes, (data, opts) =>
+                          new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))), ticked);
+                        if (signal.aborted) return 0;
+                        return imageTray.setSlideImages(found, new Map(slides.map((sl) => [sl.position, sl.title ?? sl.preview])), signal);
                       },
                     },
                   }
                 : {})}
+              canScan={canScan}
               scanLabel={ui.input.scan_button}
               value={state.draft}
               // A2 fix round 2, L1: worked out from the draft against this board's cap, not
@@ -507,6 +504,10 @@ function QuickCheckScreenBody({
           </>
         )}
 
+        {panel === "workbench" && !inSummary && images && imageTray.tray.length === 0 && (state.scanInput?.hasImages || !state.scannedText?.trim() ||
+          view?.rows.some(row => row.evidenceImage || row.evidenceImages)) && (
+          <p className="text-sm text-muted">{images.copy.memory_note}</p>
+        )}
         {panel === "workbench" && view && (
           <>
             {/* Batch 0 item 1: an answer that failed to send must be visible
@@ -575,6 +576,7 @@ function QuickCheckScreenBody({
                 copiedNote={ui.submit.copied_note}
                 backLabel={ui.submit.back_button}
                 onPickGap={(pointId) => {
+                  if (answerPending) return;
                   setStudentMoved(true);
                   dispatch({ type: "CLOSE_SUBMIT" });
                   dispatch({ type: "CHOOSE_GAP", pointId });
@@ -596,6 +598,9 @@ function QuickCheckScreenBody({
                 insertedKeys={state.insertedAnswers}
                 onInserted={(key) => dispatch({ type: "MARK_INSERTED", key })}
                 finalScanLabel={ui.submit.final_scan_button}
+                canScan={canScan}
+                answerPending={answerPending}
+                imageTray={trayPanel}
                 onFinalScan={scanWithImages}
                 scanning={state.phase === "scanning"}
                 scanningStages={[
@@ -766,7 +771,7 @@ function QuickCheckScreenBody({
                 reviseAction={ui.revise.action}
                 studentMoved={studentMoved}
                 answerDraft={state.answerDraft}
-                busy={state.phase === "verifying"}
+                busy={answerPending}
                 onAnswerChange={(text) => dispatch({ type: "SET_ANSWER_DRAFT", text })}
                 onSubmit={submitWithImages}
                 {...(images?.answer
@@ -819,7 +824,7 @@ function QuickCheckScreenBody({
               })()
             )}
 
-            {gapPickerOpen && state.phase === "reviewing" && (
+            {gapPickerOpen && !answerPending && state.phase === "reviewing" && (
               <GapPicker
                 heading={ui.fixnext.gap_picker_heading}
                 hint={ui.fixnext.gap_picker_hint}
@@ -895,7 +900,7 @@ function QuickCheckScreenBody({
                 skippedAction={ui.checklist.skipped_action}
                 activePointId={active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}
-                onPick={(pointId) => {
+                onPick={answerPending ? undefined : (pointId) => {
                   setStudentMoved(true);
                   dispatch({ type: "CHOOSE_GAP", pointId });
                 }}
@@ -991,6 +996,8 @@ function QuickCheckScreenBody({
                 {/* F18: a link for a classmate, and their reply; neither touches the checklist */}
                 {peer && (
                   <PeerBoardTools
+                    key={JSON.stringify([board, state.lang, state.draft])}
+                    errorTitle={ui.errors.title}
                     copy={ui.peer}
                     lang={state.lang}
                     boardId={board}

@@ -139,6 +139,22 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
   // bumped when a part's session may have changed, so its row is read again
   const [tick, setTick] = useState(0);
   const restored = useRef(false);
+  const generation = useRef(new AbortController());
+  const pending = useRef(new Set<string>());
+  const invalidate = useCallback(() => {
+    generation.current.abort();
+    generation.current = new AbortController();
+    pending.current.clear();
+    return generation.current.signal;
+  }, []);
+  useEffect(() => {
+    const leave = () => { invalidate(); };
+    window.addEventListener("pagehide", leave);
+    return () => {
+      window.removeEventListener("pagehide", leave);
+      leave();
+    };
+  }, [invalidate]);
 
   useEffect(() => {
     if (restored.current) return;
@@ -167,7 +183,7 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
   const mock = () => new URLSearchParams(window.location.search).has("mock");
 
   /** Place what the heading rules left; the one model call, only when something is left. */
-  const place = useCallback(async (result: SplitResult, from: "pptx" | "paste") => {
+  const place = useCallback(async (result: SplitResult, from: "pptx" | "paste", signal: AbortSignal) => {
     const payload = sortPayload(result.units);
     const placed = { type: "PLACED" as const, source: from, blank: result.blank, images: result.images };
     if (payload.length === 0) {
@@ -176,23 +192,25 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     }
     dispatch({ ...placed, units: result.units, sortFailed: false, screen: "sorting" });
     let answers: Record<string, string> | null = null;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), PORTFOLIO_SORT_CLIENT_TIMEOUT_MS);
     try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), PORTFOLIO_SORT_CLIENT_TIMEOUT_MS);
       const res = await fetch("/api/portfolio-sort", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ units: payload, mock: mock() }),
-        signal: controller.signal,
+        signal: AbortSignal.any([signal, controller.signal]),
       });
-      clearTimeout(timer);
       if (res.ok) {
         const body = (await res.json()) as PortfolioSortResponse;
         if (body.state === "ok") answers = body.results;
       }
     } catch {
       // falls through to the manual choice below
+    } finally {
+      clearTimeout(timer);
     }
+    if (signal.aborted) return;
     // a unit the model call could not place is for the student to place; a unit beyond the 120th was never sent
     const failed = answers === null || result.units.some((u) => u.needsAi && !(u.id in (answers ?? {})));
     dispatch({ type: "UNITS", units: applySort(result.units, answers), sortFailed: failed });
@@ -201,12 +219,14 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
   const chooseFile = useCallback(
     async (file: File | undefined) => {
       if (!file) return;
+      const signal = invalidate();
       setError(null);
       setReading(true);
       try {
         const bytes = new Uint8Array(await file.arrayBuffer());
         const { unzip } = await import("fflate");
         const read = await readPptx(bytes, (data, opts) => new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))));
+        if (signal.aborted) return;
         if (!read.ok) {
           setError(read.error);
           return;
@@ -214,12 +234,14 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
         setLayoutFile(file);
         setLayoutResult(null);
         const pages = read.slides.map((s) => ({ position: s.position, text: s.text, title: s.title, images: s.images, hidden: s.hidden }));
-        await place(splitSlides(pages, vocab), "pptx");
+        await place(splitSlides(pages, vocab), "pptx", signal);
+      } catch {
+        if (!signal.aborted) setError("unreadable");
       } finally {
-        setReading(false);
+        if (!signal.aborted) setReading(false);
       }
     },
-    [place, vocab, setLayoutResult]
+    [place, vocab, setLayoutResult, invalidate]
   );
 
   const sortPaste = useCallback(async () => {
@@ -227,8 +249,9 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     setError(null);
     setLayoutFile(null);
     setLayoutResult(null);
-    await place(splitPaste(paste, vocab), "paste");
-  }, [paste, place, vocab, setLayoutResult]);
+    setReading(false);
+    await place(splitPaste(paste, vocab), "paste", invalidate());
+  }, [paste, place, vocab, setLayoutResult, invalidate]);
 
   /** the student's choice for a page, or the sort's preselection where they made none */
   const selectionOf = useCallback((u: Unit) => selected[u.id] ?? u.selected, [selected]);
@@ -240,9 +263,13 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
   const toRun = useMemo(() => partsToRun(vocab, texts), [vocab, texts]);
 
   const runOne = useCallback(
-    async (strand: PortfolioStrandVM) => {
+    async (strand: PortfolioStrandVM, signal: AbortSignal) => {
+      if (signal.aborted || pending.current.has(strand.id)) return;
+      pending.current.add(strand.id);
       setRuns((r) => ({ ...r, [strand.id]: "running" }));
-      const outcome = await runPart({ strand, text: texts[strand.id], lang: initialLang, mock: mock() });
+      const outcome = await runPart({ strand, text: texts[strand.id], lang: initialLang, mock: mock(), signal });
+      if (signal.aborted) return;
+      pending.current.delete(strand.id);
       setRuns((r) => ({ ...r, [strand.id]: outcome === "done" ? "done" : "failed" }));
       setTick((t) => t + 1);
       return outcome;
@@ -256,15 +283,18 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     track("portfolio_run", null, parts.length);
     dispatch({ type: "SCREEN", screen: "results" });
     setRuns(Object.fromEntries(parts.map((p) => [p.id, "queued" as const])));
-    await runPool(parts.map((p) => () => runOne(p)), PORTFOLIO_CONCURRENCY);
-  }, [vocab, texts, runOne]);
+    const signal = invalidate();
+    await runPool(parts.map((p) => () => runOne(p, signal)), PORTFOLIO_CONCURRENCY, signal);
+  }, [vocab, texts, runOne, invalidate]);
 
   const retry = useCallback((id: string) => {
     const strand = vocab.find((s) => s.id === id);
-    if (strand && texts[id]) void runOne(strand);
+    if (strand && texts[id]) void runOne(strand, generation.current.signal);
   }, [vocab, texts, runOne]);
 
   const startOver = useCallback(() => {
+    invalidate();
+    setReading(false);
     try {
       sessionStorage.removeItem(PORTFOLIO_KEY);
     } catch {
@@ -276,7 +306,7 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     setError(null);
     setLayoutFile(null);
     setLayoutResult(null);
-  }, [setLayoutResult]);
+  }, [setLayoutResult, invalidate]);
 
   /** the parts that already hold a draft this run would replace: read from their own sessions, in the browser only */
   const replacing = useMemo(
@@ -302,7 +332,11 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     lang,
     setLang,
     screen,
-    setScreen: (screen: Screen) => dispatch({ type: "SCREEN", screen }),
+    setScreen: (screen: Screen) => {
+      invalidate();
+      setRuns({});
+      dispatch({ type: "SCREEN", screen });
+    },
     source,
     units,
     blank,

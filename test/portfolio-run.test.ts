@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getContentPack, getUiCopy } from "@/content/registry";
 import { runMockScan } from "@/lib/mock";
 import { buildScanViewModel } from "@/lib/viewmodel";
-import { initialState, loadSession, reducer, scanRequestBody, type QuickCheckState } from "@/hooks/useQuickCheck";
+import { clearSession, initialState, loadSession, saveSession, reducer, requestScan, scanRequestBody, type QuickCheckState } from "@/hooks/useQuickCheck";
 import { buildPortfolioStrands } from "@/lib/portfolio-chrome";
 import { partsReplacing, partsToRun, rowStatus, runPart, runPool } from "@/lib/portfolio-run";
 import type { AnalyzeResponse } from "@/lib/types";
@@ -66,6 +66,23 @@ describe("runPool", () => {
     expect(order).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
     expect(out).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
   });
+  it("stops taking new work as soon as the generation is cancelled", async () => {
+    const controller = new AbortController();
+    let finish!: () => void;
+    const wait = new Promise<void>(done => { finish = done; });
+    const started: number[] = [];
+    const tasks = Array.from({ length: 7 }, (_, index) => async () => {
+      started.push(index);
+      await wait;
+      return index;
+    });
+    const result = runPool(tasks, 2, controller.signal);
+    expect(started).toEqual([0, 1]);
+    controller.abort();
+    finish();
+    expect(await result).toEqual([0, 1, null, null, null, null, null]);
+    expect(started).toEqual([0, 1]);
+  });
   it("a task that throws is a null and does not stop the others", async () => {
     const out = await runPool([async () => 1, async () => { throw new Error("x"); }, async () => 3], 2);
     expect(out).toEqual([1, null, 3]);
@@ -122,6 +139,172 @@ describe("runPart writes the part's own session", () => {
     stubFetch(false);
     expect(await runPart({ strand: A1, text: "different text", lang: "en", mock: false })).toBe("failed");
     expect(store.get([...store.keys()].find((k) => k.startsWith("edubridge.quickcheck"))!)).toBe(before);
+  });
+});
+
+describe("discarding obsolete portfolio work", () => {
+  it("a late body cannot overwrite a newer scan or cache it", async () => {
+    let resume!: (r: AnalyzeResponse) => void;
+    const late = new Promise<AnalyzeResponse>((resolve) => { resume = resolve; });
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: () => late })
+      .mockResolvedValueOnce({ ok: true, json: response }));
+    const old = runPart({ strand: A1, text: "Earlier constructed input", lang: "en", mock: false });
+    await runPart({ strand: A1, text: "Later constructed input", lang: "en", mock: false });
+    const saved = new Map(store);
+    resume(response());
+    await old;
+    expect(store).toEqual(saved);
+  });
+});
+
+describe("portfolio cancellation and save revisions", () => {
+  const args = { strand: A1, text: TEXT, lang: "en" as const, mock: false };
+  it.each(["abort", "same-text edit", "clear", "clear all"] as const)("drops a late body after %s", async (reason) => {
+    let resume!: (response: AnalyzeResponse) => void;
+    const body = new Promise<AnalyzeResponse>((done) => { resume = done; });
+    const controller = new AbortController();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: () => body }));
+    const request = runPart({ ...args, signal: controller.signal });
+    await Promise.resolve();
+    if (reason === "abort") controller.abort();
+    if (reason === "same-text edit") saveSession({ ...initialState, draft: TEXT, answerDraft: "Saved pending answer." }, "A1");
+    if (reason === "clear") clearSession({ board: "A1" });
+    if (reason === "clear all") clearSession();
+    const checkpoint = new Map(store);
+    resume(response());
+    expect(await request).toBe("failed");
+    expect(store).toEqual(checkpoint);
+  });
+  it("rejects the old response after the identical snapshot is cleared and recreated", async () => {
+    const snapshot = { ...initialState, draft: TEXT };
+    saveSession(snapshot, "A1");
+    let release!: (response: AnalyzeResponse) => void;
+    const late = new Promise<AnalyzeResponse>((resolve) => { release = resolve; });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: () => late }));
+    const oldRun = runPart(args);
+    await Promise.resolve();
+    clearSession({ board: "A1" });
+    saveSession(snapshot, "A1");
+    const recreated = new Map(store);
+    release(response());
+    expect(await oldRun).toBe("failed");
+    expect(store).toEqual(recreated);
+  });
+
+  it("restores the original board when storage fails while saving the last-board marker", async () => {
+    saveSession({ ...initialState, draft: "Previous saved text" }, "A1");
+    const before = new Map(store);
+    const originalWrite = sessionStorage.setItem.bind(sessionStorage);
+    vi.spyOn(sessionStorage, "setItem").mockImplementation((key, value) => {
+      if (key !== "edubridge.quickcheck.v4") throw Error("Storage unavailable");
+      originalWrite(key, value);
+    });
+    stubFetch();
+    expect(await runPart(args)).toBe("failed");
+    expect(store).toEqual(before);
+  });
+
+  it("refuses to overwrite malformed or unreadable storage", async () => {
+    const sent = stubFetch();
+    store.set("edubridge.quickcheck.v4", "{");
+    expect(await runPart(args)).toBe("failed");
+    expect(store.get("edubridge.quickcheck.v4")).toBe("{");
+    vi.spyOn(sessionStorage, "getItem").mockImplementation(() => { throw Error("blocked"); });
+    expect(await runPart(args)).toBe("failed");
+    expect(sent).toHaveLength(0);
+  });
+});
+
+describe("only an identified successful scan may be reused", () => {
+  const args = { strand: A1, text: TEXT, lang: "en" as const, mock: false };
+  it("the default cap and an explicit default are one identity; editing and undoing keeps it", async () => {
+    const sent = stubFetch();
+    let s = { ...initialState, draft: TEXT };
+    const scan = await requestScan({body:scanRequestBody(s,"A1","en",false),contentVersion:A1.contentVersion!});
+    if (!scan.ok) throw new Error("Expected a completed scan");
+    s = reducer(s,{type:"SCAN_START",seq:1,text:TEXT});
+    s = reducer(s,{type:"SCAN_OK",seq:1,response:scan.response,scannedText:scan.scannedText,scanInput:scan.scanInput});
+    s = reducer(s,{type:"SET_DRAFT", draft:TEXT+" changed", truncated:false});
+    s = reducer(s,{type:"SET_DRAFT", draft:TEXT, truncated:false});
+    saveSession(s,"A1");
+    await runPart(args);
+    expect(sent).toHaveLength(1);
+    await runPart({ ...args, strand: {...A1,charLimit:1234} });
+    expect(sent).toHaveLength(2);
+  });
+  it("repeated degraded retries preserve the pending answer; a failed retry leaves the whole snapshot alone", async () => {
+    const r = response();
+    r.result.degraded = r.views.en.degraded = r.views.zh.degraded = true;
+    vi.stubGlobal("fetch",vi.fn().mockResolvedValue({ok:true,json:async()=>r}));
+    saveSession({...initialState,draft:TEXT,answerDraft:"Keep until retry."},"A1");
+    for (let i=0;i<2;i++) {
+      expect(await runPart(args)).toBe("done");
+      expect(loadSession("A1","en")?.answerDraft).toBe("Keep until retry.");
+      expect(rowStatus(loadSession("A1","en"))).toBe("degraded");
+    }
+    expect(fetch).toHaveBeenCalledTimes(2);
+    const before = new Map(store);
+    stubFetch(false);
+    expect(await runPart(args)).toBe("failed");
+    expect(store).toEqual(before);
+  });
+  it.each(["absent", "wrong board", "language disagreement", "malformed"])("tries again for a %s bilingual view", async (damage) => {
+    stubFetch();
+    await runPart(args);
+    const key = "edubridge.quickcheck.v4";
+    const state = JSON.parse(store.get(key)!);
+    if (damage === "absent") delete state.views.zh;
+    if (damage === "malformed") delete state.views.zh.title;
+    if (damage === "wrong board") state.views.en.criterionId = "B2";
+    if (damage === "language disagreement") state.views.zh.degraded = true;
+    state.answers = { problem: [{ text: "Retain the earlier response.", questionId: "q", span: null, at: "" }] };
+    store.set(key, JSON.stringify(state));
+    store.delete("edubridge.scancache.v1");
+    const sent = stubFetch();
+    expect(await runPart(args)).toBe("done");
+    expect(sent).toHaveLength(1);
+    expect(loadSession("A1","en")?.answers).toEqual(state.answers);
+  });
+
+  it("a successful short-draft result is reusable", async () => {
+    const result = runMockScan(A1pack, "short", {}, "en");
+    const payload = { result, views: { en: buildScanViewModel(A1pack,getUiCopy("en"),result,"en"),
+      zh: buildScanViewModel(A1pack,getUiCopy("zh"),result,"zh") } };
+    expect(result.mode).toBe("low_information");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ok:true,json:async()=>payload}));
+    await runPart({...args,text:"short"});
+    store.delete("edubridge.scancache.v1");
+    await runPart({...args,text:"short"});
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("a missing session identity can still use an existing successful cache entry", async () => {
+    const sent = stubFetch();
+    await runPart(args);
+    saveSession({...initialState,draft:TEXT},"A1");
+    await runPart(args);
+    expect(sent).toHaveLength(1);
+    expect(loadSession("A1","en")?.scanInput?.version).toBe(A1.contentVersion);
+  });
+  it.each(["degraded", "old-version", "edited"] as const)("resubmits after %s", async (kind) => {
+    const first = response();
+    if (kind === "degraded") {
+      first.result.degraded = first.views.en.degraded = first.views.zh.degraded = true;
+    }
+    if (kind === "old-version") first.result.contentVersion = "previous";
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => first }));
+    await runPart({ strand: A1, text: TEXT, lang: "en", mock: false });
+    store.delete("edubridge.scancache.v1");
+    let text = TEXT;
+    if (kind === "edited") {
+      text += " Edited after scan.";
+      const saved = loadSession("A1", "en")!;
+      saveSession(reducer(saved, { type: "SET_DRAFT", draft: text, truncated: false }), "A1");
+    }
+    const sent = stubFetch();
+    expect(await runPart({ strand: A1, text, lang: "en", mock: false })).toBe("done");
+    expect(sent).toHaveLength(1);
   });
 });
 

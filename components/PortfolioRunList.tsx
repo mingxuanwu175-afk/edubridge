@@ -57,7 +57,7 @@ export function PortfolioRunList({ chrome, lang, rows, skipped, onRetry, onBack,
               <p className="text-sm font-bold text-ink">{r.strand.label[lang]}</p>
               <p className="mt-0.5 text-sm text-muted">{text(r)}</p>
             </div>
-            {(r.status === "failed" || r.status === "not_run") && (
+            {(r.status === "failed" || r.status === "not_run" || r.status === "degraded") && (
               <button type="button" className={secondary} onClick={() => onRetry(r.strand.id)}>
                 {c.retry_button}
               </button>

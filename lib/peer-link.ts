@@ -84,13 +84,25 @@ export function buildRequest(board: string, day: string, draft: string | null): 
 export const encodeRequest = (r: PeerRequest) => pack(REQ, PeerRequestSchema.parse(r));
 export const encodeReply = (r: PeerReply) => pack(REP, PeerReplySchema.parse(r));
 
+function boardAcceptsDraft(boards: PeerBoards, board: string, draft: string | null) {
+  return Object.hasOwn(boards.checkpoints, board) && (draft === null ||
+    (Object.hasOwn(boards.limits, board) && draft.length <= boards.limits[board]));
+}
+
+export async function makePeerRequest(origin: string, lang: "en" | "zh", boards: PeerBoards, board: string, day: string, draft: string | null) {
+  if (!boardAcceptsDraft(boards, board, null)) throw new Error("Unknown board");
+  if (draft?.trim() && boardAcceptsDraft(boards, board, draft)) {
+    const url = shareUrl(origin, lang, await encodeRequest(buildRequest(board, day, draft)));
+    if (fitsLink(url)) return { url, tooLong: false };
+  }
+  return { url: shareUrl(origin, lang, await encodeRequest(buildRequest(board, day, null))), tooLong: !!draft?.trim() };
+}
+
 export async function decodeRequest(fragment: string, boards: PeerBoards): Promise<PeerRequest | null> {
   const parsed = PeerRequestSchema.safeParse(await unpack(fragment, REQ));
   if (!parsed.success) return null;
   const r = parsed.data;
-  if (!boards.checkpoints[r.board]) return null;
-  if (r.draft !== null && r.draft.length > (boards.limits[r.board] ?? 0)) return null;
-  return r;
+  return boardAcceptsDraft(boards, r.board, r.draft) ? r : null;
 }
 
 /** A reply: an unknown board is not read; an unknown checkpoint is dropped; a second pick for one checkpoint is dropped. */

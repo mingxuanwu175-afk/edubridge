@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fillTemplate } from "@/lib/viewmodel";
 import { PPTX_MAX_BYTES, readPptx, tickedText, type PptxError, type PptxSlide } from "@/lib/pptx";
 import type { UiCopy } from "@/lib/types";
 import { PptxLayoutPanel } from "./PptxLayoutPanel";
 
 /** F11: the ticked slides were just put in the box; their pictures go to the tray. */
-export type SlidesInserted = (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[]) => void;
+export type SlidesInserted = (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[], signal: AbortSignal) => Promise<number>;
 
 interface Props {
   copy: UiCopy["input"]["pptx"];
@@ -26,7 +26,7 @@ type View =
   | { kind: "reading" }
   | { kind: "error"; error: PptxError }
   | { kind: "list"; slides: PptxSlide[]; images: number }
-  | { kind: "inserted" };
+  | { kind: "inserted"; imageOnlyDraft?: string };
 
 /**
  * A3: choose a .pptx, tick the slides, put their text in the box. The file is
@@ -42,29 +42,69 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
   // F15: the chosen file, in memory only, read again only when the layout button is pressed
   const [file, setFile] = useState<File | null>(null);
 
+  const batch = useRef<AbortController | null>(null);
+  const [processing, setProcessing] = useState(false);
+  const [noPictures, setNoPictures] = useState(false);
+  const resetBatch = () => {
+    batch.current?.abort();
+    setProcessing(false);
+    setNoPictures(false);
+  };
+  useEffect(() => () => batch.current?.abort(), []);
+
   async function choose(file: File | undefined) {
     if (!file) return;
+    resetBatch();
     if (file.size > PPTX_MAX_BYTES) {
       setView({ kind: "error", error: "too_big" });
       return;
     }
+    const controller = new AbortController();
+    batch.current = controller;
     setView({ kind: "reading" });
     setTicked(new Set());
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    fileBytes.current = images ? bytes : null;
-    const { unzip } = await import("fflate");
-    const result = await readPptx(bytes, (data, opts) =>
-      new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files))))
-    );
-    setFile(result.ok ? file : null);
-    setView(result.ok ? { kind: "list", slides: result.slides, images: result.images } : { kind: "error", error: result.error });
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const { unzip } = await import("fflate");
+      const result = await readPptx(bytes, (data, opts) =>
+        new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))),
+        !!images
+      );
+      if (controller.signal.aborted) return;
+      fileBytes.current = images && result.ok ? bytes : null;
+      setFile(result.ok ? file : null);
+      setView(result.ok ? { kind: "list", slides: result.slides, images: result.images } : { kind: "error", error: result.error });
+    } catch {
+      if (!controller.signal.aborted) setView({ kind: "error", error: "unreadable" });
+    }
   }
 
   const reset = () => {
+    resetBatch();
     setView({ kind: "idle" });
     setTicked(new Set());
     setFile(null);
     if (input.current) input.current.value = "";
+  };
+  const selectedText = view.kind === "list" ? tickedText(view.slides, ticked) : "";
+  const imagesOnly = !!images && ticked.size > 0 && !selectedText.trim();
+  const insert = async () => {
+    if (view.kind !== "list" || !ticked.size || processing) return;
+    resetBatch();
+    const controller = new AbortController();
+    batch.current = controller;
+    if (!imagesOnly) onInsert(selectedText);
+    if (images && fileBytes.current) {
+      setProcessing(true);
+      const count = await images.onSlides(fileBytes.current, ticked, view.slides, controller.signal).catch(() => 0);
+      if (controller.signal.aborted) return;
+      setProcessing(false);
+      if (imagesOnly && count === 0) {
+        setNoPictures(true);
+        return;
+      }
+    }
+    setView(imagesOnly ? { kind: "inserted", imageOnlyDraft: current } : { kind: "inserted" });
   };
   const secondary =
     "btn btn-secondary";
@@ -77,7 +117,12 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
         type="file"
         accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
         className="hidden"
-        onChange={(e) => void choose(e.target.files?.[0])}
+        onChange={(e) => {
+          const selected = e.currentTarget.files?.[0];
+          if (!selected) return;
+          e.currentTarget.value = "";
+          void choose(selected);
+        }}
       />
       {view.kind !== "list" && (
         <div className="flex flex-wrap items-center gap-3">
@@ -89,10 +134,14 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
       )}
       {view.kind === "idle" && <p className="mt-1.5 text-sm leading-relaxed text-muted">{images ? images.chooseNote : copy.choose_note}</p>}
       {view.kind === "idle" && <p className="mt-0.5 text-sm leading-relaxed text-muted">{copy.managebac_note}</p>}
-      {view.kind === "inserted" && <p className="mt-1.5 text-sm leading-relaxed text-muted">{copy.inserted_note}</p>}
+      {view.kind === "inserted" && (view.imageOnlyDraft === undefined || view.imageOnlyDraft === current) && (
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">
+          {view.imageOnlyDraft === undefined ? copy.inserted_note : copy.image_only_inserted_note}
+        </p>
+      )}
       {view.kind === "error" && (
         <p role="alert" className="mt-2 rounded-xl bg-danger-tint px-3 py-2 text-sm text-danger-ink">
-          {copy[`error_${view.error}`]}
+          {images && view.error === "no_text" ? copy.empty_content : copy[`error_${view.error}`]}
         </p>
       )}
       {view.kind === "list" && (
@@ -117,8 +166,10 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
                   <input
                     type="checkbox"
                     className="mt-1"
+                    disabled={processing}
                     checked={ticked.has(s.position)}
                     onChange={(e) => {
+                      setNoPictures(false);
                       const next = new Set(ticked);
                       if (e.target.checked) next.add(s.position);
                       else next.delete(s.position);
@@ -134,10 +185,10 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
             ))}
           </ul>
           <div className="mt-2 flex gap-4">
-            <button type="button" className={link} onClick={() => setTicked(new Set(view.slides.map((s) => s.position)))}>
+            <button type="button" className={link} disabled={processing} onClick={() => { setNoPictures(false); setTicked(new Set(view.slides.map((s) => s.position))); }}>
               {copy.tick_all_button}
             </button>
-            <button type="button" className={link} onClick={() => setTicked(new Set())}>
+            <button type="button" className={link} disabled={processing} onClick={() => { setNoPictures(false); setTicked(new Set()); }}>
               {copy.clear_ticks_button}
             </button>
           </div>
@@ -145,16 +196,14 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
             <button
               type="button"
               className={secondary}
-              disabled={ticked.size === 0}
-              onClick={() => {
-                onInsert(tickedText(view.slides, ticked));
-                if (images && fileBytes.current) images.onSlides(fileBytes.current, ticked, view.slides);
-                setView({ kind: "inserted" });
-              }}
+              disabled={ticked.size === 0 || processing}
+              onClick={() => void insert()}
             >
-              {copy.insert_button}
+              {imagesOnly ? copy.image_only_insert_button : copy.insert_button}
             </button>
-            {current.trim() && <span className="text-sm text-muted">{copy.replace_note}</span>}
+            {processing && <span role="status">{copy.reading}</span>}
+            {noPictures && <span role="status">{copy.image_only_no_usable_images}</span>}
+            {current.trim() && !imagesOnly && <span className="text-sm text-muted">{copy.replace_note}</span>}
           </div>
         </div>
       )}

@@ -38,6 +38,10 @@
       "error_old_or_locked": "这是旧版的 .ppt 文件，或者设了密码，这里读不了。把文字复制进输入框，或者另存为 .pptx 再选一次。",
       "error_unreadable": "这个文件读不出来。打开它，把文字复制进输入框。",
       "error_too_big": "这个文件超过 50 MB，这里读不了。把文字复制进输入框。",
+      "image_only_insert_button": "列出勾选页的图片",
+      "image_only_inserted_note": "输入框里的文字没有改。在下面的图片区勾上要检查的图片，再扫描。",
+      "image_only_no_usable_images": "勾上的几页没有读出能使用的图片。换几页，或者把作业的文字复制进输入框。",
+      "empty_content": "这份 PPT 里没有读到文字或可用的图片。换一个文件。",
       "error_no_text": "这些幻灯片上没有读到文字。作业要是在图片里，就自己打进输入框。",
       "layout": {
         "heading": "PPT 版面",
