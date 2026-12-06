@@ -108,6 +108,11 @@ export function setCachedVerdict(key: string, verdict: AiVerdict): void {
   }
 }
 
+/** Invalidating one raw response must not evict unrelated successful judgments. */
+export function deleteCachedVerdict(key: string): void {
+  store.delete(key);
+}
+
 /** Test seam. */
 export function clearVerdictCache(): void {
   store.clear();

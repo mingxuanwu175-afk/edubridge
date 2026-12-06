@@ -15,6 +15,7 @@ import { buildImageSystemPrompt, buildImageUserContent } from "./image-prompt";
 import type { AnalyzeImage } from "@/lib/types";
 import { sendBeforeDeadline } from "./attempts";
 import { MIN_SCAN_ATTEMPT_MS, SERVER_DEADLINE_MS } from "@/lib/request-timing";
+import { checkScanVerdictSet } from "./verdict-integrity";
 
 /**
  * Layer 2 — LLM adjudication via structured output.
@@ -114,7 +115,7 @@ export async function callAnalysis(
       for (const block of response.content) {
         if (block.type !== "text" || block.text.trim().length === 0) continue;
         const parsed = schema.safeParse(safeJson(block.text));
-        if (parsed.success) return parsed.data as AiVerdict;
+        if (parsed.success && checkScanVerdictSet(criterion, parsed.data)) return parsed.data as AiVerdict;
       }
       // Instrumentation: without these fields a truncation, a refusal and a
       // genuine schema miss are indistinguishable in the logs, and each one
