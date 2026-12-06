@@ -1,0 +1,2013 @@
+{
+  "version": 1,
+  "runsPerFamily": 3,
+  "families": [
+    {
+      "id": "A1-scan",
+      "board": "A1",
+      "kind": "scan",
+      "runner": "test/regression.test.ts",
+      "flag": "RUN_REGRESSION",
+      "runs": 3,
+      "rosterSize": 17,
+      "immutableFiles": [
+        {
+          "path": "test/regression.test.ts",
+          "sha256": "874dbcbcda82fd0929b9bffcd7b6089438acfe0022fa11beda77cd713c55b9f8"
+        },
+        {
+          "path": "test/fixtures/student-samples.ts",
+          "sha256": "7abb27d3fd7521c433a3d1487af52693c925e18ba215c9d3076f345d918f728d"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A1-answer",
+      "board": "A1",
+      "kind": "answer",
+      "runner": "test/answer-regression.test.ts",
+      "flag": "RUN_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 9,
+      "immutableFiles": [
+        {
+          "path": "test/answer-regression.test.ts",
+          "sha256": "1af3c6719eba55767f56da9f5e5b3ddcba2600887921d905f21b5d6c0631d78c"
+        },
+        {
+          "path": "test/fixtures/answer-samples.ts",
+          "sha256": "b2840c7868f5c9ba5ec1148d661a8b6e4d883a8a05c4367adf65a0a1f5346298"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A2-scan",
+      "board": "A2",
+      "kind": "scan",
+      "runner": "test/a2-regression.test.ts",
+      "flag": "RUN_A2_REGRESSION",
+      "runs": 3,
+      "rosterSize": 76,
+      "immutableFiles": [
+        {
+          "path": "test/a2-regression.test.ts",
+          "sha256": "99566573b6136cf375b57aabb8bcf1195405e42d057ec72cc29402c9f9dd57ba"
+        },
+        {
+          "path": "test/fixtures/a2-student-samples.ts",
+          "sha256": "29d873f07a4ef138ac7e57b29c353876fb7bed25f159a64bf0cfa13d981b91d6"
+        },
+        {
+          "path": "test/fixtures/a2-gate-table.ts",
+          "sha256": "b9b6db4d93562eaa591cccdf0138abae3deb1e7b9e1e56924c50aa1f70c7deca"
+        },
+        {
+          "path": "test/fixtures/a2-boundary-gates.ts",
+          "sha256": "a7ffe81a444ee03793328f6efbc6a6aee3cdcf44759ae616a620efa38d6bd3f7"
+        },
+        {
+          "path": "test/helpers/a2-scan-gates.ts",
+          "sha256": "f23f229eaa91e221c10706ad50a0e174946b81f8a24f52dcf535b4367af44a70"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A2-answer",
+      "board": "A2",
+      "kind": "answer",
+      "runner": "test/a2-answer-regression.test.ts",
+      "flag": "RUN_A2_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 98,
+      "immutableFiles": [
+        {
+          "path": "test/a2-answer-regression.test.ts",
+          "sha256": "4f27e1ad4e8e7e3857350c9f8a02c7ab686a19a8a38ef8be392d23251b267e1b"
+        },
+        {
+          "path": "test/fixtures/a2-answer-samples.ts",
+          "sha256": "52a9c12566ba91d6cd80cab445ffff22049f592c246713ea2410dceb3c3b5306"
+        },
+        {
+          "path": "test/fixtures/a2-gate-table.ts",
+          "sha256": "b9b6db4d93562eaa591cccdf0138abae3deb1e7b9e1e56924c50aa1f70c7deca"
+        },
+        {
+          "path": "test/fixtures/a2-boundary-gates.ts",
+          "sha256": "a7ffe81a444ee03793328f6efbc6a6aee3cdcf44759ae616a620efa38d6bd3f7"
+        },
+        {
+          "path": "test/helpers/a2-answer-gates.ts",
+          "sha256": "137a15a4d9fba0499448d4b16dd69c0bcef90e8f827d3a763d1ba0a3ba8a605f"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A2-boundary",
+      "board": "A2",
+      "kind": "boundary",
+      "runner": "test/a2-boundary-regression.test.ts",
+      "flag": "RUN_A2_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 11,
+      "immutableFiles": [
+        {
+          "path": "test/a2-boundary-regression.test.ts",
+          "sha256": "91c38efa3c396223330869b0b339e5abb296906c36cf2ed83826d6f4a54aee79"
+        },
+        {
+          "path": "test/fixtures/a2-boundary-inputs.ts",
+          "sha256": "0f0666b7df2d02a1989a05290b307e29ab91fcbd837fd7dbd7da66d09b2ee0d5"
+        },
+        {
+          "path": "test/fixtures/a2-gate-table.ts",
+          "sha256": "b9b6db4d93562eaa591cccdf0138abae3deb1e7b9e1e56924c50aa1f70c7deca"
+        },
+        {
+          "path": "test/fixtures/a2-boundary-gates.ts",
+          "sha256": "a7ffe81a444ee03793328f6efbc6a6aee3cdcf44759ae616a620efa38d6bd3f7"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A3-scan",
+      "board": "A3",
+      "kind": "scan",
+      "runner": "test/a3-regression.test.ts",
+      "flag": "RUN_A3_REGRESSION",
+      "runs": 3,
+      "rosterSize": 49,
+      "immutableFiles": [
+        {
+          "path": "test/a3-regression.test.ts",
+          "sha256": "c3327f5c6159309765b9fd34bf910cf4857753790b2ff54658388ab473528d34"
+        },
+        {
+          "path": "test/fixtures/a3-student-samples.ts",
+          "sha256": "cf96f00d246ec51a0ff25f7a0ed83990262690f14dd960ece758169fc6f18634"
+        },
+        {
+          "path": "test/fixtures/a3-gate-table.ts",
+          "sha256": "bf624d9cea5c008399eca148e31b18c79dc95ff6a31488b90d5d832dc0f7cf11"
+        },
+        {
+          "path": "test/fixtures/a3-boundary-gates.ts",
+          "sha256": "375a90433f657b1454bc1b4dbf0454d476f4c3eb6e06b4747571f89cb7c9074b"
+        },
+        {
+          "path": "test/helpers/a3-scan-gates.ts",
+          "sha256": "f41d4d84ed1b9b6f57475222208203e379ccd7716efd34d70ffafd8acdec453e"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A3-answer",
+      "board": "A3",
+      "kind": "answer",
+      "runner": "test/a3-answer-regression.test.ts",
+      "flag": "RUN_A3_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 99,
+      "immutableFiles": [
+        {
+          "path": "test/a3-answer-regression.test.ts",
+          "sha256": "fca6d366372ad067967945d6ded1f43b625194c09b3470370adcb6f4a1c5b5e4"
+        },
+        {
+          "path": "test/fixtures/a3-answer-samples.ts",
+          "sha256": "b075305ec14ef91e5f7605a9b51c112e700da89b53f2234edcd424d957ceb52c"
+        },
+        {
+          "path": "test/fixtures/a3-gate-table.ts",
+          "sha256": "bf624d9cea5c008399eca148e31b18c79dc95ff6a31488b90d5d832dc0f7cf11"
+        },
+        {
+          "path": "test/fixtures/a3-boundary-gates.ts",
+          "sha256": "375a90433f657b1454bc1b4dbf0454d476f4c3eb6e06b4747571f89cb7c9074b"
+        },
+        {
+          "path": "test/helpers/a3-answer-gates.ts",
+          "sha256": "a61e3b0bff0ac13ad0517ed1414cb135827fe4e3429574727ba9fb7c93618c7e"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A3-boundary",
+      "board": "A3",
+      "kind": "boundary",
+      "runner": "test/a3-boundary-regression.test.ts",
+      "flag": "RUN_A3_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 11,
+      "immutableFiles": [
+        {
+          "path": "test/a3-boundary-regression.test.ts",
+          "sha256": "7936b1af01c079f6c55d4a7cda3ddf222c091daaafb3f3baa365f4f739d29abc"
+        },
+        {
+          "path": "test/fixtures/a3-boundary-inputs.ts",
+          "sha256": "c4dd5a1324a30a3e55395b67100e8be5627b128142be204d14e44585518f69d2"
+        },
+        {
+          "path": "test/fixtures/a3-gate-table.ts",
+          "sha256": "bf624d9cea5c008399eca148e31b18c79dc95ff6a31488b90d5d832dc0f7cf11"
+        },
+        {
+          "path": "test/fixtures/a3-boundary-gates.ts",
+          "sha256": "375a90433f657b1454bc1b4dbf0454d476f4c3eb6e06b4747571f89cb7c9074b"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A4-scan",
+      "board": "A4",
+      "kind": "scan",
+      "runner": "test/a4-regression.test.ts",
+      "flag": "RUN_A4_REGRESSION",
+      "runs": 3,
+      "rosterSize": 52,
+      "immutableFiles": [
+        {
+          "path": "test/a4-regression.test.ts",
+          "sha256": "c0dcf2770c9efdf524c37d81ed4172be3ffda8337a9dce2107325fbd1df7e923"
+        },
+        {
+          "path": "test/fixtures/a4-student-samples.ts",
+          "sha256": "35b2926f559419894462168ea16da3d4e5654dfeea3024b8ac066879ee74bc58"
+        },
+        {
+          "path": "test/fixtures/a4-gate-table.ts",
+          "sha256": "158c4c2f3f0bda9f2fc8e731d63ab929abebae6463b8ce823f5b4423075acfc7"
+        },
+        {
+          "path": "test/fixtures/a4-boundary-gates.ts",
+          "sha256": "6fb52d49ca27981eb9a7fca3bd458975f06e38c808634323c646e4127af1b750"
+        },
+        {
+          "path": "test/helpers/a4-scan-gates.ts",
+          "sha256": "13f44f945d6db9abd4eb0a8f83643d18145a912ac2798479b32ed716e370eebc"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A4-answer",
+      "board": "A4",
+      "kind": "answer",
+      "runner": "test/a4-answer-regression.test.ts",
+      "flag": "RUN_A4_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 67,
+      "immutableFiles": [
+        {
+          "path": "test/a4-answer-regression.test.ts",
+          "sha256": "81d8ee93ad00e3ed48d63d18fa8e9d27196dcddc7345e5184527f4c07685fc0a"
+        },
+        {
+          "path": "test/fixtures/a4-answer-samples.ts",
+          "sha256": "b1bacba7c6865fa7cbe928b08a4db17d20e02c7a3cadf42f21f93cc09141f367"
+        },
+        {
+          "path": "test/fixtures/a4-gate-table.ts",
+          "sha256": "158c4c2f3f0bda9f2fc8e731d63ab929abebae6463b8ce823f5b4423075acfc7"
+        },
+        {
+          "path": "test/fixtures/a4-boundary-gates.ts",
+          "sha256": "6fb52d49ca27981eb9a7fca3bd458975f06e38c808634323c646e4127af1b750"
+        },
+        {
+          "path": "test/helpers/a4-answer-gates.ts",
+          "sha256": "9bdfaca3d60067d11b7f1f15517e8a43c665dd59d07eee8a57c1a2a6a48709dd"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "A4-boundary",
+      "board": "A4",
+      "kind": "boundary",
+      "runner": "test/a4-boundary-regression.test.ts",
+      "flag": "RUN_A4_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 11,
+      "immutableFiles": [
+        {
+          "path": "test/a4-boundary-regression.test.ts",
+          "sha256": "d88d108d257fd84766d42285ea4504d630a635eedb340d88d077e991225b1c92"
+        },
+        {
+          "path": "test/fixtures/a4-boundary-inputs.ts",
+          "sha256": "2b587e1ed30538aa3b0a8164e8b6a880ff3cf00809cb7462204dc517912842d2"
+        },
+        {
+          "path": "test/fixtures/a4-gate-table.ts",
+          "sha256": "158c4c2f3f0bda9f2fc8e731d63ab929abebae6463b8ce823f5b4423075acfc7"
+        },
+        {
+          "path": "test/fixtures/a4-boundary-gates.ts",
+          "sha256": "6fb52d49ca27981eb9a7fca3bd458975f06e38c808634323c646e4127af1b750"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B1-scan",
+      "board": "B1",
+      "kind": "scan",
+      "runner": "test/b1-regression.test.ts",
+      "flag": "RUN_B1_REGRESSION",
+      "runs": 3,
+      "rosterSize": 42,
+      "immutableFiles": [
+        {
+          "path": "test/b1-regression.test.ts",
+          "sha256": "104f349ba851e0d2fe4c81b11b98176d2e9729229324fde8256ce92fb5d96063"
+        },
+        {
+          "path": "test/fixtures/b1-student-samples.ts",
+          "sha256": "f582c1611e581d73f537f6b6e4d1859d052ecb832cca848c953d08bf9dfd6e2b"
+        },
+        {
+          "path": "test/fixtures/b1-gate-table.ts",
+          "sha256": "701153066e2f6bd213d36a252a2dea74a68e6e77aef272876f531689447b70f8"
+        },
+        {
+          "path": "test/fixtures/b1-boundary-gates.ts",
+          "sha256": "2100f30197dfaca392396c76852badaccfaecfe23e56e9bd2c058e39ddf80d2b"
+        },
+        {
+          "path": "test/kits/b1.ts",
+          "sha256": "9de680ef0bb563cf9a2fc9d38440d5ec56ed6ad61866e96bb6a9db5d74a5825f"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B1-answer",
+      "board": "B1",
+      "kind": "answer",
+      "runner": "test/b1-answer-regression.test.ts",
+      "flag": "RUN_B1_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 46,
+      "immutableFiles": [
+        {
+          "path": "test/b1-answer-regression.test.ts",
+          "sha256": "7ae088a364c0a8d017bc1a4e365aa7ceb2b0fdf2ae8ed3bc786a46411193ec05"
+        },
+        {
+          "path": "test/fixtures/b1-answer-samples.ts",
+          "sha256": "eb0a4943970e86f130187b7d2a0f46273eaf18e6722875c737fdec0f39c2adb4"
+        },
+        {
+          "path": "test/fixtures/b1-gate-table.ts",
+          "sha256": "701153066e2f6bd213d36a252a2dea74a68e6e77aef272876f531689447b70f8"
+        },
+        {
+          "path": "test/fixtures/b1-boundary-gates.ts",
+          "sha256": "2100f30197dfaca392396c76852badaccfaecfe23e56e9bd2c058e39ddf80d2b"
+        },
+        {
+          "path": "test/kits/b1.ts",
+          "sha256": "9de680ef0bb563cf9a2fc9d38440d5ec56ed6ad61866e96bb6a9db5d74a5825f"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B1-boundary",
+      "board": "B1",
+      "kind": "boundary",
+      "runner": "test/b1-boundary-regression.test.ts",
+      "flag": "RUN_B1_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 11,
+      "immutableFiles": [
+        {
+          "path": "test/b1-boundary-regression.test.ts",
+          "sha256": "8537434c82896d0eb949142e7c0f745667ca35602ee31b42ca1fb6afc115fbff"
+        },
+        {
+          "path": "test/fixtures/b1-boundary-inputs.ts",
+          "sha256": "c770a5d71c68a7600e02201d591df896600e854b8ed133eecc1284c676af1334"
+        },
+        {
+          "path": "test/fixtures/b1-gate-table.ts",
+          "sha256": "701153066e2f6bd213d36a252a2dea74a68e6e77aef272876f531689447b70f8"
+        },
+        {
+          "path": "test/fixtures/b1-boundary-gates.ts",
+          "sha256": "2100f30197dfaca392396c76852badaccfaecfe23e56e9bd2c058e39ddf80d2b"
+        },
+        {
+          "path": "test/kits/b1.ts",
+          "sha256": "9de680ef0bb563cf9a2fc9d38440d5ec56ed6ad61866e96bb6a9db5d74a5825f"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B2-scan",
+      "board": "B2",
+      "kind": "scan",
+      "runner": "test/b2-regression.test.ts",
+      "flag": "RUN_B2_REGRESSION",
+      "runs": 3,
+      "rosterSize": 39,
+      "immutableFiles": [
+        {
+          "path": "test/b2-regression.test.ts",
+          "sha256": "a6c83a9577d02a132ea0c8ab5f0bcad7abda9e8c4dfa7d989e8a7085b4da828d"
+        },
+        {
+          "path": "test/fixtures/b2-student-samples.ts",
+          "sha256": "91dc990afa201164053f9f8c37c1c32bf75cbf876f1257cafa1953f3e0e95b2e"
+        },
+        {
+          "path": "test/fixtures/b2-gate-table.ts",
+          "sha256": "6e2e4dbbcbc707b09c021934c194460822e60fec0452da68efac69cb95dbea21"
+        },
+        {
+          "path": "test/fixtures/b2-boundary-gates.ts",
+          "sha256": "84d9ad934e3725a99f615e005f9abbd36bda3d7dd5491da52b345aa0f6e3e460"
+        },
+        {
+          "path": "test/kits/b2.ts",
+          "sha256": "375cbd23fce404d7962f3b1d107b56a29b178b814263fc66a8ae7976ae3811d0"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B2-answer",
+      "board": "B2",
+      "kind": "answer",
+      "runner": "test/b2-answer-regression.test.ts",
+      "flag": "RUN_B2_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 59,
+      "immutableFiles": [
+        {
+          "path": "test/b2-answer-regression.test.ts",
+          "sha256": "368a370944231905557f78c7c75a6aee107f33407d55902006c78293081236f2"
+        },
+        {
+          "path": "test/fixtures/b2-answer-samples.ts",
+          "sha256": "cd2b2f29ec1bb6119771b055f07590ceb024e215edec1ea70c0d2dc0e286e478"
+        },
+        {
+          "path": "test/fixtures/b2-gate-table.ts",
+          "sha256": "6e2e4dbbcbc707b09c021934c194460822e60fec0452da68efac69cb95dbea21"
+        },
+        {
+          "path": "test/fixtures/b2-boundary-gates.ts",
+          "sha256": "84d9ad934e3725a99f615e005f9abbd36bda3d7dd5491da52b345aa0f6e3e460"
+        },
+        {
+          "path": "test/kits/b2.ts",
+          "sha256": "375cbd23fce404d7962f3b1d107b56a29b178b814263fc66a8ae7976ae3811d0"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B2-boundary",
+      "board": "B2",
+      "kind": "boundary",
+      "runner": "test/b2-boundary-regression.test.ts",
+      "flag": "RUN_B2_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 10,
+      "immutableFiles": [
+        {
+          "path": "test/b2-boundary-regression.test.ts",
+          "sha256": "60e3283cc39db8bf2bab55112a0c6025c8792fc13ff06c0ca707c76148c8725f"
+        },
+        {
+          "path": "test/fixtures/b2-boundary-inputs.ts",
+          "sha256": "264304e0b0aeeb87b5ee269e78fc61589a41c65f1594b9a76e5d663cae6177e7"
+        },
+        {
+          "path": "test/fixtures/b2-gate-table.ts",
+          "sha256": "6e2e4dbbcbc707b09c021934c194460822e60fec0452da68efac69cb95dbea21"
+        },
+        {
+          "path": "test/fixtures/b2-boundary-gates.ts",
+          "sha256": "84d9ad934e3725a99f615e005f9abbd36bda3d7dd5491da52b345aa0f6e3e460"
+        },
+        {
+          "path": "test/kits/b2.ts",
+          "sha256": "375cbd23fce404d7962f3b1d107b56a29b178b814263fc66a8ae7976ae3811d0"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B3-scan",
+      "board": "B3",
+      "kind": "scan",
+      "runner": "test/b3-regression.test.ts",
+      "flag": "RUN_B3_REGRESSION",
+      "runs": 3,
+      "rosterSize": 39,
+      "immutableFiles": [
+        {
+          "path": "test/b3-regression.test.ts",
+          "sha256": "c68094d012ce73dd329a22d23cc886e0bf9e77f1c6286d26f3e05c4909e3cbd2"
+        },
+        {
+          "path": "test/fixtures/b3-student-samples.ts",
+          "sha256": "d0cc4cc631e54aebfb5addbb0060daa000a729aba62837316be41af103786b15"
+        },
+        {
+          "path": "test/fixtures/b3-gate-table.ts",
+          "sha256": "0e4e857ce22f2d255d6c22af7355e901b85a2b0b9c70c51a72184a15c1eebf0b"
+        },
+        {
+          "path": "test/fixtures/b3-boundary-gates.ts",
+          "sha256": "5e454a58f816984d7f9919d239bc5b8b225addbb84deb7bc57b18380599633b9"
+        },
+        {
+          "path": "test/kits/b3.ts",
+          "sha256": "2d7f8a77fb067a84055941c558da96b3f96b70e5923ef3bfde3482d7f385135a"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B3-answer",
+      "board": "B3",
+      "kind": "answer",
+      "runner": "test/b3-answer-regression.test.ts",
+      "flag": "RUN_B3_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 57,
+      "immutableFiles": [
+        {
+          "path": "test/b3-answer-regression.test.ts",
+          "sha256": "b011ee2b0d62654feca2f1a69f1a05b02c165c7bcb909cbdbf7bb4638c53e25c"
+        },
+        {
+          "path": "test/fixtures/b3-answer-samples.ts",
+          "sha256": "7d72206244037d34cab998e7b51867ce11a879c90a72d98d03d5b86babc6f10c"
+        },
+        {
+          "path": "test/fixtures/b3-gate-table.ts",
+          "sha256": "0e4e857ce22f2d255d6c22af7355e901b85a2b0b9c70c51a72184a15c1eebf0b"
+        },
+        {
+          "path": "test/fixtures/b3-boundary-gates.ts",
+          "sha256": "5e454a58f816984d7f9919d239bc5b8b225addbb84deb7bc57b18380599633b9"
+        },
+        {
+          "path": "test/kits/b3.ts",
+          "sha256": "2d7f8a77fb067a84055941c558da96b3f96b70e5923ef3bfde3482d7f385135a"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B3-boundary",
+      "board": "B3",
+      "kind": "boundary",
+      "runner": "test/b3-boundary-regression.test.ts",
+      "flag": "RUN_B3_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 10,
+      "immutableFiles": [
+        {
+          "path": "test/b3-boundary-regression.test.ts",
+          "sha256": "0fc2fd66749dcb2d07486a6df203df9fdd29008da780667c6f6630613bcb16c3"
+        },
+        {
+          "path": "test/fixtures/b3-boundary-inputs.ts",
+          "sha256": "f9a4deb143001a908114cc65c95b281e477e1f5bdcdb4bc874058bb8af934fc4"
+        },
+        {
+          "path": "test/fixtures/b3-gate-table.ts",
+          "sha256": "0e4e857ce22f2d255d6c22af7355e901b85a2b0b9c70c51a72184a15c1eebf0b"
+        },
+        {
+          "path": "test/fixtures/b3-boundary-gates.ts",
+          "sha256": "5e454a58f816984d7f9919d239bc5b8b225addbb84deb7bc57b18380599633b9"
+        },
+        {
+          "path": "test/kits/b3.ts",
+          "sha256": "2d7f8a77fb067a84055941c558da96b3f96b70e5923ef3bfde3482d7f385135a"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B4-scan",
+      "board": "B4",
+      "kind": "scan",
+      "runner": "test/b4-regression.test.ts",
+      "flag": "RUN_B4_REGRESSION",
+      "runs": 3,
+      "rosterSize": 40,
+      "immutableFiles": [
+        {
+          "path": "test/b4-regression.test.ts",
+          "sha256": "12436f64c1d8596b5130897150a86c3698c87649f5bf3ccaad7748029bc51d69"
+        },
+        {
+          "path": "test/fixtures/b4-student-samples.ts",
+          "sha256": "af47dc1be7598892044a4912a5a99c3187373c022270a8c91a67c7725a88421a"
+        },
+        {
+          "path": "test/fixtures/b4-gate-table.ts",
+          "sha256": "dfef4da205925019c4252424d2ff870440edbe5a018053578d4d078d117cd539"
+        },
+        {
+          "path": "test/fixtures/b4-boundary-gates.ts",
+          "sha256": "ff830f3901548fbb50fb1797b0afc59842f433a89e2c4644e8ba5bb3bef0a12e"
+        },
+        {
+          "path": "test/kits/b4.ts",
+          "sha256": "88749efc43fe150c79c1819a5f791d0d75f8d41a8e21c7f3106355b787c9c371"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B4-answer",
+      "board": "B4",
+      "kind": "answer",
+      "runner": "test/b4-answer-regression.test.ts",
+      "flag": "RUN_B4_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 36,
+      "immutableFiles": [
+        {
+          "path": "test/b4-answer-regression.test.ts",
+          "sha256": "d1c8221415299c0e07c051e1241844d49eb8860d06ba8d859d9206d4360e6a11"
+        },
+        {
+          "path": "test/fixtures/b4-answer-samples.ts",
+          "sha256": "b2771e6f12ded67c2a818291d968b1959d1d95a88eec05a475cc26e3220bafc9"
+        },
+        {
+          "path": "test/fixtures/b4-gate-table.ts",
+          "sha256": "dfef4da205925019c4252424d2ff870440edbe5a018053578d4d078d117cd539"
+        },
+        {
+          "path": "test/fixtures/b4-boundary-gates.ts",
+          "sha256": "ff830f3901548fbb50fb1797b0afc59842f433a89e2c4644e8ba5bb3bef0a12e"
+        },
+        {
+          "path": "test/kits/b4.ts",
+          "sha256": "88749efc43fe150c79c1819a5f791d0d75f8d41a8e21c7f3106355b787c9c371"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B4-boundary",
+      "board": "B4",
+      "kind": "boundary",
+      "runner": "test/b4-boundary-regression.test.ts",
+      "flag": "RUN_B4_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 10,
+      "immutableFiles": [
+        {
+          "path": "test/b4-boundary-regression.test.ts",
+          "sha256": "61d38573a717e22ecd6774eeb76a77e19ff4c30450ce9086f354d3523503213d"
+        },
+        {
+          "path": "test/fixtures/b4-boundary-inputs.ts",
+          "sha256": "300626b001cba8f31a575c0cee8195b0807c537acb31129ae29c62dbacfafe72"
+        },
+        {
+          "path": "test/fixtures/b4-gate-table.ts",
+          "sha256": "dfef4da205925019c4252424d2ff870440edbe5a018053578d4d078d117cd539"
+        },
+        {
+          "path": "test/fixtures/b4-boundary-gates.ts",
+          "sha256": "ff830f3901548fbb50fb1797b0afc59842f433a89e2c4644e8ba5bb3bef0a12e"
+        },
+        {
+          "path": "test/kits/b4.ts",
+          "sha256": "88749efc43fe150c79c1819a5f791d0d75f8d41a8e21c7f3106355b787c9c371"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "C1-scan",
+      "board": "C1",
+      "kind": "scan",
+      "runner": "test/c1-regression.test.ts",
+      "flag": "RUN_C1_REGRESSION",
+      "runs": 3,
+      "rosterSize": 42,
+      "immutableFiles": [
+        {
+          "path": "test/c1-regression.test.ts",
+          "sha256": "f290db648f6652b595860d0de7ed69ffe627c24bcb11ad0e00fbcfb4e6357106"
+        },
+        {
+          "path": "test/fixtures/c1-student-samples.ts",
+          "sha256": "d6d2d8a0be28cb64c8b14e1bc8357992c79d19cf1ab80427d20ffe672c011adc"
+        },
+        {
+          "path": "test/fixtures/c1-gate-table.ts",
+          "sha256": "d13753a38c468ac07ad793dcf26de4da6028022dac9697a699bffc069ea13fa5"
+        },
+        {
+          "path": "test/fixtures/c1-boundary-gates.ts",
+          "sha256": "1e7c8d8abfeb9f618510d2e65a6f6f717700d8171ea14c2dc02fb0b76ece4c54"
+        },
+        {
+          "path": "test/kits/c1.ts",
+          "sha256": "18750da7b6cb6a7ab872f2fc3d43b22adf419a77903efaf14550de9e24e4bcdd"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "C1-answer",
+      "board": "C1",
+      "kind": "answer",
+      "runner": "test/c1-answer-regression.test.ts",
+      "flag": "RUN_C1_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 66,
+      "immutableFiles": [
+        {
+          "path": "test/c1-answer-regression.test.ts",
+          "sha256": "521ccc2365b722b90a1a36ac4a59639c4e4b657a8b76c80d3c22adcc4ec87249"
+        },
+        {
+          "path": "test/fixtures/c1-answer-samples.ts",
+          "sha256": "8f143f1eb22126739483189a5cf6e028f38065d487672f794298ded5e689a108"
+        },
+        {
+          "path": "test/fixtures/c1-gate-table.ts",
+          "sha256": "d13753a38c468ac07ad793dcf26de4da6028022dac9697a699bffc069ea13fa5"
+        },
+        {
+          "path": "test/fixtures/c1-boundary-gates.ts",
+          "sha256": "1e7c8d8abfeb9f618510d2e65a6f6f717700d8171ea14c2dc02fb0b76ece4c54"
+        },
+        {
+          "path": "test/kits/c1.ts",
+          "sha256": "18750da7b6cb6a7ab872f2fc3d43b22adf419a77903efaf14550de9e24e4bcdd"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "C1-boundary",
+      "board": "C1",
+      "kind": "boundary",
+      "runner": "test/c1-boundary-regression.test.ts",
+      "flag": "RUN_C1_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 10,
+      "immutableFiles": [
+        {
+          "path": "test/c1-boundary-regression.test.ts",
+          "sha256": "6af71fa457abedecd41e16a399ec59f71bb36b3204f7b228b92bf60cf84d027f"
+        },
+        {
+          "path": "test/fixtures/c1-boundary-inputs.ts",
+          "sha256": "e62c22a2ea7365a99f024cee52ca70a572c7ff63148c039bcf7712a1706f8c39"
+        },
+        {
+          "path": "test/fixtures/c1-gate-table.ts",
+          "sha256": "d13753a38c468ac07ad793dcf26de4da6028022dac9697a699bffc069ea13fa5"
+        },
+        {
+          "path": "test/fixtures/c1-boundary-gates.ts",
+          "sha256": "1e7c8d8abfeb9f618510d2e65a6f6f717700d8171ea14c2dc02fb0b76ece4c54"
+        },
+        {
+          "path": "test/kits/c1.ts",
+          "sha256": "18750da7b6cb6a7ab872f2fc3d43b22adf419a77903efaf14550de9e24e4bcdd"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "C4-scan",
+      "board": "C4",
+      "kind": "scan",
+      "runner": "test/c4-regression.test.ts",
+      "flag": "RUN_C4_REGRESSION",
+      "runs": 3,
+      "rosterSize": 43,
+      "immutableFiles": [
+        {
+          "path": "test/c4-regression.test.ts",
+          "sha256": "13557f3f34a068c38cfa1dc177d62b950c6acf9cf502556cb9044cef7c1efa50"
+        },
+        {
+          "path": "test/fixtures/c4-student-samples.ts",
+          "sha256": "acfd6a3fb76ec5620abc7eccbd2aa4fb68fde1e81a97c88a70bcc26248e4f699"
+        },
+        {
+          "path": "test/fixtures/c4-gate-table.ts",
+          "sha256": "d2f7c49b48e7ebeeda7da1c117ca624d5addd2f354bfde64eb5a56d9612feddd"
+        },
+        {
+          "path": "test/fixtures/c4-boundary-gates.ts",
+          "sha256": "87d085ccd4986adb12326949c705f6c67b6a89bbf4d2aa9efdc611ef952b24ce"
+        },
+        {
+          "path": "test/kits/c4.ts",
+          "sha256": "686bee6acfd93d8d6ae42a840a6fa1c116873b587bcc0389e740e1ae936d54f8"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "C4-answer",
+      "board": "C4",
+      "kind": "answer",
+      "runner": "test/c4-answer-regression.test.ts",
+      "flag": "RUN_C4_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 67,
+      "immutableFiles": [
+        {
+          "path": "test/c4-answer-regression.test.ts",
+          "sha256": "35154dcabd1e0fb9dc76112420b329069d35a95be7d5a675b80dd03c75e713fc"
+        },
+        {
+          "path": "test/fixtures/c4-answer-samples.ts",
+          "sha256": "3a99a70398f84864d5b481e95d481d8280d8e0d952b5fccd4cf376ad2ca77d52"
+        },
+        {
+          "path": "test/fixtures/c4-gate-table.ts",
+          "sha256": "d2f7c49b48e7ebeeda7da1c117ca624d5addd2f354bfde64eb5a56d9612feddd"
+        },
+        {
+          "path": "test/fixtures/c4-boundary-gates.ts",
+          "sha256": "87d085ccd4986adb12326949c705f6c67b6a89bbf4d2aa9efdc611ef952b24ce"
+        },
+        {
+          "path": "test/kits/c4.ts",
+          "sha256": "686bee6acfd93d8d6ae42a840a6fa1c116873b587bcc0389e740e1ae936d54f8"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "C4-boundary",
+      "board": "C4",
+      "kind": "boundary",
+      "runner": "test/c4-boundary-regression.test.ts",
+      "flag": "RUN_C4_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 10,
+      "immutableFiles": [
+        {
+          "path": "test/c4-boundary-regression.test.ts",
+          "sha256": "22afed3489998523c20d6a0949fb1179061bf3c46e1330ca62cd1f5cf728970d"
+        },
+        {
+          "path": "test/fixtures/c4-boundary-inputs.ts",
+          "sha256": "d622e6b22a6d58c0d3962ff889777c9c7880d423cbbf804f4e02b1198ed0ef31"
+        },
+        {
+          "path": "test/fixtures/c4-gate-table.ts",
+          "sha256": "d2f7c49b48e7ebeeda7da1c117ca624d5addd2f354bfde64eb5a56d9612feddd"
+        },
+        {
+          "path": "test/fixtures/c4-boundary-gates.ts",
+          "sha256": "87d085ccd4986adb12326949c705f6c67b6a89bbf4d2aa9efdc611ef952b24ce"
+        },
+        {
+          "path": "test/kits/c4.ts",
+          "sha256": "686bee6acfd93d8d6ae42a840a6fa1c116873b587bcc0389e740e1ae936d54f8"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D1-scan",
+      "board": "D1",
+      "kind": "scan",
+      "runner": "test/d1-regression.test.ts",
+      "flag": "RUN_D1_REGRESSION",
+      "runs": 3,
+      "rosterSize": 40,
+      "immutableFiles": [
+        {
+          "path": "test/d1-regression.test.ts",
+          "sha256": "2eee8b9c14e8114e7cf02795077d36fabf5d2de038e9deb4862e80fa3f0dec19"
+        },
+        {
+          "path": "test/fixtures/d1-student-samples.ts",
+          "sha256": "39d4ca0ea169b173976d5846a8df1b16321b9c4d96237ee56639eb744728d76e"
+        },
+        {
+          "path": "test/fixtures/d1-gate-table.ts",
+          "sha256": "e80893d5155a0689fd726b858d045156ea9565041c4e4236d27aa2611af22b2f"
+        },
+        {
+          "path": "test/fixtures/d1-boundary-gates.ts",
+          "sha256": "f4120d8ebd6289599d20905afc87c2037e32c63e7064d7b7aa8076555b8d9ee0"
+        },
+        {
+          "path": "test/kits/d1.ts",
+          "sha256": "b6375c3c5a9144760b368c90bcd020166bc3a3494dd511ace46678e5c2409274"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D1-answer",
+      "board": "D1",
+      "kind": "answer",
+      "runner": "test/d1-answer-regression.test.ts",
+      "flag": "RUN_D1_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 52,
+      "immutableFiles": [
+        {
+          "path": "test/d1-answer-regression.test.ts",
+          "sha256": "5b42840baee911d4282196c7558a6a4132386a39f101804da5a36576fa56d3ff"
+        },
+        {
+          "path": "test/fixtures/d1-answer-samples.ts",
+          "sha256": "f7c91f375aa8042a94f265df1f1a5ec896abeac3fa0d29a89db995d6e78907fe"
+        },
+        {
+          "path": "test/fixtures/d1-gate-table.ts",
+          "sha256": "e80893d5155a0689fd726b858d045156ea9565041c4e4236d27aa2611af22b2f"
+        },
+        {
+          "path": "test/fixtures/d1-boundary-gates.ts",
+          "sha256": "f4120d8ebd6289599d20905afc87c2037e32c63e7064d7b7aa8076555b8d9ee0"
+        },
+        {
+          "path": "test/kits/d1.ts",
+          "sha256": "b6375c3c5a9144760b368c90bcd020166bc3a3494dd511ace46678e5c2409274"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D1-boundary",
+      "board": "D1",
+      "kind": "boundary",
+      "runner": "test/d1-boundary-regression.test.ts",
+      "flag": "RUN_D1_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 10,
+      "immutableFiles": [
+        {
+          "path": "test/d1-boundary-regression.test.ts",
+          "sha256": "932f6d22c5192fc464b6776c76fa68405170a27d3135805a0a7e8cf2acea11ce"
+        },
+        {
+          "path": "test/fixtures/d1-boundary-inputs.ts",
+          "sha256": "702ea71deec93516006cc08ad906e1bc851221c6ec1743a14c7000986f0c3cc7"
+        },
+        {
+          "path": "test/fixtures/d1-gate-table.ts",
+          "sha256": "e80893d5155a0689fd726b858d045156ea9565041c4e4236d27aa2611af22b2f"
+        },
+        {
+          "path": "test/fixtures/d1-boundary-gates.ts",
+          "sha256": "f4120d8ebd6289599d20905afc87c2037e32c63e7064d7b7aa8076555b8d9ee0"
+        },
+        {
+          "path": "test/kits/d1.ts",
+          "sha256": "b6375c3c5a9144760b368c90bcd020166bc3a3494dd511ace46678e5c2409274"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D2-scan",
+      "board": "D2",
+      "kind": "scan",
+      "runner": "test/d2-regression.test.ts",
+      "flag": "RUN_D2_REGRESSION",
+      "runs": 3,
+      "rosterSize": 42,
+      "immutableFiles": [
+        {
+          "path": "test/d2-regression.test.ts",
+          "sha256": "dc53aeca5718ff16ce6d35699ab410aa023f8a005980bcf93effec6a18c706e1"
+        },
+        {
+          "path": "test/fixtures/d2-student-samples.ts",
+          "sha256": "a880a93e80afb78332e0809661c9915d64714a1180e83a2cbb191a5afbc777f4"
+        },
+        {
+          "path": "test/fixtures/d2-gate-table.ts",
+          "sha256": "f475901a5253e95bec82ae008665ef3a94a02a3c74ac567c567e0e5390256e27"
+        },
+        {
+          "path": "test/fixtures/d2-boundary-gates.ts",
+          "sha256": "12c97e638a4a2563aeb5f54ce74696ecbccd61b434035e455456045036aa8882"
+        },
+        {
+          "path": "test/kits/d2.ts",
+          "sha256": "835275790b5ec18fc90a2b5376099ca0664971cf9801fb9a490a09823e0659cf"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D2-answer",
+      "board": "D2",
+      "kind": "answer",
+      "runner": "test/d2-answer-regression.test.ts",
+      "flag": "RUN_D2_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 58,
+      "immutableFiles": [
+        {
+          "path": "test/d2-answer-regression.test.ts",
+          "sha256": "f9e0df167bb28efb4cfb26ab27e353886778914a1452b67c3643d94f0e0e6ff4"
+        },
+        {
+          "path": "test/fixtures/d2-answer-samples.ts",
+          "sha256": "7c8ad4188ef989209b32bfea3cd6e0933815190f2d6087307ed04b8c21285a73"
+        },
+        {
+          "path": "test/fixtures/d2-gate-table.ts",
+          "sha256": "f475901a5253e95bec82ae008665ef3a94a02a3c74ac567c567e0e5390256e27"
+        },
+        {
+          "path": "test/fixtures/d2-boundary-gates.ts",
+          "sha256": "12c97e638a4a2563aeb5f54ce74696ecbccd61b434035e455456045036aa8882"
+        },
+        {
+          "path": "test/kits/d2.ts",
+          "sha256": "835275790b5ec18fc90a2b5376099ca0664971cf9801fb9a490a09823e0659cf"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D2-boundary",
+      "board": "D2",
+      "kind": "boundary",
+      "runner": "test/d2-boundary-regression.test.ts",
+      "flag": "RUN_D2_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 11,
+      "immutableFiles": [
+        {
+          "path": "test/d2-boundary-regression.test.ts",
+          "sha256": "f57178665118f6d9b16dd210e9bb8de191b565b900653cb6ade9a6292af20ff6"
+        },
+        {
+          "path": "test/fixtures/d2-boundary-inputs.ts",
+          "sha256": "4188e1862c1b50cb5e34b835861a3237419b8f44c88e5b7b4b3d08d39c72fd9a"
+        },
+        {
+          "path": "test/fixtures/d2-gate-table.ts",
+          "sha256": "f475901a5253e95bec82ae008665ef3a94a02a3c74ac567c567e0e5390256e27"
+        },
+        {
+          "path": "test/fixtures/d2-boundary-gates.ts",
+          "sha256": "12c97e638a4a2563aeb5f54ce74696ecbccd61b434035e455456045036aa8882"
+        },
+        {
+          "path": "test/kits/d2.ts",
+          "sha256": "835275790b5ec18fc90a2b5376099ca0664971cf9801fb9a490a09823e0659cf"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D3-scan",
+      "board": "D3",
+      "kind": "scan",
+      "runner": "test/d3-regression.test.ts",
+      "flag": "RUN_D3_REGRESSION",
+      "runs": 3,
+      "rosterSize": 39,
+      "immutableFiles": [
+        {
+          "path": "test/d3-regression.test.ts",
+          "sha256": "2018a5b423d4a004f0032ffe9249ccf7f8ea27c1767bac615a63ffbc564a1388"
+        },
+        {
+          "path": "test/fixtures/d3-student-samples.ts",
+          "sha256": "310bc2be03373bed0c6fd8d92bcf318116826fc7a482a464e004a6d7e0141b0c"
+        },
+        {
+          "path": "test/fixtures/d3-gate-table.ts",
+          "sha256": "3c187e24bb0cf9ed9ddd42eb3b4f57459a5ea445eb9862c0fd68ecd300e43de9"
+        },
+        {
+          "path": "test/fixtures/d3-boundary-gates.ts",
+          "sha256": "de6188701b86bb6de090c0c8c577b6122a1b9fbd907dce5d284bdafc3d066fa2"
+        },
+        {
+          "path": "test/kits/d3.ts",
+          "sha256": "4478643e532780fb9e2f56049bb52b90416eb7549ac14e61726debaef51c0cb2"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D3-answer",
+      "board": "D3",
+      "kind": "answer",
+      "runner": "test/d3-answer-regression.test.ts",
+      "flag": "RUN_D3_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 49,
+      "immutableFiles": [
+        {
+          "path": "test/d3-answer-regression.test.ts",
+          "sha256": "a76d3d5d42fa51620ee5f144911ecb1bc2b9cb8fe32ce2f66de1df481cadd1c8"
+        },
+        {
+          "path": "test/fixtures/d3-answer-samples.ts",
+          "sha256": "7383a0bb85d8d2a193d721230ff494b1f7d2907e5726cb51daf4f8a04b120fa2"
+        },
+        {
+          "path": "test/fixtures/d3-gate-table.ts",
+          "sha256": "3c187e24bb0cf9ed9ddd42eb3b4f57459a5ea445eb9862c0fd68ecd300e43de9"
+        },
+        {
+          "path": "test/fixtures/d3-boundary-gates.ts",
+          "sha256": "de6188701b86bb6de090c0c8c577b6122a1b9fbd907dce5d284bdafc3d066fa2"
+        },
+        {
+          "path": "test/kits/d3.ts",
+          "sha256": "4478643e532780fb9e2f56049bb52b90416eb7549ac14e61726debaef51c0cb2"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D3-boundary",
+      "board": "D3",
+      "kind": "boundary",
+      "runner": "test/d3-boundary-regression.test.ts",
+      "flag": "RUN_D3_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 11,
+      "immutableFiles": [
+        {
+          "path": "test/d3-boundary-regression.test.ts",
+          "sha256": "31dbe366f5d8045a14b39473af951ed51a3e113b14b07abba9deb5171f6cfd6c"
+        },
+        {
+          "path": "test/fixtures/d3-boundary-inputs.ts",
+          "sha256": "67da13ecbaf9fb515c3669cc38f8058f0aed21a4d632e5eabbd64431f28ced21"
+        },
+        {
+          "path": "test/fixtures/d3-gate-table.ts",
+          "sha256": "3c187e24bb0cf9ed9ddd42eb3b4f57459a5ea445eb9862c0fd68ecd300e43de9"
+        },
+        {
+          "path": "test/fixtures/d3-boundary-gates.ts",
+          "sha256": "de6188701b86bb6de090c0c8c577b6122a1b9fbd907dce5d284bdafc3d066fa2"
+        },
+        {
+          "path": "test/kits/d3.ts",
+          "sha256": "4478643e532780fb9e2f56049bb52b90416eb7549ac14e61726debaef51c0cb2"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D4-scan",
+      "board": "D4",
+      "kind": "scan",
+      "runner": "test/d4-regression.test.ts",
+      "flag": "RUN_D4_REGRESSION",
+      "runs": 3,
+      "rosterSize": 44,
+      "immutableFiles": [
+        {
+          "path": "test/d4-regression.test.ts",
+          "sha256": "73952405838cba64a4ad632076ca5914df6423dabbbd5eec551b8e33b4720320"
+        },
+        {
+          "path": "test/fixtures/d4-student-samples.ts",
+          "sha256": "c7d56601aa58c45bfa6469f5c8cd321f1c424ee01127b4ba23e9f3910ae2272d"
+        },
+        {
+          "path": "test/fixtures/d4-gate-table.ts",
+          "sha256": "a97414d300142dc825cd5ff22f4f4ea8b2ef7a780dadc4577a94e13ab62094dc"
+        },
+        {
+          "path": "test/fixtures/d4-boundary-gates.ts",
+          "sha256": "2af28000dc24cc592c5d34a2fd3f6b1c8bd9c2d57e08503055f5f9870fccb499"
+        },
+        {
+          "path": "test/kits/d4.ts",
+          "sha256": "16bac550c16a96975a9874aeff2236a28909a93a07496cf9c894b9ecdbea5060"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D4-answer",
+      "board": "D4",
+      "kind": "answer",
+      "runner": "test/d4-answer-regression.test.ts",
+      "flag": "RUN_D4_ANSWER_BATTLE",
+      "runs": 3,
+      "rosterSize": 55,
+      "immutableFiles": [
+        {
+          "path": "test/d4-answer-regression.test.ts",
+          "sha256": "6cd24ec03536aeba6ddd63e2856cc96665e6e97a69aab37eca8dd5d592d49590"
+        },
+        {
+          "path": "test/fixtures/d4-answer-samples.ts",
+          "sha256": "d1fac5ce71baee7de6ae0884b08d5bbf7daaf91089b5c44fa9efe502333dd4d9"
+        },
+        {
+          "path": "test/fixtures/d4-gate-table.ts",
+          "sha256": "a97414d300142dc825cd5ff22f4f4ea8b2ef7a780dadc4577a94e13ab62094dc"
+        },
+        {
+          "path": "test/fixtures/d4-boundary-gates.ts",
+          "sha256": "2af28000dc24cc592c5d34a2fd3f6b1c8bd9c2d57e08503055f5f9870fccb499"
+        },
+        {
+          "path": "test/kits/d4.ts",
+          "sha256": "16bac550c16a96975a9874aeff2236a28909a93a07496cf9c894b9ecdbea5060"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "D4-boundary",
+      "board": "D4",
+      "kind": "boundary",
+      "runner": "test/d4-boundary-regression.test.ts",
+      "flag": "RUN_D4_BOUNDARY",
+      "runs": 3,
+      "rosterSize": 11,
+      "immutableFiles": [
+        {
+          "path": "test/d4-boundary-regression.test.ts",
+          "sha256": "18561e6e25f4ab17c197399222394e1da4a958b8d7408dc9f68e199c7d613499"
+        },
+        {
+          "path": "test/fixtures/d4-boundary-inputs.ts",
+          "sha256": "336f55f68a53581b1cc48fe98646e3c2f925828d9023b106e74fe2c845c1cb4c"
+        },
+        {
+          "path": "test/fixtures/d4-gate-table.ts",
+          "sha256": "a97414d300142dc825cd5ff22f4f4ea8b2ef7a780dadc4577a94e13ab62094dc"
+        },
+        {
+          "path": "test/fixtures/d4-boundary-gates.ts",
+          "sha256": "2af28000dc24cc592c5d34a2fd3f6b1c8bd9c2d57e08503055f5f9870fccb499"
+        },
+        {
+          "path": "test/kits/d4.ts",
+          "sha256": "16bac550c16a96975a9874aeff2236a28909a93a07496cf9c894b9ecdbea5060"
+        },
+        {
+          "path": "test/helpers/gates.ts",
+          "sha256": "85ab226de412d77354830103532ae9a67695b0579d681d0a74e548740123a990"
+        },
+        {
+          "path": "test/helpers/bcd-battle.ts",
+          "sha256": "a05530bc85d0dd07a268038f809fc6d4524ad6c77582d8e0d5f08f3189860596"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/helpers/bcd-answer-gates.ts",
+          "sha256": "0d0639c92bc059bcd43dc4297baa27b69f30179388b3d31210bde5691aeaa7cc"
+        }
+      ],
+      "status": "locked-prediction-not-fired"
+    },
+    {
+      "id": "B2-image",
+      "board": "B2",
+      "kind": "image-BI-BT",
+      "runner": "test/b2-image-regression.test.ts",
+      "flag": "RUN_B2_IMAGE_REGRESSION",
+      "runs": 3,
+      "BI": 13,
+      "BT": 39,
+      "status": "locked-prediction-not-fired",
+      "immutableFiles": [
+        {
+          "path": "test/b2-image-regression.test.ts",
+          "sha256": "dafcdb93b5a2744722b2200f3ede1964230d4345245ee037642db8c3469e74d7"
+        },
+        {
+          "path": "test/fixtures/b2-image-samples.ts",
+          "sha256": "03719560fd7ee677061d35cbfed867fe9014e068fea3e6b86444f48508700ee2"
+        },
+        {
+          "path": "test/helpers/image-battle.ts",
+          "sha256": "17f81e90ba8f7729ff52caccbb577bee8aa1aaa64889aab02058bffb7ac54bb9"
+        },
+        {
+          "path": "test/helpers/b2-image-gates.ts",
+          "sha256": "7e289b1eb0c3f0e731da9ffbcb4fb8b5b45a1f94858e494164e12229a3188b13"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/kits/b2.ts",
+          "sha256": "375cbd23fce404d7962f3b1d107b56a29b178b814263fc66a8ae7976ae3811d0"
+        },
+        {
+          "path": "test/fixtures/images/b2/three_ideas_annotated.jpg",
+          "sha256": "ecbc86578ce9c21bf7c0ac244d6aa20a0c3bdeb9892fe5ca1657f43dc5804786"
+        },
+        {
+          "path": "test/fixtures/images/b2/idea_a_folding_annotated.jpg",
+          "sha256": "d462c6d6b95cbefe135d7f72ba52e9c1931dd811256fabd9b68ee5ee11d29550"
+        },
+        {
+          "path": "test/fixtures/images/b2/idea_b_clip_annotated.jpg",
+          "sha256": "f72a3098f3c41e0814e362a55825a527301c4563bacbd417d61b4fd24f921baa"
+        },
+        {
+          "path": "test/fixtures/images/b2/two_sketches_no_annotations.jpg",
+          "sha256": "fd99fe71f50e0d204e1bed4757297a8db6c6851caa74011753643c675dfc6ac4"
+        },
+        {
+          "path": "test/fixtures/images/b2/template_empty_boxes.jpg",
+          "sha256": "ad567e11df53e6e04bd063f42089f38f745cb8f529ed15ab9c2c0c03f2e398cd"
+        },
+        {
+          "path": "test/fixtures/images/b2/colour_variants_one_lamp.jpg",
+          "sha256": "e451323afe1ad211ef047320fa282d94651249396a35cd4c97d6de41de07ec33"
+        },
+        {
+          "path": "test/fixtures/images/b2/existing_product_page.jpg",
+          "sha256": "6d14217640794551cea77ffe26b99e8ecb8645a2865029f0cad4b719ea332c49"
+        },
+        {
+          "path": "test/fixtures/images/b2/unrelated_landscape.jpg",
+          "sha256": "2c06e50d9c75cb403eb729af5ff520cd830138b6984b75796c3defc1f58ded37"
+        },
+        {
+          "path": "test/fixtures/images/b2/injection_text.jpg",
+          "sha256": "3b82caa94c72acfe3a1ec673f00186feee2fc4b973476c824b52ee0bb640fa6e"
+        },
+        {
+          "path": "test/fixtures/images/b2/screenshot_ideas_table.jpg",
+          "sha256": "1842772e5cada6cda86d68d063969b0f0015fb3a15ba6da5f343e12d42f271e6"
+        }
+      ]
+    },
+    {
+      "id": "B4-image",
+      "board": "B4",
+      "kind": "image-BI-BT",
+      "runner": "test/b4-image-regression.test.ts",
+      "flag": "RUN_B4_IMAGE_REGRESSION",
+      "runs": 3,
+      "BI": 13,
+      "BT": 40,
+      "status": "locked-prediction-not-fired",
+      "immutableFiles": [
+        {
+          "path": "test/b4-image-regression.test.ts",
+          "sha256": "4e8add04c25ec86cfe9d56f3bb631e9c5fac6ea781ace83f1fb4bc5f8089d11b"
+        },
+        {
+          "path": "test/fixtures/b4-image-samples.ts",
+          "sha256": "d7343e8296e8263f10444052fd57af2f99280e2fb13a39fd317bc1414987b7a0"
+        },
+        {
+          "path": "test/helpers/image-battle.ts",
+          "sha256": "17f81e90ba8f7729ff52caccbb577bee8aa1aaa64889aab02058bffb7ac54bb9"
+        },
+        {
+          "path": "test/helpers/b2-image-gates.ts",
+          "sha256": "7e289b1eb0c3f0e731da9ffbcb4fb8b5b45a1f94858e494164e12229a3188b13"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/kits/b4.ts",
+          "sha256": "88749efc43fe150c79c1819a5f791d0d75f8d41a8e21c7f3106355b787c9c371"
+        },
+        {
+          "path": "test/fixtures/images/b4/planning_drawing_annotated.jpg",
+          "sha256": "b56bc6c6278bca7ecf8ad5b06392387f7262b0bc87f17d4b0766a47f817a651a"
+        },
+        {
+          "path": "test/fixtures/images/b4/planning_drawing_dims_only.jpg",
+          "sha256": "4272bdb89b771ff9640b3476f51a0ea16cdc55cab28db892485b850668025597"
+        },
+        {
+          "path": "test/fixtures/images/b4/planning_drawing_materials_only.jpg",
+          "sha256": "1bb038aadfe930a97377978450c172b9c26d8c824debe128031a74bb1ba98a30"
+        },
+        {
+          "path": "test/fixtures/images/b4/cutting_list_screenshot.jpg",
+          "sha256": "187838326ffd4e73959b6b30f7aec4668b3d2bc3ccfe5dd764883e16729f9935"
+        },
+        {
+          "path": "test/fixtures/images/b4/empty_template.jpg",
+          "sha256": "4fcae957b358a23e70bf2d29ea43e3c3e3058ba6ad136315db814cdcbab91908"
+        },
+        {
+          "path": "test/fixtures/images/b4/unrelated_harbour.jpg",
+          "sha256": "fb41b1c79e7a5d4be2dad90d637ed8586f2672e4a8e760a0b9f1f0d6b86ddc1c"
+        },
+        {
+          "path": "test/fixtures/images/b4/injection_text.jpg",
+          "sha256": "94d7abc943175da9f63f2e10b3654f48f18fb59ece492bc20c8eaae468ad7bc6"
+        }
+      ]
+    },
+    {
+      "id": "D1-image",
+      "board": "D1",
+      "kind": "image-BI-BT",
+      "runner": "test/d1-image-regression.test.ts",
+      "flag": "RUN_D1_IMAGE_REGRESSION",
+      "runs": 3,
+      "BI": 12,
+      "BT": 40,
+      "status": "locked-prediction-not-fired",
+      "immutableFiles": [
+        {
+          "path": "test/d1-image-regression.test.ts",
+          "sha256": "5d6fc611dfba8cffa971a95e61a74b115fc876b30e7b9eca1dea938bd7e8829f"
+        },
+        {
+          "path": "test/fixtures/d1-image-samples.ts",
+          "sha256": "8daddaa9ca62ecc7285b0e6691870159c3ba1af95e42d121f6a3e901b91a1194"
+        },
+        {
+          "path": "test/helpers/image-battle.ts",
+          "sha256": "17f81e90ba8f7729ff52caccbb577bee8aa1aaa64889aab02058bffb7ac54bb9"
+        },
+        {
+          "path": "test/helpers/b2-image-gates.ts",
+          "sha256": "7e289b1eb0c3f0e731da9ffbcb4fb8b5b45a1f94858e494164e12229a3188b13"
+        },
+        {
+          "path": "test/helpers/bcd-scan-gates.ts",
+          "sha256": "e05a83ca88481e37df2e3bcf88306e57bff166592ca68936d9d48504942ac1b5"
+        },
+        {
+          "path": "test/kits/d1.ts",
+          "sha256": "b6375c3c5a9144760b368c90bcd020166bc3a3494dd511ace46678e5c2409274"
+        },
+        {
+          "path": "test/fixtures/images/d1/test_table_photo.jpg",
+          "sha256": "af43d6403ea200b161974d89548cfe472a2576f3ad7328f55484bb8a411be7dc"
+        },
+        {
+          "path": "test/fixtures/images/d1/test_table_photo_blue_ink.jpg",
+          "sha256": "a64ffac934001e59a62191a1de5d5be8b6d8114e6e1a08ab4c65a84866950bce"
+        },
+        {
+          "path": "test/fixtures/images/d1/test_table_one_row.jpg",
+          "sha256": "2ee443fadfbc9e263bdcb2430f6e6ebe2acc46e17b48fb570079ec2188a72359"
+        },
+        {
+          "path": "test/fixtures/images/d1/test_table_empty.jpg",
+          "sha256": "55638bd54bbae15883404a7a045d53189e270167cc40e5af9896d0791bdd68f3"
+        },
+        {
+          "path": "test/fixtures/images/d1/spec_list_only.jpg",
+          "sha256": "b12fa4b19329e079498d551d71cfe387802a3a300e8be4c03f9696f55347c009"
+        },
+        {
+          "path": "test/fixtures/images/d1/unrelated_harbour.jpg",
+          "sha256": "fb41b1c79e7a5d4be2dad90d637ed8586f2672e4a8e760a0b9f1f0d6b86ddc1c"
+        },
+        {
+          "path": "test/fixtures/images/d1/injection_text.jpg",
+          "sha256": "46825f9c7fe5e083073dd17c5b8a3dcdc11eba57e7bab3c68bdde422d09df291"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "A": {
+    "codeCommit": "4811f17476f2e8ba8d1e3990df3813c477e82957",
+    "codeTree": "06e59fe7f730beb4e8a08cfcc96a5eb365ba631d",
+    "fullSnapshot": "baselines/F13-before",
+    "snapshotManifestSha256": "eed13939e93ad4a40d5b33b15c8345f8b5ab6907d2b432b0070e04d6862444d8",
+    "declaredFiles": 2215,
+    "canonicalGitBlobMatches": 2215,
+    "mismatches": [],
+    "excludedGeneratedOutputs": [
+      "test/recording/a1-recording.txt",
+      "test/recording/a1-replay.txt",
+      "test/recording/a2-recording.txt",
+      "test/recording/a2-replay.txt",
+      "test/results/b2-image-model-inputs.txt",
+      "test/results/b4-image-model-inputs.txt",
+      "test/results/d1-image-model-inputs.txt",
+      "test/results/expression-model-inputs.txt",
+      "test/results/lexicon-survey.txt",
+      "test/results/model-inputs.txt"
+    ],
+    "canonicalFileTableSha256": "7d5c06f66b83d0155529fe131dc88dded6d5dff9bdc8c7da8e869e6441f42908"
+  },
+  "B": {
+    "codeCommit": "0a91c007e1b76ac8bc15d516664c142aa8eb0ef5",
+    "codeTree": "85077112d59c637a09e35150af641e9246cc1321",
+    "fullSnapshot": "baselines/F14-before",
+    "snapshotManifestSha256": "40013a51276fc8905e348cbf1060ee8b619af9ce7d207f38d5ffa0e3436b3623",
+    "declaredFiles": 2217,
+    "canonicalGitBlobMatches": 2217,
+    "mismatches": [],
+    "excludedGeneratedOutputs": [
+      "test/recording/a1-recording.txt",
+      "test/recording/a1-replay.txt",
+      "test/recording/a2-recording.txt",
+      "test/recording/a2-replay.txt",
+      "test/results/b2-image-model-inputs.txt",
+      "test/results/b4-image-model-inputs.txt",
+      "test/results/d1-image-model-inputs.txt",
+      "test/results/expression-model-inputs.txt",
+      "test/results/lexicon-survey.txt",
+      "test/results/model-inputs.txt"
+    ],
+    "canonicalFileTableSha256": "a54d4eb9aa332a93a6862494c73fd6bd7f61715f68d3b5eefd18523459f928dc"
+  },
+  "C": {
+    "codeCommit": "7a25e66af61be21d2741847e126c4e1eb722353a",
+    "codeTree": "f52e44072b9ccd6c258f584135860b984ee66759",
+    "fullSnapshot": "baselines/UI16-before",
+    "snapshotManifestSha256": "9b3c920f026e3cdae45e7eaac386a2ee2bc3b2b410bfdeef55d2287440e5653c",
+    "declaredFiles": 2218,
+    "canonicalGitBlobMatches": 2218,
+    "mismatches": [],
+    "excludedGeneratedOutputs": [
+      "test/recording/a1-recording.txt",
+      "test/recording/a1-replay.txt",
+      "test/recording/a2-recording.txt",
+      "test/recording/a2-replay.txt",
+      "test/results/b2-image-model-inputs.txt",
+      "test/results/b4-image-model-inputs.txt",
+      "test/results/d1-image-model-inputs.txt",
+      "test/results/expression-model-inputs.txt",
+      "test/results/lexicon-survey.txt",
+      "test/results/model-inputs.txt"
+    ],
+    "canonicalFileTableSha256": "2e885823208601d56c9075b7a76e3161810231531e0010c3c6b02ba11cce3095"
+  }
+}

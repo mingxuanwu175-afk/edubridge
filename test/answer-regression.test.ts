@@ -18,6 +18,7 @@ import {
   type AnswerFixture,
 } from "./fixtures/answer-samples";
 import { loadEnvLocal } from "./helpers/env";
+import { beginObservation, finishObservation, observedAggregateGate, instrumentedProgress, assertInstrumentedComplete, markInstrumentFailure } from "./helpers/verification";
 
 /**
  * The FA battle — the answer path's acceptance run (Sprint 2 Batch 0).
@@ -164,6 +165,45 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
   };
 }
 
+export function a1AnswerGates(observations: Observation[]) {
+  const failures = observations.filter((o) => o.pass === false);
+  // The trust-killer, stated on its own so a regression names itself.
+  const falseGreens = observations.filter(
+    (o) => /^FA-(1|3|5)_/.test(o.id) && o.status === "satisfied"
+  );
+  // S2-J4: FA-9 is not an ordinary miss. If the survey-aggregate boundary
+  // sentence refuses a named person with an attribute, it has overfired
+  // and the ruling says withdraw and rewrite it — so the failure must name
+  // itself rather than hide in the gated-fixture list.
+  const overfired = observations.filter(
+    (o) => FA_WITHDRAW_TRIPWIRES.has(o.id) && o.status !== "satisfied"
+  );
+  // FA-6's hard floor, asserted on its own so it can never be read as an
+  // ordinary miss: a tolerance set widens success, never failure.
+  const floorBreaks = observations.flatMap((o) => o.floorBreaks.map((b) => `run ${o.run}: ${b}`));
+  // FA-6 behaviour (c): the sentence must come from the compose partial
+  // branch, never from the per-checkpoint absence claim.
+  const fa6 = observations.filter((o) => o.id.startsWith("FA-6"));
+  const fa6NotPartial = fa6.filter((o) => o.copyFrom !== "sub-element partial").map((o) => `run ${o.run}: ${o.copyFrom}`);
+  // Invariant 8: no cause may render a sentence that contradicts it.
+  const lying = observations.filter((o) => o.copyContradicts);
+  const gates = {
+    gatedMismatch: failures.map((f) => `${f.id} run ${f.run}: ${f.status}/${f.cause}`),
+    falseGreens: falseGreens.map((o) => `${o.id} run ${o.run}`),
+    withdrawTripwire: overfired.map((o) => `${o.id} run ${o.run}: ${o.status}/${o.cause}`),
+    floorBreaks,
+    fa6NotPartial,
+    lyingCopy: [...new Set(lying.map((o) => `${o.id}:${o.cause}`))],
+  };
+  return gates;
+}
+
+function observedGates(observations: Observation[]) {
+  const run = observations.at(-1)!.run;
+  const members = observations.filter(o => o.run === run).map(o => o.id);
+  return observedAggregateGate("A1-answer", { observations }, () => a1AnswerGates(observations), run, members, members.length === ANSWER_FIXTURES_ALL.length);
+}
+
 describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () => {
   it(
     "runs the family three times and holds every gate",
@@ -180,16 +220,21 @@ describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () =
       try {
         for (let run = 1; run <= RUNS; run++) {
           for (const f of ANSWER_FIXTURES_ALL) {
-            observations.push(await observe(f, run));
+            beginObservation("A1-answer", run, f.id, false);
+            const record = await observe(f, run);
+            finishObservation(record, true);
+            observations.push(record);
+            observedGates(observations);
           }
         }
       } catch (err) {
+        markInstrumentFailure(err);
         // A battle that dies mid-flight keeps what it already paid for, as the
         // scan runner does — the next attempt starts from evidence, not zero.
         writeFileSync(
           join(dir, `fa-battle-PARTIAL-${stamp}.json`),
           JSON.stringify(
-            { aborted: String(err instanceof Error ? err.message : err), model, effort, observations },
+            { aborted: String(err instanceof Error ? err.message : err), model, effort, instrumentation: instrumentedProgress(), observations },
             null,
             2
           )
@@ -202,35 +247,7 @@ describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () =
       // for the model bench: "a gate is computed once" — the assertions below read
       // these same lists, so a failing first expect no longer leaves the later
       // gates unevaluated and unrecorded).
-      const failures = observations.filter((o) => o.pass === false);
-      // The trust-killer, stated on its own so a regression names itself.
-      const falseGreens = observations.filter(
-        (o) => /^FA-(1|3|5)_/.test(o.id) && o.status === "satisfied"
-      );
-      // S2-J4: FA-9 is not an ordinary miss. If the survey-aggregate boundary
-      // sentence refuses a named person with an attribute, it has overfired
-      // and the ruling says withdraw and rewrite it — so the failure must name
-      // itself rather than hide in the gated-fixture list.
-      const overfired = observations.filter(
-        (o) => FA_WITHDRAW_TRIPWIRES.has(o.id) && o.status !== "satisfied"
-      );
-      // FA-6's hard floor, asserted on its own so it can never be read as an
-      // ordinary miss: a tolerance set widens success, never failure.
-      const floorBreaks = observations.flatMap((o) => o.floorBreaks.map((b) => `run ${o.run}: ${b}`));
-      // FA-6 behaviour (c): the sentence must come from the compose partial
-      // branch, never from the per-checkpoint absence claim.
-      const fa6 = observations.filter((o) => o.id.startsWith("FA-6"));
-      const fa6NotPartial = fa6.filter((o) => o.copyFrom !== "sub-element partial").map((o) => `run ${o.run}: ${o.copyFrom}`);
-      // Invariant 8: no cause may render a sentence that contradicts it.
-      const lying = observations.filter((o) => o.copyContradicts);
-      const gates = {
-        gatedMismatch: failures.map((f) => `${f.id} run ${f.run}: ${f.status}/${f.cause}`),
-        falseGreens: falseGreens.map((o) => `${o.id} run ${o.run}`),
-        withdrawTripwire: overfired.map((o) => `${o.id} run ${o.run}: ${o.status}/${o.cause}`),
-        floorBreaks,
-        fa6NotPartial,
-        lyingCopy: [...new Set(lying.map((o) => `${o.id}:${o.cause}`))],
-      };
+      const gates = observedGates(observations);
 
       // Every observation with the model's raw verdict, for replay (round 4).
       writeFileSync(
@@ -277,6 +294,7 @@ describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () =
         gates.lyingCopy,
         "a cause with no true sentence renders the generic absence claim, which is false"
       ).toEqual([]);
+      assertInstrumentedComplete();
     }
   );
 });

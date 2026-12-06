@@ -1,0 +1,3 @@
+{
+  "buildCommand": "VERIFICATION_FAMILY=A1-scan VERIFICATION_STATE=A VERIFICATION_RUN_ID=f13-a-a1-20261207-001 VERIFICATION_RUNNER_FILE=test/regression.test.ts BATTLE_RUNS=3 MOCK_MODE=0 ANALYSIS_MODEL=claude-sonnet-5 ANALYSIS_EFFORT=low RUN_REGRESSION=1 node scripts/verification/launch.mjs && npm run build"
+}

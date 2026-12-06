@@ -23,10 +23,11 @@ import type { AnalysisResult } from "@/lib/types";
 import { POST as analyzePOST } from "@/app/api/analyze/route";
 import { loadEnvLocal } from "./env";
 import { toRun, type FixtureRun } from "./gates";
-import { disallowedFlips, scanRunFailures, scanRunGates, type ScanRunGates } from "./bcd-scan-gates";
+import { scanRunFailures, type ScanRunGates } from "./bcd-scan-gates";
 import { answerGateFailures, hintAsExpected, isFalseGreen, isTripwireBreak, type AnswerObservation } from "./bcd-answer-gates";
 import { answerRequest } from "./bcd-answer-request";
 import type { AnswerBoardKit, AnswerFixtureLike, BoardKit } from "./bcd-kit";
+import { beginObservation, finishObservation, assertRecordedFailures, scanGate, scanCrossGate, checkScanProgress, instrumentedProgress, assertInstrumentedComplete, markInstrumentFailure } from "./verification";
 
 /**
  * The three paid battles for the B, C and D boards (the architect's order of
@@ -98,27 +99,31 @@ export function registerScanBattle(kit: BoardKit): void {
             rawVerdicts.push(raw);
             durationsMs.push(took);
             for (const f of kit.scan.fixtures) {
+              beginObservation(kit.id + "-scan", i + 1, f.id, getCachedVerdict(verdictCacheKey(pack.criterion, f.text)) !== undefined);
               const t0 = performance.now();
               const result = await runQuickScan({ pack, text: f.text });
               took[f.id] = Math.round(performance.now() - t0);
               raw[f.id] = getCachedVerdict(verdictCacheKey(pack.criterion, f.text)) ?? null;
               called[f.id] = raw[f.id] !== null;
+              finishObservation({ result, rawVerdict: raw[f.id] }, called[f.id], !result.degraded);
               if (result.degraded) throw new Error(`${f.id} run ${i + 1}: pipeline degraded — API/key problem, battle aborted`);
               run.push(toRun(f.id, result));
+              checkScanProgress(kit, i + 1, runs, called);
             }
           }
         } catch (err) {
+          markInstrumentFailure(err);
           writeFileSync(
             join(DIR, `${lower(kit)}-scan-PARTIAL-${stamp}.json`),
-            JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, completedRuns: runs.length, runs, rawVerdicts, durationsMs }, null, 2),
+            JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, completedRuns: instrumentedProgress()?.completedRuns.length ?? runs.filter(r => r.length === kit.scan.fixtures.length).length, instrumentation: instrumentedProgress(), runs, rawVerdicts, durationsMs }, null, 2),
             { flag: "wx" }
           );
           throw err;
         }
 
-        const perRun: ScanRunGates[] = runs.map((run, i) => scanRunGates(kit, i + 1, run, modelCalled[i]));
+        const perRun: ScanRunGates[] = runs.map((run, i) => scanGate(kit, i + 1, run, modelCalled[i]));
         const failures = perRun.map((g) => scanRunFailures(g));
-        const flips = disallowedFlips(kit, runs);
+        const flips = scanCrossGate(kit, runs);
         const gates = {
           gateDefinition: `${kit.id} scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing`,
           runs: RUNS,
@@ -135,6 +140,7 @@ export function registerScanBattle(kit: BoardKit): void {
         // Transcribed from the persisted gates; nothing is recomputed.
         gates.failures.forEach((f, i) => expect(f, `run ${i + 1}`).toEqual([]));
         expect(gates.disallowedFlips, "disallowed cross-run flips").toEqual([]);
+        assertInstrumentedComplete();
       },
       3_600_000
     );
@@ -174,6 +180,8 @@ export function registerBoundaryBattle(kit: BoardKit): void {
               let result: AnalysisResult;
               let judgedText = b.text;
               const viaRoute = kit.boundary.viaRoute.has(b.id);
+              const cacheText = viaRoute ? truncateInput(b.text, inputCharLimit(pack.criterion)).text : b.text;
+              beginObservation(kit.id + "-boundary", run, b.id, getCachedVerdict(verdictCacheKey(pack.criterion, cacheText)) !== undefined);
               if (viaRoute) {
                 const res = await analyzePOST(
                   new Request("http://localhost/api/analyze", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ criterionId: kit.id, text: b.text }) })
@@ -185,8 +193,9 @@ export function registerBoundaryBattle(kit: BoardKit): void {
               } else {
                 result = await runQuickScan({ pack, text: b.text });
               }
-              if (result.degraded) throw new Error(`${b.id} run ${run}: pipeline degraded — API/key problem, battle aborted`);
               const raw = getCachedVerdict(verdictCacheKey(pack.criterion, judgedText)) ?? null;
+              finishObservation({ result, rawVerdict: raw }, raw !== null, !result.degraded);
+              if (result.degraded) throw new Error(`${b.id} run ${run}: pipeline degraded — API/key problem, battle aborted`);
               const o = {
                 id: b.id,
                 mode: result.mode,
@@ -195,11 +204,14 @@ export function registerBoundaryBattle(kit: BoardKit): void {
                 statuses: Object.fromEntries(result.assessments.map((a) => [a.pointId, a.status])),
                 subElements: Object.fromEntries(result.assessments.map((a) => [a.pointId, a.subElements])) as Record<string, Record<string, string>>,
               };
-              records.push({ ...o, run, gateFailures: kit.boundary.gateFailures(o), rawVerdict: raw, viaRoute, textLength: judgedText.length });
+              const record = { ...o, run, gateFailures: kit.boundary.gateFailures(o), rawVerdict: raw, viaRoute, textLength: judgedText.length };
+              records.push(record);
+              assertRecordedFailures(kit.id + "-boundary:" + run + ":" + b.id, record.gateFailures, run, b.id);
             }
           }
         } catch (err) {
-          writeFileSync(join(DIR, `${lower(kit)}-boundary-PARTIAL-${stamp}.json`), JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, records }, null, 2), { flag: "wx" });
+          markInstrumentFailure(err);
+          writeFileSync(join(DIR, `${lower(kit)}-boundary-PARTIAL-${stamp}.json`), JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, instrumentation: instrumentedProgress(), records }, null, 2), { flag: "wx" });
           throw err;
         }
         const durationMs = Date.now() - startedAt;
@@ -214,6 +226,7 @@ export function registerBoundaryBattle(kit: BoardKit): void {
         console.log(JSON.stringify(gates, null, 2));
 
         expect(gates.failures, `${kit.id} boundary gates`).toEqual([]);
+        assertInstrumentedComplete();
       },
       1_800_000
     );
@@ -401,12 +414,23 @@ export function registerAnswerBattle(kit: AnswerBoardKit): void {
           for (let run = 1; run <= RUNS; run++) {
             clearVerdictCache();
             clearOfficialHintCache();
-            for (const f of kit.answer.fixtures) records.push(await observe(kit, f, run));
+            for (const f of kit.answer.fixtures) {
+              beginObservation(kit.id + "-answer", run, f.id, false);
+              const record = await observe(kit, f, run);
+              finishObservation(record, true);
+              records.push(record);
+              assertRecordedFailures(kit.id + "-answer:" + run + ":" + f.id, [
+                ...record.gateFailures,
+                ...(record.falseGreen ? ["falseGreen"] : []),
+                ...(record.tripwireBreak ? ["withdrawTripwire"] : []),
+              ], run, f.id);
+            }
           }
         } catch (err) {
+          markInstrumentFailure(err);
           writeFileSync(
             join(DIR, `${lower(kit)}-answer-PARTIAL-${stamp}.json`),
-            JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), notFinished: err instanceof NotFinished, model, effort, records }, null, 2),
+            JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), notFinished: err instanceof NotFinished, model, effort, instrumentation: instrumentedProgress(), records }, null, 2),
             { flag: "wx" }
           );
           throw err;
@@ -476,6 +500,7 @@ export function registerAnswerBattle(kit: AnswerBoardKit): void {
         expect(gates.falseGreens, "false greens").toEqual([]);
         expect(gates.tripwireBreaks, "WITHDRAW-AND-REWRITE tripwire").toEqual([]);
         expect(gates.failures, "answerGateFailures").toEqual([]);
+        assertInstrumentedComplete();
       },
       7_200_000
     );

@@ -16,10 +16,11 @@ import type { AnalysisResult, AnalyzeImage, ImageOrigin, Verdict } from "@/lib/t
 import { loadEnvLocal } from "./env";
 import { toRun, type FixtureRun } from "./gates";
 import { expectationAllows } from "../fixtures/student-samples";
-import { scanRunFailures, scanRunGates } from "./bcd-scan-gates";
+import { scanRunFailures } from "./bcd-scan-gates";
 import { imageRunFailures, imageRunGates, observe, type ImageObservation } from "./b2-image-gates";
 import type { BoardKit } from "./bcd-kit";
 import type { ImageFixtureLike, PictureRef } from "../fixtures/image-exam";
+import { beginObservation, finishObservation, scanGate, scanCrossGate, checkScanProgress, imageGate, checkImageProgress, instrumentedProgress, assertInstrumentedComplete, markInstrumentFailure } from "./verification";
 
 /**
  * A board's picture battle (vision order supplement 1: B4 and D1, the same procedure as B2's
@@ -184,30 +185,36 @@ export function registerImageBattle(cfg: ImageBattleConfig): void {
             raw.push(r);
             took.push(t);
             const scan = async (fid: string, text: string, imgs: AnalyzeImage[]): Promise<AnalysisResult> => {
+              beginObservation(id + "-image", i + 1, fid, rawOf(text, imgs) !== null);
               const t0 = performance.now();
               const result = await runQuickScan({ pack, text, images: imgs });
               t[fid] = Math.round(performance.now() - t0);
               r[fid] = rawOf(text, imgs);
+              finishObservation({ result, rawVerdict: r[fid] }, r[fid] !== null, !result.degraded);
               if (result.degraded) throw new Error(`${fid} run ${i + 1}: pipeline degraded — API/key problem, battle aborted`);
               return result;
             };
             for (const f of runBI ? cfg.fixtures : []) {
               const result = await scan(f.id, f.text, pictures(f.images));
               bi.push(observe(f.id, result, r[f.id] !== null));
+              checkImageProgress(id, cfg.fixtures, i + 1, bi, cfg.falseOnPictures);
             }
             for (const f of bt.scan.fixtures) {
               const fid = `BT:${f.id}`;
               const result = await scan(fid, f.text, distractor);
               called[f.id] = r[fid] !== null;
               btr.push(toRun(f.id, result));
+              checkScanProgress(bt, i + 1, btRuns, called);
             }
           }
         } catch (err) {
-          writeFileSync(join(DIR, `${low}-image-PARTIAL-${stamp}.json`), JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, biRuns, btRuns, raw, took }, null, 2), { flag: "wx" });
+          markInstrumentFailure(err);
+          writeFileSync(join(DIR, `${low}-image-PARTIAL-${stamp}.json`), JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, instrumentation: instrumentedProgress(), biRuns, btRuns, raw, took }, null, 2), { flag: "wx" });
           throw err;
         }
-        const bi = runBI ? biRuns.map((obs, i) => imageRunGates(cfg.fixtures, i + 1, obs, cfg.falseOnPictures)) : [];
-        const btg = btRuns.map((run, i) => scanRunGates(bt, i + 1, run, btCalled[i]));
+        const bi = runBI ? biRuns.map((obs, i) => imageGate(id, cfg.fixtures, i + 1, obs, cfg.falseOnPictures)) : [];
+        const btg = btRuns.map((run, i) => scanGate(bt, i + 1, run, btCalled[i]));
+        const btFlips = scanCrossGate(bt, btRuns);
         const gates = {
           gateDefinition: `BI (b2-image-gates.ts): false green 0, hard 0 (never-satisfied cells, picture ids allowed and sent, must-cause, must-sentence sets, sentences false on pictures ${JSON.stringify(cfg.falseOnPictures)}, every draft judged); score recorded. BT (bcd-scan-gates.ts, the ${id} text gates with a picture beside every draft, short-draft gate off). Tier 乙: one run.`,
           runs: RUNS,
@@ -216,12 +223,15 @@ export function registerImageBattle(cfg: ImageBattleConfig): void {
           biFailures: bi.map(imageRunFailures),
           bt: btg,
           btFailures: btg.map(scanRunFailures),
+          btDisallowedFlips: btFlips,
         };
         const file = join(DIR, `${low}-image-${stamp}.json`);
         writeFileSync(file, JSON.stringify({ model, effort, durationMs: Date.now() - startedAt, gates, biRuns, btRuns, raw, took }, null, 2), { flag: "wx" });
         console.log(file, JSON.stringify({ bi: bi.map((g) => `${g.score}/${g.cells}`), bt: btg.map((g) => `${g.score}/${g.scored}`), biFailures: gates.biFailures, btFailures: gates.btFailures }, null, 2));
         gates.biFailures.forEach((f, i) => expect(f, `BI run ${i + 1}`).toEqual([]));
         gates.btFailures.forEach((f, i) => expect(f, `BT run ${i + 1}`).toEqual([]));
+        expect(gates.btDisallowedFlips, "BT original cross-run gate").toEqual([]);
+        assertInstrumentedComplete();
       },
       3_600_000
     );
