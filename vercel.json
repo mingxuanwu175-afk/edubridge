@@ -1,0 +1,3 @@
+{
+  "buildCommand": "node scripts/verification/zero-probe.mjs && npm run build"
+}
