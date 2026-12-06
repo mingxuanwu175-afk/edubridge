@@ -57,16 +57,15 @@ export function slideSize(presentationXml: string): { cx: number; cy: number } |
   return null;
 }
 
-/** The pictures placed on one slide, in document order, each target once. */
+/** The pictures placed on one slide, in document order, one entry per picture placement. */
 export function slideImageRefs(slidePath: string, slideXml: string, relsXml: string | undefined): SlideImageRef[] {
   const q = prefixMap(slideXml);
   const rels = new Map(
-    relationships(relsXml)
+    relationships(relsXml, true)
       .filter((r) => /\/relationships\/image$/.test(r.type))
       .map((r) => [r.id, r.target])
   );
   const out: SlideImageRef[] = [];
-  const seen = new Set<string>();
   let depth = 0; // nesting inside a p:pic
   let cur: { rid: string | null; cx: number; cy: number; crop: SlideImageRef["crop"] } | null = null;
   for (const t of tokens(slideXml)) {
@@ -82,10 +81,7 @@ export function slideImageRefs(slidePath: string, slideXml: string, relsXml: str
       if (depth === 0 && cur?.rid) {
         const target = rels.get(cur.rid);
         const path = target ? resolveTarget(slidePath, target) : null;
-        if (path && !seen.has(path)) {
-          seen.add(path);
-          out.push({ path, cx: cur.cx, cy: cur.cy, crop: cur.crop });
-        }
+        if (path) out.push({ path, cx: cur.cx, cy: cur.cy, crop: cur.crop });
         cur = null;
       }
       continue;

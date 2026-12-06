@@ -132,19 +132,20 @@ function textOf(parts: Parts, shape: El, ph: ReturnType<typeof placeholderOf>): 
     .filter((p) => p.name === "a:p")
     .map((p) => {
       const pPr = child(p, "a:pPr");
+      const paragraph = { ...ctx, paragraphDefault: child(pPr, "a:defRPr") };
       const lvl = Math.max(0, Math.min(8, num(pPr?.attrs.lvl) ?? 0));
       const runs = p.children
         .filter((r) => r.name === "a:r" || r.name === "a:fld")
         .map((r): RunModel => {
           const rPr = child(r, "a:rPr");
-          const size = runSize(ctx, lvl, rPr);
+          const size = runSize(paragraph, lvl, rPr);
           return {
             text: child(r, "a:t")?.text ?? "",
             size: size === UNKNOWN ? null : size * scale,
-            bold: unknownToNull(runBold(ctx, lvl, rPr)),
-            latin: unknownToNull(runFont(ctx, lvl, rPr, "latin")),
-            ea: unknownToNull(runFont(ctx, lvl, rPr, "ea")),
-            colour: unknownToNull(runColour(ctx, lvl, rPr)),
+            bold: unknownToNull(runBold(paragraph, lvl, rPr)),
+            latin: unknownToNull(runFont(paragraph, lvl, rPr, "latin")),
+            ea: unknownToNull(runFont(paragraph, lvl, rPr, "ea")),
+            colour: unknownToNull(runColour(paragraph, lvl, rPr)),
           };
         });
       return { lvl, bullet: paraBullet(ctx, lvl, pPr), runs };

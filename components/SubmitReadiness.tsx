@@ -52,6 +52,9 @@ interface Props {
   insertedKeys: readonly string[];
   onInserted: (key: string) => void;
   finalScanLabel: string;
+  canScan?: boolean;
+  answerPending?: boolean;
+  imageTray?: React.ReactNode;
   onFinalScan: () => void;
   scanning: boolean;
   scanningStages: [string, string, string];
@@ -100,6 +103,9 @@ export function SubmitReadiness({
   insertedKeys,
   onInserted,
   finalScanLabel,
+  canScan,
+  answerPending = false,
+  imageTray,
   onFinalScan,
   scanning,
   scanningStages,
@@ -262,11 +268,12 @@ export function SubmitReadiness({
         {tooLongNote && (
           <p className="mt-1.5 text-sm leading-relaxed text-info-ink">{tooLongNote}</p>
         )}
+        {imageTray}
         <div ref={scanRowRef} className="mt-3 flex flex-wrap items-center gap-4">
           <button
             type="button"
             onClick={onFinalScan}
-            disabled={scanning || draftValue.trim().length === 0}
+            disabled={scanning || !(canScan ?? draftValue.trim().length > 0)}
             className="btn btn-primary"
           >
             {finalScanLabel}
@@ -306,6 +313,7 @@ export function SubmitReadiness({
           legend={mapLegend}
           quoteTemplate={quoteTemplate}
           onPick={onPickGap}
+          disabled={answerPending}
           greenDots={dotNames}
         />
       </div>

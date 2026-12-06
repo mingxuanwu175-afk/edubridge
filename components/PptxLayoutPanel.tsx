@@ -33,6 +33,12 @@ export function PptxLayoutPanel({ copy, file, saved, onResult }: Props) {
   const [state, dispatch] = useReducer(layoutReducer, saved, layoutFrom);
   const seqRef = useRef(state.seq);
   const firstFile = useRef(file);
+  // A measurement that outlives this panel must never restore a discarded portfolio.
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   useEffect(() => {
     seqRef.current = state.seq;
   }, [state.seq]);
@@ -70,7 +76,7 @@ export function PptxLayoutPanel({ copy, file, saved, onResult }: Props) {
     }
     dispatch({ type: "RESULT", seq, findings, contrastUnchecked: unchecked });
     // a result for a file that was changed while it was being read is not kept (the reducer drops it too)
-    if (seqRef.current === seq) onResult?.(findings === null ? null : { findings, contrastUnchecked: unchecked });
+    if (mounted.current && seqRef.current === seq) onResult?.(findings === null ? null : { findings, contrastUnchecked: unchecked });
   };
 
   const secondary =

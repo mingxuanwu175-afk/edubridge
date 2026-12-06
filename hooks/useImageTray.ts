@@ -64,7 +64,7 @@ export function useImageTray(max: number, budget?: number) {
 
   /** The pictures on the slides just put in the box replace the ones listed before. */
   const setSlideImages = useCallback(
-    (images: readonly SlideImage[], headings: ReadonlyMap<number, string | null>) => {
+    async (images: readonly SlideImage[], headings: ReadonlyMap<number, string | null>, signal: AbortSignal) => {
       setNotice(null);
       const fresh: TrayImage[] = images.map((img) => ({
         key: `slide-${++seq.current}`,
@@ -75,10 +75,24 @@ export function useImageTray(max: number, budget?: number) {
         revoke(cur.filter((t) => t.origin.kind === "slide"));
         return [...fresh, ...cur.filter((t) => t.origin.kind !== "slide")];
       });
-      images.forEach((img, i) => {
-        const blob = new Blob([img.bytes as BlobPart], { type: extType(img.path) });
-        void encodeImage(blob, { crop: img.crop, minEdge: true }).then((r) => settle(fresh[i].key, r));
+      const keys = new Set(fresh.map((item) => item.key));
+      const discard = () => setTray((cur) => {
+        revoke(cur.filter((item) => keys.has(item.key)));
+        return cur.filter((item) => !keys.has(item.key));
       });
+      signal.addEventListener("abort", discard, { once: true });
+      const encoded = await Promise.all(images.map(async (img, i) => {
+        const blob = new Blob([img.bytes as BlobPart], { type: extType(img.path) });
+        const result = await encodeImage(blob, { crop: img.crop, minEdge: true }).catch(() => ({ ok: false, error: "format" } as const));
+        if (signal.aborted) {
+          if (result.ok) URL.revokeObjectURL(result.thumbUrl);
+          return false;
+        }
+        settle(fresh[i].key, result);
+        return result.ok;
+      }));
+      signal.removeEventListener("abort", discard);
+      return encoded.filter(Boolean).length;
     },
     [settle]
   );

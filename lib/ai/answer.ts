@@ -1,4 +1,5 @@
 import { draftForAnswerModel } from "../section-gate";
+import { frameHasBlankSpan } from "../frame";
 import type { AnalyzeImage, Checkpoint, Criterion, ProjectFrame } from "@/lib/types";
 import { buildImageUserContent } from "./image-prompt";
 import { getAnthropicClient, analysisModel } from "./client";
@@ -163,7 +164,7 @@ export function buildAnswerUserPrompt(
   // than sent as nulls: a prompt that shows empty frame slots invites the
   // model to guess one, and a guessed frame is exactly what the host refuses
   // to assert coherence from.
-  const frameBlock = frame
+  const frameBlock = frame && !frameHasBlankSpan(frame)
     ? `project_frame (what this project is about — for frame_link only):
   user: ${frame.userSpan ?? "(not stated)"}
   problem: ${frame.problemSpan ?? "(not stated)"}

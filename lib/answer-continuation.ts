@@ -108,15 +108,17 @@ export function fuseNewlyLitOnly(criterion: Criterion): boolean {
 }
 
 export function planAnswerTurn(input: AnswerTurnInput): AnswerTurnPlan {
-  const { criterion, pointId, questionId, status, subElements } = input;
+  const { criterion, pointId, questionId, status } = input;
+  const subElements = input.degraded ? {} : input.subElements;
   const cp = criterion.checkpoints.find((c) => c.id === pointId)!;
   const newlyLitOnly = fuseNewlyLitOnly(criterion);
 
   const statuses: Record<string, PointStatus> = { ...(input.knownStatuses ?? {}) };
-  if (status === "satisfied") statuses[pointId] = "satisfied";
+  if (!input.degraded && status === "satisfied") statuses[pointId] = "satisfied";
 
   const history = input.questionHistory ?? { askedIds: [], timesTargeted: {} };
-  const askedIds = new Set([...history.askedIds, questionId]);
+  const askedIds = new Set(history.askedIds);
+  if (!input.degraded) askedIds.add(questionId);
 
   // The board's merged state for the checkpoint just answered. One answer is
   // an INPUT to this merge, never the world — see lib/subdisplay.ts for why
@@ -142,7 +144,7 @@ export function planAnswerTurn(input: AnswerTurnInput): AnswerTurnPlan {
   const litUp = newlyLitOnly
     ? Object.entries(subElements).some(([id, v]) => v === "present" && before[id] !== "present")
     : Object.values(subElements).some((v) => v === "present");
-  const attempts: GenerationAttempt[] = [
+  const attempts: GenerationAttempt[] = input.degraded ? priorAttempts : [
     ...priorAttempts,
     { checkpointId: pointId, targetSubId: input.targetSubId ?? null, satisfied: status === "satisfied", litUp },
   ];
@@ -156,6 +158,13 @@ export function planAnswerTurn(input: AnswerTurnInput): AnswerTurnPlan {
       if (statuses[c.id] === "satisfied" || statuses[c.id] === "skipped") continue;
       if (stopReason(c, knownFor(c.id), attempts) !== null) fusedCells.add(c.id);
     }
+  }
+
+  // A service failure leaves the student's original turn open for retry.
+  if (input.degraded) {
+    return { statuses, mergedHere, boardPresent, allLitOnBoard, litUp: false, newlyLitOnly, attempts,
+      askedIds, fusedCells, nextPriorityId: pointId, stopped: stopReason(cp, before, priorAttempts) !== null,
+      nextChoice: null, hint: { call: false, why: "degraded" }, hintQuestion: null };
   }
 
   const nextPriorityId = selectPriority(criterion, statuses, null, fusedCells);
@@ -266,6 +275,15 @@ export function finishAnswerTurn(
   hint: RenderedAnswerHint | null = null
 ): AnswerTurnFinish {
   const { criterion, questions, pointId } = input;
+  if (input.degraded) {
+    const cp = criterion.checkpoints.find((c) => c.id === pointId);
+    const q = cp && questions.sets[cp.question_set]?.find((q) => q.id === input.questionId);
+    return {
+      nextQuestion: q ? { id: q.id, pointId, en: q.en, zh: q.zh, inAnswerEn: q.in_answer_en, inAnswerZh: q.in_answer_zh } : null,
+      nextTargetSubId: input.targetSubId ?? null,
+      refreshed: {},
+    };
+  }
   const board = input.boardSubElements ?? {};
   const nextCp = plan.nextPriorityId ? criterion.checkpoints.find((c) => c.id === plan.nextPriorityId) ?? null : null;
 

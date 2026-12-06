@@ -1,0 +1,1 @@
+{"buildCommand":"node scripts/verification/channel-probe.mjs && npm run build"}

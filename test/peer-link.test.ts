@@ -8,6 +8,7 @@ import {
   encodeReply,
   encodeRequest,
   fitsLink,
+  makePeerRequest,
   quoteFromSelection,
   shareUrl,
   verifiedQuotes,
@@ -80,6 +81,35 @@ describe("what a link may carry", () => {
     const t = Date.now();
     expect(await decodeRequest(bomb, links)).toBeNull();
     expect(Date.now() - t).toBeLessThan(2000);
+  });
+});
+
+describe("the sender uses the same board limit as the receiver", () => {
+  it.each([["A1", 3999], ["A1", 4000], ["A1", 4001], ["A1", 5000], ["A2", 20000], ["A2", 20001]] as const)(
+    "%s, %s UTF-16 units", async (board, size) => {
+      const draft = "字😀e\u0301\n".repeat(Math.ceil(size / 6)).slice(0, size - 1) + "x";
+      const link = await makePeerRequest("http://localhost", "zh", links, board, "2026-12-06", draft);
+      const decoded = await decodeRequest(new URL(link.url).hash, links);
+      expect(link.tooLong).toBe(size > links.limits[board]);
+      expect(decoded).toEqual(buildRequest(board, "2026-12-06", link.tooLong ? null : draft));
+    }
+  );
+  it("falls back for a long URL even when the board accepts the draft length", async () => {
+    let seed = 43;
+    const draft = Array.from({ length: 19990 }, () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return String.fromCharCode(33 + ((seed >>> 8) % 90));
+    }).join("");
+    const link = await makePeerRequest("http://localhost", "en", links, "A2", "2026-12-06", draft);
+    expect(link.tooLong).toBe(true);
+    expect((await decodeRequest(new URL(link.url).hash, links))?.draft).toBeNull();
+  });
+  it("blank or unchecked drafts do not claim an overflow", async () => {
+    for (const draft of [null, "", " \n "]) {
+      const link = await makePeerRequest("http://localhost", "en", links, "A1", "2026-12-06", draft);
+      expect(link.tooLong).toBe(false);
+      expect((await decodeRequest(new URL(link.url).hash, links))?.draft).toBeNull();
+    }
   });
 });
 

@@ -119,6 +119,7 @@ export function FixNextCard({
           </p>
           <textarea
             ref={ref}
+            disabled={busy}
             value={answerDraft}
             onChange={(e) => onAnswerChange(e.target.value)}
             placeholder={answerPlaceholder}
@@ -138,6 +139,7 @@ export function FixNextCard({
             {onToggleGapPicker && (
               <button
                 type="button"
+                disabled={busy}
                 onClick={onToggleGapPicker}
                 className="text-sm text-muted underline-offset-2 hover:underline"
               >
@@ -147,6 +149,7 @@ export function FixNextCard({
             {onSkip && (
               <button
                 type="button"
+                disabled={busy}
                 onClick={onSkip}
                 className="text-sm text-muted underline-offset-2 hover:underline"
               >
