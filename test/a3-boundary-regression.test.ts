@@ -15,6 +15,7 @@ import { POST as analyzePOST } from "@/app/api/analyze/route";
 import { A3_BOUNDARY_INPUTS } from "./fixtures/a3-boundary-inputs";
 import { a3BoundaryGateFailures, type A3BoundaryObservation } from "./helpers/a3-scan-gates";
 import { loadEnvLocal } from "./helpers/env";
+import { beginObservation, finishObservation, assertRecordedFailures, instrumentedProgress, assertInstrumentedComplete, markInstrumentFailure } from "./helpers/verification";
 
 /**
  * The A3 boundary battle (A3/A4 order v1, A3 item 4; modelled on the A2 runner):
@@ -66,6 +67,8 @@ describe.runIf(enabled)("A3 boundary battle (real pipeline)", () => {
           for (const b of A3_BOUNDARY_INPUTS) {
             let result: AnalysisResult;
             let judgedText = b.text;
+            const cacheText = VIA_ROUTE.has(b.id) ? truncateInput(b.text, inputCharLimit(pack.criterion)).text : b.text;
+            beginObservation("A3-boundary", run, b.id, getCachedVerdict(verdictCacheKey(pack.criterion, cacheText)) !== undefined);
             if (VIA_ROUTE.has(b.id)) {
               const res = await analyzePOST(
                 new Request("http://localhost/api/analyze", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ criterionId: "A3", text: b.text }) })
@@ -77,8 +80,9 @@ describe.runIf(enabled)("A3 boundary battle (real pipeline)", () => {
             } else {
               result = await runQuickScan({ pack, text: b.text });
             }
-            if (result.degraded) throw new Error(`${b.id} run ${run}: pipeline degraded — API/key problem, battle aborted`);
             const raw = getCachedVerdict(verdictCacheKey(pack.criterion, judgedText)) ?? null;
+            finishObservation({ result, rawVerdict: raw }, raw !== null, !result.degraded);
+            if (result.degraded) throw new Error(`${b.id} run ${run}: pipeline degraded — API/key problem, battle aborted`);
             const o: A3BoundaryObservation = {
               id: b.id,
               mode: result.mode,
@@ -87,13 +91,16 @@ describe.runIf(enabled)("A3 boundary battle (real pipeline)", () => {
               statuses: Object.fromEntries(result.assessments.map((a) => [a.pointId, a.status])),
               subElements: Object.fromEntries(result.assessments.map((a) => [a.pointId, a.subElements])),
             };
-            records.push({ ...o, run, gateFailures: a3BoundaryGateFailures(o), rawVerdict: raw, viaRoute: VIA_ROUTE.has(b.id), textLength: judgedText.length });
+            const record = { ...o, run, gateFailures: a3BoundaryGateFailures(o), rawVerdict: raw, viaRoute: VIA_ROUTE.has(b.id), textLength: judgedText.length };
+            records.push(record);
+            assertRecordedFailures("A3-boundary:" + run + ":" + b.id, record.gateFailures, run, b.id);
           }
         }
       } catch (err) {
+        markInstrumentFailure(err);
         writeFileSync(
           join(DIR, `a3-boundary-PARTIAL-${stamp}.json`),
-          JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, records }, null, 2),
+          JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, instrumentation: instrumentedProgress(), records }, null, 2),
           { flag: "wx" }
         );
         throw err;
@@ -110,6 +117,7 @@ describe.runIf(enabled)("A3 boundary battle (real pipeline)", () => {
 
       // Transcribed from the persisted record; nothing is recomputed.
       expect(gates.failures, "a3BoundaryGateFailures").toEqual([]);
+      assertInstrumentedComplete();
     },
     1_800_000
   );

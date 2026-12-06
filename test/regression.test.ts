@@ -3,21 +3,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getContentPack } from "@/content/registry";
 import { runQuickScan } from "@/lib/pipeline";
-import { selectPriority } from "@/lib/priority";
 import { clearVerdictCache, getCachedVerdict, verdictCacheKey } from "@/lib/ai/cache";
 import { analysisModel } from "@/lib/ai/client";
 import { analysisEffort } from "@/lib/ai/effort";
 import { isMockForced } from "@/lib/env";
 import type { AiVerdict } from "@/lib/ai/schema";
-import type { AnalysisResult, DowngradeCause, Verdict } from "@/lib/types";
-import { FIXTURES, expectationAllows, type Fixture } from "./fixtures/student-samples";
+import { FIXTURES } from "./fixtures/student-samples";
 import forbiddenKeys from "./forbidden_copy_keys.json";
 import { loadEnvLocal } from "./helpers/env";
+import { createA1ScanGates, a1RunFailures } from "./helpers/a1-verification-gates";
+import { beginObservation, finishObservation, observedValueGate, instrumentationEnabled, instrumentedProgress, assertInstrumentedComplete, markInstrumentFailure } from "./helpers/verification";
 import {
   POINTS,
-  fpSatisfiedFailures,
-  globalCopyKeyFailures,
-  hardGateFailures,
   toRun,
   type FixtureRun,
 } from "./helpers/gates";
@@ -53,19 +50,6 @@ loadEnvLocal();
 const enabled = process.env.RUN_REGRESSION === "1";
 const RUNS = 3;
 
-const LEGACY_IDS = [
-  "F1_vague_intent",
-  "F2_causal_trap",
-  "F3_selfrating_persona",
-  "F4_full_pass",
-  "F5_cause_not_stake",
-  "F6_stakes_without_problem",
-  "F7_sourced_but_faceless",
-  "F8_second_language",
-  "F9_real_lowband_A",
-  "F10_survey_attribution",
-];
-const EXACTNESS_FIXTURES = new Set(["F2_causal_trap", "F8_second_language"]);
 
 describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
   it(
@@ -102,6 +86,21 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
       // pipeline stores the raw verdict before merging; null = no call made
       // (the low-information path).
       const rawVerdicts: Array<Record<string, AiVerdict | null>> = [];
+      const { scoreRun, flipAudit, confusion } = createA1ScanGates(pack.criterion);
+      const outcomeOf = (runNo: number, rows: FixtureRun[]) => {
+        const members = rows.map(r => r.fixtureId);
+        const complete = members.length === FIXTURES.length && FIXTURES.every(f => members.includes(f.id));
+        return observedValueGate("A1-scan-per-run:" + runNo, { rows }, () => {
+          const score = scoreRun(rows, runNo === 1 && complete);
+          return { score, failures: a1RunFailures(score, complete, members) };
+        }, o => o.failures, { run: runNo, members, complete, finalRunGate: complete });
+      };
+      const crossOf = (observedRuns: FixtureRun[][]) => observedValueGate("A1-scan-cross", { runs: observedRuns },
+        () => flipAudit(observedRuns), g => g.disallowedFlips, {
+          members: observedRuns.flatMap((rows,i) => rows.map(r => (i+1) + ":" + r.fixtureId)),
+          complete: observedRuns.length === 3 && observedRuns.every(r => r.length === FIXTURES.length),
+        });
+
       try {
         for (let runIdx = 0; runIdx < RUNS; runIdx++) {
           // Each run must be an independent judgment — the J3① verdict cache
@@ -111,18 +110,22 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
           const runRaw: Record<string, AiVerdict | null> = {};
           rawVerdicts.push(runRaw);
           for (const f of FIXTURES) {
+            beginObservation("A1-scan", runIdx + 1, f.id, getCachedVerdict(verdictCacheKey(pack.criterion, f.text)) !== undefined);
             const result = await runQuickScan({ pack, text: f.text });
             runRaw[f.id] = getCachedVerdict(verdictCacheKey(pack.criterion, f.text)) ?? null;
+            finishObservation({ result, rawVerdict: runRaw[f.id] }, runRaw[f.id] !== null, !result.degraded);
             if (result.degraded) {
               throw new Error(
                 `${f.id} run ${runIdx + 1}: pipeline degraded — API/key problem, regression aborted`
               );
             }
             runResults.push(toRun(f.id, result));
+            if (instrumentationEnabled()) { outcomeOf(runIdx + 1, runResults); crossOf([...runs, runResults]); }
           }
           runs.push(runResults);
         }
       } catch (err) {
+        markInstrumentFailure(err);
         // A battle that dies mid-flight (credit exhaustion, outage) must not
         // also throw away the rounds it already paid for — dump them before
         // rethrowing, so the next attempt starts from evidence, not zero.
@@ -136,7 +139,8 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
               aborted: String(err instanceof Error ? err.message : err),
               model,
               effort,
-              completedRuns: runs.length,
+              completedRuns: instrumentedProgress()?.completedRuns.length ?? runs.length,
+              instrumentation: instrumentedProgress(),
               runs,
               rawVerdicts,
             },
@@ -147,175 +151,11 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
         throw err;
       }
 
-      const fixtureById = new Map<string, Fixture>(FIXTURES.map((f) => [f.id, f]));
-      const confusion: Record<string, Record<string, number>> = {};
-      const bump = (point: string, expected: string, actual: string) => {
-        const key = `${expected}->${actual}`;
-        confusion[point] = confusion[point] ?? {};
-        confusion[point][key] = (confusion[point][key] ?? 0) + 1;
-      };
-
-      interface RunScore {
-        exact: number;
-        legacyExact: number;
-        misses: string[];
-        fpSatisfied: string[];
-        f2: number;
-        f8: number;
-        hardGateFails: string[];
-        /** (A) reported priority ≠ priorityOf(observed statuses) — a wiring bug */
-        priorityInconsistent: string[];
-        /** (B) fixtures whose cells were all in-expectation but whose priority was not */
-        prioritySemanticFails: string[];
-        /** (B) how many F1-F10 fixtures qualified for the semantic check this run */
-        prioritySemanticScope: number;
-        priorityObservedNew: Record<string, string | null>;
-      }
-
-      const scoreRun = (run: FixtureRun[], tally: boolean): RunScore => {
-        let exact = 0;
-        let legacyExact = 0;
-        const misses: string[] = [];
-        const fpSatisfied: string[] = [];
-        const hardGateFails: string[] = [];
-        const exactOf: Record<string, number> = {};
-        const priorityObservedNew: Record<string, string | null> = {};
-        const priorityInconsistent: string[] = [];
-        const prioritySemanticFails: string[] = [];
-        let prioritySemanticScope = 0;
-        for (const r of run) {
-          const f = fixtureById.get(r.fixtureId)!;
-          let fixtureExact = 0;
-          let allCellsInExpectation = true;
-          for (const p of POINTS) {
-            const expected = f.expected[p];
-            const actual = r.statuses[p];
-            const expLabel = Array.isArray(expected) ? expected.join("|") : expected;
-            if (tally) bump(p, expLabel, actual);
-            if (expectationAllows(expected, actual)) {
-              exact++;
-              fixtureExact++;
-              if (LEGACY_IDS.includes(f.id)) legacyExact++;
-            } else {
-              misses.push(`${f.id}.${p}: expected ${expLabel}, got ${actual}`);
-              allCellsInExpectation = false;
-            }
-          }
-          exactOf[r.fixtureId] = fixtureExact;
-          hardGateFails.push(...hardGateFailures(f, r), ...globalCopyKeyFailures(r));
-          fpSatisfied.push(...fpSatisfiedFailures(f, r));
-          if (!LEGACY_IDS.includes(f.id)) {
-            priorityObservedNew[f.id] = r.priority;
-          }
-
-          // ---- priority gate, reformed (architect ruling 2026-08-08) ------
-          // Hard equality against the EXPECTED status vector is abolished. It
-          // charged status drift a second time — drift is already governed by
-          // the score axis, the FP gate, the per-fixture hard gates and ★2 —
-          // and it contradicted ★2 outright: the same adjacent, non-gate-
-          // crossing flip was legal under one axis and fatal under the other.
-          // A self-contradicting constitution is not a stricter one.
-          //
-          // (A) FUNCTION CONSISTENCY, every fixture every run. Stricter than
-          // the old gate, which only looked at F1-F10: this watches the wiring
-          // and selectPriority itself on all 17. A break here is a bug, not a
-          // sample.
-          const recomputed = selectPriority(pack.criterion, r.statuses);
-          if (recomputed !== r.priority) {
-            priorityInconsistent.push(
-              `${f.id}: reported ${r.priority}, priorityOf(observed) ${recomputed}`
-            );
-          }
-
-          // (B) SEMANTIC CHECK, conditional. Only when every cell of an
-          // F1-F10 fixture landed inside its declared expectation does the
-          // priority have to equal the expected one. Outside that, the drift
-          // is someone else's jurisdiction and the priority is recorded, not
-          // judged.
-          if (LEGACY_IDS.includes(f.id) && allCellsInExpectation) {
-            prioritySemanticScope++;
-            if (r.priority !== f.expectedPriority) {
-              prioritySemanticFails.push(
-                `${f.id}: expected ${f.expectedPriority}, got ${r.priority}`
-              );
-            }
-          }
-        }
-        return {
-          exact,
-          legacyExact,
-          misses,
-          fpSatisfied,
-          f2: exactOf["F2_causal_trap"],
-          f8: exactOf["F8_second_language"],
-          hardGateFails,
-          priorityInconsistent,
-          prioritySemanticFails,
-          prioritySemanticScope,
-          priorityObservedNew,
-        };
-      };
-
-      const runScores = runs.map((run, i) => scoreRun(run, i === 0));
+      const runOutcomes = runs.map((run, i) => outcomeOf(i + 1, run));
+      const runScores = runOutcomes.map(o => o.score);
 
       // ---- flip audit (★2 protocol; gate-crossing flips are fatal) --------
-      const crossesHardGate = (f: Fixture, point: string, observed: Verdict[]): boolean => {
-        if (EXACTNESS_FIXTURES.has(f.id)) {
-          // Any flip breaks 5/5 — UNLESS the point carries a declared
-          // tolerance set that covers every observed value (F8 evidence,
-          // architect ruling 2026-08-07). The set is declared from the rubric
-          // in the fixture, so an in-set flip costs no point and crosses no
-          // gate; a flip that leaves the set still does.
-          const exp = f.expected[point];
-          const inSet =
-            Array.isArray(exp) && observed.every((v) => expectationAllows(exp, v));
-          if (!inSet) return true;
-        }
-        const g = f.hardGates;
-        if (!g) return false;
-        if (g.identicalAcrossRuns) return true; // F15: any flip is fatal
-        if (g.neverSatisfied?.includes(point) && observed.includes("satisfied")) return true;
-        if (g.mustBeSatisfied?.includes(point) && observed.some((v) => v !== "satisfied")) return true;
-        const banned = g.neverStatus?.[point];
-        if (banned && observed.some((v) => banned.includes(v))) return true;
-        return false;
-      };
-
-      const TIER: Record<string, number> = { satisfied: 2, uncertain: 1, missing: 0 };
-      const disallowedFlips: string[] = [];
-      const flipLog: string[] = [];
-      const reasonFlips: string[] = [];
-      const causeFlips: string[] = [];
-      for (const f of FIXTURES) {
-        const perRun = runs.map((run) => run.find((r) => r.fixtureId === f.id)!);
-        for (const p of POINTS) {
-          const observed = perRun.map((r) => r.statuses[p]);
-          const distinct = [...new Set(observed)];
-          if (distinct.length > 1) {
-            const detail = `${f.id}.${p}: ${observed.join("/")}`;
-            flipLog.push(detail);
-            const expected = f.expected[p];
-            const withinSet =
-              Array.isArray(expected) &&
-              distinct.every((v) => expectationAllows(expected, v));
-            const adjacent =
-              distinct.length === 2 &&
-              Math.abs(TIER[distinct[0]] - TIER[distinct[1]]) === 1;
-            const hard = crossesHardGate(f, p, observed);
-            if (hard || !(withinSet || adjacent)) {
-              disallowedFlips.push(`${detail}${hard ? " [HARD]" : ""}`);
-            }
-          }
-          const codes = new Set(perRun.map((r) => r.reasonCodes[p] ?? "-"));
-          if (codes.size > 1) {
-            reasonFlips.push(`${f.id}.${p}: ${perRun.map((r) => r.reasonCodes[p] ?? "-").join("/")}`);
-          }
-          const cs = new Set(perRun.map((r) => r.causes[p] ?? "-"));
-          if (cs.size > 1) {
-            causeFlips.push(`${f.id}.${p}: ${perRun.map((r) => r.causes[p] ?? "-").join("/")}`);
-          }
-        }
-      }
+      const { disallowedFlips, flipLog, reasonFlips, causeFlips } = crossOf(runs);
 
       // ---- J0 side-effect check (F7): report attachment -------------------
       const f7PerRun = runs.map(
@@ -408,28 +248,9 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
       console.log(JSON.stringify(gates, null, 2));
 
       // ---- assert (every run, every gate) ---------------------------------
-      runScores.forEach((s, i) => {
-        const label = `run ${i + 1}`;
-        expect(
-          s.exact,
-          `${label} verdict ≥${PASS_LINE}/${TOTAL}; misses:\n${s.misses.join("\n")}`
-        ).toBeGreaterThanOrEqual(PASS_LINE);
-        expect(s.fpSatisfied, `${label} FP satisfied`).toEqual([]);
-        expect(s.f2, `${label} F2 exact`).toBe(5);
-        expect(s.f8, `${label} F8 exact`).toBe(5);
-        expect(s.hardGateFails, `${label} hard gates`).toEqual([]);
-        // (A) a break is a wiring bug in selectPriority or its call site.
-        expect(
-          s.priorityInconsistent,
-          `${label} priority (A) reported !== priorityOf(observed)`
-        ).toEqual([]);
-        // (B) only fixtures whose every cell landed in-expectation are judged.
-        expect(
-          s.prioritySemanticFails,
-          `${label} priority (B) semantic, ${s.prioritySemanticScope} fixtures in scope`
-        ).toEqual([]);
-      });
+      runOutcomes.forEach((o, i) => expect(o.failures, `run ${i + 1}`).toEqual([]));
       expect(disallowedFlips, "disallowed cross-run flips").toEqual([]);
+      assertInstrumentedComplete();
     },
     2_400_000
   );

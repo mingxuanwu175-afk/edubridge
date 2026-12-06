@@ -17,6 +17,7 @@ import { resolveAnswerRevise, selectAnswerRevise } from "@/lib/answer-copy";
 import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
 import { A3_ANSWER_FIXTURES, A3_FA_PARTS_GROUP, A3_FA_ROSTER_SIZE, type A3AnswerFixture } from "./fixtures/a3-answer-samples";
 import { loadEnvLocal } from "./helpers/env";
+import { beginObservation, finishObservation, assertRecordedFailures, instrumentedProgress, assertInstrumentedComplete, markInstrumentFailure } from "./helpers/verification";
 import { a3AnswerRequest } from "./helpers/a3-answer-request";
 import {
   a3AnswerGateFailures,
@@ -260,12 +261,23 @@ describe.runIf(enabled && smokeId === "")("A3 answer battle (real pipeline)", ()
         for (let run = 1; run <= RUNS; run++) {
           clearVerdictCache();
           clearOfficialHintCache();
-          for (const f of A3_ANSWER_FIXTURES) records.push(await observe(f, run));
+          for (const f of A3_ANSWER_FIXTURES) {
+            beginObservation("A3-answer", run, f.id, false);
+            const record = await observe(f, run);
+            finishObservation(record, true);
+            records.push(record);
+            assertRecordedFailures("A3-answer:" + run + ":" + f.id, [
+              ...record.gateFailures,
+              ...(record.falseGreen ? ["falseGreen"] : []),
+              ...(record.tripwireBreak ? ["withdrawTripwire"] : []),
+            ], run, f.id);
+          }
         }
       } catch (err) {
+        markInstrumentFailure(err);
         writeFileSync(
           join(DIR, `a3-answer-PARTIAL-${stamp}.json`),
-          JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), notFinished: err instanceof NotFinished, model, effort, records }, null, 2),
+          JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), notFinished: err instanceof NotFinished, model, effort, instrumentation: instrumentedProgress(), records }, null, 2),
           { flag: "wx" }
         );
         throw err;
@@ -338,6 +350,7 @@ describe.runIf(enabled && smokeId === "")("A3 answer battle (real pipeline)", ()
       expect(gates.falseGreens, "false greens").toEqual([]);
       expect(gates.tripwireBreaks, "WITHDRAW-AND-REWRITE tripwire").toEqual([]);
       expect(gates.failures, "a3AnswerGateFailures").toEqual([]);
+      assertInstrumentedComplete();
     },
     7_200_000
   );

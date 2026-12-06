@@ -6,6 +6,8 @@ import { expect } from "vitest";
 import { loadEnvLocal } from "../../test/helpers/env";
 import { getAnthropicClient } from "@/lib/ai/client";
 import { analysisModel } from "@/lib/env";
+import { verificationSession, assertNoCredential, VerificationHalt } from "../verification/session";
+import { createHash } from "node:crypto";
 
 /**
  * The 2026-09 model bench's meter (docs/model_bench_2026-09.md). A vitest setup
@@ -104,8 +106,11 @@ if (COLUMN) {
   // and fire a paid repair call.
   const write = (rec: object) => {
     try {
-      appendFileSync(OUT, JSON.stringify(rec) + "\n", "utf8");
+      const line = JSON.stringify(rec) + "\n";
+      if (verificationSession()) assertNoCredential(line);
+      appendFileSync(OUT, line, "utf8");
     } catch (err) {
+      if (verificationSession()) verificationSession()!.stop(err instanceof VerificationHalt ? err.category : "meter_write_failed");
       console.error(`[bench-meter] RECORD LOST (${err instanceof Error ? err.message : String(err)}):`, JSON.stringify(rec).slice(0, 300));
     }
   };
@@ -116,13 +121,40 @@ if (COLUMN) {
   globalThis.fetch = (async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
     const ctx = als.getStore();
     const wire = onWire(init);
+    const verification = ctx ? verificationSession() : null;
+    const verificationAttempt = verification?.httpAttempt({ ...wire, body: typeof init?.body === "string" ? init.body : null });
     const t0 = performance.now();
+    let headersRecorded = false;
     try {
-      const res = await realFetch(input, init);
+      const pending = realFetch(input, init);
+      verification?.announceHTTPStarted();
+      const res = await pending;
       ctx?.attempts.push({ status: res.status, ms: Math.round(performance.now() - t0), ...wire });
+      headersRecorded = true;
+      if (verification && verificationAttempt !== undefined) {
+        const chunks: Buffer[] = [];
+        let readComplete = false;
+        let readError: string | null = null;
+        try {
+          const reader = res.clone().body?.getReader();
+          if (reader) for (;;) {
+            const part = await reader.read();
+            if (part.done) break;
+            chunks.push(Buffer.from(part.value));
+          }
+          readComplete = true;
+        } catch (error) { readError = error instanceof Error ? error.name : "Error"; }
+        const bytes = Buffer.concat(chunks);
+        const text = bytes.toString("utf8");
+        verification.httpResponse(verificationAttempt, {
+          status: res.status, readComplete, readError, bytes: bytes.length,
+          sha256: createHash("sha256").update(bytes).digest("hex"),
+          ...(Buffer.from(text,"utf8").equals(bytes) ? { encoding: "utf8", body: text } : { encoding: "base64", body: bytes.toString("base64") }),
+        });
+      }
       return res;
     } catch (err) {
-      ctx?.attempts.push({ status: null, ms: Math.round(performance.now() - t0), ...wire, error: err instanceof Error ? err.name : "error" });
+      if (!headersRecorded) ctx?.attempts.push({ status: null, ms: Math.round(performance.now() - t0), ...wire, error: err instanceof Error ? err.name : "error" });
       throw err;
     }
   }) as typeof fetch;
@@ -149,6 +181,8 @@ if (COLUMN) {
   const messages = client.messages;
   const original = messages.create.bind(messages) as (p: unknown, o?: unknown) => Promise<unknown>;
   (messages as unknown as { create: unknown }).create = (params: Record<string, unknown>, options?: unknown) => {
+    const verification = verificationSession();
+    const verificationCall = verification?.sdkRequest(params);
     const requestedModel = String(params.model);
     const oc = params.output_config as Record<string, unknown> | undefined;
     let sent = params;
@@ -175,6 +209,7 @@ if (COLUMN) {
     const t0 = performance.now();
     return als.run(ctx, () => original(sent, options)).then(
       (res) => {
+        if (verification && verificationCall !== undefined) verification.sdkResponse(verificationCall, res);
         const r = res as {
           model?: string;
           stop_reason?: string;
@@ -201,6 +236,7 @@ if (COLUMN) {
       },
       (err: unknown) => {
         const e = err as { status?: number; name?: string; message?: string };
+        if (verification && verificationCall !== undefined) verification.sdkError(verificationCall, { name: e?.name ?? "Error", status: e?.status ?? null });
         write({
           ...base,
           ok: false,

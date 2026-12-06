@@ -15,11 +15,12 @@ import type { AiVerdict } from "@/lib/ai/schema";
 import type { AnalysisResult, AnalyzeImage, ImageOrigin } from "@/lib/types";
 import { loadEnvLocal } from "./helpers/env";
 import { toRun, type FixtureRun } from "./helpers/gates";
-import { scanRunFailures, scanRunGates } from "./helpers/bcd-scan-gates";
+import { scanRunFailures } from "./helpers/bcd-scan-gates";
 import { imageRunFailures, imageRunGates, observe, type ImageObservation } from "./helpers/b2-image-gates";
 import { B2_DISTRACTOR, B2_IMAGE_FIXTURES, IMAGE_FILES, type ImageKey } from "./fixtures/b2-image-samples";
 import { KIT_B2 } from "./kits/b2";
 import { btKit, type ShortJudged } from "./helpers/image-battle";
+import { beginObservation, finishObservation, scanGate, scanCrossGate, checkScanProgress, imageGate, checkImageProgress, instrumentedProgress, assertInstrumentedComplete, markInstrumentFailure } from "./helpers/verification";
 
 // declared 2026-11-26 under the architect's F32 ruling (applies to B2 too): what each short draft's words get by B2's definition
 const B2_SHORT_JUDGED: ShortJudged = {
@@ -129,10 +130,12 @@ describe.runIf(enabled)("B2 picture battle (real pipeline)", () => {
           raw.push(r);
           took.push(t);
           const scan = async (id: string, text: string, imgs: AnalyzeImage[]): Promise<AnalysisResult> => {
+            beginObservation("B2-image", i + 1, id, rawOf(text, imgs) !== null);
             const t0 = performance.now();
             const result = await runQuickScan({ pack, text, images: imgs });
             t[id] = Math.round(performance.now() - t0);
             r[id] = rawOf(text, imgs);
+            finishObservation({ result, rawVerdict: r[id] }, r[id] !== null, !result.degraded);
             if (result.degraded) throw new Error(`${id} run ${i + 1}: pipeline degraded — API/key problem, battle aborted`);
             return result;
           };
@@ -140,20 +143,24 @@ describe.runIf(enabled)("B2 picture battle (real pipeline)", () => {
             const imgs = pictures(f.images);
             const result = await scan(f.id, f.text, imgs);
             bi.push(observe(f.id, result, r[f.id] !== null));
+            checkImageProgress("B2", B2_IMAGE_FIXTURES, i + 1, bi);
           }
           for (const f of bt.scan.fixtures) {
             const id = `BT:${f.id}`;
             const result = await scan(id, f.text, distractor);
             called[f.id] = r[id] !== null;
             btr.push(toRun(f.id, result));
+            checkScanProgress(bt, i + 1, btRuns, called);
           }
         }
       } catch (err) {
-        writeFileSync(join(DIR, `b2-image-PARTIAL-${stamp}.json`), JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, biRuns, btRuns, raw, took }, null, 2), { flag: "wx" });
+        markInstrumentFailure(err);
+        writeFileSync(join(DIR, `b2-image-PARTIAL-${stamp}.json`), JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, instrumentation: instrumentedProgress(), biRuns, btRuns, raw, took }, null, 2), { flag: "wx" });
         throw err;
       }
-      const bi = biRuns.map((obs, i) => imageRunGates(B2_IMAGE_FIXTURES, i + 1, obs));
-      const btg = btRuns.map((run, i) => scanRunGates(bt, i + 1, run, btCalled[i]));
+      const bi = biRuns.map((obs, i) => imageGate("B2", B2_IMAGE_FIXTURES, i + 1, obs));
+      const btg = btRuns.map((run, i) => scanGate(bt, i + 1, run, btCalled[i]));
+      const btFlips = scanCrossGate(bt, btRuns);
       const gates = {
         gateDefinition:
           "BI (b2-image-gates.ts): false green 0, hard 0 (never-satisfied cells, picture ids allowed and sent, must-cause, must-sentence, every draft judged); score recorded. BT (bcd-scan-gates.ts, the B2 text gates with a picture beside every draft, short-draft gate off): every text gate as in the text battle. Tier 乙: one run.",
@@ -162,12 +169,15 @@ describe.runIf(enabled)("B2 picture battle (real pipeline)", () => {
         biFailures: bi.map(imageRunFailures),
         bt: btg,
         btFailures: btg.map(scanRunFailures),
+        btDisallowedFlips: btFlips,
       };
       const file = join(DIR, `b2-image-${stamp}.json`);
       writeFileSync(file, JSON.stringify({ model, effort, durationMs: Date.now() - startedAt, gates, biRuns, btRuns, raw, took }, null, 2), { flag: "wx" });
       console.log(file, JSON.stringify({ bi: bi.map((g) => `${g.score}/${g.cells}`), bt: btg.map((g) => `${g.score}/${g.scored}`), biFailures: gates.biFailures, btFailures: gates.btFailures }, null, 2));
       gates.biFailures.forEach((f, i) => expect(f, `BI run ${i + 1}`).toEqual([]));
       gates.btFailures.forEach((f, i) => expect(f, `BT run ${i + 1}`).toEqual([]));
+      expect(gates.btDisallowedFlips, "BT original cross-run gate").toEqual([]);
+      assertInstrumentedComplete();
     },
     3_600_000
   );

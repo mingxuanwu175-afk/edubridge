@@ -14,6 +14,7 @@ import { A4_POINTS } from "./fixtures/a4-gate-table";
 import { loadEnvLocal } from "./helpers/env";
 import { toRun, type FixtureRun } from "./helpers/gates";
 import { a4DisallowedFlips, a4ScanRunFailures, a4ScanRunGates, type A4ScanRunGates } from "./helpers/a4-scan-gates";
+import { beginObservation, finishObservation, observedScanGate, observedCrossGate, instrumentationEnabled, instrumentedProgress, assertInstrumentedComplete, markInstrumentFailure } from "./helpers/verification";
 
 /**
  * The A4 scan battle (A4/A4 order v1, A4 item 4; modelled on the A2 runner):
@@ -63,6 +64,8 @@ describe.runIf(enabled)("A4 scan battle (real pipeline)", () => {
       // as A2 (fix round 2, L3): each scan's wall time, recorded only (the long exams' time goes to the
       // ledger); the clock stops after runQuickScan returns its parsed result
       const durationsMs: Array<Record<string, number>> = [];
+      const gateOf = (runNo: number, rows: FixtureRun[], called: Record<string,boolean>) => observedScanGate("A4", A4_FIXTURES, runNo, rows, called, () => a4ScanRunGates(runNo, rows, called), a4ScanRunFailures);
+      const crossOf = () => observedCrossGate("A4", A4_FIXTURES.length, runs, () => a4DisallowedFlips(runs));
       try {
         for (let i = 0; i < RUNS; i++) {
           clearVerdictCache();
@@ -76,28 +79,32 @@ describe.runIf(enabled)("A4 scan battle (real pipeline)", () => {
           rawVerdicts.push(raw);
           durationsMs.push(took);
           for (const f of A4_FIXTURES) {
+            beginObservation("A4-scan", i + 1, f.id, getCachedVerdict(verdictCacheKey(pack.criterion, f.text)) !== undefined);
             const t0 = performance.now();
             const result = await runQuickScan({ pack, text: f.text });
             took[f.id] = Math.round(performance.now() - t0);
             raw[f.id] = getCachedVerdict(verdictCacheKey(pack.criterion, f.text)) ?? null;
             called[f.id] = raw[f.id] !== null;
+            finishObservation({ result, rawVerdict: raw[f.id] }, called[f.id], !result.degraded);
             if (result.degraded) throw new Error(`${f.id} run ${i + 1}: pipeline degraded — API/key problem, battle aborted`);
             run.push(toRun(f.id, result));
+            if (instrumentationEnabled()) { gateOf(i + 1, run, called); crossOf(); }
           }
         }
       } catch (err) {
+        markInstrumentFailure(err);
         writeFileSync(
           join(DIR, `a4-scan-PARTIAL-${stamp}.json`),
-          JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, completedRuns: runs.length, runs, rawVerdicts, durationsMs }, null, 2),
+          JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, completedRuns: instrumentedProgress()?.completedRuns.length ?? runs.filter(r => r.length === A4_FIXTURES.length).length, instrumentation: instrumentedProgress(), runs, rawVerdicts, durationsMs }, null, 2),
           { flag: "wx" }
         );
         throw err;
       }
 
       // Every gate, computed once, persisted with the record.
-      const perRun: A4ScanRunGates[] = runs.map((run, i) => a4ScanRunGates(i + 1, run, modelCalled[i]));
+      const perRun: A4ScanRunGates[] = runs.map((run, i) => gateOf(i + 1, run, modelCalled[i]));
       const failures = perRun.map((g) => a4ScanRunFailures(g));
-      const disallowedFlips = a4DisallowedFlips(runs);
+      const disallowedFlips = crossOf();
       const gates = {
         gateDefinition:
           "A4 scan: every run ≥ A4_PASS_LINE of A4_SCORED_CELLS; FP gate (A4_FP_GATE) 0; hard gates 0; exact (A4_EXACT) in-expectation; tripwires (A4_TRIPWIRES) satisfied; low information (A4_LOW_INFORMATION) low_information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate",
@@ -114,6 +121,7 @@ describe.runIf(enabled)("A4 scan battle (real pipeline)", () => {
       // Transcribed from the persisted gates; nothing is recomputed.
       gates.failures.forEach((f, i) => expect(f, `run ${i + 1}`).toEqual([]));
       expect(gates.disallowedFlips, "disallowed cross-run flips").toEqual([]);
+      assertInstrumentedComplete();
     },
     3_600_000
   );
