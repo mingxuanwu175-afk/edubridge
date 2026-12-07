@@ -48,6 +48,7 @@ export default async function Home({
 
   return (
     <QuickCheckScreen
+      navigation={buildHomeChrome()}
       criterionId={pack.criterion.criterion_id}
       contentVersion={pack.criterion.content_version}
       lang={lang}

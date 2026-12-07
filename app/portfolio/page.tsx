@@ -1,3 +1,4 @@
+import { buildHomeChrome } from "@/lib/home-chrome";
 import type { Metadata } from "next";
 import { PortfolioScreen } from "@/components/PortfolioScreen";
 import { getUiCopy } from "@/content/registry";
@@ -18,5 +19,5 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export default async function PortfolioPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const lang: "en" | "zh" = params.lang === "zh" ? "zh" : "en";
-  return <PortfolioScreen chrome={buildPortfolioChrome()} initialLang={lang} />;
+  return <PortfolioScreen navigation={buildHomeChrome()} chrome={buildPortfolioChrome()} initialLang={lang} />;
 }

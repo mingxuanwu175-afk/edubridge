@@ -12,7 +12,8 @@ import {
 } from "./copy";
 import { selectPriority } from "./priority";
 import { carriedEvidenceImage, carriedEvidenceImages, carriedPointIds, sentenceContaining } from "./carry";
-import { draftHash } from "./frame";
+import { draftHash, frameSpansAreUsable } from "./frame";
+import { checkScanVerdictSet } from "./ai/verdict-integrity";
 import { allSubElementsPresent } from "./subelements";
 import { mayOverwrite } from "./cause-priority";
 import { imageOutsideOwnSection, quoteOutsideOwnSection } from "./section-gate";
@@ -81,6 +82,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   const { pack, rules, ai, studentText, knownStatuses } = input;
   const lang = input.lang ?? "en";
   const criterion = pack.criterion;
+  if (!checkScanVerdictSet(criterion, ai)) throw new Error("scan_verdict_set_invalid");
   const normText = normalizeForSpan(studentText);
 
   const ordered = criterion.checkpoints.slice().sort((a, b) => a.order - b.order);
@@ -139,6 +141,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   for (const cp of ordered) {
     const l1 = rules.points.find((p) => p.pointId === cp.id);
     const modelVerdict = ai.verdicts.find((v) => v.checkpoint_id === cp.id);
+    if (!modelVerdict) throw new Error("scan_verdict_set_invalid");
 
     // L1 lock: proven absent stays missing regardless of the model. This is a
     // primary verdict, not a downgrade — no cause.
@@ -156,7 +159,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       continue;
     }
 
-    let status: Verdict = modelVerdict?.verdict ?? "missing";
+    let status: Verdict = modelVerdict.verdict;
     let source: PointAssessment["source"] = "ai";
     let span = modelVerdict?.evidence_span ?? null;
     let cause: DowngradeCause | null = null;
@@ -622,11 +625,10 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   // the assembly below, so a frame shift can never pull down what a surviving
   // sentence anchor holds (J3② explicit decision — re-scanning after weaving
   // answers in must not punish previously earned marks).
-  const frameSpansOk =
-    (ai.project_frame.user_span === null ||
-      normText.includes(normalizeForSpan(ai.project_frame.user_span))) &&
-    ai.project_frame.problem_span !== null &&
-    normText.includes(normalizeForSpan(ai.project_frame.problem_span));
+  const frameSpansOk = frameSpansAreUsable({
+    userSpan: ai.project_frame.user_span,
+    problemSpan: ai.project_frame.problem_span,
+  }, studentText);
   if (frameSpansOk) {
     for (const id of jr.coherence_scope_scan ?? []) {
       const w = working[id];

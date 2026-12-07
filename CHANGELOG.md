@@ -1415,3 +1415,9 @@ source:
 - Privacy-first `.gitignore` written before the first commit: `docs/interviews/`, `docs/student_work_notes/`, `docs/source_extracts/`, `materials/` are excluded from the repository (research consent covers local analysis only).
 - `/api/analyze` and `/api/answer` stubs with `maxDuration = 30`, to verify the Vercel plan accepts the setting before any AI code exists.
 - Deployed to Vercel from a private GitHub repository; env vars documented in `.env.example`.
+
+## 2026-12-07 — Workbench reliability and responsive UI
+
+Preserve scan/answer progress, isolate stale portfolio responses, retry unavailable checks without consuming answer attempts, preserve PPT image crops and paragraph defaults, and validate scan verdict completeness and blank project frames. Apply the selected white/blue responsive workspace with readable questions and touch targets.
+
+Validation: 11,846 default offline tests passed, 67 historical skips; type checking, lint (zero errors, 16 existing warnings), and optimized local build passed. This release follows direct defect protection and limited live endpoint/browser verification; archived full model campaigns remain incomplete. See docs/release_2026_12_07.md for scope.

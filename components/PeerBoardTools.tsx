@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { buildRequest, decodeReply, encodeRequest, fitsLink, fragmentKind, shareUrl, verifiedQuotes, type CheckedPick, type PeerBoards } from "@/lib/peer-link";
+import { useRef, useState } from "react";
+import { decodeReply, makePeerRequest, fragmentKind, verifiedQuotes, type CheckedPick, type PeerBoards } from "@/lib/peer-link";
 import type { UiCopy } from "@/lib/types";
 import { fillTemplate } from "@/lib/viewmodel";
 import { PeerCopyLink } from "./PeerCopyLink";
@@ -9,6 +9,7 @@ import { PeerReplyPanel } from "./PeerReplyPanel";
 
 interface Props {
   copy: UiCopy["peer"];
+  errorTitle: string;
   lang: "en" | "zh";
   boardId: string;
   boardName: string;
@@ -31,18 +32,30 @@ const today = () => {
  * or "can I submit" changes, nothing is stored, no request is made. The panel's state lives
  * here and goes when it is closed; the link stays in the chat to paste again.
  */
-export function PeerBoardTools({ copy, lang, boardId, boardName, boardNames, checkpoints, links, draft }: Props) {
+export function PeerBoardTools({ copy, errorTitle, lang, boardId, boardName, boardNames, checkpoints, links, draft }: Props) {
   const [open, setOpen] = useState<"share" | "reply" | null>(null);
   const [withDraft, setWithDraft] = useState(false);
   const [made, setMade] = useState<{ url: string; tooLong: boolean } | null>(null);
   const [pasted, setPasted] = useState("");
   const [reply, setReply] = useState<{ kind: "ok"; picks: CheckedPick[] } | { kind: "other"; board: string } | { kind: "broken" } | null>(null);
 
+  const active = useRef(false);
+  const [making, setMaking] = useState(false);
+  const [failed, setFailed] = useState(false);
   const make = async () => {
-    const origin = window.location.origin;
-    const full = withDraft && draft.trim() ? shareUrl(origin, lang, await encodeRequest(buildRequest(boardId, today(), draft))) : null;
-    if (full && fitsLink(full)) return setMade({ url: full, tooLong: false });
-    setMade({ url: shareUrl(origin, lang, await encodeRequest(buildRequest(boardId, today(), null))), tooLong: !!full });
+    if (active.current) return;
+    active.current = true;
+    setMaking(true);
+    setMade(null);
+    setFailed(false);
+    try {
+      setMade(await makePeerRequest(window.location.origin, lang, links, boardId, today(), withDraft ? draft : null));
+    } catch {
+      setFailed(true);
+    } finally {
+      active.current = false;
+      setMaking(false);
+    }
   };
   const read = async (text: string) => {
     setPasted(text);
@@ -74,10 +87,12 @@ export function PeerBoardTools({ copy, lang, boardId, boardName, boardNames, che
             <input
               type="checkbox"
               className="mt-1 size-4"
+              disabled={making}
               checked={withDraft}
               onChange={(e) => {
                 setWithDraft(e.target.checked);
                 setMade(null);
+                setFailed(false);
               }}
             />
             <span>{copy.include_draft}</span>
@@ -92,8 +107,9 @@ export function PeerBoardTools({ copy, lang, boardId, boardName, boardNames, che
             <p className="mt-1 text-sm leading-relaxed text-muted">{copy.no_draft_note}</p>
           )}
           <p className="mt-1 text-sm leading-relaxed text-muted">{copy.storage_note}</p>
+          {failed && <p role="alert">{errorTitle}</p>}
           {!made ? (
-            <button type="button" className="btn btn-primary mt-3" onClick={() => void make()}>
+            <button type="button" className="btn btn-primary mt-3" disabled={making} onClick={() => void make()}>
               {copy.copy_link}
             </button>
           ) : (

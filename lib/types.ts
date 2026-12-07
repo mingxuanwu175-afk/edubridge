@@ -1235,6 +1235,10 @@ export const UiCopySchema = z.object({
         error_old_or_locked: z.string(),
         error_unreadable: z.string(),
         error_too_big: z.string(),
+        image_only_insert_button: z.string(),
+        image_only_inserted_note: z.string(),
+        image_only_no_usable_images: z.string(),
+        empty_content: z.string(),
         error_no_text: z.string(),
         /**
          * F15 the layout check (design §5.2): rides in the pptx block, so it reaches only the

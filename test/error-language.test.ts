@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getUiCopy } from "@/content/registry";
-import { initialState, reducer, type QuickCheckState, type RequestFailure } from "@/hooks/useQuickCheck";
+import { initialState, reducer, type QuickCheckState } from "@/hooks/useQuickCheck";
 
 /**
  * A failure is worded in the language on screen, not the page's first language
@@ -31,12 +31,12 @@ describe("the reducer records which request failed, never a sentence", () => {
       s = reducer(s, action);
       s = reducer(s, { type: "SET_LANG", lang: "zh" });
       expect(s.error).toBe(key);
-      const shown = getUiCopy(s.lang).errors[s.error as RequestFailure];
+      const shown = getUiCopy(s.lang).errors[key];
       expect(shown).toBe(getUiCopy("zh").errors[key]);
       expect(shown).not.toBe(getUiCopy("en").errors[key]);
       // and back: the same failure, worded in English again
       s = reducer(s, { type: "SET_LANG", lang: "en" });
-      expect(getUiCopy(s.lang).errors[s.error as RequestFailure]).toBe(getUiCopy("en").errors[key]);
+      expect(getUiCopy(s.lang).errors[key]).toBe(getUiCopy("en").errors[key]);
     }
   });
 });
@@ -49,7 +49,7 @@ describe("the reducer records which request failed, never a sentence", () => {
 function screenWordsFailureNow(src: string): string[] {
   const out: string[] = [];
   if (!src.includes("} = chrome[state.lang];")) out.push("the copy is not the current language's");
-  if (!src.includes("const errorText = state.error ? ui.errors[state.error] : null;")) out.push("the failure is not worded from that copy");
+  if (!src.includes('const errorText = state.error === "answer_unavailable" ? ui.teacher.answer_failed : state.error ? ui.errors[state.error] : null;')) out.push("the failure is not worded from that copy");
   if (/chrome\[lang\]/.test(src)) out.push("the first language's copy is still read");
   if (/ui\.errors\.(scan_failed|answer_failed)/.test(src)) out.push("a failure sentence is picked outside the current copy");
   if (/\{state\.error\}|=\{state\.error\}|\? state\.error :/.test(src)) out.push("the raw failure key is rendered");
@@ -67,7 +67,7 @@ describe("the screen words the failure in the language on screen", () => {
     const old = SRC.replace(
       "    { lang, charLimit: boardLimit },",
       "    {\n      scanFailed: chrome[lang].ui.errors.scan_failed,\n      answerFailed: chrome[lang].ui.errors.answer_failed,\n      lang,\n      charLimit: boardLimit,\n    },"
-    ).replace("error={errorText}", "error={state.error}");
+    ).replace("error={inScan ? errorText : null}", "error={state.error}");
     expect(old).not.toBe(SRC);
     expect(screenWordsFailureNow(old)).toEqual([
       "the first language's copy is still read",

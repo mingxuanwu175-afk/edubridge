@@ -24,6 +24,28 @@ export function draftHash(draftText: string): string {
   return createHash("sha256").update(hashNormalize(draftText), "utf8").digest("hex");
 }
 
+type FrameSpans = Pick<ProjectFrame, "userSpan" | "problemSpan">;
+
+function normalizedFrameSpans(frame: FrameSpans) {
+  const user = frame.userSpan === null ? null : normalizeForSpan(frame.userSpan);
+  const problem = frame.problemSpan === null ? null : normalizeForSpan(frame.problemSpan);
+  return { user, problem, hasBlank: user === "" || problem === "" };
+}
+
+/** Only blank strings are removed from model context; other old cases keep their prompt. */
+export function frameHasBlankSpan(frame: FrameSpans): boolean {
+  return normalizedFrameSpans(frame).hasBlank;
+}
+
+/** Scan and answer coherence must stand on nonempty pieces of the original draft. */
+export function frameSpansAreUsable(frame: FrameSpans, draftText: string): boolean {
+  const spans = normalizedFrameSpans(frame);
+  if (spans.hasBlank || spans.problem === null) return false;
+  const normalizedDraft = normalizeForSpan(draftText);
+  return normalizedDraft.includes(spans.problem) &&
+    (spans.user === null || normalizedDraft.includes(spans.user));
+}
+
 /**
  * Is this frame safe to assert coherence with, against THIS draft?
  *
@@ -47,15 +69,5 @@ export function frameIsUsable(
 ): frame is ProjectFrame {
   if (!frame) return false;
   if (frame.draftHash !== draftHash(draftText)) return false;
-  if (frame.problemSpan === null) return false;
-
-  const norm = normalizeForSpan(draftText);
-  if (!norm.includes(normalizeForSpan(frame.problemSpan))) return false;
-  if (
-    frame.userSpan !== null &&
-    !norm.includes(normalizeForSpan(frame.userSpan))
-  ) {
-    return false;
-  }
-  return true;
+  return frameSpansAreUsable(frame, draftText);
 }

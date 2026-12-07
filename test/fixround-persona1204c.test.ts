@@ -227,9 +227,8 @@ describe("item 1, the switch: declared on A3 alone (the architect's ruling)", ()
     expect(on).toEqual(["A3"]);
   });
   it("both call sites read the switch before they aim", () => {
-    const fs = require("node:fs");
     for (const f of ["lib/answer-continuation.ts", "lib/viewmodel.ts"]) {
-      const src = fs.readFileSync(f, "utf8") as string;
+      const src = readFileSync(f, "utf8");
       expect(src.match(/linkTarget\(/g)!.length, f).toBe(1);
       expect(src, f).toMatch(/alternate_dots_when_all_lit === true\) \{\s+\/\/ every dot lit[^\n]*\s+const link = linkTarget\(/);
     }

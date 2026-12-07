@@ -140,7 +140,8 @@ export function ChecklistRow({
       }`}
       style={{ animationDelay: `${revealDelayMs}ms` }}
     >
-      <div className="flex items-start gap-3">
+      <details className="ui16-row-details">
+      <summary className="flex items-start gap-3">
         <StatusGlyph status={row.status} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
@@ -158,6 +159,9 @@ export function ChecklistRow({
             </span>
             <SubElementDots subElements={row.subElements} named={dotNames} />
           </div>
+        </div>
+      </summary>
+      <div className="pt-2">
           {!satisfied && !skipped && rowRationale && (
             <p className="mt-1 text-sm leading-relaxed text-muted">
               {rowRationale}
@@ -214,9 +218,9 @@ export function ChecklistRow({
               {skippedAction}
             </button>
           )}
-          {teacher}
-        </div>
       </div>
+      </details>
+      {teacher}
     </li>
   );
 }

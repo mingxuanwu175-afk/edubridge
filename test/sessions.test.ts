@@ -78,6 +78,25 @@ describe("each board keeps its own session", () => {
     expect(sessionKeyFor(B)).toBe(`edubridge.quickcheck.v4:${B}`);
   });
 
+  it("empty drafts retain both submitted words and unsent text across transient phases", () => {
+    for (const phase of ["verifying","scanning"] as const) {
+      const saved = scannedWith("", {phase, answerDraft:"Constructed unsent text", answers:{problem:[{questionId:"q",text:"Saved reply",at:"",span:null}]}});
+      saveSession(saved,"A1");
+      const restored=loadSession("A1","zh")!;
+      expect(restored).toMatchObject({phase:"reviewing",answerDraft:saved.answerDraft,answers:saved.answers,views:saved.views,lang:"zh",answerInFlight:null});
+    }
+  });
+  it("ignores v3, corrupt data, anonymous non-A1 snapshots and unsupported phases", () => {
+    const s=scannedWith("");
+    store.set("edubridge.quickcheck.v3",JSON.stringify(s));
+    expect(loadSession("A1","en")).toBeNull();
+    for(const invalid of ["{", JSON.stringify({...s,phase:"mystery"}), JSON.stringify({...s,answers:[]}), JSON.stringify({...s,draft:2})]) {
+      store.set(sessionKeyFor("A1"),invalid);
+      expect(loadSession("A1","en")).toBeNull();
+    }
+    store.set(sessionKeyFor(B),JSON.stringify(s));
+    expect(loadSession(B,"en")).toBeNull();
+  });
   it("a snapshot naming another board never restores here", () => {
     store.set(sessionKeyFor(B), JSON.stringify({ ...scannedWith("A1 draft"), criterionId: "A1" }));
     expect(loadSession(B, "en")).toBeNull();

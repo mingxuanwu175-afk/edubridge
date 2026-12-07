@@ -22,13 +22,12 @@ interface Props {
   images?: {
     copy: UiCopy["input"]["images"];
     tray: ReactNode;
-    /** how many are ticked: the scan button opens for pictures with no text */
-    ticked: number;
     onPaste: (files: File[]) => void;
     onSlides: SlidesInserted;
   };
   /** P2: shown only when the input was entered via "Final scan" */
   scanLabel: string;
+  canScan?: boolean;
   value: string;
   truncated: boolean;
   busy: boolean;
@@ -47,6 +46,7 @@ export function DraftInput({
   pptx,
   images,
   scanLabel,
+  canScan,
   value,
   truncated,
   busy,
@@ -121,7 +121,7 @@ export function DraftInput({
       <button
         type="button"
         onClick={onScan}
-        disabled={busy || (value.trim().length === 0 && !(images && images.ticked > 0))}
+        disabled={busy || !(canScan ?? value.trim().length > 0)}
         className="mt-4 btn btn-primary"
       >
         {scanLabel}

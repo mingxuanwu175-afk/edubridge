@@ -1,3 +1,5 @@
+import { UI16Shell } from "@/components/UI16Shell";
+import { buildHomeChrome } from "@/lib/home-chrome";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ExplainScreen } from "@/components/ExplainScreen";
@@ -23,5 +25,5 @@ export async function generateMetadata(params: Params): Promise<Metadata> {
 export default async function ExplainPage(params: Params) {
   const { lang, view } = await pick(params);
   if (!view) redirect(homeHref(lang));
-  return <ExplainScreen v={view} />;
+  return <UI16Shell home={buildHomeChrome()} lang={lang} current={view.id}><ExplainScreen v={view} /></UI16Shell>;
 }

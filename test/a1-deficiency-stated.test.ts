@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { getContentPack } from "@/content/registry";
 import { runRules } from "@/lib/rules/engine";
 import { FIXTURES } from "./fixtures/student-samples";
@@ -34,7 +35,7 @@ describe("A1 problem: plain words for something going wrong stop the absence pro
     }
   });
   it("it lights nothing: the list is read in one place, and only to stop a proof", () => {
-    const src = require("node:fs").readFileSync("lib/rules/engine.ts", "utf8") as string;
+    const src = readFileSync("lib/rules/engine.ts", "utf8");
     expect(src.match(/DEFICIENCY_STATED/g)!.length).toBe(2); // one in the comment, one read
     expect(src).toContain("absent = !deficiency && !negation && !stated;");
     // every row's score, prior and reason code is what it was, on a text the list touches

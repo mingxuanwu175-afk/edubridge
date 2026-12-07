@@ -6,10 +6,12 @@ import { callAnalysis } from "./ai/analyze";
 import type { PriorInput } from "./ai/prompt";
 import {
   getCachedVerdict,
+  deleteCachedVerdict,
   setCachedVerdict,
   verdictCacheKey,
 } from "./ai/cache";
 import { mergeVerdicts } from "./merge";
+import { checkScanVerdictSet } from "./ai/verdict-integrity";
 import { runMockScan } from "./mock";
 import { carriedEvidenceImage, carriedEvidenceImages, carriedPointIds } from "./carry";
 import {
@@ -113,10 +115,15 @@ export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
       ? verdictCacheKey(pack.criterion, text, images.map((i) => i.sha256))
       : verdictCacheKey(pack.criterion, text);
     let ai = getCachedVerdict(cacheKey);
+    if (ai && !checkScanVerdictSet(pack.criterion, ai)) {
+      deleteCachedVerdict(cacheKey);
+      ai = undefined;
+    }
     if (!ai) {
       ai = images
         ? await callAnalysis(pack.criterion, text, priors, input.deadline, images)
         : await callAnalysis(pack.criterion, text, priors, input.deadline);
+      if (!checkScanVerdictSet(pack.criterion, ai)) throw new Error("scan_verdict_set_invalid");
       setCachedVerdict(cacheKey, ai);
     }
     return mergeVerdicts({

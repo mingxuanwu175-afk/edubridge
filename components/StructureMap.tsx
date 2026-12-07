@@ -10,6 +10,7 @@ interface Props {
   legend: string;
   /** jump back into the loop on an open node */
   onPick: (pointId: string) => void;
+  disabled?: boolean;
   /** A2 fix round 1, U16: solid dots in the checklist's green, as on the board's checklist */
   greenDots?: boolean;
   /** ui.checklist.quote_template */
@@ -38,7 +39,7 @@ interface Props {
  * mobile. Wide content scrolls inside its own container so the page never
  * scrolls sideways.
  */
-export function StructureMap({ heading, root, nodes, legend, onPick, greenDots = false, quoteTemplate }: Props) {
+export function StructureMap({ heading, root, nodes, legend, onPick, disabled = false, greenDots = false, quoteTemplate }: Props) {
   return (
     <section>
       <p className="text-sm font-extrabold uppercase tracking-wide text-muted">
@@ -156,6 +157,7 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
                   ) : (
                     <button
                       type="button"
+                      disabled={disabled}
                       onClick={() => onPick(n.pointId)}
                       className={`w-full rounded-xl border-2 px-3 py-2 text-left transition hover:brightness-[0.98] ${tone}`}
                     >

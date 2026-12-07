@@ -14,7 +14,7 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
   const c = v.copy;
   const other = v.lang === "zh" ? "en" : "zh";
   return (
-    <div lang={v.lang} className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6">
+    <div lang={v.lang} className="ui16-reading-page">
       <div className="flex items-center justify-between gap-4 text-sm">
         <a href={homeHref(v.lang)} className="btn btn-secondary">
           {c.home_link}

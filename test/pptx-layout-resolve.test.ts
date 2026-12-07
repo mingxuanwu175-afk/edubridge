@@ -8,6 +8,27 @@ const firstRun = (d: DeckModel, shape = 0) => d.slides[0].shapes[shape].paras[0]
 const one = (shapes: string[], o = {}) => [slide(shapes, o)];
 const BODY = { ph: { type: "body", idx: "1" } };
 
+describe("paragraph default run properties", () => {
+  const props = '<a:defRPr sz="800" b="false"><a:solidFill><a:srgbClr val="336699"/></a:solidFill><a:latin typeface="+mn-lt"/><a:ea typeface="Test EA"/></a:defRPr>';
+  const style = lvl1(defRPr({ sz: 2000, b: true, colour: "#112233" }));
+  it("resolves each field independently on the actual paragraph, including fields and explicit false", async () => {
+    const field='<a:fld id="field"><a:t>Field</a:t></a:fld>';
+    const first = '<a:p><a:pPr>'+props+'</a:pPr>'+run("small")+run("override",{sz:2400,b:true})+field+'</a:p>';
+    const second = '<a:p>'+run("following")+'<a:endParaRPr sz="600"/></a:p>';
+    const d = await model(one([sp([first,second],{lstStyle:style})]), {minorFont:{latin:"Local Latin",ea:""}});
+    const [a,b]=d.slides[0].shapes[0].paras;
+    expect(a.runs.map(r=>[r.size,r.bold,r.latin,r.ea,r.colour])).toEqual([
+      [8,false,"Local Latin","Test EA","#336699"],[24,true,"Local Latin","Test EA","#336699"],[8,false,"Local Latin","Test EA","#336699"],
+    ]);
+    expect(b.runs[0]).toMatchObject({size:20,bold:true,colour:"#112233"});
+  });
+  it("keeps explicit unknowns, scales once, and inherits unstated fields", async () => {
+    const p = '<a:p><a:pPr><a:defRPr><a:gradFill/><a:latin typeface=""/></a:defRPr></a:pPr>'+run("small",{b:false})+'</a:p>';
+    const d=await model(one([sp([p],{lstStyle:style,bodyPr:'<a:normAutofit fontScale="50000"/>'})]));
+    expect(firstRun(d)).toMatchObject({size:10,bold:false,latin:null,colour:null});
+  });
+});
+
 describe("font size", () => {
   it("the run's own sz", async () => {
     expect(firstRun(await model(one([sp([para(run("x", { sz: 1400 }))])]))).size).toBe(14);

@@ -116,6 +116,7 @@ export function masterPlaceholder(parts: Parts, ph: Placeholder): El | null {
 const level = (list: El | null, lvl: number): El | null => child(list, `a:lvl${lvl + 1}pPr`);
 
 export interface TextContext {
+  paragraphDefault?: El | null;
   parts: Parts;
   shape: El;
   ph: Placeholder | null;
@@ -147,8 +148,9 @@ function levels(ctx: TextContext, lvl: number): { chain: Array<El | null>; last:
  * go on", a value, or UNKNOWN for "stated, but not something worked out here: stop".
  */
 function inherit<T>(ctx: TextContext, lvl: number, rPr: El | null, get: (props: El) => Known<T> | undefined, fallback?: T): Known<T> {
-  if (rPr) {
-    const v = get(rPr);
+  for (const props of [rPr, ctx.paragraphDefault]) {
+    if (!props) continue;
+    const v = get(props);
     if (v !== undefined) return v;
   }
   const { chain, last } = levels(ctx, lvl);
@@ -208,8 +210,8 @@ const OTHER_FILLS = ["a:noFill", "a:gradFill", "a:blipFill", "a:pattFill", "a:gr
 
 /** A run's colour. A hyperlink is drawn in the theme's link colour, which is not followed here. */
 export function runColour(ctx: TextContext, lvl: number, rPr: El | null): Known<string> {
-  if (child(rPr, "a:hlinkClick")) return UNKNOWN;
   return inherit<string>(ctx, lvl, rPr, (p) => {
+    if (child(p, "a:hlinkClick")) return UNKNOWN;
     const solid = child(p, "a:solidFill");
     if (solid) return solidColour(ctx.parts, solid);
     return OTHER_FILLS.some((n) => child(p, n)) ? UNKNOWN : undefined;

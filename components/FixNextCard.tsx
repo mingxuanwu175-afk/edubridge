@@ -86,7 +86,8 @@ export function FixNextCard({
   }, [priority.pointId, question?.id, studentMoved]);
 
   return (
-    <section className="card p-5">
+    <section className="card p-5 ui16-guide">
+      <div className="ui16-guide-heading">
       {recommendLabel !== null && (
         <p className="text-sm font-extrabold uppercase tracking-wide text-link">
           {recommendLabel}
@@ -95,15 +96,11 @@ export function FixNextCard({
       <h2 className="mt-1 text-lg font-extrabold text-ink">
         {priority.name}
       </h2>
-      <p className="mt-1 text-sm text-muted">
-        <span className="font-bold text-muted">{why.head}</span>
-        {priority.why}
-        {why.tail}
-      </p>
+      </div>
 
       {question ? (
         <>
-          <p className="mt-4 text-sm font-extrabold uppercase tracking-wide text-muted">
+          <p className="sr-only">
             {questionLabel}
           </p>
           <p className="mt-1 text-[17px] font-bold leading-snug text-ink">
@@ -119,6 +116,7 @@ export function FixNextCard({
           </p>
           <textarea
             ref={ref}
+            disabled={busy}
             value={answerDraft}
             onChange={(e) => onAnswerChange(e.target.value)}
             placeholder={answerPlaceholder}
@@ -138,6 +136,7 @@ export function FixNextCard({
             {onToggleGapPicker && (
               <button
                 type="button"
+                disabled={busy}
                 onClick={onToggleGapPicker}
                 className="text-sm text-muted underline-offset-2 hover:underline"
               >
@@ -147,6 +146,7 @@ export function FixNextCard({
             {onSkip && (
               <button
                 type="button"
+                disabled={busy}
                 onClick={onSkip}
                 className="text-sm text-muted underline-offset-2 hover:underline"
               >
@@ -164,6 +164,10 @@ export function FixNextCard({
           {reviseAction}
         </button>
       )}
+      <details className="ui16-guide-why mt-3 text-sm">
+        <summary className="cursor-pointer">{whyLabel}</summary>
+        <p className="mt-1 leading-relaxed"><span className="font-bold">{why.head}</span>{priority.why}{why.tail}</p>
+      </details>
     </section>
   );
 }

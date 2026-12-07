@@ -38,7 +38,7 @@ export function PeerScreen({ chrome }: { chrome: PeerChrome }) {
 
   const board = mode.kind === "request" ? chrome.catalog.boards.find((b) => b.id === mode.request.board) : mode.kind === "reply" ? chrome.catalog.boards.find((b) => b.id === mode.reply.board) : undefined;
   return (
-    <div lang={chrome.lang} className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6">
+    <div lang={chrome.lang} className="ui16-reading-page">
       <span className="text-2xl font-black text-part-a">EduBridge</span>
       <div className="mt-5">
         <IntegrityNotice title={chrome.integrity.title} body={chrome.integrity.body} positioning={chrome.integrity.positioning} />

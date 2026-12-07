@@ -256,6 +256,28 @@ describe("pictures on slides", () => {
       { path: "ppt/media/b.png", cx: 7, cy: 8, crop: { l: 10000, t: 0, r: 0, b: 0 } },
     ]);
   });
+  it("one media file may supply several separate placements, even with the same crop", async () => {
+    const large = pic("rId1", W / 2, H / 2, '<a:srcRect r="50000"/>');
+    const right = pic("rId1", W / 2, H / 2, '<a:srcRect l="50000"/>');
+    const raw = slide(pic("rId1", W / 30, H / 30) + large + large + right).replace("Design ideas", "");
+    const relation = rels([["rId1", "../media/a.png"]]);
+    const sample = (xml: string, rel: string) => zipSync({
+      "ppt/presentation.xml": enc(`<p:presentation ${P}><p:sldSz cx="${W}" cy="${H}"/></p:presentation>`),
+      "ppt/slides/slide1.xml": enc(xml),
+      "ppt/slides/_rels/slide1.xml.rels": enc(rel),
+      "ppt/media/a.png": png(800, 600),
+    });
+    const data = sample(raw, relation);
+    const pictures = await readSlideImages(data, unzipP, new Set([1]));
+    expect(pictures.map(({ index, crop }) => [index, crop?.l, crop?.r])).toEqual([[1,0,50000],[2,0,50000],[3,50000,0]]);
+    expect((await readPptx(data, unzipP, true)).ok).toBe(true);
+    expect(await readPptx(data, unzipP)).toEqual({ ok: false, error: "no_text" });
+    for (const unusable of [
+      sample(raw, relation.replace("Target=", 'TargetMode="External" Target=')),
+      sample(raw, relation.replace("a.png","missing.png")),
+      sample(slide("").replace("Design ideas", ""), relation),
+    ]) expect(await readPptx(unusable, unzipP, true)).toEqual({ ok: false, error: "no_text" });
+  });
   it("other prefixes read the same (by namespace, as lib/pptx.ts does)", () => {
     const xml = `<pml:sld xmlns:pml="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:dml="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:rel="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><pml:cSld><pml:spTree><pml:pic><pml:blipFill><dml:blip rel:embed="rId1"/></pml:blipFill><pml:spPr><dml:xfrm><dml:ext cx="5" cy="6"/></dml:xfrm></pml:spPr></pml:pic></pml:spTree></pml:cSld></pml:sld>`;
     expect(slideImageRefs("ppt/slides/slide1.xml", xml, rels([["rId1", "../media/a.png"]]))).toHaveLength(1);

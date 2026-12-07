@@ -109,11 +109,11 @@ export function prefixMap(xml: string): (name: string) => string {
   };
 }
 
-export function relationships(xml: string | undefined): Array<{ id: string; type: string; target: string }> {
+export function relationships(xml: string | undefined, localOnly = false): Array<{ id: string; type: string; target: string }> {
   if (!xml) return [];
   const out: Array<{ id: string; type: string; target: string }> = [];
   for (const t of tokens(xml)) {
-    if (t.kind === "open" && t.name.replace(/^.*:/, "") === "Relationship") out.push({ id: t.attrs.Id ?? "", type: t.attrs.Type ?? "", target: t.attrs.Target ?? "" });
+    if (t.kind === "open" && t.name.replace(/^.*:/, "") === "Relationship" && (!localOnly || t.attrs.TargetMode !== "External")) out.push({ id: t.attrs.Id ?? "", type: t.attrs.Type ?? "", target: t.attrs.Target ?? "" });
   }
   return out;
 }
@@ -199,13 +199,17 @@ function slideText(xml: string): { text: string; hidden: boolean; title: string 
 const slideNumber = (path: string) => Number(/slide(\d+)\.xml$/.exec(path)?.[1] ?? Infinity);
 const decoder = new TextDecoder("utf-8");
 
-export async function readPptx(bytes: Uint8Array, unzip: Unzip): Promise<PptxResult> {
+export async function readPptx(bytes: Uint8Array, unzip: Unzip, allowImages = false): Promise<PptxResult> {
   try {
     if (bytes.length > PPTX_MAX_BYTES) return { ok: false, error: "too_big" };
     if (startsWith(bytes, OLE)) return { ok: false, error: "old_or_locked" };
     if (!startsWith(bytes, ZIP)) return { ok: false, error: "not_pptx" };
+    const media = new Set<string>();
     const files = await unzip(bytes, {
-      filter: (f) => f.name === "ppt/presentation.xml" || f.name === "ppt/_rels/presentation.xml.rels" || /^ppt\/slides\/(_rels\/)?slide\d+\.xml(\.rels)?$/.test(f.name),
+      filter: (f) => {
+        if (allowImages && f.name.startsWith("ppt/media/")) media.add(f.name);
+        return f.name === "ppt/presentation.xml" || f.name === "ppt/_rels/presentation.xml.rels" || /^ppt\/slides\/(_rels\/)?slide\d+\.xml(\.rels)?$/.test(f.name);
+      },
     });
     const read = (name: string) => (files[name] ? decoder.decode(files[name]) : undefined);
     const presentation = read("ppt/presentation.xml");
@@ -234,7 +238,18 @@ export async function readPptx(bytes: Uint8Array, unzip: Unzip): Promise<PptxRes
       const preview = first === null ? null : first.length > 80 ? `${first.slice(0, 80)}…` : first;
       return { position: i + 1, text, preview, title, images, hidden };
     });
-    if (!slides.some((s) => s.text.trim())) return { ok: false, error: "no_text" };
+    if (!slides.some((s) => s.text.trim())) {
+      if (!allowImages || !media.size) return { ok: false, error: "no_text" };
+      const { slideImageRefs, slideSize } = await import("./pptx-images");
+      const { iconOnSlide } = await import("./images");
+      const size = slideSize(presentation);
+      const placed = paths.some((path) => {
+        const rel = path.replace(/slides\/(slide\d+\.xml)$/, "slides/_rels/$1.rels");
+        return slideImageRefs(path, read(path) ?? "", read(rel)).some(ref =>
+          media.has(ref.path) && !(size && iconOnSlide(ref.cx, ref.cy, size.cx, size.cy)));
+      });
+      if (!placed) return { ok: false, error: "no_text" };
+    }
     return { ok: true, slides, images: totalImages };
   } catch {
     return { ok: false, error: "unreadable" };

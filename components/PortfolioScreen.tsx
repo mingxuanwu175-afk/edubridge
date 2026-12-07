@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import { UI16Shell } from "./UI16Shell";
+import type { HomeChrome } from "@/lib/home";
 import { usePortfolio } from "@/hooks/usePortfolio";
 import type { Lang } from "@/hooks/useQuickCheck";
 import { homeHref } from "@/lib/boards";
@@ -23,7 +25,7 @@ const secondary =
  * went, then check every part that is registered. The client receives rendering-ready
  * data only (lib/portfolio-chrome.ts): it never imports a content pack.
  */
-export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChrome; initialLang: Lang }) {
+export function PortfolioScreen({ chrome, navigation, initialLang }: { chrome: PortfolioChrome; navigation: HomeChrome; initialLang: Lang }) {
   const p = usePortfolio(chrome, initialLang);
   useUsage(PAGE.portfolio);
   const file = useRef<HTMLInputElement>(null);
@@ -42,7 +44,8 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
     ) : null;
 
   return (
-    <div lang={p.lang} className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <UI16Shell home={navigation} lang={p.lang}>
+    <div lang={p.lang} className="ui16-page">
       <header className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-[28px] font-black leading-tight text-ink sm:text-3xl">{c.title}</h1>
@@ -171,5 +174,6 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
 
       <footer className="mt-12 border-t border-line pt-4 text-sm leading-relaxed text-muted">{ui.sessionNote}</footer>
     </div>
+    </UI16Shell>
   );
 }

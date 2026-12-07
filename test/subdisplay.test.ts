@@ -23,10 +23,18 @@ const ATTR = "sub:persona.distinguishing_attribute";
 
 const row = (id: string, present: boolean) => ({ id, label: id, present });
 
-/** A model response that decides nothing — the rules layer supplies the rest. */
+/** Explicit missing rows preserve this display fixture's previous empty-list semantics. */
 const emptyAi: AiVerdict = {
   criterion_id: "A1",
-  verdicts: [],
+  verdicts: pack.criterion.checkpoints.map((checkpoint) => ({
+    checkpoint_id: checkpoint.id,
+    verdict: "missing",
+    evidence_span: null,
+    reason_code: null,
+    layer1_agreement: true,
+    frame_link: "unclear",
+    sub_elements: {},
+  })),
   satisfied: [],
   uncertain: [],
   missing: [],
