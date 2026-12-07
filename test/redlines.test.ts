@@ -6,6 +6,7 @@ import questionsA1 from "@/content/questions/A1.json";
 import feedbackA1 from "@/content/feedback/A1.json";
 import uiCopy from "@/content/ui.json";
 import uiCopyZh from "@/content/ui.zh.json";
+import refreshCopy from "@/content/ui-refresh.json";
 import portfolioFile from "@/content/portfolio.json";
 import roundStart from "./redlines-baseline.json";
 import { getTaskRegistry, listTeacherPacks } from "@/content/tasks/loader";
@@ -48,6 +49,7 @@ collect(feedbackA1, "feedback", entries);
 collect(questionsA1.sets, "questions.sets", entries);
 collect(uiCopy, "ui", entries);
 collect(uiCopyZh, "ui.zh", entries);
+collect(refreshCopy, "ui-refresh", entries);
 // the whole-portfolio page: the strand names a student sees (the heading words and the official wording are matched against, not shown)
 collect(portfolioFile.strands.map((st) => ({ label_zh: st.label_zh, label_en: st.label_en })), "portfolio", entries);
 

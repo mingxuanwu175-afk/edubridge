@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { labelLine } from "@/lib/labelline";
 
 /**
@@ -33,17 +33,21 @@ export function TeacherQuestionCard({
   notice: string | null;
   onSubmit: (text: string) => void;
 }) {
+  const id = useId();
   const [text, setText] = useState("");
   const line = labelLine(inAnswerLineTemplate, "items", inAnswerLabel);
   return (
     <div className="mt-2 rounded-2xl border-2 border-b-4 border-line bg-card p-3">
-      <p className="text-sm leading-relaxed text-ink">{stem}</p>
-      <p className="mt-1 text-sm leading-relaxed text-muted">
+      <p id={`${id}-question`} className="text-sm leading-relaxed text-ink">{stem}</p>
+      <p id={`${id}-requirements`} className="mt-1 text-sm leading-relaxed text-muted">
         <span className="font-bold">{line.head}</span>
         {inAnswer}
         {line.tail}
       </p>
       <textarea
+        id={`${id}-answer`}
+        aria-labelledby={`${id}-question`}
+        aria-describedby={`${id}-requirements${notice ? ` ${id}-feedback` : ""}`}
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={placeholder}
@@ -51,7 +55,7 @@ export function TeacherQuestionCard({
         rows={3}
         className="field mt-2 block w-full resize-y px-3 py-2 text-base leading-relaxed disabled:opacity-60 focus:border-focus"
       />
-      {notice && <p className="mt-1.5 text-sm leading-relaxed text-muted">{notice}</p>}
+      {notice && <p id={`${id}-feedback`} className="mt-1.5 text-sm leading-relaxed text-muted">{notice}</p>}
       <button
         type="button"
         onClick={() => onSubmit(text)}

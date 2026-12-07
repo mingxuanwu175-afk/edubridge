@@ -400,10 +400,14 @@
       "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
       "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
       "fixed_notes_zh": [
-        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+        "扫描时，选中的图片可用于确认：几个不同的构想、关键特征。",
+        "这些检查点仍需草稿文字作为依据：为什么做得出来。",
+        "只会发送你本次勾选的图片。未选入本次扫描的图片没有检查。"
       ],
       "fixed_notes_en": [
-        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+        "During a scan, selected pictures can support: Different Design Ideas, Key Features.",
+        "These checkpoints still need text in your draft: Why It Can Be Made.",
+        "Only pictures selected for this scan are sent. Unselected pictures are not checked."
       ],
       "tables": [
         {
@@ -445,8 +449,8 @@
           "table": "t1",
           "heading_zh": "草图",
           "heading_en": "Sketch",
-          "hint_zh": "放这个构想的草图。草图本工具读不到，不在检查点里",
-          "hint_en": "Space for a sketch of this idea. This tool can't read sketches, so they aren't part of the checkpoints",
+          "hint_zh": "本工具不评价草图质量，也没有检查未发送的材料。",
+          "hint_en": "This tool does not assess sketch quality or check material that was not sent.",
           "maps_to": [],
           "outside_checkpoints": true
         },
@@ -546,10 +550,14 @@
       "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
       "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
       "fixed_notes_zh": [
-        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+        "扫描时，选中的图片可用于确认：制作要求。",
+        "只会发送你本次勾选的图片。未选入本次扫描的图片没有检查。",
+        "这里读取所选图片中写明的材料和工具，不评价规划图的质量、视图、尺寸或比例。"
       ],
       "fixed_notes_en": [
-        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+        "During a scan, selected pictures can support: What You Need to Make It.",
+        "Only pictures selected for this scan are sent. Unselected pictures are not checked.",
+        "This reads the materials and tools written in selected pictures. It does not assess the drawing’s quality, views, dimensions or scale."
       ],
       "tables": [],
       "sections": [
@@ -946,10 +954,14 @@
       "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
       "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
       "fixed_notes_zh": [
-        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+        "扫描时，选中的图片可用于确认：怎么测、记下什么数据。",
+        "这些检查点仍需草稿文字作为依据：测什么。",
+        "只会发送你本次勾选的图片。未选入本次扫描的图片没有检查。"
       ],
       "fixed_notes_en": [
-        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+        "During a scan, selected pictures can support: How You'll Test, What You'll Record.",
+        "These checkpoints still need text in your draft: What Each Test Checks.",
+        "Only pictures selected for this scan are sent. Unselected pictures are not checked."
       ],
       "tables": [
         {

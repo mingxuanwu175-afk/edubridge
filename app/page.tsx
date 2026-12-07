@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry";
+import { pageMetadata, entryDescription } from "@/lib/page-metadata";
+import { getContentPack, listCriterionIds } from "@/content/registry";
 import { pickBoard } from "@/lib/boards";
 import { QuickCheckScreen } from "@/components/QuickCheckScreen";
 import { boardMetadata, buildChrome } from "@/lib/chrome";
@@ -29,8 +30,8 @@ export async function generateMetadata({
   const lang = params.lang === "zh" ? "zh" : "en";
   const board = pickBoard(params.board, listCriterionIds());
   const pack = board ? getContentPack(board) : null;
-  if (pack) return boardMetadata(pack, lang);
-  return { title: "EduBridge", description: getUiCopy(lang).home.subtitle };
+  if (pack) { const meta = boardMetadata(pack, lang); return pageMetadata(meta.title ?? `EduBridge — ${lang === "zh" ? pack.criterion.display.label_zh : pack.criterion.display.label_en}`, meta.description ?? entryDescription("home", lang), lang); }
+  return pageMetadata("EduBridge", entryDescription("home", lang), lang);
 }
 
 export default async function Home({
@@ -48,7 +49,6 @@ export default async function Home({
 
   return (
     <QuickCheckScreen
-      navigation={buildHomeChrome()}
       criterionId={pack.criterion.criterion_id}
       contentVersion={pack.criterion.content_version}
       lang={lang}

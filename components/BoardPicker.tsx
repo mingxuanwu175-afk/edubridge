@@ -7,6 +7,7 @@ import type { UiCopy } from "@/lib/types";
 
 interface Props {
   copy: UiCopy["board"];
+  compact?: boolean;
   /** every registered board, in registry order, with its name in this language */
   boards: { id: string; label: string }[];
   /** the board this page is checking */
@@ -29,39 +30,39 @@ interface Props {
  * from the last board comes along. With one board registered it renders
  * nothing, so A1's page is unchanged until a second board exists.
  */
-export function BoardPicker({ copy, boards, current, lang, partsNote = null, portfolioLabel, homeLabel, explainLabel }: Props) {
+export function BoardPicker({ compact = false, copy, boards, current, lang, partsNote = null, portfolioLabel, homeLabel, explainLabel }: Props) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   if (boards.length <= 1) return null;
   const currentLabel = boards.find((b) => b.id === current)?.label ?? current;
 
   return (
-    <div className="mt-2 text-sm text-muted">
-      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-bold text-ink">
-          {fillTemplate(copy.current_template, { board: currentLabel })}
+    <div className="text-sm text-muted">
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="font-bold text-ink" aria-label={compact ? currentLabel : undefined}>
+          {compact ? current : fillTemplate(copy.current_template, { board: currentLabel })}
         </span>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((v) => !v)}
-          className="text-link underline-offset-2 hover:underline"
+          className="inline-flex min-h-11 items-center text-link underline-offset-2 hover:underline"
         >
           {copy.change}
         </button>
-        {explainLabel && (
-          <a href={explainHref(current, lang)} className="text-link underline-offset-2 hover:underline">
+        {!compact && explainLabel && (
+          <a href={explainHref(current, lang)} className="inline-flex min-h-11 items-center text-link underline-offset-2 hover:underline">
             {explainLabel}
           </a>
         )}
         {homeLabel && (
-          <a href={homeHref(lang)} className="btn btn-secondary">
+          <a href={homeHref(lang)} className="inline-flex min-h-11 items-center text-link underline-offset-2 hover:underline">
             {homeLabel}
           </a>
         )}
-        {portfolioLabel && (
-          <a href={portfolioHref(lang)} className="text-link underline-offset-2 hover:underline">
+        {!compact && portfolioLabel && (
+          <a href={portfolioHref(lang)} className="inline-flex min-h-11 items-center text-link underline-offset-2 hover:underline">
             {portfolioLabel}
           </a>
         )}

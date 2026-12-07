@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
+import { SITE_ORIGIN, pageMetadata, entryDescription } from "@/lib/page-metadata";
 
 // The restyle order v1: Nunito, the variable weight axis, Latin only. next/font downloads it
 // at build time and serves it from this site, so a student's browser sends nothing to Google.
@@ -10,11 +11,7 @@ const nunito = Nunito({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "EduBridge — A1 Quick Check",
-  description:
-    "Checkpoint diagnosis for IB MYP Design Criterion A1. Shows what your draft already covers and what is not there yet — with evidence from your own words.",
-};
+export const metadata: Metadata = { metadataBase: new URL(SITE_ORIGIN), ...pageMetadata("EduBridge", entryDescription("home", "en"), "en") };
 
 // Explicit props type instead of Next's generated LayoutProps global: the
 // generated .next/types don't exist on a fresh CI checkout, and typecheck

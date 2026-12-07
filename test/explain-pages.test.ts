@@ -21,7 +21,7 @@ const decode = (s: string) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').
 
 describe("/explain", () => {
   it("a known board renders its page, titled EduBridge — <id>", async () => {
-    expect(await generateMetadata(params({ board: "B4" }))).toEqual({ title: "EduBridge — B4" });
+    expect(await generateMetadata(params({ board: "B4" }))).toMatchObject({ title: "EduBridge — B4 · Planning and Requirements", description: "Understand what this part checks, then open your own draft." });
     const out = renderToStaticMarkup((await ExplainPage(params({ board: "B4" }))) as React.ReactElement);
     expect(out).toContain("B4 · ");
   });

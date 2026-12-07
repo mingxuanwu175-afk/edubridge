@@ -279,7 +279,7 @@ describe("F8 / F11 — the entry screen, and the integrity notice", () => {
     const notice = src.indexOf("<IntegrityNotice");
     expect(notice).toBeGreaterThan(-1);
     expect(notice).toBeLessThan(main); // above <main>, outside the phase branches
-    expect(src).toContain("compact={!inScan}");
+    expect(src.slice(notice, main)).toMatch(/compact\s+showPositioning/);
   });
 });
 

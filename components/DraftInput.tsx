@@ -65,22 +65,7 @@ export function DraftInput({
 
   return (
     <div>
-      <p className="mb-2 text-sm leading-relaxed text-muted">
-        {images ? images.copy.no_upload_note : pptx ? pptx.no_upload_note : noUploadNote}
-      </p>
-      {pptx && (
-        <PptxPicker
-          copy={pptx}
-          {...(images ? { images: { chooseNote: images.copy.choose_note, onSlides: images.onSlides } } : {})}
-          current={value}
-          onInsert={(text) => {
-            onChange(text);
-            ref.current?.focus({ preventScroll: false });
-          }}
-        />
-      )}
-      {images?.tray}
-      <div className="flex items-baseline justify-between">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <label htmlFor="draft" className="text-sm font-bold text-ink">
           {label}
         </label>
@@ -89,6 +74,7 @@ export function DraftInput({
       <textarea
         id="draft"
         ref={ref}
+        disabled={busy}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         {...(images
@@ -126,6 +112,23 @@ export function DraftInput({
       >
         {scanLabel}
       </button>
+      <div className="mt-6 space-y-3 border-t border-line pt-4">
+      <p className="mb-2 text-sm leading-relaxed text-muted">
+        {images ? images.copy.no_upload_note : pptx ? pptx.no_upload_note : noUploadNote}
+      </p>
+      {pptx && (
+        <PptxPicker
+          copy={pptx}
+          {...(images ? { images: { chooseNote: images.copy.choose_note, onSlides: images.onSlides } } : {})}
+          current={value}
+          onInsert={(text) => {
+            onChange(text);
+            ref.current?.focus({ preventScroll: false });
+          }}
+        />
+      )}
+      {images?.tray}
+      </div>
     </div>
   );
 }

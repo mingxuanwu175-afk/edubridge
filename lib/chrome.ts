@@ -3,6 +3,8 @@ import { getTaskRegistry, getTeacherPack } from "@/content/tasks/loader";
 import type { ChromeCopy } from "@/components/QuickCheckScreen";
 import { fillTemplate } from "./viewmodel";
 import type { TeacherCatalogVM } from "./teacher-view";
+import { refreshCopy } from "./ui-refresh-copy";
+import { imageCapability } from "./image-capability";
 
 /**
  * SERVER ONLY — imported by app/page.tsx. The one place a board's content and
@@ -97,6 +99,9 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   void _pptx;
   void _images;
   return {
+    refresh: refreshCopy(lang),
+    metadata: { title: boardMetadata(pack, lang).title ?? `EduBridge — ${zh ? d.label_zh : d.label_en}`, description: boardMetadata(pack, lang).description ?? refreshCopy(lang)["meta.home"] },
+    imageCapability: imageCapability(pack, lang),
     ...(tabTitle ? { tabTitle } : {}),
     // A2 fix round 1, U16: the board's switch, absent where it is not set (A1)
     ...(d.dot_names_inline ? { dotNames: true as const } : {}),

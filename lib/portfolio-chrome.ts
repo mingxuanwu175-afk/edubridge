@@ -1,5 +1,7 @@
 import { getContentPack, getPortfolioStrands, getUiCopy } from "@/content/registry";
 import { inputCharLimit } from "./limits";
+import { imageCapability } from "./image-capability";
+import { refreshCopy } from "./ui-refresh-copy";
 import type { PortfolioChrome, PortfolioLangChrome, PortfolioStrandVM } from "./portfolio-view";
 
 /**
@@ -31,6 +33,7 @@ export function buildPortfolioStrands(): PortfolioStrandVM[] {
       scanned: live && s.checked,
       charLimit: pack ? inputCharLimit(pack.criterion) : inputCharLimit({}),
       contentVersion: pack ? pack.criterion.content_version : null,
+      imageCapability: { en: pack ? imageCapability(pack, "en") : null, zh: pack ? imageCapability(pack, "zh") : null },
     };
   });
 }
@@ -38,6 +41,7 @@ export function buildPortfolioStrands(): PortfolioStrandVM[] {
 function langChrome(lang: "en" | "zh"): PortfolioLangChrome {
   const ui = getUiCopy(lang);
   return {
+    refresh: refreshCopy(lang),
     copy: ui.portfolio,
     pptx: ui.input.pptx,
     integrity: ui.integrity,

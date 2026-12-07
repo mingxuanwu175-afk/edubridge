@@ -27,6 +27,7 @@ import { normalizeForSpan } from "@/lib/rules/normalize";
 import { lowInfoCard, starterDraft } from "@/lib/low-info";
 import { INPUT_CHAR_LIMIT, overInputLimit } from "@/lib/limits";
 import { cacheKeyBody, withImages } from "@/lib/images";
+import { clearTutorial, scopedKey, type BrowserScope } from "@/lib/tutorial-storage";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -169,6 +170,8 @@ export interface QuickCheckState {
   answerDraft: string;
   confirmation: Bilingual<string> | null;
   revisePrompt: Bilingual<string> | null;
+  /** Display-only server feedback, scoped to its point and scan/request sequence. */
+  lastAnswerFeedback?: { pointId: string; seq: number; message: Bilingual<string> } | null;
   /**
    * A2 code order, item 11: what the miss card says comes next, from the
    * reply's sameQuestionNext (reviseFollowUpOf). "ladder" when the reply has no
@@ -383,6 +386,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         error: null,
         confirmation: null,
         revisePrompt: null,
+        lastAnswerFeedback: null,
         scanOrigin: state.phase === "submitReport" ? "summary" : "input",
         // 10.2: a new scan voids the old teacher result (and drops any reply
         // still in flight). The text it sends is what the teacher request
@@ -708,6 +712,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         return {
           ...state,
           phase: "confirmed",
+          lastAnswerFeedback: null,
           statuses,
           carryAnchors,
           views: state.views ? mapViews(state.views, applyAnswer) : null,
@@ -733,6 +738,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         ...state,
         phase: "revise",
         revisePrompt: r.revisePrompt,
+        lastAnswerFeedback: r.revisePrompt ? { pointId: r.pointId, seq: action.seq, message: r.revisePrompt } : null,
         reviseFollowUp: reviseFollowUpOf(r, questionId),
         questionHistory,
         answers,
@@ -1017,6 +1023,11 @@ export function parkedPointIds(state: QuickCheckState): Set<string> {
   return new Set(state.stoppedThisGen.filter((id) => state.statuses[id] !== "satisfied"));
 }
 
+export function lastAnswerFeedbackFor(state: QuickCheckState, pointId: string): Bilingual<string> | null {
+  const feedback = state.lastAnswerFeedback;
+  return !state.error && feedback?.seq === state.seq && feedback.pointId === pointId ? feedback.message : null;
+}
+
 /**
  * What the miss card says comes next (A2 code order, item 11):
  *   "ladder"         the reply has no sameQuestionNext (a question without
@@ -1116,8 +1127,8 @@ const STORAGE_KEY = "edubridge.quickcheck.v4";
  * key it always had, so an A1 tab open across the deploy restores as before;
  * every other board gets "<key>:<board>".
  */
-export function sessionKeyFor(board: string): string {
-  return board === DEFAULT_BOARD ? STORAGE_KEY : `${STORAGE_KEY}:${board}`;
+export function sessionKeyFor(board: string, scope?: BrowserScope): string {
+  return scopedKey(board === DEFAULT_BOARD ? STORAGE_KEY : `${STORAGE_KEY}:${board}`, scope);
 }
 
 // J3① client layer: same full request state → replay the same response
@@ -1135,9 +1146,9 @@ const SCAN_CACHE_MAX = 6;
 const TEACHER_CACHE_KEY = "edubridge.teachercache.v1";
 export const SELECTION_KEY = "edubridge.selection.v1";
 
-function readScanCache(): { key: string; response: AnalyzeResponse }[] {
+function readScanCache(scope?: BrowserScope): { key: string; response: AnalyzeResponse }[] {
   try {
-    const raw = sessionStorage.getItem(SCAN_CACHE_KEY);
+    const raw = sessionStorage.getItem(scopedKey(SCAN_CACHE_KEY, scope));
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -1146,24 +1157,24 @@ function readScanCache(): { key: string; response: AnalyzeResponse }[] {
   }
 }
 
-function cachedScan(key: string): AnalyzeResponse | null {
-  return readScanCache().find((e) => e.key === key)?.response ?? null;
+function cachedScan(key: string, scope?: BrowserScope): AnalyzeResponse | null {
+  return readScanCache(scope).find((e) => e.key === key)?.response ?? null;
 }
 
-function storeScan(key: string, response: AnalyzeResponse) {
+function storeScan(key: string, response: AnalyzeResponse, scope?: BrowserScope) {
   try {
-    const entries = readScanCache().filter((e) => e.key !== key);
+    const entries = readScanCache(scope).filter((e) => e.key !== key);
     entries.push({ key, response });
     while (entries.length > SCAN_CACHE_MAX) entries.shift();
-    sessionStorage.setItem(SCAN_CACHE_KEY, JSON.stringify(entries));
+    sessionStorage.setItem(scopedKey(SCAN_CACHE_KEY, scope), JSON.stringify(entries));
   } catch {
     // quota exceeded or unavailable — caching is best-effort
   }
 }
 
-function readTeacherCache(): { key: string; response: TeacherResponse }[] {
+function readTeacherCache(scope?: BrowserScope): { key: string; response: TeacherResponse }[] {
   try {
-    const raw = sessionStorage.getItem(TEACHER_CACHE_KEY);
+    const raw = sessionStorage.getItem(scopedKey(TEACHER_CACHE_KEY, scope));
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -1172,17 +1183,17 @@ function readTeacherCache(): { key: string; response: TeacherResponse }[] {
   }
 }
 
-function cachedTeacher(key: string): TeacherResponse | null {
-  return readTeacherCache().find((e) => e.key === key)?.response ?? null;
+function cachedTeacher(key: string, scope?: BrowserScope): TeacherResponse | null {
+  return readTeacherCache(scope).find((e) => e.key === key)?.response ?? null;
 }
 
-function storeTeacher(key: string, response: TeacherResponse) {
+function storeTeacher(key: string, response: TeacherResponse, scope?: BrowserScope) {
   if (response.state === "unavailable") return;
   try {
-    const entries = readTeacherCache().filter((e) => e.key !== key);
+    const entries = readTeacherCache(scope).filter((e) => e.key !== key);
     entries.push({ key, response });
     while (entries.length > SCAN_CACHE_MAX) entries.shift();
-    sessionStorage.setItem(TEACHER_CACHE_KEY, JSON.stringify(entries));
+    sessionStorage.setItem(scopedKey(TEACHER_CACHE_KEY, scope), JSON.stringify(entries));
   } catch {
     // best-effort, like the scan cache
   }
@@ -1211,16 +1222,16 @@ export function sessionRevision(board: string): (() => boolean) | null {
 }
 
 /** The snapshot records its board, so a snapshot can never restore onto another one. */
-export function saveSession(state: QuickCheckState, board: string) {
+export function saveSession(state: QuickCheckState, board: string, scope?: BrowserScope) {
   try {
-    const key = sessionKeyFor(board);
+    const key = sessionKeyFor(board, scope);
     const old = sessionStorage.getItem(key);
     const snapshot = { ...state, error: null, criterionId: board };
     sessionStorage.setItem(key, JSON.stringify(snapshot));
     // the home page's "pick up where you left off": the id of the board saved last, and only
     // once it holds a scan (a visit that has scanned nothing is not progress); never a draft
     try {
-      if (state.views) sessionStorage.setItem(LAST_BOARD_KEY, board);
+      if (state.views) sessionStorage.setItem(scopedKey(LAST_BOARD_KEY, scope), board);
     } catch {
       if (old === null) sessionStorage.removeItem(key);
       else sessionStorage.setItem(key, old);
@@ -1241,9 +1252,9 @@ export function saveSession(state: QuickCheckState, board: string) {
  * keeps the URL in step (replaceState), so the URL always holds the language
  * the student last chose.
  */
-export function loadSession(board: string, pageLang: Lang, recoverDraftOnly = false): QuickCheckState | null {
+export function loadSession(board: string, pageLang: Lang, recoverDraftOnly = false, scope?: BrowserScope): QuickCheckState | null {
   try {
-    const raw = sessionStorage.getItem(sessionKeyFor(board));
+    const raw = sessionStorage.getItem(sessionKeyFor(board, scope));
     if (!raw) return null;
     const { criterionId: savedBoard, ...parsed } = JSON.parse(raw) as QuickCheckState & { criterionId?: string };
     if (!parsed || typeof parsed !== "object") return null;
@@ -1275,7 +1286,7 @@ export function loadSession(board: string, pageLang: Lang, recoverDraftOnly = fa
         : parsed.phase;
     // the teacher block: an in-flight state cannot survive a reload — "idle"
     // lets the hook ask again (usually a client-cache hit)
-    const t = { ...initialTeacher, ...(parsed.teacher ?? {}) };
+    const t = scope === "tutorial" ? initialTeacher : { ...initialTeacher, ...(parsed.teacher ?? {}) };
     const teacher: TeacherSlice = {
       ...t,
       status: t.status === "pending" || t.status === "checking" ? "idle" : t.status,
@@ -1321,7 +1332,8 @@ function dropBoardEntries(cacheKey: string, board: string, boardOf: (entryKey: u
  * and, unless kept, the selection — because it is recovering from a state that
  * may itself be the problem.
  */
-export function clearSession({ keepSelection = false, board }: { keepSelection?: boolean; board?: string } = {}) {
+export function clearSession({ keepSelection = false, board, scope }: { keepSelection?: boolean; board?: string; scope?: BrowserScope } = {}) {
+  if (scope === "tutorial") { clearTutorial(); return; }
   if (board === undefined) resetEpoch++;
   else boardEpoch.set(board, (boardEpoch.get(board) ?? 0) + 1);
   try {
@@ -1403,6 +1415,7 @@ export async function requestScan(args: {
   signal?: AbortSignal;
   accept?: () => boolean;
   deferCache?: boolean;
+  scope?: BrowserScope;
 }): Promise<{ ok: true; response: AnalyzeResponse; scannedText: string; scanInput: NonNullable<QuickCheckState["scanInput"]>; persistCache?: () => void } | { ok: false }> {
   const { body, contentVersion, charLimit } = args;
   const controller = new AbortController();
@@ -1418,7 +1431,7 @@ export async function requestScan(args: {
     const cacheKey = scanCacheKey(contentVersion, cacheKeyBody(body), charLimit);
     const current = () => !signal.aborted && (args.accept?.() ?? true);
     if (!current()) return { ok: false };
-    const hit = cachedScan(cacheKey);
+    const hit = cachedScan(cacheKey, args.scope);
     // A2 fix round 2, V2: the text this scan reads, cut where the route cuts it:
     // the board's own cap, which the page passes (A2: 20,000), or the site-wide
     // 4,000 for a board that declares none, as app/api/analyze/route.ts does
@@ -1432,7 +1445,7 @@ export async function requestScan(args: {
       degraded: result.degraded,
     });
     if (hit) {
-      track("scan_done", body.criterionId, hit.result.degraded ? 1 : 0);
+      if (!args.scope) track("scan_done", body.criterionId, hit.result.degraded ? 1 : 0);
       return { ok: true, response: hit, scannedText, scanInput: identity(hit.result) };
     }
 
@@ -1447,10 +1460,10 @@ export async function requestScan(args: {
     const response = (await res.json()) as AnalyzeResponse;
     if (!current()) return { ok: false };
     const persistCache = () => {
-      if (mayCacheScan(response)) storeScan(cacheKey, response);
+      if (mayCacheScan(response)) storeScan(cacheKey, response, args.scope);
     };
     if (!args.deferCache) persistCache();
-    track("scan_done", body.criterionId, response.result.degraded ? 1 : 0);
+    if (!args.scope) track("scan_done", body.criterionId, response.result.degraded ? 1 : 0);
     return { ok: true, response, scannedText, scanInput: identity(response.result),
       ...(args.deferCache ? { persistCache } : {}) };
   } catch {
@@ -1469,7 +1482,7 @@ export function useQuickCheck(
   // `lang` is the page's initial language; after mount the reducer owns it
   // (W1). Error copy is not passed in: the reducer records which request
   // failed and the component words it in the current language.
-  initial: { lang?: Lang; charLimit?: number },
+  initial: { lang?: Lang; charLimit?: number; scope?: BrowserScope; draft?: string },
   // The pack's content_version as the page was rendered: part of the scan
   // cache key, so a deploy that changes it can never replay an old response.
   contentVersion: string
@@ -1477,6 +1490,7 @@ export function useQuickCheck(
   const [state, dispatch] = useReducer(reducer, {
     ...initialState,
     lang: initial.lang ?? "en",
+    draft: initial.draft ?? "",
   });
   const seqRef = useRef(0);
   const task = useRef<{ seq: number; kind: "answer" | "scan"; controller: AbortController } | null>(null);
@@ -1487,11 +1501,12 @@ export function useQuickCheck(
   }, []);
   useEffect(() => cancelTask, [cancelTask]);
   const guardedDispatch = useCallback((action: Action) => {
+    if (initial.scope === "tutorial" && action.type.startsWith("TEACHER_")) return;
     if (task.current?.kind === "answer" &&
         ["SET_ANSWER_DRAFT", "CHOOSE_GAP", "EDIT_DRAFT", "SKIP_POINT", "LOW_INFO_SEND"].includes(action.type)) return;
     if (action.type === "RESET" || (action.type === "CLOSE_SUBMIT" && task.current?.kind === "scan")) cancelTask();
     dispatch(action);
-  }, [cancelTask]);
+  }, [cancelTask, initial.scope]);
   const restored = useRef(false);
   // A2 fix round 1, U8: the restore check has run. A plain state outside the
   // reducer and never saved — the ref above cannot trigger a render.
@@ -1500,7 +1515,7 @@ export function useQuickCheck(
   useEffect(() => {
     if (restored.current) return;
     restored.current = true;
-    const saved = loadSession(criterionId, initial.lang ?? "en");
+    const saved = loadSession(criterionId, initial.lang ?? "en", false, initial.scope);
     if (saved && (saved.draft || saved.views || saved.answerDraft || Object.values(saved.answers).some((entries) => entries.length))) dispatch({ type: "RESTORE", state: saved });
     setSessionChecked(true);
     // the page's board and language are fixed for its lifetime (a board switch
@@ -1514,8 +1529,8 @@ export function useQuickCheck(
   // rendered; when that render then threw, the draft was gone while the crash screen said the
   // text was still in this browser. Now a restore that throws leaves the snapshot as it was.
   useEffect(() => {
-    if (sessionChecked) saveSession(state, criterionId);
-  }, [state, criterionId, sessionChecked]);
+    if (sessionChecked) saveSession(state, criterionId, initial.scope);
+  }, [state, criterionId, sessionChecked, initial.scope]);
 
   // F8: the scan takes its text and question history explicitly, so the short draft's
   // answer can be scanned in the same turn it is put into the draft (no stale closure).
@@ -1526,7 +1541,7 @@ export function useQuickCheck(
       const controller = new AbortController();
       task.current = { seq, kind: "scan", controller };
       dispatch({ type: "SCAN_START", seq, text: draft });
-      const mock = new URLSearchParams(window.location.search).has("mock");
+      const mock = initial.scope !== "tutorial" && new URLSearchParams(window.location.search).has("mock");
       const body = withImages(
         scanRequestBody(
           { draft, statuses: state.statuses, carryAnchors: state.carryAnchors, questionHistory },
@@ -1543,13 +1558,13 @@ export function useQuickCheck(
         ),
         images
       );
-      const result = await requestScan({ body, contentVersion, charLimit: initial.charLimit, signal: controller.signal });
+      const result = await requestScan({ body, contentVersion, charLimit: initial.charLimit, signal: controller.signal, scope: initial.scope });
       if (task.current?.seq !== seq) return;
       task.current = null;
       if (result.ok) dispatch({ type: "SCAN_OK", seq, response: result.response, scannedText: result.scannedText, scanInput: result.scanInput });
       else dispatch({ type: "SCAN_FAIL", seq });
     },
-    [criterionId, contentVersion, state.statuses, state.carryAnchors, initial.lang, initial.charLimit]
+    [criterionId, contentVersion, state.statuses, state.carryAnchors, initial.lang, initial.charLimit, initial.scope]
   );
   /** F11: `images` are the ticked pictures, on a board that takes them; none on every other board */
   const scan = useCallback(
@@ -1576,13 +1591,13 @@ export function useQuickCheck(
     task.current = { seq, kind: "answer", controller };
     const timer = setTimeout(() => controller.abort(), ANSWER_CLIENT_TIMEOUT_MS);
     dispatch({ type: "ANSWER_START", seq });
-    track("answer_sent", criterionId);
+    if (!initial.scope) track("answer_sent", criterionId);
     try {
       const res = await fetch("/api/answer", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(
-          officialAnswerBody(state, criterionId, new URLSearchParams(window.location.search).has("mock"), images)
+          officialAnswerBody(state, criterionId, initial.scope !== "tutorial" && new URLSearchParams(window.location.search).has("mock"), images)
         ),
         signal: controller.signal,
       });
@@ -1601,7 +1616,7 @@ export function useQuickCheck(
       clearTimeout(timer);
       if (task.current?.seq === seq) task.current = null;
     }
-  }, [criterionId, state]);
+  }, [criterionId, state, initial.scope]);
 
   // ── round 4: the teacher request, sent after the official scan has landed ──
   // "idle" with a task, a landed scan and no scan running is the one signal:
@@ -1612,7 +1627,7 @@ export function useQuickCheck(
   const t = state.teacher;
   const scanLanded = state.views !== null && state.phase !== "scanning";
   useEffect(() => {
-    if (!t.taskId || t.status !== "idle" || t.scannedText === null || !scanLanded) return;
+    if (initial.scope === "tutorial" || !t.taskId || t.status !== "idle" || t.scannedText === null || !scanLanded) return;
     const seq = t.seq + 1;
     const taskId = t.taskId;
     const body = {
@@ -1644,16 +1659,16 @@ export function useQuickCheck(
       })
       .catch(() => dispatch({ type: "TEACHER_FAIL", seq }))
       .finally(() => clearTimeout(timer));
-  }, [criterionId, t.taskId, t.status, t.scannedText, t.seq, scanLanded]);
+  }, [criterionId, t.taskId, t.status, t.scannedText, t.seq, scanLanded, initial.scope]);
 
   /** D5: one answer to one teacher item — judged by the teacher call only. */
   const submitTeacherAnswer = useCallback(
     async (itemId: string, answer: string) => {
       const teacher = state.teacher;
       // an empty answer is never sent (addendum 三.1); one answer at a time
-      if (!teacher.taskId || teacher.scannedText === null || answer.trim().length === 0 || teacher.answerPending !== null) return;
+      if (initial.scope === "tutorial" || !teacher.taskId || teacher.scannedText === null || answer.trim().length === 0 || teacher.answerPending !== null) return;
       const seq = teacher.answerSeq + 1;
-      track("answer_sent", criterionId);
+      if (!initial.scope) track("answer_sent", criterionId);
       dispatch({ type: "TEACHER_ANSWER_START", seq, itemId });
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), TEACHER_ANSWER_CLIENT_TIMEOUT_MS); // T1 addendum 3: the server replies inside this (lib/teacher-timing.ts)
@@ -1683,14 +1698,15 @@ export function useQuickCheck(
         clearTimeout(timer);
       }
     },
-    [criterionId, state.teacher, state.lang]
+    [criterionId, state.teacher, state.lang, initial.scope]
   );
 
   const reset = useCallback(() => {
     cancelTask();
-    clearSession({ keepSelection: true, board: criterionId });
+    clearSession({ keepSelection: true, board: criterionId, scope: initial.scope });
     dispatch({ type: "RESET" });
-  }, [criterionId, cancelTask]);
+    if (initial.draft !== undefined) dispatch({ type: "SET_DRAFT", draft: initial.draft, truncated: overInputLimit(initial.draft, initial.charLimit) });
+  }, [criterionId, cancelTask, initial.scope, initial.draft, initial.charLimit]);
 
   // W1: the rendered slice is DERIVED from (views, lang) — switching the
   // toggle re-renders from state that is already in the browser.

@@ -8,7 +8,8 @@
       "前一半是动手做之前，画出准确的规划图（planning drawings）：照着就能把你选定的设计做出来的图。",
       "后一半是概述制作要求（requirements）：做出选定的设计，要用什么材料、拿什么工具。",
       "本工具不评判规划图，看不出画得准不准。勾选的图上写的字仍然能算。规划图就算写成了文字（一份食谱的做法、写出来的网站导航），也不判。",
-      "本工具只查后一半。写成表格、清单还是步骤都行。"
+      "本工具只查后一半。写成表格、清单还是步骤都行。",
+      "扫描时，选中的图片可用于确认：制作要求。 只会发送你本次勾选的图片。未选入本次扫描的图片没有检查。 这里读取所选图片中写明的材料和工具，不评价规划图的质量、视图、尺寸或比例。"
     ],
     "terms": [
       {
@@ -64,7 +65,8 @@
       "The first is accurate planning drawings: drawings you make before you build, showing how your chosen design will be made.",
       "The second is an outline of the requirements for making it: the materials your chosen design will be made from and the tools you'll use to make it.",
       "This tool doesn't judge planning drawings, so it can't tell whether they're accurate. Words written on a picture you tick can still count. Planning drawings written out as text (a recipe's method, a website map written out) aren't checked either.",
-      "This tool checks only the second half. A table, a list or steps all work."
+      "This tool checks only the second half. A table, a list or steps all work.",
+      "During a scan, selected pictures can support: What You Need to Make It. Only pictures selected for this scan are sent. Unselected pictures are not checked. This reads the materials and tools written in selected pictures. It does not assess the drawing’s quality, views, dimensions or scale."
     ],
     "terms": [
       {

@@ -1,5 +1,5 @@
-import { buildHomeChrome } from "@/lib/home-chrome";
 import type { Metadata } from "next";
+import { pageMetadata, entryDescription } from "@/lib/page-metadata";
 import { PortfolioScreen } from "@/components/PortfolioScreen";
 import { getUiCopy } from "@/content/registry";
 import { buildPortfolioChrome } from "@/lib/portfolio-chrome";
@@ -13,11 +13,12 @@ import { buildPortfolioChrome } from "@/lib/portfolio-chrome";
  */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const params = await searchParams;
-  return { title: getUiCopy(params.lang === "zh" ? "zh" : "en").portfolio.title };
+  const lang = params.lang === "zh" ? "zh" : "en";
+  return pageMetadata(`EduBridge — ${getUiCopy(lang).portfolio.title}`, entryDescription("portfolio", lang), lang);
 }
 
 export default async function PortfolioPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const lang: "en" | "zh" = params.lang === "zh" ? "zh" : "en";
-  return <PortfolioScreen navigation={buildHomeChrome()} chrome={buildPortfolioChrome()} initialLang={lang} />;
+  return <PortfolioScreen chrome={buildPortfolioChrome()} initialLang={lang} />;
 }

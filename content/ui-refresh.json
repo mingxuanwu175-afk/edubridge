@@ -1,0 +1,138 @@
+{
+  "tutorial.entry": {
+    "zh": "新手练习",
+    "en": "Guided practice"
+  },
+  "tutorial.invite": {
+    "zh": "第一次使用？用一份虚构材料试一遍，不会改动你的草稿。",
+    "en": "First time here? Follow a fictional practice without changing your draft."
+  },
+  "tutorial.label": {
+    "zh": "虚构练习材料，只用于熟悉操作，不用于你的真实作业。",
+    "en": "Fictional practice material for learning the controls, not for your own assignment."
+  },
+  "tutorial.start": {
+    "zh": "开始练习",
+    "en": "Start practice"
+  },
+  "tutorial.skip": {
+    "zh": "暂时跳过",
+    "en": "Skip for now"
+  },
+  "tutorial.exit": {
+    "zh": "退出练习",
+    "en": "Leave practice"
+  },
+  "tutorial.replay": {
+    "zh": "重新体验教程",
+    "en": "Replay the practice"
+  },
+  "tutorial.done": {
+    "zh": "已体验完操作流程。你的真实草稿没有改变。",
+    "en": "You have tried the workflow. Your own draft has not changed."
+  },
+  "tutorial.scan": {
+    "zh": "先扫描这份练习稿，看看哪些检查点还没确认。",
+    "en": "Scan the practice draft to see which checkpoints are not yet confirmed."
+  },
+  "tutorial.evidence": {
+    "zh": "打开“支持性证据”，用你自己的话写出练习资料里的观察结果。",
+    "en": "Open Evidence and describe the observation in the practice material in your own words."
+  },
+  "tutorial.review": {
+    "zh": "查看这次回答的依据或未确认原因，再到总结里把你的回答原字补回练习稿。",
+    "en": "Read the evidence or the reason this answer was not confirmed, then insert your own words into the practice draft in Summary."
+  },
+  "tutorial.source": {
+    "zh": "虚构观察记录：周二最后一节课后观察6人，其中4人为了找到练习纸，把桌上的东西全部拿开。",
+    "en": "Fictional observation notes: after the last lesson on Tuesday, six people were observed. Four cleared their desks to find a worksheet."
+  },
+  "tutorial.draft": {
+    "zh": "我班同学把课本、笔袋和练习纸放在一张小桌上。到一天快结束时，桌面很乱，他们找不到下一节课要用的练习纸。",
+    "en": "Students in my class keep textbooks, pencil cases and worksheets on one small desk. By the end of the school day, the desk is so cluttered that they cannot find the worksheet they need before the next lesson."
+  },
+  "images.confirmable": {
+    "zh": "扫描时，选中的图片可用于确认：{imagePoints}。",
+    "en": "During a scan, selected pictures can support: {imagePoints}."
+  },
+  "images.textOnly": {
+    "zh": "这些检查点仍需草稿文字作为依据：{textPoints}。",
+    "en": "These checkpoints still need text in your draft: {textPoints}."
+  },
+  "images.selectedOnly": {
+    "zh": "只会发送你本次勾选的图片。未选入本次扫描的图片没有检查。",
+    "en": "Only pictures selected for this scan are sent. Unselected pictures are not checked."
+  },
+  "images.b4Limit": {
+    "zh": "这里读取所选图片中写明的材料和工具，不评价规划图的质量、视图、尺寸或比例。",
+    "en": "This reads the materials and tools written in selected pictures. It does not assess the drawing’s quality, views, dimensions or scale."
+  },
+  "answer.textOnly": {
+    "zh": "这次回答只检查你在此输入的文字。扫描时选中的图片不会自动附在这条回答里。",
+    "en": "This answer is checked from the words you type here. Pictures selected for a scan are not attached to this answer."
+  },
+  "portfolio.textOnly": {
+    "zh": "这次作品集检查只处理提取的文字。有图页的图片尚未检查。",
+    "en": "This portfolio check processes extracted text only. Pictures on illustrated pages have not been checked."
+  },
+  "portfolio.uncheckedPages": {
+    "zh": "图片尚未检查的页：{pages}。",
+    "en": "Pages with pictures not yet checked: {pages}."
+  },
+  "portfolio.addImages": {
+    "zh": "到这一部分补选图片",
+    "en": "Choose pictures in this part"
+  },
+  "portfolio.reselect": {
+    "zh": "图片没有随文字带到这里，请重新选择需要检查的图片；已有草稿和回答会保留。",
+    "en": "Pictures were not carried here with the text. Select the pictures to check; your draft and answers are kept."
+  },
+  "feedback.previous": {
+    "zh": "上次回答的反馈",
+    "en": "Feedback on your previous answer"
+  },
+  "allClear.materials": {
+    "zh": "每个检查点都已从本次发送的文字或所选图片中得到确认。",
+    "en": "Each checkpoint was confirmed from the text or selected pictures sent for this scan."
+  },
+  "allClear.b2Limit": {
+    "zh": "本工具不评价草图质量，也没有检查未发送的材料。",
+    "en": "This tool does not assess sketch quality or check material that was not sent."
+  },
+  "allClear.b4Limit": {
+    "zh": "这里检查的是写明的材料和工具，不是规划图的质量或准确性。",
+    "en": "This checks the written materials and tools, not the quality or accuracy of the planning drawing."
+  },
+  "misconception.pictures": {
+    "zh": "B2、B4和D1扫描可以读取本次选中的图片，哪些检查点能用图片作依据会在选图处列出。其它检查点仍需草稿文字。当前答题处只检查你输入的回答文字。",
+    "en": "B2, B4 and D1 scans can read the pictures selected for that scan. The picture picker lists which checkpoints can use them as evidence. Other checkpoints still need draft text. Answers are currently checked from the words you type."
+  },
+  "meta.home": {
+    "zh": "检查设计作品集里的缺项，按问题自己补充。",
+    "en": "Check what is missing from your design portfolio and develop your own answers."
+  },
+  "meta.portfolio": {
+    "zh": "把作品集文字分到对应部分，逐部分查看检查结果与尚未检查的图片。",
+    "en": "Assign portfolio text to its parts and review each result and any pictures not yet checked."
+  },
+  "meta.explain": {
+    "zh": "了解这一部分的检查要求，再进入自己的草稿。",
+    "en": "Understand what this part checks, then open your own draft."
+  },
+  "meta.misconceptions": {
+    "zh": "了解设计作业检查中容易混淆的要求与工具边界。",
+    "en": "Understand commonly confused requirements and the limits of the checking tool."
+  },
+  "meta.peer": {
+    "zh": "围绕指定检查点查看原句并给出同学回复。",
+    "en": "Review a quoted passage for a chosen checkpoint and send a peer response."
+  },
+  "meta.tutorial": {
+    "zh": "用虚构练习体验扫描、回答、查看依据和补回草稿。",
+    "en": "Use a fictional practice to scan, answer, read evidence and update a draft."
+  },
+  "portfolio.chooseImagePart": {
+    "zh": "选择补图的部分",
+    "en": "Choose a part for these pictures"
+  }
+}

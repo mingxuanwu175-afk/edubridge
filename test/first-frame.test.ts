@@ -3,7 +3,6 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getContentPack, getUiCopy } from "@/content/registry";
 import { buildChrome } from "@/lib/chrome";
-import { buildHomeChrome } from "@/lib/home-chrome";
 import { mainPanel } from "@/lib/screens";
 import { QuickCheckScreen } from "@/components/QuickCheckScreen";
 
@@ -40,7 +39,6 @@ describe("U8 · the first frame, before any effect has run", () => {
       const chrome = { en: buildChrome(pack, "en"), zh: buildChrome(pack, "zh") };
       const html = renderToStaticMarkup(
         createElement(QuickCheckScreen, {
-          navigation: buildHomeChrome(),
           criterionId: pack.criterion.criterion_id,
           contentVersion: pack.criterion.content_version,
           lang: "en",

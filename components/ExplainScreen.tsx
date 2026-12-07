@@ -1,6 +1,7 @@
 import { boardHref, explainHref, homeHref, misconceptionsHref } from "@/lib/boards";
 import type { ExplainView } from "@/lib/explain-view";
 import { ExplainPlayer } from "./ExplainPlayer";
+import styles from "./Workspace.module.css";
 
 const h2 = "text-base font-extrabold text-ink";
 const link = "text-link underline-offset-2 hover:underline";
@@ -14,7 +15,7 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
   const c = v.copy;
   const other = v.lang === "zh" ? "en" : "zh";
   return (
-    <div lang={v.lang} className="ui16-reading-page">
+    <div lang={v.lang} className={`${styles.workspace} reading-workspace`}>
       <div className="flex items-center justify-between gap-4 text-sm">
         <a href={homeHref(v.lang)} className="btn btn-secondary">
           {c.home_link}
@@ -36,11 +37,24 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
         )}
       </header>
 
+      {v.checked && (
+        <a href={boardHref(v.id, v.lang)} className="btn btn-primary mt-4" data-explain-start="top">
+          {v.startLabel}
+        </a>
+      )}
+
+      <nav className="my-6 flex flex-wrap gap-x-6 gap-y-2 border-y border-line py-2 text-sm">
+        <a className="inline-flex min-h-11 items-center text-link" href="#explain-intro">{c.what_asks}</a>
+        <a className="inline-flex min-h-11 items-center text-link" href="#explain-items">{v.checked ? c.items : c.items_unchecked}</a>
+        {v.template && <a className="inline-flex min-h-11 items-center text-link" href="#explain-template">{c.template}</a>}
+        {v.resources.length > 0 && <a className="inline-flex min-h-11 items-center text-link" href="#explain-resources">{c.resources}</a>}
+      </nav>
+
       {/* F20: closed until pressed; above main, so "the full text is below" stays true */}
       <ExplainPlayer copy={c} script={v.script} />
 
-      <main className="mt-8 flex flex-col gap-8 text-base leading-relaxed text-ink">
-        <section className="flex flex-col gap-2">
+      <main className="mt-8 flex max-w-[75ch] flex-col gap-8 text-base leading-relaxed text-ink">
+        <section id="explain-intro" className="flex scroll-mt-4 flex-col gap-2">
           <h2 className={h2}>{c.what_asks}</h2>
           {v.body.intro.map((p, i) => (
             <p key={i}>{p}</p>
@@ -61,10 +75,10 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
           </section>
         )}
 
-        <section className="flex flex-col gap-3">
+        <section id="explain-items" className="flex scroll-mt-4 flex-col gap-3">
           <h2 className={h2}>{v.checked ? c.items : c.items_unchecked}</h2>
           {v.body.items.map((it) => (
-            <div key={it.title} className="rounded-2xl border-2 border-b-4 border-line p-4">
+            <div key={it.title} className="border-b border-line py-4">
               <h3 className="font-bold text-ink">{it.title}</h3>
               <p className="mt-1 text-muted">{it.body}</p>
             </div>
@@ -101,7 +115,7 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
         )}
 
         {v.template && (
-          <section className="flex flex-col gap-2 border-t border-line pt-6">
+          <section id="explain-template" className="flex scroll-mt-4 flex-col gap-2 border-t border-line pt-6">
             <h2 className={h2}>{c.template}</h2>
             <a href={v.template.href} download className={link}>
               {v.template.label}
@@ -110,7 +124,7 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
         )}
 
         {v.resources.length > 0 && (
-          <section className="flex flex-col gap-3 border-t border-line pt-6">
+          <section id="explain-resources" className="flex scroll-mt-4 flex-col gap-3 border-t border-line pt-6">
             <h2 className={h2}>{c.resources}</h2>
             <ul className="flex flex-col gap-3">
               {v.resources.map((r) => (

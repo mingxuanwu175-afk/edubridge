@@ -229,15 +229,15 @@
   },
   "all_clear": {
     "en": {
-      "lead": "All three checkpoints for your design ideas are confirmed, and each one has words in your draft behind it.",
+      "lead": "Each checkpoint was confirmed from the text or selected pictures sent for this scan.",
       "sep": " ",
-      "close": "Read it through once more, and check that each idea is your own. This tool didn't look at your sketches, so check those yourself too.",
+      "close": "Read it through once more, and check that each idea is your own. This tool does not assess sketch quality or check material that was not sent.",
       "close_after_answers": "Read it through once more: move any answers you added to where they belong in your design ideas, and check that each idea is your own. Then copy your draft back into your own document."
     },
     "zh": {
-      "lead": "设计构想的三个检查点都确认了，每一项在草稿里都有对应的话。",
+      "lead": "每个检查点都已从本次发送的文字或所选图片中得到确认。",
       "sep": "",
-      "close": "自己再从头读一遍，看看每个构想是不是你自己想的。本工具没看你的草图，草图也要自己再看一遍。",
+      "close": "自己再从头读一遍，看看每个构想是不是你自己想的。本工具不评价草图质量，也没有检查未发送的材料。",
       "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到设计构想里该放的地方，再看看每个构想是不是你自己想的。读完把草稿复制回你自己的文档。"
     }
   },

@@ -1,6 +1,5 @@
-import { UI16Shell } from "@/components/UI16Shell";
-import { buildHomeChrome } from "@/lib/home-chrome";
 import type { Metadata } from "next";
+import { pageMetadata, entryDescription } from "@/lib/page-metadata";
 import { redirect } from "next/navigation";
 import { ExplainScreen } from "@/components/ExplainScreen";
 import { buildExplainView } from "@/lib/explain-view";
@@ -17,13 +16,13 @@ const pick = async ({ searchParams }: Params) => {
 
 /** The explain-pages order: the tab reads "EduBridge — <id>". */
 export async function generateMetadata(params: Params): Promise<Metadata> {
-  const { view } = await pick(params);
-  return view ? { title: `EduBridge — ${view.id}` } : {};
+  const { lang, view } = await pick(params);
+  return view ? pageMetadata(`EduBridge — ${view.name}`, entryDescription("explain", lang), lang) : {};
 }
 
 /** One part's explain page; a board the parts list does not know goes to the home page. */
 export default async function ExplainPage(params: Params) {
   const { lang, view } = await pick(params);
   if (!view) redirect(homeHref(lang));
-  return <UI16Shell home={buildHomeChrome()} lang={lang} current={view.id}><ExplainScreen v={view} /></UI16Shell>;
+  return <ExplainScreen v={view} />;
 }

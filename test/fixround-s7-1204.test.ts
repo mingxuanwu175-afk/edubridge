@@ -222,7 +222,7 @@ describe("1: the session is saved only after the restore has rendered", () => {
   it("the save effect waits for sessionChecked, not for the restore having started", async () => {
     const { readFileSync } = await import("node:fs");
     const src = readFileSync("hooks/useQuickCheck.ts", "utf8");
-    expect(src).toMatch(/if \(sessionChecked\) saveSession\(state, criterionId\);/);
+    expect(src).toMatch(/if \(sessionChecked\) saveSession\(state, criterionId, initial\.scope\);/);
     expect(src).not.toMatch(/if \(restored\.current\) saveSession\(/);
   });
 });

@@ -163,8 +163,8 @@
         "en": "Making something and showing it are two different things. However much care went into it, if the page has no words saying what you used, how you made it and why, a reader only sees a picture."
       },
       "how_it_works": {
-        "zh": "本工具只读你打出来的字，草图、照片和画在图上的标注都读不到。B2 的「关键特征」要用文字写出构想的主要部分、材料或者怎么用，只写“见草图”不算；B4 的「制作要求」要写出材料或零件、工具或设备的名字，只写“见三视图”也不算。",
-        "en": "This tool reads only typed words. Sketches, photos and notes drawn on a picture are not read. B2 \"Key Features\" needs each idea's main parts, materials or use written in words, and \"see sketch\" alone doesn't count. B4 \"What You Need to Make It\" needs the materials or parts and the tools or equipment named, and \"see the drawing\" alone doesn't count either."
+        "zh": "B2、B4和D1扫描可以读取本次选中的图片，哪些检查点能用图片作依据会在选图处列出。其它检查点仍需草稿文字。当前答题处只检查你输入的回答文字。",
+        "en": "B2, B4 and D1 scans can read the pictures selected for that scan. The picture picker lists which checkpoints can use them as evidence. Other checkpoints still need draft text. Answers are currently checked from the words you type."
       },
       "contrast": {
         "board": "B2",

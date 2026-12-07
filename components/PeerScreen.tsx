@@ -7,6 +7,8 @@ import type { PeerReply, PeerRequest } from "@/lib/types";
 import { IntegrityNotice } from "./IntegrityNotice";
 import { PeerReplyPanel } from "./PeerReplyPanel";
 import { PeerReviewForm } from "./PeerReviewForm";
+import styles from "./Workspace.module.css";
+import { LanguageLink } from "./LanguageLink";
 
 type Mode = { kind: "loading" } | { kind: "broken" } | { kind: "request"; request: PeerRequest } | { kind: "reply"; reply: PeerReply; picks: CheckedPick[] };
 
@@ -38,8 +40,11 @@ export function PeerScreen({ chrome }: { chrome: PeerChrome }) {
 
   const board = mode.kind === "request" ? chrome.catalog.boards.find((b) => b.id === mode.request.board) : mode.kind === "reply" ? chrome.catalog.boards.find((b) => b.id === mode.reply.board) : undefined;
   return (
-    <div lang={chrome.lang} className="ui16-reading-page">
-      <span className="text-2xl font-black text-part-a">EduBridge</span>
+    <div lang={chrome.lang} className={styles.workspace}>
+      <div className="flex items-center justify-between">
+        <span className="text-2xl font-bold text-part-a">EduBridge</span>
+        <LanguageLink className="btn btn-secondary" href={chrome.lang === "zh" ? "/peer" : "/peer?lang=zh"}>{chrome.lang === "zh" ? "English" : "中文"}</LanguageLink>
+      </div>
       <div className="mt-5">
         <IntegrityNotice title={chrome.integrity.title} body={chrome.integrity.body} positioning={chrome.integrity.positioning} />
       </div>

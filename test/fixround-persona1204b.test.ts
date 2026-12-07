@@ -24,8 +24,8 @@ const GREY = { sz: 1400, colour: "#C8C8C8" };
 describe("item 2: a board that takes pictures does not say it reads only typed words", () => {
   it("B2's line over the box says ticked pictures are checked and unticked ones are not read", () => {
     const d = getContentPack("B2")!.criterion.display;
-    expect(d.genre_note_en).toBe("Pictures you tick are checked along with your text, and words written on them can count. A picture you don't tick isn't read.");
-    expect(d.genre_note_zh).toBe("勾选的图会和文字一起检查，图上写的字也能算。没勾选的图不会被读。");
+    expect(d.genre_note_en).toBe("During a scan, selected pictures can support: Different Design Ideas, Key Features. These checkpoints still need text in your draft: Why It Can Be Made. Only pictures selected for this scan are sent. Unselected pictures are not checked.");
+    expect(d.genre_note_zh).toBe("扫描时，选中的图片可用于确认：几个不同的构想、关键特征。 这些检查点仍需草稿文字作为依据：为什么做得出来。 只会发送你本次勾选的图片。未选入本次扫描的图片没有检查。");
   });
   it("B2's picture rule is what makes 'words written on them can count' true", () => {
     expect(getContentPack("B2")!.criterion.prompts.scan_images?.rule_2_images).toContain("count as the student's written words");

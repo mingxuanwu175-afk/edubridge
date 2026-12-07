@@ -10,10 +10,11 @@ interface Props {
    * phone the full text took half the screen on every page.
    */
   compact?: boolean;
+  showPositioning?: boolean;
 }
 
 // Rendered at the Quick Scan entry point, and on every screen after it. Never removed (red line 4).
-export function IntegrityNotice({ title, body, positioning, compact = false }: Props) {
+export function IntegrityNotice({ title, body, positioning, compact = false, showPositioning = false }: Props) {
   if (compact) {
     return (
       <aside className="rounded-2xl border-2 border-b-4 border-line bg-field px-4 py-2 text-sm">
@@ -22,8 +23,9 @@ export function IntegrityNotice({ title, body, positioning, compact = false }: P
             {title}
           </summary>
           <p className="mt-1 leading-relaxed text-muted">{body}</p>
-          <p className="mt-1 text-muted">{positioning}</p>
+          {!showPositioning && <p className="mt-1 text-muted">{positioning}</p>}
         </details>
+        {showPositioning && <p className="mt-1 leading-relaxed text-muted">{positioning}</p>}
       </aside>
     );
   }

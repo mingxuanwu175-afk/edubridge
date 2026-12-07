@@ -137,16 +137,16 @@
   },
   "all_clear": {
     "en": {
-      "lead": "The checkpoint for your requirements for making is confirmed, and it has words in your draft behind it.",
+      "lead": "Each checkpoint was confirmed from the text or selected pictures sent for this scan.",
       "sep": " ",
-      "close": "Read it through once more. Your planning drawings weren't checked at all, so check those yourself.",
-      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your requirements for making. Your planning drawings weren't checked, so check those yourself. Then copy your draft back into your own document."
+      "close": "Read it through once more. This checks the written materials and tools, not the quality or accuracy of the planning drawing.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your requirements for making. This checks the written materials and tools, not the quality or accuracy of the planning drawing. Then copy your draft back into your own document."
     },
     "zh": {
-      "lead": "制作要求这个检查点确认了，在草稿里有对应的话。",
+      "lead": "每个检查点都已从本次发送的文字或所选图片中得到确认。",
       "sep": "",
-      "close": "自己再从头读一遍。规划图本工具完全没有判，要自己再看一遍。",
-      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到制作要求里该放的地方。规划图本工具没有判，要自己再看一遍。读完把草稿复制回你自己的文档。"
+      "close": "自己再从头读一遍。这里检查的是写明的材料和工具，不是规划图的质量或准确性。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到制作要求里该放的地方。这里检查的是写明的材料和工具，不是规划图的质量或准确性。读完把草稿复制回你自己的文档。"
     }
   },
   "rationale_denies": {

@@ -24,10 +24,11 @@ export function pickBoard(param: string | string[] | undefined, known: readonly 
  * a client-side swap that would keep the last board's state. Every board,
  * A1 included, names itself in the URL; "/" is the home page.
  */
-export function boardHref(board: string, lang: "en" | "zh"): string {
+export function boardHref(board: string, lang: "en" | "zh", focus?: "images"): string {
   const params = new URLSearchParams();
   params.set("board", board);
   if (lang === "zh") params.set("lang", "zh");
+  if (focus === "images") params.set("focus", "images");
   return `/?${params.toString()}`;
 }
 

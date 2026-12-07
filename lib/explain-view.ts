@@ -67,6 +67,7 @@ export function buildMisconceptionsView(lang: "en" | "zh") {
       board: m.contrast.board,
       counts: m.contrast.counts[lang],
       doesNotCount: m.contrast.does_not_count[lang],
+      doesNotCountLang: lang === "zh" && m.id === "template_filled_is_done" ? "en" : lang,
       boards: m.boards,
     })),
   };

@@ -4,6 +4,16 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Route and workspace refresh (2026-12-07; candidate pending browser acceptance)
+
+- Keep the A–D route and the earlier functional repairs; remove the rejected UI16 shell from this candidate.
+- Put the draft at the start of the checking workspace and the current question beside a compact checklist. Keep the integrity promise visible and the complete notice available.
+- Let route details take their own height. Associate official and teacher answer fields with their own question and requirements; keep skip-dialog focus and preserve unsent text on cancellation.
+- Retain the actual answer feedback next to its checkpoint. Add optional guided practice with separate browser sessions, caches and crash recovery, without reading the normal teacher choice or recording normal usage.
+- Name unprocessed picture pages and link to the relevant picture picker. Display picture evidence limits from the scan whitelist; update the six B2/B4/D1 templates and their matching explanations.
+- Give each entry accurate bilingual metadata and a real share image. Keep misconception anchors during language changes and peer fragments in the browser.
+- Local offline checks, build and interaction evidence are recorded separately. Real candidate model checks, physical-device checks, screen-reader audio and external share-channel behavior are not asserted by this entry. Production remains on the previously restored deployment until the required browser acceptance.
+
 ### Fix round after the third 2026-12-04 persona run (D3, A3, A2)
 
 Ledger: docs/fixround_persona1204c_ledger.md

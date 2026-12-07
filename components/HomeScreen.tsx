@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { loadSession, sessionKeyFor, type Lang } from "@/hooks/useQuickCheck";
-import { boardHref, languageHref, portfolioHref } from "@/lib/boards";
+import { boardHref, homeHref, languageHref, misconceptionsHref, portfolioHref } from "@/lib/boards";
 import {
   LAST_BOARD_KEY,
   boardState,
@@ -17,7 +17,8 @@ import { useUsage } from "@/hooks/useUsage";
 import { homeImageModel } from "@/lib/progress-image";
 import { SaveProgressImage } from "./SaveProgressImage";
 import { HomePath } from "./HomePath";
-import { UI16Shell } from "./UI16Shell";
+import { TutorialInvitation } from "./TutorialInvitation";
+import { MetadataSync } from "./MetadataSync";
 import { PAGE } from "@/lib/track";
 
 
@@ -84,6 +85,8 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
     window.history.replaceState(null, "", languageHref(window.location.search, next));
   };
   const langLabel = lang === "zh" ? "English" : "中文";
+  const navItem = "block rounded-xl border-2 px-3.5 py-3 text-[15px] font-extrabold";
+  const navOff = `${navItem} border-transparent text-muted hover:bg-field`;
 
   const resumeCard = resume && (
     <section className="card px-5 py-4">
@@ -144,21 +147,63 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
     </>
   );
 
+  /*
+   * Restyle addendum 2: three columns from 1100 px, two from 760 (the right column's blocks move
+   * above the path), one below 760 (a top bar instead of the left column). Each block is
+   * written once per layout it appears in; the copies a layout does not use are display:none,
+   * so they are neither seen, read out nor reached with Tab.
+   */
   return (
-    <UI16Shell home={chrome} lang={lang} actions={
-      <button type="button" onClick={switchLang} className="btn btn-secondary">{langLabel}</button>
-    }>
-      <main className="ui16-page">
-        <header>
-          <h1 className="text-[30px] font-black leading-tight text-ink">{c.title}</h1>
-          <p className="mt-2 text-base leading-relaxed text-muted">{c.subtitle}</p>
-        </header>
-        <div className="ui16-home-body">
-          <HomePath boards={chrome.boards} states={states} lang={lang} copy={c}
-            progressTemplate={ui.progressTemplate} explainLabel={ui.explain.row_link} hereId={here} />
-          <aside className="ui16-home-side">{side}{footer}</aside>
+    <div lang={lang} className="flex w-full justify-center gap-12 px-4 min-[760px]:px-6">
+      <MetadataSync title="EduBridge" description={ui.refresh["meta.home"]} lang={lang} />
+      <nav className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-1.5 border-r-2 border-line py-6 pr-4 min-[760px]:flex">
+        <span className="px-3 pb-7 text-[28px] font-black text-part-a">EduBridge</span>
+        <a href={homeHref(lang)} aria-current="page" className={`${navItem} border-primary bg-info-tint text-link`}>
+          {c.back_link}
+        </a>
+        <a href={portfolioHref(lang)} className={navOff}>
+          {ui.portfolio.title}
+        </a>
+        <a href={misconceptionsHref(lang)} className={navOff}>
+          {ui.explain.misconceptions_link}
+        </a>
+        <button type="button" onClick={switchLang} className={`${navOff} text-left`}>
+          {langLabel}
+        </button>
+      </nav>
+
+      <main className="w-full min-w-0 max-w-[600px] pb-20">
+        <div className="flex items-center justify-between gap-4 pt-4 min-[760px]:hidden">
+          <span className="text-2xl font-black text-part-a">EduBridge</span>
+          <button type="button" onClick={switchLang} className="btn btn-secondary shrink-0">
+            {langLabel}
+          </button>
         </div>
+        <header className="pt-6">
+          <h1 className="text-[22px] font-black leading-tight text-ink text-balance">{c.title}</h1>
+          <p className="mt-1 text-[15px] leading-relaxed text-muted">{c.subtitle}</p>
+          <a href={misconceptionsHref(lang)} className="mt-2 inline-block text-sm font-bold text-link underline-offset-2 hover:underline min-[760px]:hidden">
+            {ui.explain.misconceptions_link}
+          </a>
+        </header>
+        <div className="mt-5 flex flex-col gap-4 min-[1100px]:hidden">{side}</div>
+        <TutorialInvitation lang={lang} copy={ui.refresh} />
+        <HomePath
+          boards={chrome.boards}
+          states={states}
+          lang={lang}
+          copy={c}
+          progressTemplate={ui.progressTemplate}
+          explainLabel={ui.explain.row_link}
+          hereId={here}
+        />
+        <footer className="mt-6 min-[1100px]:hidden">{footer}</footer>
       </main>
-    </UI16Shell>
+
+      <aside className="sticky top-0 hidden w-[330px] shrink-0 flex-col gap-4 self-start pt-6 min-[1100px]:flex">
+        {side}
+        {footer}
+      </aside>
+    </div>
   );
 }

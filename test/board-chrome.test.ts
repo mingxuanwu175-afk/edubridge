@@ -32,15 +32,15 @@ describe("the tab title and page description (item 5)", () => {
   // on the Chinese page too. It now declares the title in both languages (as A3 does) and still
   // no description, so the layout's description line stands.
   it("A1 declares its tab title in both languages and no description", async () => {
-    expect(await generateMetadata(search({ board: "A1" }))).toEqual({ title: "EduBridge — A1 Quick Check" });
-    expect(await generateMetadata(search({ board: "A1", lang: "zh" }))).toEqual({ title: "EduBridge — A1 快速检查" });
+    expect(await generateMetadata(search({ board: "A1" }))).toMatchObject({ title: "EduBridge — A1 Quick Check", description: "Check what is missing from your design portfolio and develop your own answers." });
+    expect(await generateMetadata(search({ board: "A1", lang: "zh" }))).toMatchObject({ title: "EduBridge — A1 快速检查", description: "检查设计作品集里的缺项，按问题自己补充。" });
     expect(boardMetadata(getContentPack("A1")!, "en")).toEqual({ title: "EduBridge — A1 Quick Check" });
   });
 
   it("the home page ('/', or a board id the registry does not know) is titled EduBridge with its own subtitle", async () => {
-    expect(await generateMetadata(search({}))).toEqual({ title: "EduBridge", description: getUiCopy("en").home.subtitle });
-    expect(await generateMetadata(search({ lang: "zh" }))).toEqual({ title: "EduBridge", description: getUiCopy("zh").home.subtitle });
-    expect(await generateMetadata(search({ board: "XX" }))).toEqual({ title: "EduBridge", description: getUiCopy("en").home.subtitle });
+    expect(await generateMetadata(search({}))).toMatchObject({ title: "EduBridge", description: "Check what is missing from your design portfolio and develop your own answers." });
+    expect(await generateMetadata(search({ lang: "zh" }))).toMatchObject({ title: "EduBridge", description: "检查设计作品集里的缺项，按问题自己补充。" });
+    expect(await generateMetadata(search({ board: "XX" }))).toMatchObject({ title: "EduBridge", description: "Check what is missing from your design portfolio and develop your own answers." });
   });
 
   it("a board that declares them gets them, in the URL's language", () => {

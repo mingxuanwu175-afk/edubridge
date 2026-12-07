@@ -1,12 +1,8 @@
 "use client";
 
-import { UI16Shell } from "./UI16Shell";
-import { BoardNotes } from "./BoardNotes";
-import type { HomeChrome } from "@/lib/home";
-
 import { useEffect, useRef, useState } from "react";
 import type { PageUiCopy, UiCopy } from "@/lib/types";
-import { parkedPointIds, reviseCardCopy, useQuickCheck } from "@/hooks/useQuickCheck";
+import { lastAnswerFeedbackFor, parkedPointIds, reviseCardCopy, useQuickCheck } from "@/hooks/useQuickCheck";
 import { useTeacherSelection } from "@/hooks/useTeacherSelection";
 import {
   activeTeacher,
@@ -26,7 +22,7 @@ import { allClearForDraft } from "@/lib/insert";
 import { pointerNotice } from "@/lib/pointer";
 import { AllDoneCard } from "./AllDoneCard";
 import { DeltaStrip } from "./DeltaStrip";
-import { isEntryScreen, mainPanel } from "@/lib/screens";
+import { mainPanel } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT, overInputLimit } from "@/lib/limits";
 import { truncationLine } from "@/lib/scan-tail";
@@ -46,7 +42,6 @@ import { readSlideImages } from "@/lib/pptx-images";
 import type { PptxSlide } from "@/lib/pptx";
 import { ScanningStages } from "./ScanningStages";
 import { ProgressChecklist } from "./ProgressChecklist";
-import { SegmentBar } from "./SegmentBar";
 import { FixNextCard } from "./FixNextCard";
 import { lowInfoCard } from "@/lib/low-info";
 import { boardImageModel } from "@/lib/progress-image";
@@ -62,12 +57,22 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { TeacherSelector } from "./TeacherSelector";
 import { TeacherItems } from "./TeacherItems";
 import { TeacherLegend } from "./TeacherLegend";
-import { languageHref } from "@/lib/boards";
+import { BoardPicker } from "./BoardPicker";
+import { languageHref, explainHref, portfolioHref } from "@/lib/boards";
+import { clearTutorial, scopedKey } from "@/lib/tutorial-storage";
+import { MetadataSync } from "./MetadataSync";
+import { TutorialGuide } from "./TutorialGuide";
 import { tabTitleFor } from "@/lib/tab-title";
 import { useUsage } from "@/hooks/useUsage";
 import { PAGE, track } from "@/lib/track";
+import styles from "./Workspace.module.css";
+import type { RefreshCopy } from "@/lib/ui-refresh-copy";
+import type { ImageCapabilityVM } from "@/lib/image-capability";
 
 export interface ChromeCopy {
+  refresh: RefreshCopy;
+  metadata: { title: string; description: string };
+  imageCapability: ImageCapabilityVM | null;
   title: string;
   subtitle: string;
   provenance: string;
@@ -119,7 +124,7 @@ export interface ChromeCopy {
 }
 
 interface Props {
-  navigation: HomeChrome;
+  tutorial?: { evidencePoint: string; draft: string };
   criterionId: string;
   /** the pack's content_version, opaque here: it only keys the scan cache */
   contentVersion: string;
@@ -144,29 +149,30 @@ interface Props {
 export function QuickCheckScreen(props: Props) {
   const e = props.chrome[props.lang].ui.errors;
   return (
-    <ErrorBoundary title={e.title} body={e.body} bodyRepeat={e.body_repeat} restartLabel={e.restart_button} clearLabel={e.clear_button}>
+    <ErrorBoundary title={e.title} body={e.body} bodyRepeat={e.body_repeat} restartLabel={e.restart_button} clearLabel={e.clear_button}
+      {...(props.tutorial ? { markKey: scopedKey("crash.outer", "tutorial"), onClear: clearTutorial } : {})}>
       {(ready) => <QuickCheckScreenBody {...props} onSessionRendered={ready} />}
     </ErrorBoundary>
   );
 }
 
 function QuickCheckScreenBody({
-  navigation,
   criterionId,
   contentVersion,
   lang,
   chrome,
   charLimit: boardLimit,
   peer,
+  tutorial,
   onSessionRendered,
 }: Props & { onSessionRendered?: () => void }) {
   const { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, sendStarterAnswer, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
     criterionId,
     // A2 fix round 2, L1: the board's cap, for the text a scan reads (the same in both languages)
-    { lang, charLimit: boardLimit },
+    { lang, charLimit: boardLimit, ...(tutorial ? { scope: "tutorial" as const, draft: tutorial.draft } : {}) },
     contentVersion
   );
-  useUsage(PAGE.board, criterionId);
+  useUsage(PAGE.board, criterionId, !tutorial);
   // the outer boundary takes its crash mark off only once the restored session has rendered:
   // an effect runs after a render that did not throw
   useEffect(() => {
@@ -177,7 +183,7 @@ function QuickCheckScreenBody({
   // the student opens starts from its top; a restored session is left where it is.
   const summaryPressed = useRef(false);
   const openSummary = () => {
-    track("summary_open", criterionId);
+    if (!tutorial) track("summary_open", criterionId);
     summaryPressed.current = true;
     dispatch({ type: "OPEN_SUBMIT" });
   };
@@ -206,6 +212,7 @@ function QuickCheckScreenBody({
     images,
     oneProductNote,
     ui,
+    refresh,
   } = chrome[state.lang];
   // F11: pictures in page memory only; a board that takes none never lists one
   const imageTray = useImageTray(images?.max ?? 0);
@@ -214,8 +221,11 @@ function QuickCheckScreenBody({
   const canScan = !answerPending && (!!state.draft.trim() || !!selectedImages?.length);
   const scanWithImages = () => { if (canScan) return scan(selectedImages); };
   const trayPanel = images && (
-    <ImageTray copy={images.copy} max={images.max} tray={imageTray.tray} notice={imageTray.notice}
-      onAdd={imageTray.addFiles} onToggle={imageTray.toggleKey} />
+    <div id="workspace-images">
+      {chrome[state.lang].imageCapability?.lines.map(line => <p key={line} className="my-2 text-sm text-muted">{line}</p>)}
+      <ImageTray copy={images.copy} max={images.max} tray={imageTray.tray} notice={imageTray.notice}
+        onAdd={imageTray.addFiles} onToggle={imageTray.toggleKey} />
+    </div>
   );
   // C photo addendum 1: pictures attached to an answer, sent with the scan's ticked ones; the
   // two together stay inside the one total the request can carry
@@ -230,14 +240,14 @@ function QuickCheckScreenBody({
   // Round 4: the teacher selection. Ids only, so one catalog validates it for
   // both languages. A chosen teacher with no pack for this board is the C12
   // fallback: official only, decided here from the catalog.
-  const { selection, notListed, choose, chooseNotListed, ready } = useTeacherSelection(chrome.en.teacherCatalog);
+  const { selection, notListed, choose, chooseNotListed, ready } = useTeacherSelection(chrome.en.teacherCatalog, !tutorial);
   const { taskId: activeTaskId, noPack } = activeTeacher(selection, teacherCatalog);
   useEffect(() => {
     const answersOnly = activeTaskId !== null && teacherCatalog.answersOnly.includes(activeTaskId);
-    if (ready && (state.teacher.taskId !== activeTaskId || (state.teacher.answersOnly ?? false) !== answersOnly)) {
+    if (!tutorial && ready && (state.teacher.taskId !== activeTaskId || (state.teacher.answersOnly ?? false) !== answersOnly)) {
       dispatch({ type: "TEACHER_SET_TASK", taskId: activeTaskId, answersOnly });
     }
-  }, [ready, activeTaskId, state.teacher.taskId, state.teacher.answersOnly, teacherCatalog, dispatch]);
+  }, [ready, activeTaskId, state.teacher.taskId, state.teacher.answersOnly, teacherCatalog, dispatch, tutorial]);
   // Teacher-mode copy (C19, C21, C22, C24) only while a pack covers this board —
   // never in the C12 fallback, including the server's no_pack backstop.
   const teacherOn = state.teacher.taskId !== null;
@@ -298,6 +308,7 @@ function QuickCheckScreenBody({
     imageTray.clear();
   };
   const selector = (variant: "input" | "chip") => (
+    tutorial ? null :
     <TeacherSelector
       copy={ui.selector}
       catalog={teacherCatalog}
@@ -326,6 +337,17 @@ function QuickCheckScreenBody({
     />
   );
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
+  const [draftToolsOpen, setDraftToolsOpen] = useState(false);
+  const [imageHandoff, setImageHandoff] = useState(false);
+  const handoffOpened = useRef(false);
+  useEffect(() => {
+    if (!sessionChecked || handoffOpened.current || !images || new URLSearchParams(window.location.search).get("focus") !== "images") return;
+    handoffOpened.current = true;
+    setImageHandoff(true);
+    setDraftToolsOpen(true);
+    if (state.phase === "submitReport") dispatch({ type: "CLOSE_SUBMIT" });
+    requestAnimationFrame(() => document.getElementById("workspace-images")?.scrollIntoView({ block: "start" }));
+  }, [sessionChecked, images, state.phase, dispatch]);
   // A2 fix round 1, U9: whether the student has moved the answer card since the
   // page loaded or a session was restored. The card unmounts while a result
   // panel or the Summary takes its place, so a card that mounts after one of
@@ -363,7 +385,6 @@ function QuickCheckScreenBody({
     (state.phase === "scanning" && state.scanOrigin === "summary");
   // F8/F11: one rule for "the entry screen" — the paste screen, and a scan
   // fired from it. A scan fired from the Summary keeps the workbench.
-  const inScan = isEntryScreen(state.phase, state.scanOrigin);
   // A2 fix round 1, U8: the main panel waits for the restore check, so a saved
   // session is not preceded by a frame of empty paste screen.
   const panel = mainPanel(sessionChecked, state.phase, state.scanOrigin);
@@ -388,76 +409,6 @@ function QuickCheckScreenBody({
   // P5: five session-wide attempts float the Summary entry up to a primary action.
   const totalAttempts = Object.values(state.answers).reduce((s, a) => s + a.length, 0);
 
-  const draftInput = (
-    <section className="card p-5 ui16-draft-card">
-    <DraftInput
-      label={ui.input.label}
-      placeholder={inputPlaceholder}
-      charLimitNote={ui.input.char_limit_note}
-      truncationNotice={
-        // A2 fix round 1, U14: a board's own line says where the scan will stop
-        (truncationTemplate && truncationLine(truncationTemplate, state.draft, limit)) || ui.input.truncation_notice
-      }
-      genreNote={ui.input.genre_note}
-      noUploadNote={ui.input.no_upload_note}
-      pptx={pptx}
-      {...(images
-        ? {
-            images: {
-              copy: images.copy,
-              tray: trayPanel,
-              onPaste: imageTray.addFiles,
-              onSlides: async (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[], signal: AbortSignal) => {
-                const { unzip } = await import("fflate");
-                const found = await readSlideImages(bytes, (data, opts) =>
-                  new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))), ticked);
-                if (signal.aborted) return 0;
-                return imageTray.setSlideImages(found, new Map(slides.map((sl) => [sl.position, sl.title ?? sl.preview])), signal);
-              },
-            },
-          }
-        : {})}
-      canScan={canScan}
-      scanLabel={ui.input.scan_button}
-      value={state.draft}
-      // A2 fix round 2, L1: worked out from the draft against this board's cap, not
-      // read from the session, which a tab open across the deploy saved against 4,000
-      truncated={overInputLimit(state.draft, limit)}
-      busy={state.phase === "scanning" || answerPending}
-      error={inScan ? errorText : null}
-      onChange={(text) =>
-        dispatch({
-          type: "SET_DRAFT",
-          draft: text,
-          truncated: overInputLimit(text, limit),
-        })
-      }
-      onScan={() => {
-        scanPressed.current = true;
-        scanWithImages();
-      }}
-    />
-    </section>
-  );
-  const languageAction = (
-    <button
-      type="button"
-      onClick={() => {
-        const next = state.lang === "zh" ? "en" : "zh";
-        dispatch({ type: "SET_LANG", lang: next });
-        // A2 code order, item 4: the board in the URL survives the switch
-        const url = languageHref(window.location.search, next);
-        window.history.replaceState(null, "", url);
-        // A2 fix round 1, U7: and so does a board's own tab title
-        const title = tabTitleFor(chrome, next);
-        if (title) document.title = title;
-      }}
-      className="btn btn-secondary shrink-0"
-    >
-      {state.lang === "zh" ? "English" : "中文"}
-    </button>
-  );
-
   return (
     <ErrorBoundary
       title={ui.errors.title}
@@ -466,57 +417,124 @@ function QuickCheckScreenBody({
       restartLabel={ui.errors.restart_button}
       clearLabel={ui.errors.clear_button}
       ready={sessionChecked}
+      {...(tutorial ? { markKey: scopedKey("crash.inner", "tutorial"), onClear: clearTutorial } : {})}
     >
-    <UI16Shell home={navigation} lang={state.lang} current={board} actions={languageAction}>
-    <div lang={state.lang} className="ui16-page">
-      <SegmentBar rows={view ? view.rows : null} />
-      <header className="mt-6 flex items-start justify-between gap-4">
+    <div lang={state.lang} className={styles.workspace}>
+      <MetadataSync lang={state.lang} title={tutorial ? `EduBridge — ${refresh["tutorial.entry"]}` : chrome[state.lang].metadata.title} description={tutorial ? refresh["meta.tutorial"] : chrome[state.lang].metadata.description} />
+      <header className={styles.toolbar}>
         <div>
-          <h1 className="text-[28px] font-black leading-tight text-ink sm:text-3xl">
-            {title}
-          </h1>
-          <p className="mt-1 text-sm leading-relaxed text-muted">{subtitle}</p>
+          <BoardPicker compact copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} homeLabel={ui.home.back_link} explainLabel={ui.explain.picker_link} />
         </div>
         {/* W1: a pure client re-render — both languages are already in state,
             so the toggle cannot reach the server and therefore cannot move a
             verdict. The URL is kept in step for reload/share, without a
             navigation that would discard the session. */}
-
+        <button
+          type="button"
+          onClick={() => {
+            const next = state.lang === "zh" ? "en" : "zh";
+            dispatch({ type: "SET_LANG", lang: next });
+            // A2 code order, item 4: the board in the URL survives the switch
+            const url = tutorial ? `/tutorial${next === "zh" ? "?lang=zh" : ""}` : languageHref(window.location.search, next);
+            window.history.replaceState(null, "", url);
+            // A2 fix round 1, U7: and so does a board's own tab title
+            const title = tabTitleFor(chrome, next);
+            if (title) document.title = title;
+          }}
+          className="btn btn-secondary shrink-0"
+        >
+          {state.lang === "zh" ? "English" : "中文"}
+        </button>
       </header>
 
-      <div className="mt-5">
+      <h1>{title}</h1>
+      <details className={styles.standard}>
+        <summary>{ui.footer.about_standards_label}</summary>
+        <p>{subtitle}</p>
+        <div className="flex flex-wrap gap-4 pb-3">
+          <a className="inline-flex min-h-11 items-center text-link" href={explainHref(board, state.lang)}>{ui.explain.picker_link}</a>
+          <a className="inline-flex min-h-11 items-center text-link" href={portfolioHref(state.lang)}>{ui.portfolio.entry_link}</a>
+          {!tutorial && <a className="inline-flex min-h-11 items-center text-link" href={`/tutorial${state.lang === "zh" ? "?lang=zh" : ""}`}>{refresh["tutorial.replay"]}</a>}
+        </div>
+      </details>
+      <div>
         {/* Red line 4: rendered on every screen, outside every condition.
             F11 only folds it to one line away from the entry screen. */}
         <IntegrityNotice
           title={ui.integrity.title}
           body={ui.integrity.body}
           positioning={ui.integrity.positioning}
-          compact={!inScan}
+          compact
+          showPositioning
         />
       </div>
 
-      <main ref={mainRef} className="mt-6 space-y-6">
-        {panel === "workbench" && !inSummary && <nav className="ui16-mobile-links" aria-label={ui.board.heading}><a href="#ui16-draft">{ui.input.label}</a><a href="#ui16-checkpoints">{ui.checklist.heading}</a><a href="#ui16-question">{ui.fixnext.question_label}</a></nav>}
+      <main ref={mainRef} className={styles.main}>
+        {tutorial && <TutorialGuide state={state} evidencePoint={tutorial.evidencePoint} sample={tutorial.draft} copy={refresh} onReplay={startOver} />}
         {/* about the paste screen's own height (591px at 375 wide, 501px at
             1280), so a first visit, with nothing to restore, barely moves */}
         {panel === "placeholder" && (
           <div data-restore-placeholder aria-hidden="true" className="min-h-[37rem] sm:min-h-[31rem]" />
         )}
 
-        {panel === "entry" && (
-          <>
-            {selector("input")}
-            {draftInput}
+        {panel !== "placeholder" && !inSummary && (
+          <details id="workspace-draft" className={styles.draft} data-entry={panel === "entry"} open={panel === "entry" || draftToolsOpen} onToggle={event => { if (panel !== "entry") setDraftToolsOpen(event.currentTarget.open); }}>
+            <summary>{ui.input.label}</summary>
+            {imageHandoff && <p className="mb-3 text-sm text-muted">{refresh["portfolio.reselect"]}</p>}
+            <fieldset disabled={answerPending || state.phase === "scanning"}>
+            <DraftInput
+              label={ui.input.label}
+              placeholder={inputPlaceholder}
+              charLimitNote={ui.input.char_limit_note}
+              truncationNotice={
+                // A2 fix round 1, U14: a board's own line says where the scan will stop
+                (truncationTemplate && truncationLine(truncationTemplate, state.draft, limit)) || ui.input.truncation_notice
+              }
+              genreNote={ui.input.genre_note}
+              noUploadNote={ui.input.no_upload_note}
+              pptx={pptx}
+              {...(images
+                ? {
+                    images: {
+                      copy: images.copy,
+                      tray: trayPanel,
+                      onPaste: imageTray.addFiles,
+                      onSlides: async (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[], signal: AbortSignal) => {
+                        const { unzip } = await import("fflate");
+                        const found = await readSlideImages(bytes, (data, opts) =>
+                          new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))), ticked);
+                        if (signal.aborted) return 0;
+                        return imageTray.setSlideImages(found, new Map(slides.map((sl) => [sl.position, sl.title ?? sl.preview])), signal);
+                      },
+                    },
+                  }
+                : {})}
+              canScan={canScan}
+              scanLabel={ui.input.scan_button}
+              value={state.draft}
+              // A2 fix round 2, L1: worked out from the draft against this board's cap, not
+              // read from the session, which a tab open across the deploy saved against 4,000
+              truncated={overInputLimit(state.draft, limit)}
+              busy={state.phase === "scanning" || answerPending}
+              error={errorText}
+              onChange={(text) =>
+                dispatch({
+                  type: "SET_DRAFT",
+                  draft: text,
+                  truncated: overInputLimit(text, limit),
+                })
+              }
+              onScan={() => {
+                scanPressed.current = true;
+                scanWithImages();
+              }}
+            />
+            </fieldset>
+            {selector("chip")}
             {state.phase === "scanning" && (
-              <ScanningStages
-                stages={[
-                  ui.scanning.stage_reading,
-                  ui.scanning.stage_checking,
-                  ui.scanning.stage_preparing,
-                ]}
-              />
+              <ScanningStages stages={[ui.scanning.stage_reading, ui.scanning.stage_checking, ui.scanning.stage_preparing]} />
             )}
-          </>
+          </details>
         )}
 
         {panel === "workbench" && !inSummary && images && imageTray.tray.length === 0 && (state.scanInput?.hasImages || !state.scannedText?.trim() ||
@@ -524,15 +542,13 @@ function QuickCheckScreenBody({
           <p className="text-sm text-muted">{images.copy.memory_note}</p>
         )}
         {panel === "workbench" && view && (
-          <div className={inSummary ? undefined : "ui16-workgrid"}>
-            {!inSummary && <div className="ui16-draft-column" id="ui16-draft">{draftInput}<BoardNotes coverageNote={coverageNote} limitsNote={limitsNote} oneProductNote={oneProductNote} /></div>}
-            <div className="ui16-feedback" data-ui16-feedback>
+          <>
             {/* Batch 0 item 1: an answer that failed to send must be visible
                 here — before this, ANSWER_FAIL set an error nothing rendered. */}
             {errorText && state.phase === "reviewing" && (
               <div
                 role="alert"
-                className="rounded-2xl border-2 border-b-4 border-danger-line bg-danger-tint px-4 py-3 text-sm leading-relaxed text-danger-ink"
+                className="rounded-xl border border-danger-line bg-danger-tint px-4 py-3 text-sm leading-relaxed text-danger-ink"
               >
                 {errorText}
               </div>
@@ -544,7 +560,7 @@ function QuickCheckScreenBody({
               />
             )}
             {view.mode === "low_information" && (
-              <div className="rounded-2xl border-2 border-b-4 border-line bg-field px-4 py-3 text-sm">
+              <div className="rounded-xl border border-line bg-field px-4 py-3 text-sm">
                 <p className="font-bold text-ink">
                   {ui.low_information.title}
                 </p>
@@ -560,62 +576,13 @@ function QuickCheckScreenBody({
 
             {inSummary && selector("chip")}
 
-            {!inSummary && (
-              <div className="ui16-checklist" id="ui16-checkpoints">
-              <ProgressChecklist
-                rows={view.rows}
-                satisfiedCount={view.satisfiedCount}
-                totalCount={view.totalCount}
-                progressLabel={fillTemplate(ui.checklist.progress_template, {
-                  satisfied: view.satisfiedCount,
-                  total: view.totalCount,
-                })}
-                evidencePrefix={ui.checklist.evidence_prefix}
-                evidencePrefixAnswer={ui.checklist.evidence_prefix_answer}
-                evidenceLineTemplate={ui.checklist.evidence_line_template}
-                quoteTemplate={ui.checklist.quote_template}
-                {...(images ? { thumbs: { ...thumbsBySha(imageTray.tray), ...thumbsBySha(answerTray.tray) } } : {})}
-                skippedAction={ui.checklist.skipped_action}
-                activePointId={active.priority?.pointId ?? null}
-                animateReveal={state.phase === "reviewing"}
-                onPick={answerPending ? undefined : (pointId) => {
-                  setStudentMoved(true);
-                  dispatch({ type: "CHOOSE_GAP", pointId });
-                }}
-                coverageNote={null}
-                limitsNote={null}
-                oneProductNote={null}
-                dotNames={dotNames}
-                teacherProgressValue={teacherBar}
-                teacherProgressLabel={
-                  teacherBar
-                    ? fillTemplate(ui.teacher.progress_template, { met: teacherBar.met, total: teacherBar.total })
-                    : null
-                }
-                subElementLegend={
-                  view.rows.some((r) => r.subElements.length > 0) ? ui.checklist.sub_element_legend : null
-                }
-                {...(() => {
-                  // Teacher items never enter view.rows: they ride inside the row
-                  // they hang on, or in one trailing item of their own (C18).
-                  const grouped = groupTeacherItems(teacherItems, view.rows.map((r) => r.pointId));
-                  return {
-                    teacherFor: (pointId: string) =>
-                      grouped.byRow[pointId] ? teacherBlock(grouped.byRow[pointId]) : null,
-                    teacherTrailing:
-                      grouped.wholePiece.length > 0 ? (
-                        <li className="rounded-2xl border-2 border-b-4 border-line bg-card px-4 py-3">
-                          <p className="font-bold text-ink">{ui.teacher.whole_piece}</p>
-                          {teacherBlock(grouped.wholePiece)}
-                        </li>
-                      ) : null,
-                  };
-                })()}
-              />
-              </div>
-            )}
-
-            <div id="ui16-question">
+            {!inSummary && <nav className={styles.anchors}>
+              <a href="#workspace-question">{ui.fixnext.question_label}</a>
+              <a href="#workspace-checklist">{ui.checklist.progress_template.replace("{satisfied}", String(view.satisfiedCount)).replace("{total}", String(view.totalCount))}</a>
+              <a href="#workspace-draft">{ui.input.label}</a>
+            </nav>}
+            <div className={styles.results} data-summary={inSummary}>
+              <section id="workspace-question" className={styles.question}>
             {inSummary && submitReport ? (
               <SubmitReadiness
                 report={submitReport}
@@ -827,6 +794,8 @@ function QuickCheckScreenBody({
             ) : active.priority ? (
               <FixNextCard
                 priority={active.priority}
+                previousFeedback={lastAnswerFeedbackFor(state, active.priority.pointId) ? { label: refresh["feedback.previous"], text: lastAnswerFeedbackFor(state, active.priority.pointId)![state.lang] } : null}
+                answerNote={images && !images.answer ? refresh["answer.textOnly"] : undefined}
                 question={active.question}
                 recommendLabel={startHere}
                 whyLabel={ui.fixnext.why_label}
@@ -897,6 +866,60 @@ function QuickCheckScreenBody({
               })()
             )}
 
+              </section>
+              {!inSummary && <aside id="workspace-checklist" className={styles.checklist}>
+            {!inSummary && (
+              <ProgressChecklist
+                rows={view.rows}
+                satisfiedCount={view.satisfiedCount}
+                totalCount={view.totalCount}
+                progressLabel={fillTemplate(ui.checklist.progress_template, {
+                  satisfied: view.satisfiedCount,
+                  total: view.totalCount,
+                })}
+                evidencePrefix={ui.checklist.evidence_prefix}
+                evidencePrefixAnswer={ui.checklist.evidence_prefix_answer}
+                evidenceLineTemplate={ui.checklist.evidence_line_template}
+                quoteTemplate={ui.checklist.quote_template}
+                {...(images ? { thumbs: { ...thumbsBySha(imageTray.tray), ...thumbsBySha(answerTray.tray) } } : {})}
+                skippedAction={ui.checklist.skipped_action}
+                activePointId={active.priority?.pointId ?? null}
+                animateReveal={state.phase === "reviewing"}
+                onPick={answerPending ? undefined : (pointId) => {
+                  setStudentMoved(true);
+                  dispatch({ type: "CHOOSE_GAP", pointId });
+                }}
+                coverageNote={coverageNote}
+                limitsNote={limitsNote}
+                oneProductNote={oneProductNote}
+                dotNames={dotNames}
+                teacherProgressValue={teacherBar}
+                teacherProgressLabel={
+                  teacherBar
+                    ? fillTemplate(ui.teacher.progress_template, { met: teacherBar.met, total: teacherBar.total })
+                    : null
+                }
+                subElementLegend={
+                  view.rows.some((r) => r.subElements.length > 0) ? ui.checklist.sub_element_legend : null
+                }
+                {...(() => {
+                  // Teacher items never enter view.rows: they ride inside the row
+                  // they hang on, or in one trailing item of their own (C18).
+                  const grouped = groupTeacherItems(teacherItems, view.rows.map((r) => r.pointId));
+                  return {
+                    teacherFor: (pointId: string) =>
+                      grouped.byRow[pointId] ? teacherBlock(grouped.byRow[pointId]) : null,
+                    teacherTrailing:
+                      grouped.wholePiece.length > 0 ? (
+                        <li className="rounded-xl border border-line bg-card px-4 py-3">
+                          <p className="font-bold text-ink">{ui.teacher.whole_piece}</p>
+                          {teacherBlock(grouped.wholePiece)}
+                        </li>
+                      ) : null,
+                  };
+                })()}
+              />
+            )}              </aside>}
             </div>
 
             {gapPickerOpen && !answerPending && state.phase === "reviewing" && (
@@ -1053,14 +1076,12 @@ function QuickCheckScreenBody({
                 }}
               />
             )}
-            </div>
-          </div>
+          </>
         )}
       </main>
 
       <footer className="mt-12 space-y-1.5 border-t border-line pt-4">
         <p className="text-sm leading-relaxed text-muted">{teacherCopy && basedOnTeacher ? basedOnTeacher : basedOn}</p>
-        {partsNote && <p className="text-sm leading-relaxed text-muted">{partsNote}</p>}
         {/* P6: strand-i / task-brief detail folds away instead of leading */}
         <details className="text-sm leading-relaxed text-muted">
           <summary className="cursor-pointer select-none underline-offset-2 hover:underline">
@@ -1075,7 +1096,6 @@ function QuickCheckScreenBody({
         {images && <p className="text-sm leading-relaxed text-muted">{images.copy.send_note}</p>}
       </footer>
     </div>
-    </UI16Shell>
     </ErrorBoundary>
   );
 }

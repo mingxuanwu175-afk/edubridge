@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata, entryDescription } from "@/lib/page-metadata";
+import { LanguageLink } from "@/components/LanguageLink";
+import styles from "@/components/Workspace.module.css";
 import { buildMisconceptionsView } from "@/lib/explain-view";
 import { explainHref, homeHref, misconceptionsHref } from "@/lib/boards";
 
@@ -6,7 +9,8 @@ type Params = { searchParams: Promise<Record<string, string | string[] | undefin
 
 export async function generateMetadata({ searchParams }: Params): Promise<Metadata> {
   const p = await searchParams;
-  return { title: `EduBridge — ${buildMisconceptionsView(p.lang === "zh" ? "zh" : "en").copy.misconceptions_link}` };
+  const lang = p.lang === "zh" ? "zh" : "en";
+  return pageMetadata(`EduBridge — ${buildMisconceptionsView(lang).copy.misconceptions_link}`, entryDescription("misconceptions", lang), lang);
 }
 
 const link = "text-blue-700 underline-offset-2 hover:underline dark:text-blue-400";
@@ -18,14 +22,14 @@ export default async function MisconceptionsPage({ searchParams }: Params) {
   const v = buildMisconceptionsView(lang);
   const c = v.copy;
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6">
+    <div lang={lang} className={styles.workspace}>
       <div className="flex items-center justify-between gap-4 text-sm">
         <a href={homeHref(lang)} className={link}>
           {c.home_link}
         </a>
-        <a href={misconceptionsHref(lang === "zh" ? "en" : "zh")} className="text-neutral-500 underline-offset-2 hover:underline">
+        <LanguageLink href={misconceptionsHref(lang === "zh" ? "en" : "zh")} className="text-neutral-500 underline-offset-2 hover:underline">
           {lang === "zh" ? "English" : "中文"}
-        </a>
+        </LanguageLink>
       </div>
       <header className="mt-6">
         <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">{c.misconceptions_link}</h1>
@@ -44,7 +48,7 @@ export default async function MisconceptionsPage({ searchParams }: Params) {
               </div>
               <div className="rounded-md bg-neutral-100 px-3 py-2 dark:bg-neutral-800">
                 <dt className="font-medium text-neutral-700 dark:text-neutral-300">{c.doesnt_count}</dt>
-                <dd className="text-neutral-800 dark:text-neutral-200">{m.doesNotCount}</dd>
+                <dd lang={m.doesNotCountLang} className="text-neutral-800 dark:text-neutral-200">{m.doesNotCount}</dd>
               </div>
             </dl>
             <p className="mt-3 flex flex-wrap gap-x-3 text-sm">

@@ -1,8 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { UI16Shell } from "./UI16Shell";
-import type { HomeChrome } from "@/lib/home";
 import { usePortfolio } from "@/hooks/usePortfolio";
 import type { Lang } from "@/hooks/useQuickCheck";
 import { homeHref } from "@/lib/boards";
@@ -14,6 +12,9 @@ import { IntegrityNotice } from "./IntegrityNotice";
 import { PortfolioSortTable } from "./PortfolioSortTable";
 import { PptxLayoutPanel } from "./PptxLayoutPanel";
 import { PortfolioRunList } from "./PortfolioRunList";
+import { MetadataSync } from "./MetadataSync";
+import { PortfolioImageHandoff } from "./PortfolioImageHandoff";
+import styles from "./Workspace.module.css";
 
 const primary =
   "btn btn-primary";
@@ -25,7 +26,7 @@ const secondary =
  * went, then check every part that is registered. The client receives rendering-ready
  * data only (lib/portfolio-chrome.ts): it never imports a content pack.
  */
-export function PortfolioScreen({ chrome, navigation, initialLang }: { chrome: PortfolioChrome; navigation: HomeChrome; initialLang: Lang }) {
+export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChrome; initialLang: Lang }) {
   const p = usePortfolio(chrome, initialLang);
   useUsage(PAGE.portfolio);
   const file = useRef<HTMLInputElement>(null);
@@ -44,8 +45,8 @@ export function PortfolioScreen({ chrome, navigation, initialLang }: { chrome: P
     ) : null;
 
   return (
-    <UI16Shell home={navigation} lang={p.lang}>
-    <div lang={p.lang} className="ui16-page">
+    <div lang={p.lang} className={styles.workspace}>
+      <MetadataSync title={`EduBridge — ${c.title}`} description={ui.refresh["meta.portfolio"]} lang={p.lang} />
       <header className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-[28px] font-black leading-tight text-ink sm:text-3xl">{c.title}</h1>
@@ -69,7 +70,7 @@ export function PortfolioScreen({ chrome, navigation, initialLang }: { chrome: P
 
       <div className="mt-5">
         {/* Red line 4: rendered on every screen; folded to one line away from the entry screen. */}
-        <IntegrityNotice title={ui.integrity.title} body={ui.integrity.body} positioning={ui.integrity.positioning} compact={p.screen !== "entry"} />
+        <IntegrityNotice title={ui.integrity.title} body={ui.integrity.body} positioning={ui.integrity.positioning} compact />
       </div>
 
       <main className="mt-8 space-y-6">
@@ -170,10 +171,10 @@ export function PortfolioScreen({ chrome, navigation, initialLang }: { chrome: P
         )}
         {/* Persona fix round 2026-12-04b, item 3: the layout result stays under the run list too */}
         {p.screen === "results" && layoutPanel}
+        {(p.screen === "preview" || p.screen === "results") && <PortfolioImageHandoff units={p.units} selectionOf={p.selectionOf} strands={chrome.strands} lang={p.lang} copy={ui} />}
       </main>
 
       <footer className="mt-12 border-t border-line pt-4 text-sm leading-relaxed text-muted">{ui.sessionNote}</footer>
     </div>
-    </UI16Shell>
   );
 }

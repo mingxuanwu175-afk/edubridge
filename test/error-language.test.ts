@@ -65,9 +65,9 @@ describe("the screen words the failure in the language on screen", () => {
 
   it("it bites: the old wiring (first language's sentences into the hook) is named", () => {
     const old = SRC.replace(
-      "    { lang, charLimit: boardLimit },",
+      '    { lang, charLimit: boardLimit, ...(tutorial ? { scope: "tutorial" as const, draft: tutorial.draft } : {}) },',
       "    {\n      scanFailed: chrome[lang].ui.errors.scan_failed,\n      answerFailed: chrome[lang].ui.errors.answer_failed,\n      lang,\n      charLimit: boardLimit,\n    },"
-    ).replace("error={inScan ? errorText : null}", "error={state.error}");
+    ).replace("error={errorText}", "error={state.error}");
     expect(old).not.toBe(SRC);
     expect(screenWordsFailureNow(old)).toEqual([
       "the first language's copy is still read",

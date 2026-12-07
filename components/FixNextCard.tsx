@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import type { ScanViewModel } from "@/lib/types";
 import { answerFocusScrolls } from "@/lib/focus";
 import { labelLine } from "@/lib/labelline";
@@ -35,6 +35,8 @@ interface Props {
   onEditDraft: () => void;
   /** C photo addendum 1: the "attach a picture" entry, only on a board with answer_images */
   attach?: ReactNode;
+  previousFeedback?: { label: string; text: string } | null;
+  answerNote?: string;
 }
 
 /**
@@ -65,7 +67,10 @@ export function FixNextCard({
   onSkip,
   onEditDraft,
   attach,
+  previousFeedback,
+  answerNote,
 }: Props) {
+  const id = useId();
   const ref = useRef<HTMLTextAreaElement>(null);
   const why = labelLine(whyLineTemplate, "why", whyLabel);
   const inAnswer = labelLine(inAnswerLineTemplate, "items", inAnswerLabel);
@@ -86,8 +91,7 @@ export function FixNextCard({
   }, [priority.pointId, question?.id, studentMoved]);
 
   return (
-    <section className="card p-5 ui16-guide">
-      <div className="ui16-guide-heading">
+    <section className="card p-5">
       {recommendLabel !== null && (
         <p className="text-sm font-extrabold uppercase tracking-wide text-link">
           {recommendLabel}
@@ -96,25 +100,32 @@ export function FixNextCard({
       <h2 className="mt-1 text-lg font-extrabold text-ink">
         {priority.name}
       </h2>
-      </div>
+      <p className="mt-1 text-sm text-muted">
+        <span className="font-bold text-muted">{why.head}</span>
+        {priority.why}
+        {why.tail}
+      </p>
 
       {question ? (
         <>
-          <p className="sr-only">
+          <p className="mt-4 text-sm font-extrabold uppercase tracking-wide text-muted">
             {questionLabel}
           </p>
-          <p className="mt-1 text-[17px] font-bold leading-snug text-ink">
+          <p id={`${id}-question`} data-question-stem className="mt-1 text-xl font-semibold leading-normal text-ink">
             {question.text}
           </p>
           {/* Part two. Not decoration: the stem may be an imperative or open
               with a yes/no clause, and this is what tells the student what a
               complete answer actually contains. */}
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p id={`${id}-requirements`} className="mt-2 text-sm leading-relaxed text-muted">
             <span className="font-bold text-muted">{inAnswer.head}</span>
             {question.inAnswer}
             {inAnswer.tail}
           </p>
           <textarea
+            id={`${id}-answer`}
+            aria-labelledby={`${id}-question`}
+            aria-describedby={`${id}-requirements${previousFeedback ? ` ${id}-feedback` : ""}${answerNote ? ` ${id}-answer-note` : ""}`}
             ref={ref}
             disabled={busy}
             value={answerDraft}
@@ -123,6 +134,11 @@ export function FixNextCard({
             rows={3}
             className="field mt-3 w-full resize-y px-3 py-2.5 text-base leading-relaxed focus:border-focus"
           />
+          {previousFeedback && <div id={`${id}-feedback`} className="mt-3 border-l-2 border-line pl-3 text-sm text-muted">
+            <p className="font-semibold">{previousFeedback.label}</p>
+            <p>{previousFeedback.text}</p>
+          </div>}
+          {answerNote && <p id={`${id}-answer-note`} className="mt-2 text-sm text-muted">{answerNote}</p>}
           {attach}
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <button
@@ -164,10 +180,6 @@ export function FixNextCard({
           {reviseAction}
         </button>
       )}
-      <details className="ui16-guide-why mt-3 text-sm">
-        <summary className="cursor-pointer">{whyLabel}</summary>
-        <p className="mt-1 leading-relaxed"><span className="font-bold">{why.head}</span>{priority.why}{why.tail}</p>
-      </details>
     </section>
   );
 }

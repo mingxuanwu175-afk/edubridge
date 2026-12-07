@@ -81,7 +81,7 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
         )}
         {blank > 0 && <li className="text-muted">{fillTemplate(c.blank_skipped_template, { count: String(blank) })}</li>}
         {images > 0 && (
-          <li className="text-muted">{images === 1 ? chrome.pptx.images_note_one : fillTemplate(chrome.pptx.images_note_many, { images: String(images) })}</li>
+          <li className="text-muted">{chrome.refresh["portfolio.textOnly"]}</li>
         )}
         {/* Persona fix round 2026-12-04b, item 6: which slides those pictures are on */}
         {source === "pptx" && pictureSlides.length > 0 && (

@@ -17,6 +17,8 @@ interface Props {
    * boundary has mounted; the mark comes off only once the restored page has rendered.
    */
   ready?: boolean;
+  markKey?: string;
+  onClear?: () => void;
   /**
    * A function child is handed a callback and calls it once it has rendered its restored
    * session; until then the boundary counts as not ready (section 7 close-out, item 1: the
@@ -36,9 +38,9 @@ interface State {
  */
 export const CRASH_MARK_KEY = "edubridge.crashed.v1";
 
-function readMark(): boolean {
+function readMark(key = CRASH_MARK_KEY): boolean {
   try {
-    return sessionStorage.getItem(CRASH_MARK_KEY) !== null;
+    return sessionStorage.getItem(key) !== null;
   } catch {
     return false;
   }
@@ -58,7 +60,7 @@ function readMark(): boolean {
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { crashed: false };
   /** the mark was there when this page loaded and nothing has mounted since */
-  private repeat = readMark();
+  private repeat = readMark(this.props.markKey);
   /** a function child has said it rendered its restored session */
   private childReady = false;
   private markChildReady = () => {
@@ -83,7 +85,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (typeof this.props.children === "function" && !this.childReady) return;
     this.repeat = false;
     try {
-      sessionStorage.removeItem(CRASH_MARK_KEY);
+      sessionStorage.removeItem(this.props.markKey ?? CRASH_MARK_KEY);
     } catch {
       // ignore
     }
@@ -92,7 +94,7 @@ export class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: unknown) {
     console.error("[boundary]", error);
     try {
-      sessionStorage.setItem(CRASH_MARK_KEY, "1");
+      sessionStorage.setItem(this.props.markKey ?? CRASH_MARK_KEY, "1");
     } catch {
       // ignore
     }
@@ -103,9 +105,10 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   handleClear = () => {
-    clearSession();
+    if (this.props.onClear) this.props.onClear();
+    else clearSession();
     try {
-      sessionStorage.removeItem(CRASH_MARK_KEY);
+      sessionStorage.removeItem(this.props.markKey ?? CRASH_MARK_KEY);
     } catch {
       // ignore
     }

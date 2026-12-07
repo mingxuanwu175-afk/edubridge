@@ -106,8 +106,8 @@ describe("R51: a degraded scan is never stored", () => {
 
   it("the hook asks before it stores", () => {
     const hook = readFileSync("hooks/useQuickCheck.ts", "utf8");
-    expect(hook).toMatch(/if \(mayCacheScan\(response\)\) storeScan\(cacheKey, response\);/);
-    expect(hook).not.toMatch(/^\s*storeScan\(cacheKey, response\);/m);
+    expect(hook).toMatch(/if \(mayCacheScan\(response\)\) storeScan\(cacheKey, response, args\.scope\);/);
+    expect(hook).not.toMatch(/^\s*storeScan\(cacheKey, response, args\.scope\);/m);
   });
 });
 

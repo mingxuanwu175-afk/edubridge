@@ -1,4 +1,5 @@
 import type { UiCopy } from "./types";
+import type { RefreshCopy } from "./ui-refresh-copy";
 
 /**
  * The home page's data and arithmetic (spec: the home work order). Pure: the server
@@ -23,6 +24,7 @@ export interface HomeBoardVM {
 }
 
 export interface HomeLangChrome {
+  refresh: RefreshCopy;
   copy: UiCopy["home"];
   /** a scanned row's count: the board page's own checklist.progress_template, the same sentence */
   progressTemplate: string;

@@ -31,13 +31,15 @@ const readStored = (): string | null => {
   }
 };
 
-export function useTeacherSelection(catalog: TeacherCatalogVM) {
-  const raw = useSyncExternalStore(subscribe, readStored, () => null);
+export function useTeacherSelection(catalog: TeacherCatalogVM, enabled = true) {
+  const read = useCallback(() => enabled ? readStored() : null, [enabled]);
+  const raw = useSyncExternalStore(subscribe, read, () => null);
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
 
   const { selection, notListed } = useMemo(() => readStoredSelection(raw, catalog), [raw, catalog]);
 
   const store = useCallback((value: string | null) => {
+    if (!enabled) return;
     memory = value;
     try {
       if (value) sessionStorage.setItem(SELECTION_KEY, value);
@@ -46,7 +48,7 @@ export function useTeacherSelection(catalog: TeacherCatalogVM) {
       // storage unavailable: the in-memory copy above carries it
     }
     for (const l of listeners) l();
-  }, []);
+  }, [enabled]);
   const choose = useCallback((next: TeacherSelection | null) => store(next ? JSON.stringify(next) : null), [store]);
   // A2 fix round 1, U10: "My school isn't listed", kept in this tab only
   const chooseNotListed = useCallback(() => store(JSON.stringify(NOT_LISTED)), [store]);

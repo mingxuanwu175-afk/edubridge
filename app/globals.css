@@ -139,10 +139,10 @@
 }
 
 body {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--info-tint) 65%, var(--page)), var(--page) 280px);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* every focusable element: a 3px ring, 2px outside */
@@ -157,14 +157,14 @@ body {
  */
 @utility card {
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 4px 20px rgb(38 63 78 / 0.025);
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 16px;
 }
 @utility field {
   background: var(--field);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
   color: var(--ink);
 }
 @utility btn {
@@ -175,14 +175,14 @@ body {
   min-height: 44px;
   padding: 0 1.125rem;
   border-radius: 14px;
-  font-weight: 700;
+  font-weight: 900;
   font-size: 15px;
   line-height: 1.2;
   text-align: center;
   transition: transform 80ms ease-out, border-bottom-width 80ms ease-out;
   &:lang(en) {
-    text-transform: none;
-    letter-spacing: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
   &:active:not(:disabled) {
     transform: translateY(2px);
@@ -204,12 +204,13 @@ body {
   background: var(--primary);
   color: var(--on-primary);
   border: 0 solid var(--primary-edge);
-  border-bottom-width: 0;
+  border-bottom-width: 4px;
 }
 @utility btn-secondary {
   background: var(--card);
   color: var(--secondary-ink);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
 }
 
 /* Staged checklist reveal (perceived progress instead of token streaming). */
