@@ -93,7 +93,7 @@ export function DraftInput({
         rows={10}
         className="field mt-2 w-full resize-y px-4 py-3 text-base leading-relaxed focus:border-focus"
       />
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">{genreNote}</p>
+      {genreNote && <p className="mt-1.5 text-sm leading-relaxed text-muted">{genreNote}</p>}
       {truncated && (
         <p className="mt-2 rounded-xl bg-info-tint px-3 py-2 text-sm text-info-ink">
           {truncationNotice}

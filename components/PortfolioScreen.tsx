@@ -70,7 +70,7 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
 
       <div className="mt-5">
         {/* Red line 4: rendered on every screen; folded to one line away from the entry screen. */}
-        <IntegrityNotice title={ui.integrity.title} body={ui.integrity.body} positioning={ui.integrity.positioning} compact />
+        <IntegrityNotice title={ui.integrity.title} body={ui.integrity.body} positioning={ui.integrity.positioning} compact showPositioning />
       </div>
 
       <main className="mt-8 space-y-6">

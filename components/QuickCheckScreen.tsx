@@ -490,7 +490,7 @@ function QuickCheckScreenBody({
                 // A2 fix round 1, U14: a board's own line says where the scan will stop
                 (truncationTemplate && truncationLine(truncationTemplate, state.draft, limit)) || ui.input.truncation_notice
               }
-              genreNote={ui.input.genre_note}
+              genreNote={chrome[state.lang].imageCapability ? "" : ui.input.genre_note}
               noUploadNote={ui.input.no_upload_note}
               pptx={pptx}
               {...(images
