@@ -16,10 +16,7 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
   const other = v.lang === "zh" ? "en" : "zh";
   return (
     <div lang={v.lang} className={`${styles.workspace} reading-workspace`}>
-      <div className="flex items-center justify-between gap-4 text-sm">
-        <a href={homeHref(v.lang)} className="btn btn-secondary">
-          {c.home_link}
-        </a>
+      <div className="flex items-center justify-end gap-4 text-sm">
         <a href={explainHref(v.id, other)} className="btn btn-secondary">
           {v.lang === "zh" ? "English" : "中文"}
         </a>

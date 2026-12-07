@@ -3,7 +3,7 @@ import { pageMetadata, entryDescription } from "@/lib/page-metadata";
 import { LanguageLink } from "@/components/LanguageLink";
 import styles from "@/components/Workspace.module.css";
 import { buildMisconceptionsView } from "@/lib/explain-view";
-import { explainHref, homeHref, misconceptionsHref } from "@/lib/boards";
+import { explainHref, misconceptionsHref } from "@/lib/boards";
 
 type Params = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -23,10 +23,7 @@ export default async function MisconceptionsPage({ searchParams }: Params) {
   const c = v.copy;
   return (
     <div lang={lang} className={styles.workspace}>
-      <div className="flex items-center justify-between gap-4 text-sm">
-        <a href={homeHref(lang)} className={link}>
-          {c.home_link}
-        </a>
+      <div className="flex items-center justify-end gap-4 text-sm">
         <LanguageLink href={misconceptionsHref(lang === "zh" ? "en" : "zh")} className="text-neutral-500 underline-offset-2 hover:underline">
           {lang === "zh" ? "English" : "中文"}
         </LanguageLink>

@@ -76,7 +76,7 @@ export function HomePath({ boards, states, lang, copy, progressTemplate, explain
     <div ref={root}>
       {LETTERS.map((letter) => (
         <section key={letter}>
-          <div className="sticky top-0 z-20 bg-page pt-4">
+          <div className="sticky top-(--home-nav-height) z-20 bg-page pt-4">
             <h2 className={`rounded-2xl px-5 py-4 text-on-primary ${PART[letter].bg}`} style={{ boxShadow: `0 4px 0 ${PART[letter].edge}` }}>
               <span className="block text-sm font-extrabold opacity-85">{letter}</span>
               <span className="block text-[22px] font-black leading-tight">{copy[GROUP_KEY[letter]]}</span>

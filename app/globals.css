@@ -8,6 +8,7 @@
  * this file and checks every text-on-background pair.
  */
 :root {
+  --home-nav-height: 56px;
   --page: #ffffff;
   --card: #ffffff;
   --line: #e3e5ea;
@@ -143,6 +144,14 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-weight: 600;
+}
+
+/* NAV01: real layout space and focus/anchor clearance for the persistent home link. */
+.site-page { padding-top: var(--home-nav-height); flex: 1; min-width: 0; }
+html { scroll-padding-top: calc(var(--home-nav-height) + 12px); }
+[id], :where(a, button, input, textarea, select, [tabindex]) {
+  scroll-margin-top: calc(var(--home-nav-height) + 12px);
+  scroll-margin-bottom: 12px;
 }
 
 /* every focusable element: a 3px ring, 2px outside */

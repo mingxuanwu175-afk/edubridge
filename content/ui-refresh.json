@@ -134,5 +134,13 @@
   "portfolio.chooseImagePart": {
     "zh": "选择补图的部分",
     "en": "Choose a part for these pictures"
+  },
+  "nav.home": {
+    "zh": "主页",
+    "en": "Home"
+  },
+  "nav.homeAria": {
+    "zh": "EduBridge，返回主页",
+    "en": "EduBridge, home"
   }
 }

@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { loadSession, sessionKeyFor, type Lang } from "@/hooks/useQuickCheck";
-import { boardHref, homeHref, languageHref, misconceptionsHref, portfolioHref } from "@/lib/boards";
+import { boardHref, languageHref, misconceptionsHref, portfolioHref } from "@/lib/boards";
 import {
   LAST_BOARD_KEY,
   boardState,
@@ -156,11 +156,7 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
   return (
     <div lang={lang} className="flex w-full justify-center gap-12 px-4 min-[760px]:px-6">
       <MetadataSync title="EduBridge" description={ui.refresh["meta.home"]} lang={lang} />
-      <nav className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-1.5 border-r-2 border-line py-6 pr-4 min-[760px]:flex">
-        <span className="px-3 pb-7 text-[28px] font-black text-part-a">EduBridge</span>
-        <a href={homeHref(lang)} aria-current="page" className={`${navItem} border-primary bg-info-tint text-link`}>
-          {c.back_link}
-        </a>
+      <nav className="sticky top-(--home-nav-height) hidden h-[calc(100dvh-var(--home-nav-height))] w-60 shrink-0 flex-col gap-1.5 border-r-2 border-line py-6 pr-4 min-[760px]:flex">
         <a href={portfolioHref(lang)} className={navOff}>
           {ui.portfolio.title}
         </a>
@@ -173,8 +169,7 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
       </nav>
 
       <main className="w-full min-w-0 max-w-[600px] pb-20">
-        <div className="flex items-center justify-between gap-4 pt-4 min-[760px]:hidden">
-          <span className="text-2xl font-black text-part-a">EduBridge</span>
+        <div className="flex items-center justify-end gap-4 pt-4 min-[760px]:hidden">
           <button type="button" onClick={switchLang} className="btn btn-secondary shrink-0">
             {langLabel}
           </button>

@@ -41,8 +41,7 @@ export function PeerScreen({ chrome }: { chrome: PeerChrome }) {
   const board = mode.kind === "request" ? chrome.catalog.boards.find((b) => b.id === mode.request.board) : mode.kind === "reply" ? chrome.catalog.boards.find((b) => b.id === mode.reply.board) : undefined;
   return (
     <div lang={chrome.lang} className={styles.workspace}>
-      <div className="flex items-center justify-between">
-        <span className="text-2xl font-bold text-part-a">EduBridge</span>
+      <div className="flex items-center justify-end">
         <LanguageLink className="btn btn-secondary" href={chrome.lang === "zh" ? "/peer" : "/peer?lang=zh"}>{chrome.lang === "zh" ? "English" : "中文"}</LanguageLink>
       </div>
       <div className="mt-5">

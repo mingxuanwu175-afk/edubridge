@@ -307,19 +307,6 @@ function QuickCheckScreenBody({
     reset();
     imageTray.clear();
   };
-  const selector = (variant: "input" | "chip") => (
-    tutorial ? null :
-    <TeacherSelector
-      copy={ui.selector}
-      catalog={teacherCatalog}
-      selection={selection}
-      notListed={notListed}
-      noPack={noPack}
-      variant={variant}
-      onChoose={choose}
-      onNotListed={chooseNotListed}
-    />
-  );
   const teacherBlock = (items: typeof teacherItems) => (
     <TeacherItems
       items={items}
@@ -423,7 +410,7 @@ function QuickCheckScreenBody({
       <MetadataSync lang={state.lang} title={tutorial ? `EduBridge — ${refresh["tutorial.entry"]}` : chrome[state.lang].metadata.title} description={tutorial ? refresh["meta.tutorial"] : chrome[state.lang].metadata.description} />
       <header className={styles.toolbar}>
         <div>
-          <BoardPicker compact copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} homeLabel={ui.home.back_link} explainLabel={ui.explain.picker_link} />
+          <BoardPicker compact copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} explainLabel={ui.explain.picker_link} />
         </div>
         {/* W1: a pure client re-render — both languages are already in state,
             so the toggle cannot reach the server and therefore cannot move a
@@ -448,6 +435,10 @@ function QuickCheckScreenBody({
       </header>
 
       <h1>{title}</h1>
+      {!tutorial && <div className={styles.standards} data-standard-selector>
+        <TeacherSelector copy={ui.selector} catalog={teacherCatalog} selection={selection}
+          notListed={notListed} noPack={noPack} variant="chip" onChoose={choose} onNotListed={chooseNotListed} />
+      </div>}
       <details className={styles.standard}>
         <summary>{ui.footer.about_standards_label}</summary>
         <p>{subtitle}</p>
@@ -530,7 +521,6 @@ function QuickCheckScreenBody({
               }}
             />
             </fieldset>
-            {selector("chip")}
             {state.phase === "scanning" && (
               <ScanningStages stages={[ui.scanning.stage_reading, ui.scanning.stage_checking, ui.scanning.stage_preparing]} />
             )}
@@ -574,7 +564,6 @@ function QuickCheckScreenBody({
               </div>
             )}
 
-            {inSummary && selector("chip")}
 
             {!inSummary && <nav className={styles.anchors}>
               <a href="#workspace-question">{ui.fixnext.question_label}</a>
@@ -951,9 +940,8 @@ function QuickCheckScreenBody({
               />
             )}
 
-            {!inSummary && (
+            {!inSummary && ((teacherCopy && state.teacher.answersOnly) || judgedTeacher) && (
               <div className="space-y-3">
-                {selector("chip")}
                 {teacherCopy && state.teacher.answersOnly && (
                   <p className="text-sm leading-relaxed text-info-ink">{ui.teacher.answers_only_note}</p>
                 )}

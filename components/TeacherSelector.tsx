@@ -70,10 +70,10 @@ export function TeacherSelector({
   );
 
   return (
-    <div className="rounded-2xl border-2 border-b-4 border-line bg-info-tint px-4 py-3 text-sm">
+    <div data-teacher-selector className={variant === "chip" ? "rounded-xl border border-line bg-card px-3 py-1 text-sm" : "rounded-2xl border-2 border-b-4 border-line bg-info-tint px-4 py-3 text-sm"}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {row.line !== null ? (
-          <span className="text-muted">{row.line}</span>
+          <span className="min-w-0 break-words text-muted">{row.line}</span>
         ) : (
           <span className="rounded-md border border-line px-3 py-1 text-sm text-muted">
             {row.chip}
@@ -85,7 +85,7 @@ export function TeacherSelector({
           onClick={() => (expanded ? close() : setExpanded(true))}
           aria-expanded={expanded}
           aria-controls={panelId}
-          className="shrink-0 max-sm:w-full max-sm:justify-center btn btn-secondary"
+          className={variant === "chip" ? "btn btn-secondary min-w-0 max-w-full whitespace-normal text-left" : "shrink-0 max-sm:w-full max-sm:justify-center btn btn-secondary"}
         >
           {row.button}
           <span aria-hidden className="text-sm">
