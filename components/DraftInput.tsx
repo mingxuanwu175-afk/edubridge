@@ -28,6 +28,7 @@ interface Props {
   };
   /** P2: shown only when the input was entered via "Final scan" */
   scanLabel: string;
+  scanPrimary?: boolean;
   canScan?: boolean;
   value: string;
   truncated: boolean;
@@ -52,6 +53,7 @@ export function DraftInput({
   pptx,
   images,
   scanLabel,
+  scanPrimary = true,
   canScan,
   value,
   truncated,
@@ -83,7 +85,7 @@ export function DraftInput({
         </label>
         <div className={styles.docActions}>
           <span className={styles.charCount}>{limit ? `${value.length.toLocaleString("en-US")} / ${limit.toLocaleString("en-US")}` : charLimitNote}</span>
-          <button data-tour="scan" data-tour-action="scan" type="button" onClick={onScan} disabled={busy || !(canScan ?? value.trim().length > 0)} className="btn btn-primary">{scanLabel}</button>
+          <button data-tour="scan" data-tour-action="scan" type="button" onClick={onScan} disabled={busy || !(canScan ?? value.trim().length > 0)} className={`btn ${scanPrimary ? "btn-primary" : "btn-secondary"}`}>{scanLabel}</button>
         </div>
       </div>
       <span data-tour-slot="scan" style={{ display: "contents" }} />
@@ -113,7 +115,6 @@ export function DraftInput({
         className={styles.docCanvas}
       />
       <span data-tour-slot="draft" style={{ display: "contents" }} />
-      {genreNote && <p className={styles.docNote}>{genreNote}</p>}
       {truncated && (
         <p className="mt-2 rounded-xl bg-info-tint px-3 py-2 text-sm text-info-ink">
           {truncationNotice}
@@ -124,10 +125,12 @@ export function DraftInput({
           {error}
         </p>
       )}
-      <div className={styles.docTools}>
-      <p className="mb-2 text-sm leading-relaxed text-muted">
-        {images ? images.copy.no_upload_note : pptx ? pptx.no_upload_note : noUploadNote}
-      </p>
+      <div className={styles.docFooter}>
+        <p className={styles.docNote}>
+          {genreNote && <><span>{genreNote}</span>{" "}</>}
+          <span>{images ? images.copy.no_upload_note : pptx ? pptx.no_upload_note : noUploadNote}</span>
+        </p>
+      {(pptx || images) && <div className={styles.docTools}>
       {pptx && (
         <PptxPicker
           key={toolsEpoch}
@@ -141,6 +144,7 @@ export function DraftInput({
         />
       )}
       {images?.tray}
+      </div>}
       </div>
     </div>
   );

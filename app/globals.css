@@ -1,12 +1,14 @@
-/* app/globals.css —— 完整替换文件 */
 @import "tailwindcss";
 
 :root {
-  --home-nav-height: 64px;
-  --page: #f8fafc;
+  --home-nav-height: 56px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --page: #f3f5f8;
   --card: #ffffff;
   --line: #e2e8f0;
-  --field: #f1f5f9;
+  --field: #edf1f6;
   --ink: #0f172a;
   --muted: #475569;
   --primary: #1d4ed8;
@@ -33,7 +35,7 @@
   --unc-ink: #92400e;
   --unc-tint: #fffbeb;
   --miss: #94a3b8;
-  --unchecked: #e2e8f0;
+  --unchecked: #dfe5ec;
   --danger-ink: #b91c1c;
   --danger-tint: #fef2f2;
   --danger-line: #fecaca;
@@ -46,7 +48,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #0b0f19;
+    --page: #090d16;
     --card: #111827;
     --line: #1f2937;
     --field: #161f30;
@@ -130,8 +132,8 @@
   --color-info-tint: var(--info-tint);
   --font-sans: var(--font-inter), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius-card: 14px;
-  --radius-control: 10px;
+  --radius-card: 12px;
+  --radius-control: 8px;
 }
 
 body {
@@ -139,8 +141,9 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.6;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 .site-page { padding-top: var(--home-nav-height); flex: 1; min-width: 0; }
@@ -153,77 +156,93 @@ html { scroll-padding-top: calc(var(--home-nav-height) + 16px); }
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  box-shadow: none;
 }
 
-/* 现代商业浮层卡片：1px 细边 + 双层细腻微投影 */
+
 @utility card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px -0.5px rgba(15, 23, 42, 0.03);
 }
 
-/* 现代浮层下拉菜单阴影 */
 @utility popover-panel {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 14px 32px -6px rgba(15, 23, 42, 0.12), 0 4px 12px -3px rgba(15, 23, 42, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
 }
 
-/* 现代输入域：单层柔和聚焦光晕，彻底消灭双道粗蓝框 */
+
 @utility field {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 9px;
   color: var(--ink);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
   &:focus, &:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-    border-color: var(--line);
-    box-shadow: none;
+    outline: none;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 15%, transparent);
   }
 }
 
-/* 现代商业按钮：自然大小写、500 字重、单行不折词、干净浅灰禁用态 */
+
 @utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0 0.95rem;
-  border-radius: 9px;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.875rem;
+  border-radius: 8px;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.25;
   letter-spacing: -0.01em;
   white-space: nowrap;
   text-align: center;
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 80ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms var(--ease-out), box-shadow 140ms ease;
   &:active:not(:disabled) {
-    transform: translateY(0.5px);
+    transform: scale(0.97);
   }
   &:disabled {
     background: var(--field);
-    color: var(--muted);
+    color: var(--miss);
     border: 1px solid var(--line);
     box-shadow: none;
     cursor: not-allowed;
+  }
+  @media (pointer: coarse) {
+    min-height: 44px;
   }
 }
 
 @utility btn-primary {
   background: var(--primary);
   color: var(--on-primary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 88%, #000000);
+    }
+  }
+}
+
+
+@utility btn-dark {
+  background: var(--ink);
+  color: var(--card);
   border: 1px solid transparent;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  &:hover:not(:disabled) {
-    filter: brightness(1.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      opacity: 0.9;
+    }
   }
 }
 
@@ -231,10 +250,12 @@ html { scroll-padding-top: calc(var(--home-nav-height) + 16px); }
   background: var(--card);
   color: var(--secondary-ink);
   border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  &:hover:not(:disabled) {
-    background: var(--field);
-    color: var(--ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background: var(--field);
+      color: var(--ink);
+    }
   }
 }
 
@@ -242,38 +263,40 @@ html { scroll-padding-top: calc(var(--home-nav-height) + 16px); }
   background: transparent;
   color: var(--muted);
   border: 1px solid transparent;
-  &:hover:not(:disabled) {
-    background: var(--field);
-    color: var(--ink);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background: var(--field);
+      color: var(--ink);
+    }
   }
 }
 
 @keyframes row-reveal {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.row-reveal { animation: row-reveal 0.28s ease-out both; }
+.row-reveal { animation: row-reveal 0.22s var(--ease-out) both; }
 
 @keyframes check-pop {
-  0% { transform: scale(0.5); opacity: 0; }
-  70% { transform: scale(1.1); }
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); }
   100% { transform: scale(1); opacity: 1; }
 }
-.row-check { animation: check-pop 0.25s ease-out both; }
+.row-check { animation: check-pop 0.22s var(--ease-out) both; }
 
 @keyframes confirm-pop {
-  from { opacity: 0; transform: translateY(4px) scale(0.99); }
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.confirm-pop { animation: confirm-pop 0.18s ease-out both; }
+.confirm-pop { animation: confirm-pop 0.16s var(--ease-out) both; }
 
 @keyframes walk-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes walk-strike { from { background-size: 0 2px; } to { background-size: 100% 2px; } }
 @keyframes walk-stamp {
-  from { opacity: 0; transform: scale(1.3) rotate(-3deg); }
+  from { opacity: 0; transform: scale(1.25) rotate(-3deg); }
   to { opacity: 1; transform: scale(1) rotate(-3deg); }
 }
-.walk-fade { animation: walk-fade 0.35s ease-out both; }
+.walk-fade { animation: walk-fade 0.3s var(--ease-out) both; }
 .walk-strike {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -281,20 +304,34 @@ html { scroll-padding-top: calc(var(--home-nav-height) + 16px); }
   background-size: 100% 2px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  animation: walk-strike 0.7s ease-out both;
+  animation: walk-strike 0.65s var(--ease-out) both;
 }
-.walk-stamp { animation: walk-stamp 0.3s ease-out 0.5s both; }
+.walk-stamp { animation: walk-stamp 0.25s var(--ease-out) 0.45s both; }
 
 @media (prefers-reduced-motion: reduce) {
   .row-reveal, .row-check, .confirm-pop, .walk-fade, .walk-strike, .walk-stamp {
     animation: none;
     transition: none;
   }
+  *, *::before, *::after { scroll-behavior: auto; }
 }
 
 button, a, input, select, textarea, summary { touch-action: manipulation; }
 button:not(:disabled), summary { cursor: pointer; }
-textarea { font-size: 1rem; line-height: 1.75; }
+textarea { font-size: 0.96875rem; line-height: 1.72; }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 ::selection { background: var(--info-tint); color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto; } }
+
+/* Touch geometry covers native and component-specific controls, including hybrid devices. */
+@media (max-width: 600px), (any-pointer: coarse) {
+  html body :is(button, a[href], summary, select, input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), [role="button"], [role="tab"]) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+  html body a[href] { display: inline-flex; align-items: center; }
+  html body label:has(input:is([type="checkbox"], [type="radio"])) { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(button, a, [data-popover-panel], [data-help-panel], [data-navigation-panel], [data-walkthrough-tip]) { animation: none; transition: none; }
+  html body :is(button, a):active { transform: none; }
+}

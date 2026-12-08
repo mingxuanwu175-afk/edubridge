@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { parseOrientation, readOrientation, saveOrientation, subscribeOrientation, type OrientationScope } from "@/lib/walkthrough-store";
 import type { RefreshCopy } from "@/lib/ui-refresh-copy";
 import { GuidedTip, TourResume, type TipTarget } from "./GuidedTip";
 import styles from "./GuidedTip.module.css";
-import { TourLaunch, TourEntryIcon } from "./TourLaunch";
+import { TourLaunch, TourEntryIcon, focusTourLauncher, closeTourHelp } from "./TourLaunch";
 
 export interface OrientationStep { id: string; title: string; body: string; target: TipTarget }
 const serverSnapshot = () => "";
@@ -15,24 +15,21 @@ export function OrientationTour({ scope, copy, steps, refreshKey = "" }: { scope
   const ready = useSyncExternalStore(subscribeOrientation, () => true, () => false);
   const meta = useMemo(() => parseOrientation(raw), [raw]);
   const entry = useRef<HTMLButtonElement>(null);
+  const [startedHere, setStartedHere] = useState(false);
   const index = Math.max(0, steps.findIndex(step => step.id === meta.step));
   const step = steps[index];
-  useEffect(() => {
-    if (!ready || meta.mode !== "new" || !steps.length) return;
-    const frame = requestAnimationFrame(() => saveOrientation(scope, "active", steps[0].id));
-    return () => cancelAnimationFrame(frame);
-  }, [ready, meta.mode, scope, steps]);
   const close = (mode: "collapsed" | "skipped" | "completed") => {
     const focusInTip = !!document.activeElement?.closest("[data-walkthrough-tip]");
     saveOrientation(scope, mode, step?.id ?? "");
-    if (focusInTip) entry.current?.focus({ preventScroll: true });
+    setStartedHere(false);
+    if (focusInTip) focusTourLauncher(entry.current);
   };
   const hide = () => close("collapsed");
-  const show = () => saveOrientation(scope, "active", step?.id ?? steps[0]?.id ?? "");
+  const show = () => { closeTourHelp(); setStartedHere(true); saveOrientation(scope, "active", step?.id ?? steps[0]?.id ?? ""); };
   return <div className="contents">
-    <TourLaunch><button type="button" ref={entry} data-tour-entry={scope} aria-label={copy["tour.entry"]} title={copy["tour.invite"]} className={styles.entry} onClick={() => saveOrientation(scope, "active", steps[0]?.id ?? "")}><TourEntryIcon /><span data-tour-label>{copy["tour.entry"]}</span></button></TourLaunch>
-    <TourResume visible={meta.mode === "collapsed"} label={copy["tour.show"]} onShow={show} />
-    {step && <GuidedTip active={ready && meta.mode === "active"} target={step.target} stepId={`${scope}:${step.id}:${refreshKey}`}
+    <TourLaunch><button type="button" ref={entry} data-tour-entry={scope} aria-label={copy["tour.entry"]} title={copy["tour.invite"]} className={styles.entry} onClick={() => { closeTourHelp(); setStartedHere(true); saveOrientation(scope, "active", steps[0]?.id ?? ""); }}><TourEntryIcon /><span data-tour-label>{copy["tour.entry"]}</span></button></TourLaunch>
+    <TourResume visible={meta.mode === "collapsed" || (meta.mode === "active" && !startedHere)} label={copy["tour.show"]} onShow={show} />
+    {step && <GuidedTip active={ready && startedHere && meta.mode === "active"} target={step.target} stepId={`${scope}:${step.id}:${refreshKey}`}
       title={step.title} body={step.body} waiting={copy["tour.missing"]} onHide={hide}>
       {located => <>
         <p className="w-full text-sm text-muted">{copy["tour.step"].replace("{current}", String(index + 1))}</p>

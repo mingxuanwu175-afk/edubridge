@@ -9,7 +9,6 @@ import { useUsage } from "@/hooks/useUsage";
 import { homeImageModel } from "@/lib/progress-image";
 import { SaveProgressImage } from "./SaveProgressImage";
 import { HomePath } from "./HomePath";
-import { TutorialInvitation } from "./TutorialInvitation";
 import { OrientationTour } from "./OrientationTour";
 import { MetadataSync } from "./MetadataSync";
 import { usePageLanguage } from "./usePageLanguage";
@@ -46,11 +45,11 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
       { id: "replay", title: ui.refresh["tour.entry"], body: ui.refresh["tour.orientationComplete"], target: { selector: '[data-tour-entry="home"]' } },
     ]} />
     <header className={styles.hero}>
-      <div className={styles.intro}><h1>{c.title}</h1><p>{c.subtitle}</p><TutorialInvitation lang={lang} copy={ui.refresh} /></div>
+      <div className={styles.intro}><h1>{c.title}</h1><p>{c.subtitle}</p></div>
       <section className={styles.portfolio}>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 22h8m-4-4v4M7 8h10M7 12h6" /></svg>
         <h2>{ui.portfolio.title}</h2><p>{ui.portfolio.subtitle}</p>
-        <a data-tour="home-portfolio" className="btn btn-primary" href={portfolioHref(lang)}>{c.portfolio_button}</a>
+        <a data-tour="home-portfolio" className={`btn ${styles.portfolioCta}`} href={portfolioHref(lang)}>{c.portfolio_button}</a>
         <p className={styles.fileNote}>{ui.portfolio.fileNote}</p>
       </section>
     </header>
@@ -59,7 +58,7 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
       <ul>{(["satisfied", "uncertain", "missing", "none"] as const).map(kind => <li key={kind}><span className={tones[kind]} />{c[`legend_${kind}`]}</li>)}</ul>
       <SaveProgressImage model={homeImageModel(chrome.boards, states, lang, { title: c.title, progressTemplate: ui.progressTemplate, footer: ui.progressImage.footer, legend: { satisfied: c.legend_satisfied, uncertain: c.legend_uncertain, missing: c.legend_missing } })} label={ui.progressImage.home_button} note={ui.progressImage.note} failed={ui.progressImage.failed} fileName="edubridge-progress.png" asButton />
     </div>
-    <HomePath boards={chrome.boards} states={states} lang={lang} copy={c} progressTemplate={ui.progressTemplate} explainLabel={ui.explain.row_link} hereId={here} />
+    <HomePath boards={chrome.boards} states={states} lang={lang} copy={c} progressTemplate={ui.progressTemplate} explainLabel={ui.explain.row_link} infoLabel={ui.refresh["polish.info"]} hereId={here} />
     <footer className={styles.footer}>{c.footer}</footer>
   </main>;
 }

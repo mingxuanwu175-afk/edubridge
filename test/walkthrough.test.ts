@@ -33,6 +33,13 @@ function state(over: Partial<QuickCheckState> = {}): QuickCheckState {
 }
 
 describe("watching ordinary controls is separate from practice", () => {
+  it("legacy active introductions become manual continuation while completion and skip remain intact", () => {
+    expect(parseOrientation(JSON.stringify({ version: 2, mode: "active", step: "checklist" }))).toEqual({ mode: "collapsed", step: "checklist" });
+    for (const mode of ["completed", "skipped"] as const) expect(parseOrientation(JSON.stringify({ version: 2, mode, step: "home" }))).toEqual({ mode, step: "home" });
+    saveOrientation("workspace", "active", "checklist");
+    expect(parseOrientation(readOrientation("workspace"))).toEqual({ mode: "active", step: "checklist" });
+    expect(JSON.parse(local.getItem(orientationKey("workspace"))!).version).toBe(3);
+  });
   it("old practice done does not suppress any new scope, and three scopes do not complete each other", () => {
     local.setItem(TUTORIAL_MARK_KEY, "done");
     expect(parseOrientation(readOrientation("home")).mode).toBe("new");

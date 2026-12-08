@@ -3,6 +3,16 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
+export const TOUR_HELP_EVENT = "edubridge:tour-help-menu";
+export function closeTourHelp() {
+  window.dispatchEvent(new CustomEvent(TOUR_HELP_EVENT, { detail: { open: false } }));
+  document.querySelector<HTMLElement>("[data-tour-help-toggle]")?.focus({ preventScroll: true });
+}
+export function focusTourLauncher(entry: HTMLElement | null) {
+  const target = entry?.getClientRects().length ? entry : document.querySelector<HTMLElement>("[data-tour-help-toggle]");
+  target?.focus({ preventScroll: true });
+}
+
 /** Start and resume have separate live hosts, including during header hydration. */
 export function TourLaunch({ children }: { children: ReactNode }) {
   const [host, setHost] = useState<HTMLElement | null>(null);

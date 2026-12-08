@@ -183,10 +183,10 @@ describe("6: every home node shows its part's short name, the board's own", () =
       const chrome = buildHomeChrome();
       const states = Object.fromEntries(chrome.boards.map((b) => [b.id, boardState(b, null)]));
       const html = renderToStaticMarkup(
-        createElement(HomePath, { boards: chrome.boards, states, lang, copy: chrome[lang].copy, progressTemplate: chrome[lang].progressTemplate, explainLabel: "x", hereId: null })
+        createElement(HomePath, { boards: chrome.boards, states, lang, copy: chrome[lang].copy, progressTemplate: chrome[lang].progressTemplate, explainLabel: "x", infoLabel: "Info", hereId: null })
       );
       for (const b of chrome.boards) {
-        const m = new RegExp(`data-node-name="${b.id}"[^>]*>([^<]*)<`).exec(html);
+        const m = new RegExp(`data-node-name="${b.id}"[^>]*aria-label="([^"]*)"`).exec(html);
         expect(m, b.id).not.toBeNull();
         expect(m![1].replace(/&#x27;/g, "'").replace(/&amp;/g, "&")).toBe(b.name[lang]);
       }

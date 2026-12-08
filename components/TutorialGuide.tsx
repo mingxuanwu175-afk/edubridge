@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { QuickCheckState } from "@/hooks/useQuickCheck";
 import type { RefreshCopy } from "@/lib/ui-refresh-copy";
 import { markTutorial } from "@/lib/tutorial-storage";
@@ -10,7 +10,8 @@ import { canFinishWalkthrough, didAcceptWalkRequest, freshWalkProgress, nextWalk
 import { parseWalkSnapshot, readWalkSnapshot, replayWalkthrough, saveWalkProgress, setWalkMode, subscribeWalk } from "@/lib/walkthrough-store";
 import { GuidedTip, TourResume, type TipTarget } from "./GuidedTip";
 import styles from "./GuidedTip.module.css";
-import { TourLaunch, TourEntryIcon } from "./TourLaunch";
+import { TourLaunch, TourEntryIcon, focusTourLauncher, closeTourHelp } from "./TourLaunch";
+import workspaceStyles from "./Workspace.module.css";
 
 const server = () => "";
 export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pickerOpen, labels, actualDraft = state.draft }: {
@@ -25,10 +26,8 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
   const requestRef = useRef<WalkRequest | null>(null);
   useLayoutEffect(() => { stateRef.current = state; progressRef.current = meta.progress; }, [state, meta.progress]);
   const entry = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!ready || (meta.mode !== "new" && meta.mode !== "offered")) return;
-    const frame = requestAnimationFrame(() => setWalkMode("active")); return () => cancelAnimationFrame(frame);
-  }, [ready, meta.mode]);
+  const notesId = useId();
+  const [notesOpen, setNotesOpen] = useState(false);
   useEffect(() => {
     if (meta.mode !== "active") return;
     const request = requestRef.current;
@@ -82,7 +81,7 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
   const title = step === "pick" ? labels.pick : labels[step === "answer" || step === "submit" ? "question" : step as keyof typeof labels] ?? labels.question;
   const close = (mode: "collapsed" | "skipped" | "completed") => {
     const focusInTip = !!document.activeElement?.closest("[data-walkthrough-tip]");
-    setWalkMode(mode); if (focusInTip) entry.current?.focus({ preventScroll: true });
+    setWalkMode(mode); if (focusInTip) focusTourLauncher(entry.current);
   };
   const hide = () => close("collapsed");
   // This legacy mark describes the practice only, never completion of the new guide.
@@ -90,15 +89,31 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
     const words = point ? state.answers[point] ?? [] : [];
     if (state.insertedAnswers.length && actualDraft !== sample && words.some(answer => answer.text.trim() && actualDraft.includes(answer.text))) markTutorial("done");
   }, [state.insertedAnswers.length, actualDraft, sample, state.answers, point]);
-  return <section data-tutorial-guide className="space-y-3 rounded-xl border border-line p-4">
-    <p className="font-semibold">{copy["tutorial.label"]}</p><p className="text-sm text-muted">{copy["tutorial.source"]}</p>
-    <div className="flex flex-wrap items-center gap-3">
-      <TourLaunch><button ref={entry} type="button" aria-label={copy["tour.replay"]} className={styles.entry} onClick={replayWalkthrough}><TourEntryIcon /><span data-tour-label>{copy["tour.replay"]}</span></button></TourLaunch>
-      <button type="button" className={styles.entry} onClick={() => { onReplay(); replayWalkthrough(); }}>{copy["tutorial.replay"]}</button>
-      <a className={styles.entry} href={homeHref(state.lang)}>{copy["tutorial.exit"]}</a>
+  const show = () => { closeTourHelp(); if (meta.mode === "completed") replayWalkthrough(); else setWalkMode("active"); };
+  const showLabel = meta.mode === "completed" ? copy["tour.replay"] : copy["tour.show"];
+  return <section data-tutorial-guide className={workspaceStyles.practiceStrip}>
+    <div className={workspaceStyles.practiceBar}>
+      <button type="button" className={workspaceStyles.practiceDisclosure} aria-expanded={notesOpen} aria-controls={notesId}
+        aria-label={copy[notesOpen ? "polish.hidePracticeNotes" : "polish.practiceNotes"]} title={copy["tutorial.label"]} onClick={() => setNotesOpen(open => !open)}>
+        <span>{copy["tutorial.label"]}</span>
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="m5 8 5 5 5-5" /></svg>
+      </button>
+      <div className={workspaceStyles.practiceActions}>
+        <button type="button" className={workspaceStyles.practiceAction} aria-label={showLabel} title={showLabel} onClick={show}><TourEntryIcon /><span>{showLabel}</span></button>
+        <button type="button" className={workspaceStyles.practiceAction} aria-label={copy["tutorial.replay"]} title={copy["tutorial.replay"]} onClick={() => { onReplay(); replayWalkthrough(); }}>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7a6 6 0 1 1-.2 6M4 3v4h4" /></svg><span>{copy["tutorial.replay"]}</span>
+        </button>
+        <a className={workspaceStyles.practiceAction} href={homeHref(state.lang)} aria-label={copy["tutorial.exit"]} title={copy["tutorial.exit"]}>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M8 4H4v12h4M9 10h8m-3-3 3 3-3 3" /></svg><span>{copy["tutorial.exit"]}</span>
+        </a>
+      </div>
     </div>
-    {meta.mode === "completed" && <p role="status">{copy["tour.complete"]}</p>}
-    {(meta.mode === "collapsed" || meta.mode === "skipped") && <button type="button" className={styles.resume} onClick={() => setWalkMode("active")}>{copy["tour.show"]}</button>}
+    <div id={notesId} hidden={!notesOpen} className={workspaceStyles.practiceMaterial}>
+      <h2>{copy["polish.practiceNotes"]}</h2>
+      <p>{copy["tutorial.label"]}</p><p>{copy["tutorial.source"]}</p>
+    </div>
+    <TourLaunch><button ref={entry} type="button" aria-label={showLabel} className={styles.entry} onClick={show}><TourEntryIcon /><span data-tour-label>{showLabel}</span></button></TourLaunch>
+    {meta.mode === "completed" && <p role="status" className={workspaceStyles.practiceComplete}>{copy["tour.complete"]}</p>}
     <TourResume visible={meta.mode === "collapsed"} label={copy["tour.show"]} onShow={() => setWalkMode("active")} />
     <GuidedTip active={ready && meta.mode === "active"} target={target} stepId={`practice:${step}:${state.phase}:${state.seq}:${pickerOpen}`}
       title={title} body={fillTemplate(copy[bodyKey], { name: checkpointName })} waiting={copy["tour.missing"]} onHide={hide}

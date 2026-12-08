@@ -19,7 +19,7 @@ export const metadata: Metadata = { metadataBase: new URL(SITE_ORIGIN), ...pageM
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const copy = Object.fromEntries((["en", "zh"] as const).map(lang => {
     const refresh = refreshCopy(lang), ui = getUiCopy(lang);
-    return [lang, { label: refresh["nav.home"], ariaLabel: refresh["nav.homeAria"], overview: refresh["home.overview"], portfolio: ui.portfolio.title, pitfalls: ui.explain.misconceptions_link, menu: refresh["nav.menu"], closeMenu: refresh["nav.closeMenu"], primary: refresh["nav.primary"], language: refresh["nav.language"], english: refresh["nav.english"], chinese: refresh["nav.chinese"], practice: refresh["tutorial.entry"] }];
+    return [lang, { label: refresh["nav.home"], ariaLabel: refresh["nav.homeAria"], overview: refresh["home.overview"], portfolio: ui.portfolio.title, pitfalls: ui.explain.misconceptions_link, menu: refresh["nav.menu"], closeMenu: refresh["nav.closeMenu"], primary: refresh["nav.primary"], language: refresh["nav.language"], english: refresh["nav.english"], chinese: refresh["nav.chinese"], practice: refresh["tutorial.entry"], help: refresh["polish.help"] }];
   })) as import("@/components/HomeNavigation").HomeNavigationCopy;
   const boards = buildHomeChrome().boards.filter(board => board.checked).map(board => ({ id: board.id, name: board.name }));
   return (

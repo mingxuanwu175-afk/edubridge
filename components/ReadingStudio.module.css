@@ -3,7 +3,7 @@
   margin-inline: auto;
   padding: 36px 24px 64px;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
 }
 
@@ -55,17 +55,14 @@
   padding: 9px 12px;
   border-radius: 8px;
   color: var(--muted);
-  font-size: .9375rem;
+  font-size: .84375rem;
   line-height: 1.5;
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: color 140ms ease, background-color 140ms ease;
 }
 
-.contents a:hover {
-  color: var(--ink);
-  background: var(--field);
-}
+
 
 .sidebarAction {
   align-self: flex-start;
@@ -133,7 +130,7 @@
   border-radius: 0 10px 10px 0;
   background: var(--card);
   color: var(--secondary-ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
@@ -141,7 +138,7 @@
 .pageIntro {
   max-inline-size: 72ch;
   color: var(--secondary-ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
 }
 
@@ -149,17 +146,27 @@
   display: flex;
   min-inline-size: 0;
   flex-direction: column;
-  gap: 24px;
+  gap: 0;
+  padding: 8px 32px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(15 23 42 / .04);
 }
 
 .contentCard {
   min-inline-size: 0;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  box-shadow: 0 1px 3px rgb(15 23 42 / 3%);
+  padding: 24px 0;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   scroll-margin-block-start: calc(var(--home-nav-height) + 20px);
+}
+
+.contentCard:last-child {
+  border-block-end: 0;
 }
 
 .contentCard h2,
@@ -230,7 +237,7 @@
 .readingItem h3 {
   margin-block-end: 8px;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -240,12 +247,15 @@
 }
 
 .pitfallCard {
-  background: color-mix(in srgb, var(--unc-tint) 70%, var(--card));
-  border-color: color-mix(in srgb, var(--unc) 24%, var(--line));
+  margin-block: 16px;
+  padding: 20px 22px;
+  border: 1px solid color-mix(in srgb, var(--unc) 26%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--unc-tint) 65%, var(--card));
 }
 
 .closing {
-  padding-inline: 4px;
+  padding-block: 8px 20px;
   color: var(--muted);
 }
 
@@ -263,7 +273,7 @@
   min-block-size: 44px;
   padding-block: 8px;
   color: var(--link);
-  font-size: 1rem;
+  font-size: .84375rem;
   line-height: 1.5;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
@@ -271,9 +281,7 @@
   overflow-wrap: anywhere;
 }
 
-.textLink:hover {
-  text-decoration-color: currentColor;
-}
+
 
 .downloadCard {
   display: flex;
@@ -289,9 +297,7 @@
   text-decoration: none;
 }
 
-.downloadCard:hover {
-  border-color: var(--link);
-}
+
 
 .resourceIcon {
   display: grid;
@@ -348,10 +354,7 @@
   text-decoration: none;
 }
 
-.resourceLink:hover .resourceTitle {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+
 
 .resourceLink svg {
   flex: 0 0 18px;
@@ -361,7 +364,7 @@
 
 .resourceMeta {
   color: var(--muted);
-  font-size: .875rem;
+  font-size: .8125rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -401,9 +404,7 @@
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.playerLauncher:hover {
-  border-color: var(--link);
-}
+
 
 .launcherIcon {
   display: grid;
@@ -430,14 +431,14 @@
 
 .launcherCopy strong {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   font-weight: 600;
   line-height: 1.5;
 }
 
 .launcherCopy > span {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: .875rem;
   line-height: 1.6;
 }
 
@@ -451,7 +452,7 @@
 
 .playerNote {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: .8125rem;
   line-height: 1.6;
 }
 
@@ -478,7 +479,7 @@
 .sceneText {
   min-inline-size: 0;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
@@ -489,7 +490,7 @@
 
 .sceneTerm {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   font-weight: 600;
   line-height: 1.6;
 }
@@ -511,7 +512,7 @@
   padding-inline-start: 12px;
   border-inline-start: 2px solid transparent;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: .875rem;
   line-height: 1.5;
 }
 
@@ -534,7 +535,7 @@
 .playerStatus {
   margin-block-end: 16px;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .84375rem;
   line-height: 1.6;
 }
 
@@ -581,7 +582,7 @@
   min-inline-size: 0;
   border-radius: 10px;
   padding: 18px;
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
 }
 
@@ -642,9 +643,7 @@
   text-decoration: none;
 }
 
-.relatedBoards a:hover {
-  background: var(--field);
-}
+
 
 .peerPage {
   max-inline-size: 1240px;
@@ -676,7 +675,7 @@
 
 .peerDisclaimer {
   color: var(--muted);
-  font-size: .875rem;
+  font-size: .8125rem;
   line-height: 1.6;
 }
 
@@ -708,7 +707,7 @@
 .draftHeading p {
   margin-block-start: 12px;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.65;
 }
 
@@ -720,7 +719,7 @@
   scrollbar-gutter: stable;
   white-space: pre-wrap;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -758,7 +757,7 @@
 .checkpointExplanation {
   margin-block-start: 10px;
   color: var(--secondary-ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
 }
 
@@ -779,14 +778,12 @@
   border-radius: 9px;
   background: var(--card);
   color: var(--secondary-ink);
-  font-size: 1rem;
+  font-size: .84375rem;
   line-height: 1.5;
   cursor: pointer;
 }
 
-.pickOption:hover {
-  background: var(--field);
-}
+
 
 .pickOption input {
   flex: 0 0 16px;
@@ -811,7 +808,7 @@
 
 .quoteSelection p {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.65;
 }
 
@@ -821,7 +818,7 @@
   padding-inline-start: 16px;
   border-inline-start: 2px solid var(--muted);
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
@@ -834,7 +831,7 @@
 .reviewNotice {
   margin-block-start: 16px;
   color: var(--info-ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.65;
 }
 
@@ -858,7 +855,7 @@
 
 .madeReply > p {
   color: var(--secondary-ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
 }
 
@@ -869,7 +866,7 @@
   border-radius: 14px;
   background: var(--card);
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
 }
 
@@ -893,7 +890,7 @@
 
 .replyList h3 {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -934,7 +931,7 @@
 
 .brokenPanel p {
   color: var(--danger-ink);
-  font-size: 1rem;
+  font-size: .9375rem;
   line-height: 1.7;
 }
 
@@ -1027,7 +1024,18 @@
     inline-size: 100%;
   }
 
-  .contentCard,
+  .readingFlow {
+    padding: 4px 18px;
+  }
+
+  .contentCard {
+    padding: 22px 0;
+  }
+
+  .pitfallCard {
+    padding: 18px 16px;
+  }
+
   .reviewCard,
   .replyPanel,
   .brokenPanel {
@@ -1088,5 +1096,37 @@
   .contents a,
   .playerLauncher {
     transition: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contents a:hover {
+    color: var(--ink);
+    background: var(--field);
+  }
+
+  .textLink:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .downloadCard:hover {
+    border-color: var(--link);
+  }
+
+  .resourceLink:hover .resourceTitle {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .playerLauncher:hover {
+    border-color: var(--link);
+  }
+
+  .relatedBoards a:hover {
+    background: var(--field);
+  }
+
+  .pickOption:hover {
+    background: var(--field);
   }
 }

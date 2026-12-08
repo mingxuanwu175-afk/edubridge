@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import type { ScanViewModel } from "@/lib/types";
 import { answerFocusScrolls } from "@/lib/focus";
 import { labelLine } from "@/lib/labelline";
+import styles from "./Workspace.module.css";
 
 interface Props {
   priority: NonNullable<ScanViewModel["priority"]>;
@@ -93,37 +94,35 @@ export function FixNextCard({
   }, [priority.pointId, question?.id, studentMoved]);
 
   return (
-    <section className="card p-5">
-      {recommendLabel !== null && (
-        <p className="text-sm font-semibold text-link">
-          {recommendLabel}
-        </p>
-      )}
-      <h2 className="mt-1 text-lg font-semibold text-ink">
-        {priority.name}
-      </h2>
-      <p className="mt-1 text-sm text-muted">
-        <span className="font-bold text-muted">{why.head}</span>
+    <section className={`card ${styles.fixCard}`}>
+      <div className={styles.fixHeading}>
+        <h2>{priority.name}</h2>
+        {recommendLabel !== null && <span className={styles.recommendation}>{recommendLabel}</span>}
+      </div>
+      <p className={styles.fixWhy}>
+        <span>{why.head}</span>
         {priority.why}
         {why.tail}
       </p>
 
       {question ? (
         <>
-          <p className="mt-4 text-sm font-semibold text-muted">
+          <div className={styles.questionFocus}>
+          <p className={styles.questionLabel}>
             {questionLabel}
           </p>
-          <p id={`${id}-question`} data-question-stem className="mt-1 text-xl font-semibold leading-normal text-ink">
+          <p id={`${id}-question`} data-question-stem className={styles.questionStem}>
             {question.text}
           </p>
           {/* Part two. Not decoration: the stem may be an imperative or open
               with a yes/no clause, and this is what tells the student what a
               complete answer actually contains. */}
-          <p id={`${id}-requirements`} className="mt-2 text-sm leading-relaxed text-muted">
-            <span className="font-bold text-muted">{inAnswer.head}</span>
+          <p id={`${id}-requirements`} className={styles.answerRequirements}>
+            <span>{inAnswer.head}</span>
             {question.inAnswer}
             {inAnswer.tail}
           </p>
+          </div>
           <textarea
             data-tour="answer"
             id={`${id}-answer`}
@@ -135,16 +134,16 @@ export function FixNextCard({
             onChange={(e) => onAnswerChange(e.target.value)}
             placeholder={answerPlaceholder}
             rows={3}
-            className="field mt-3 w-full resize-y px-3 py-2.5 text-base leading-relaxed focus:border-focus"
+            className={`field ${styles.answerCanvas}`}
           />
           <span data-tour-slot="answer" style={{ display: "contents" }} />
-          {previousFeedback && <div data-tour="feedback" id={`${id}-feedback`} className="mt-3 border-l-2 border-line pl-3 text-sm text-muted">
-            <p className="font-semibold">{previousFeedback.label}</p>
+          {previousFeedback && <div data-tour="feedback" id={`${id}-feedback`} className={styles.previousFeedback}>
+            <p>{previousFeedback.label}</p>
             <p>{previousFeedback.text}</p>
           </div>}
-          {answerNote && <p id={`${id}-answer-note`} className="mt-2 text-sm text-muted">{answerNote}</p>}
+          {answerNote && <p id={`${id}-answer-note`} className={styles.answerNote}>{answerNote}</p>}
           {attach}
-          <div className="mt-3 flex flex-wrap items-center gap-4">
+          <div className={styles.fixActions}>
             <button
               data-tour="submit"
               data-tour-action="answer"
@@ -155,13 +154,14 @@ export function FixNextCard({
             >
               {busy ? "…" : fixButtonText}
             </button>
+            <div className={styles.secondaryActions}>
             {onToggleGapPicker && (
               <button
                 data-tour="pick"
                 type="button"
                 disabled={busy}
                 onClick={onToggleGapPicker}
-                className="text-sm text-muted underline-offset-2 hover:underline"
+                className="btn btn-ghost"
               >
                 {chooseDifferentLabel}
               </button>
@@ -171,11 +171,12 @@ export function FixNextCard({
                 type="button"
                 disabled={busy}
                 onClick={onSkip}
-                className="text-sm text-muted underline-offset-2 hover:underline"
+                className="btn btn-ghost"
               >
                 {skipLabel}
               </button>
             )}
+            </div>
           </div>
           <span data-tour-slot="submit" style={{ display: "contents" }} />
           <span data-tour-slot="pick" style={{ display: "contents" }} />

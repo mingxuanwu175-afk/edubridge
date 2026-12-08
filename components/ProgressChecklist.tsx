@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { ChecklistRowVM } from "@/lib/types";
 import { ChecklistRow } from "./ChecklistRow";
 import { BoardNotes } from "./BoardNotes";
+import styles from "./Workspace.module.css";
 
 interface Props {
   rows: ChecklistRowVM[];
@@ -65,7 +66,6 @@ export function ProgressChecklist({
   dotNames = false,
   thumbs,
 }: Props) {
-  const pct = totalCount > 0 ? (satisfiedCount / totalCount) * 100 : 0;
   const teacherPct =
     teacherProgressValue && teacherProgressValue.total > 0
       ? (teacherProgressValue.met / teacherProgressValue.total) * 100
@@ -73,16 +73,14 @@ export function ProgressChecklist({
   const official = (
     <>
       <div className="flex items-baseline justify-between">
-        <p data-progress-line tabIndex={-1} className="text-sm font-bold text-ink">
+        <p data-progress-line tabIndex={-1} className={styles.progressLabel}>
           {progressLabel}
         </p>
       </div>
       <span data-tour-slot="checklist" style={{ display: "contents" }} />
-      <div className="mt-2 h-3.5 overflow-hidden rounded-full bg-unchecked">
-        <div
-          className="h-full rounded-full bg-ok transition-all duration-500"
-          style={{ width: `${pct}%` }}
-        />
+      <div aria-hidden="true" data-satisfied={satisfiedCount} data-total={totalCount} className={styles.progressSegments}
+        style={{ gridTemplateColumns: `repeat(${Math.max(1, rows.length)}, minmax(0, 1fr))` }}>
+        {rows.map(row => <span key={row.pointId} className={styles.progressSegment} data-status={row.status} data-current={row.pointId === activePointId} />)}
       </div>
     </>
   );
@@ -96,11 +94,10 @@ export function ProgressChecklist({
           <div className="min-w-0">{official}</div>
           <div className="min-w-0">
             <div className="flex items-baseline justify-between">
-              <p className="text-sm font-bold text-info-ink">{teacherProgressLabel}</p>
+              <p className={styles.teacherProgressLabel}>{teacherProgressLabel}</p>
             </div>
-            <div className="mt-2 h-3.5 overflow-hidden rounded-full bg-unchecked">
+            <div aria-hidden="true" className={styles.teacherProgress}>
               <div
-                className="h-full rounded-full bg-teacher transition-all duration-500"
                 style={{ width: `${teacherPct}%` }}
               />
             </div>
@@ -113,7 +110,7 @@ export function ProgressChecklist({
           never between the label and its bar or inside one column */}
       <BoardNotes coverageNote={coverageNote} limitsNote={limitsNote} oneProductNote={oneProductNote} />
       {subElementLegend && (
-        <p className="mt-2 flex items-center gap-1.5 text-sm leading-relaxed text-muted">
+        <p className={styles.progressLegend}>
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" />
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full border border-line" />
           <span>{subElementLegend}</span>

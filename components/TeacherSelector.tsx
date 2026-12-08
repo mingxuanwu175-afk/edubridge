@@ -48,6 +48,7 @@ export function TeacherSelector({
   const position = useAnchoredPanel(expanded, root, toggle, restore => { setExpanded(false); if (restore) toggle.current?.focus({ preventScroll: true }); }, 640);
   const school = catalog.schools.find((s) => s.id === selection?.schoolId) ?? null;
   const row = selectorRow(selection, catalog, copy, variant, notListed);
+  const triggerLabel = `${row.chip ?? copy.chip_official} · ${row.button}`;
 
   const close = () => {
     setExpanded(false);
@@ -55,7 +56,7 @@ export function TeacherSelector({
   };
 
   const option = (active: boolean) =>
-    `flex w-full items-center gap-2 rounded-md border px-3 py-1.5 text-left text-sm transition ${
+    `${styles.teacherOption} flex w-full items-center gap-2 rounded-md border px-3 py-1.5 text-left transition ${
       active
         ? "border-primary bg-info-tint text-info-ink"
         : "border-line text-muted hover:bg-field"
@@ -76,13 +77,6 @@ export function TeacherSelector({
   return (
     <div ref={root} data-teacher-selector data-variant={variant} className={styles.control}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        {row.line !== null ? (
-          <span className="min-w-0 break-words text-muted">{row.line}</span>
-        ) : (
-          <span className="rounded-md border border-line px-3 py-1 text-sm text-muted">
-            {row.chip}
-          </span>
-        )}
         <button
           data-tour="standards"
           ref={toggle}
@@ -90,9 +84,11 @@ export function TeacherSelector({
           onClick={() => (expanded ? close() : setExpanded(true))}
           aria-expanded={expanded}
           aria-controls={panelId}
+          aria-label={triggerLabel}
+          title={triggerLabel}
           className={styles.trigger}
         >
-          {row.button}
+          <span className={styles.triggerText}>{triggerLabel}</span>
           <span aria-hidden className="text-sm">
             {expanded ? "▴" : "▾"}
           </span>
@@ -103,6 +99,7 @@ export function TeacherSelector({
 
       {expanded && (
         <div id={panelId} data-popover-panel className={styles.panel} style={position}>
+          {row.line && <p className={styles.note}>{row.line}</p>}
           <div className={styles.teacherColumns}>
             <div>
               <p className="text-sm font-semibold text-muted">{copy.official_heading}</p>

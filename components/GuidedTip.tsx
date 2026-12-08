@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { tipPlacement, type TipPosition } from "@/lib/tip-placement";
 import styles from "./GuidedTip.module.css";
 import { StudioPaneContext, type StudioPane } from "./StudioPaneContext";
+import { TOUR_HELP_EVENT, closeTourHelp } from "./TourLaunch";
 
 export interface TipTarget { selector: string; slot?: string; last?: boolean; pane?: StudioPane }
 interface Placement { stepId: string; host: HTMLElement | null; located: boolean; modal: boolean; position: TipPosition }
@@ -39,7 +40,7 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
 
   useLayoutEffect(() => {
     if (!active) return;
-    let marked: HTMLElement | null = null, searched = true, scrolled = false, paneRequested = false, disposed = false, previousWidth = 0, previousHeight = 0, shownFrame = 0;
+    let marked: HTMLElement | null = null, searched = true, scrolled = false, settledCorrection = false, paneRequested = false, helpRequested = false, disposed = false, previousWidth = 0, previousHeight = 0, shownFrame = 0;
     const isTyping = () => composing.current || Date.now() - lastInput.current < 1400 || ((window.visualViewport?.height ?? innerHeight) < innerHeight * .75 && document.activeElement?.matches("textarea,input,[contenteditable=true]"));
     const candidates = () => target.selector.split(",").flatMap(selector => Array.from(document.querySelectorAll<HTMLElement>(selector.trim())).filter(visible));
     const find = () => { const found = candidates(); return target.last ? found.at(-1) : found[0]; };
@@ -60,16 +61,23 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
       if (disposed) return;
       if (document.querySelector("dialog:modal")) { clearMark(); update({ ...current.current, modal: true }); return; }
       if (target.pane && revealPane && !paneRequested && !isTyping() && innerWidth < 1024) { paneRequested = true; revealPane(target.pane); }
+      if (!find() && !helpRequested && !isTyping() && /data-tour-(practice-entry|entry|resume)/.test(target.selector)) {
+        helpRequested = true;
+        window.dispatchEvent(new CustomEvent(TOUR_HELP_EVENT, { detail: { open: true } }));
+      }
       const anchor = find();
       if (!anchor) { clearMark(); update({ stepId, host: fallback.current, located: false, modal: false, position: { side: "inline" } }); return; }
       if (marked !== anchor) { clearMark(); marked = anchor; anchor.setAttribute("data-walkthrough-target", id); anchor.classList.add(styles.target); resize.current?.observe(anchor); }
       const vh = window.visualViewport?.height ?? innerHeight, vw = document.documentElement.clientWidth;
-      if (vw !== previousWidth || (vh !== previousHeight && !isTyping())) scrolled = false;
+      if (vw !== previousWidth || (vh !== previousHeight && !isTyping())) { scrolled = false; settledCorrection = false; }
       previousWidth = vw; previousHeight = vh;
       const safeTop = (document.querySelector("[data-home-navigation]")?.getBoundingClientRect().bottom ?? 56) + 12;
       const headerTarget = !!anchor.closest("[data-home-navigation]");
       let rect = anchor.getBoundingClientRect();
-      if (!headerTarget && !scrolled && !isTyping() && (rect.top < safeTop || rect.bottom > vh - 220)) {
+      // A pane reveal can settle after the first scroll. Correct once after placement commits.
+      const canAlign = !scrolled || (!settledCorrection && committed.current === current.current && committed.current.stepId === stepId);
+      if (!headerTarget && canAlign && !isTyping() && (rect.top < safeTop || rect.bottom > vh - 220)) {
+        if (scrolled) settledCorrection = true;
         scrolled = true; anchor.scrollIntoView({ block: "center", behavior: "instant" }); rect = anchor.getBoundingClientRect();
       }
       const size = { width: Math.min(320, vw - 32), height: card.current?.getBoundingClientRect().height || 240 };
@@ -80,7 +88,8 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
         return (!closed || !!closed.querySelector("summary")?.contains(node)) && getComputedStyle(node).display !== "none";
       }) : [];
       const slot = target.last ? slots.at(-1) : slots[0];
-      const host = slot ?? fallback.current;
+      // Fixed geometry is in viewport coordinates; a transformed slot ancestor is not.
+      const host = position.side === "inline" ? slot ?? fallback.current : document.body;
       const located = rect.bottom > (headerTarget ? 0 : safeTop) && rect.top < vh && (position.side !== "inline" || !!slot);
       update({ stepId, host, located, modal: false, position });
       if (position.side === "inline" && !scrolled && slot && !isTyping()) { scrolled = true; anchor.scrollIntoView({ block: "start", behavior: "instant" }); }
@@ -105,6 +114,7 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
     run();
     return () => {
       disposed = true; cancelAnimationFrame(shownFrame); clearTimeout(deadline); ready.disconnect(); modal.disconnect(); resize.current?.disconnect(); resize.current = null;
+      if (helpRequested) window.dispatchEvent(new CustomEvent(TOUR_HELP_EVENT, { detail: { open: false } }));
       window.removeEventListener("resize", run); window.removeEventListener("scroll", run, true); window.visualViewport?.removeEventListener("resize", run);
       document.removeEventListener("input", input, true); document.removeEventListener("keydown", escape); clearMark(); measure.current = () => {}; confirmShown.current = () => {};
       document.removeEventListener("compositionstart", startComposition, true); document.removeEventListener("compositionend", endComposition, true);
@@ -112,7 +122,13 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
   // stepId includes only actual UI phase/sequence, never student text.
   }, [active, target.selector, target.slot, target.last, target.pane, revealPane, stepId, id]);
 
-  useLayoutEffect(() => { committed.current = place; if (active) confirmShown.current(); }, [place, active, stepId]);
+  useLayoutEffect(() => {
+    committed.current = place;
+    if (!active) return;
+    confirmShown.current();
+    const frame = requestAnimationFrame(() => measure.current());
+    return () => cancelAnimationFrame(frame);
+  }, [place, active, stepId]);
 
   useEffect(() => () => { current.current = initial; }, []);
   const panel = active && !place.modal ? <div ref={bindCard} data-walkthrough-tip data-located={place.located} data-side={place.position.side}
@@ -144,5 +160,5 @@ export function TourResume({ visible: show, label, onShow }: { visible: boolean;
     bind();
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [show]);
-  return show && host ? createPortal(<button type="button" className={styles.resume} onClick={onShow}>{label}</button>, host) : null;
+  return show && host ? createPortal(<button type="button" className={styles.resume} onClick={() => { closeTourHelp(); onShow(); }}>{label}</button>, host) : null;
 }

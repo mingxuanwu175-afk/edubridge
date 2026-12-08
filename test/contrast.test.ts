@@ -54,6 +54,8 @@ export const PAIRS: Array<[string, string, number]> = [
   ["muted", "info-tint", 4.5],
   ["muted", "ok-tint", 4.5],
   ["muted", "unc-tint", 4.5],
+  ["card", "ink", 4.5],
+  ...["card", "field", "page"].map(bg => ["focus", bg, 3] as [string, string, number]),
 ];
 
 /** every pair below its minimum, as "theme text/bg ratio" */
@@ -83,5 +85,13 @@ describe("contrast of the design tokens", () => {
     const f = failures({ light: { ...THEMES.light, muted: "#B0B4BD" } });
     expect(f.some((x) => x.startsWith("light muted/card "))).toBe(true);
     expect(failures({ dark: { ...THEMES.dark, link: "#1769C2" } }).some((x) => x.startsWith("dark link/card "))).toBe(true);
+  });
+  it("the actual placeholder selector uses readable muted text, never the pale status token", () => {
+    expect(css).toMatch(/input::placeholder, textarea::placeholder\s*\{\s*color:\s*var\(--muted\)/);
+    for (const theme of Object.values(THEMES)) for (const bg of ["card", "field", "page"]) {
+      expect(contrast(theme.muted, theme[bg])).toBeGreaterThanOrEqual(4.5);
+    }
+    // Both pale status colours must fail; the check would catch copying the example literally.
+    for (const theme of Object.values(THEMES)) expect(contrast(theme.miss, theme.card)).toBeLessThan(4.5);
   });
 });

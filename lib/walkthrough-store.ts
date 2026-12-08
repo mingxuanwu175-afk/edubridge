@@ -58,11 +58,12 @@ export function readOrientation(scope: OrientationScope): string {
 export function parseOrientation(raw: string): { mode: WalkMode; step: string } {
   try {
     const p = JSON.parse(raw);
-    return { mode: modes.includes(p?.mode) ? p.mode : "new", step: typeof p?.step === "string" && /^[a-z-]{1,40}$/.test(p.step) ? p.step : "" };
+    const mode = modes.includes(p?.mode) ? p.mode : "new";
+    return { mode: mode === "active" && p.version !== 3 ? "collapsed" : mode, step: typeof p?.step === "string" && /^[a-z-]{1,40}$/.test(p.step) ? p.step : "" };
   } catch { return { mode: "new", step: "" }; }
 }
 export function saveOrientation(scope: OrientationScope, mode: WalkMode, step: string): void {
-  const value = JSON.stringify({ version: 2, mode, step: /^[a-z-]{1,40}$/.test(step) ? step : "" });
+  const value = JSON.stringify({ version: 3, mode, step: /^[a-z-]{1,40}$/.test(step) ? step : "" });
   orientationMemory[scope] = value;
   try { localStorage.setItem(orientationKey(scope), value); } catch { /* page memory */ }
   emit();

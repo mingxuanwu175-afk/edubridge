@@ -362,5 +362,29 @@
   "nav.chinese": {
     "en": "中文",
     "zh": "中文"
+  },
+  "polish.pickerGroup": {
+    "zh": "{letter} 部分",
+    "en": "Criterion {letter}"
+  },
+  "polish.info": {
+    "zh": "说明",
+    "en": "Info"
+  },
+  "polish.practiceNotes": {
+    "zh": "练习材料",
+    "en": "Practice notes"
+  },
+  "polish.hidePracticeNotes": {
+    "zh": "收起材料",
+    "en": "Hide notes"
+  },
+  "polish.help": {
+    "zh": "帮助与引导",
+    "en": "Help and walkthrough"
+  },
+  "polish.readyTitle": {
+    "zh": "本次会检查的内容",
+    "en": "What this check covers"
   }
 }

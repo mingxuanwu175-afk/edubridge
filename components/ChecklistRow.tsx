@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { ChecklistRowVM } from "@/lib/types";
 import { checklistRowRationale, labelOnlyLines } from "@/lib/rowtext";
 import { EvidenceLine } from "./EvidenceLine";
+import styles from "./Workspace.module.css";
 
 interface Props {
   row: ChecklistRowVM;
@@ -81,7 +82,7 @@ function SubElementDots({ subElements, named = false }: { subElements: Checklist
                   : "border border-line"
               }`}
             />
-            <span className="text-sm text-muted">{se.label}</span>
+            <span className="text-[13px] text-muted">{se.label}</span>
           </span>
         ))}
       </span>
@@ -135,23 +136,20 @@ export function ChecklistRow({
     <li
       data-tour="checkpoint"
       data-tour-point={row.pointId}
-      className={`row-reveal rounded-xl border  px-4 py-3 transition-colors ${
-        active
-          ? "border-line bg-info-tint"
-          : "border-line bg-card"
-      }`}
+      data-active={active}
+      className={`row-reveal ${styles.checkpointRow}`}
       style={{ animationDelay: `${revealDelayMs}ms` }}
     >
       <details open={!satisfied}>
-        <summary className="flex min-h-11 cursor-pointer items-start gap-3">
+        <summary className={styles.checkpointSummary}>
           <StatusGlyph status={row.status} />
           <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-1">
-            {!satisfied && onPick ? <button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); onPick(row.pointId); }} className="min-h-11 text-left font-semibold text-ink">{row.name}</button> : <span className="font-semibold text-ink">{row.name}</span>}
-            <span className={`text-sm ${satisfied ? "text-ok-ink" : skipped ? "text-unc-ink" : "text-muted"}`}>{row.statusLabel}</span>
+            {!satisfied && onPick ? <button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); onPick(row.pointId); }} className={styles.checkpointName}>{row.name}</button> : <span className={styles.checkpointName}>{row.name}</span>}
+            <span className={`${styles.checkpointStatus} ${satisfied ? "text-ok-ink" : skipped ? "text-unc-ink" : "text-muted"}`}>{row.statusLabel}</span>
             <SubElementDots subElements={row.subElements} named={dotNames} />
           </span>
         </summary>
-        <div className="mt-2 pl-8">
+        <div className={styles.checkpointDetails}>
           {!satisfied && !skipped && rowRationale && (
             <p className="mt-1 text-sm leading-relaxed text-muted">
               {rowRationale}
@@ -169,7 +167,7 @@ export function ChecklistRow({
             </p>
           ))}
           {satisfied && row.evidenceQuote && (
-            <p className="mt-1 text-sm leading-relaxed text-muted">
+            <p className={styles.evidenceQuote}>
               <EvidenceLine
                 template={evidenceLineTemplate}
                 quoteTemplate={quoteTemplate}
@@ -203,7 +201,7 @@ export function ChecklistRow({
             <button
               type="button"
               onClick={() => onPick(row.pointId)}
-              className="mt-1 text-sm font-bold text-link underline-offset-2 hover:underline"
+              className={styles.checkpointAction}
             >
               {skippedAction}
             </button>

@@ -63,13 +63,13 @@ import { scopedKey } from "@/lib/tutorial-storage";
 import { clearGuidedPractice } from "@/lib/walkthrough-store";
 import { MetadataSync } from "./MetadataSync";
 import { TutorialGuide } from "./TutorialGuide";
-import { TutorialInvitation } from "./TutorialInvitation";
 import { OrientationTour, type OrientationStep } from "./OrientationTour";
 import { tabTitleFor } from "@/lib/tab-title";
 import { useStudioDraft } from "./useStudioDraft";
 import { usePageLanguage } from "./usePageLanguage";
 import { StudioPaneContext, type StudioPane } from "./StudioPaneContext";
 import { clearStudioDraftBuffers } from "@/lib/studio-draft";
+import { stripBoardPrefix } from "@/lib/home";
 import { useUsage } from "@/hooks/useUsage";
 import { PAGE, track } from "@/lib/track";
 import styles from "./Workspace.module.css";
@@ -443,11 +443,11 @@ function QuickCheckScreenBody({
     <div data-check-workspace data-mobile-tab={mobileTab} lang={state.lang} className={styles.workspace}>
       <MetadataSync lang={state.lang} title={tutorial ? `EduBridge — ${refresh["tutorial.entry"]}` : chrome[state.lang].metadata.title} description={tutorial ? refresh["meta.tutorial"] : chrome[state.lang].metadata.description} />
       <header className={styles.studioHeader}>
-        <div className={styles.headerLeft}><BoardPicker compact copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} explainLabel={ui.explain.picker_link} /><h1>{title}</h1></div>
+        <div className={styles.headerLeft}><BoardPicker compact copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} explainLabel={ui.explain.picker_link} groupLabel={refresh["polish.pickerGroup"]} /><h1>{stripBoardPrefix(title)}</h1></div>
         <div className={styles.headerRight}>
           {!tutorial && <div data-standard-selector><TeacherSelector copy={ui.selector} catalog={teacherCatalog} selection={selection} notListed={notListed} noPack={noPack} variant="chip" onChoose={choose} onNotListed={chooseNotListed} /></div>}
           <a className="btn btn-ghost" href={explainHref(board, state.lang)}>{ui.explain.picker_link}</a>
-          {!tutorial && <><OrientationTour scope="workspace" copy={refresh} steps={orientationSteps} refreshKey={`${state.phase}:${state.seq}`} /><TutorialInvitation compact lang={state.lang} copy={refresh} /></>}
+          {!tutorial && <OrientationTour scope="workspace" copy={refresh} steps={orientationSteps} refreshKey={`${state.phase}:${state.seq}`} />}
         </div>
       </header>
       <IntegrityNotice title={ui.integrity.title} body={ui.integrity.body} positioning={ui.integrity.positioning} compact showPositioning />
@@ -500,6 +500,7 @@ function QuickCheckScreenBody({
                 : {})}
               canScan={canScan}
               scanLabel={view ? ui.submit.final_scan_button : ui.input.scan_button}
+              scanPrimary={inSummary || !(starter?.variant === "ask" || (active.priority && active.question && !activeParked))}
               value={workbench.workingDraft}
               // A2 fix round 2, L1: worked out from the draft against this board's cap, not
               // read from the session, which a tab open across the deploy saved against 4,000
@@ -519,8 +520,14 @@ function QuickCheckScreenBody({
           <div className={styles.coachingPane}>
             {workbench.resultsStale && <div className={styles.staleNotice} role="status"><h2>{refresh["studio.previousResults"]}</h2><p>{refresh["studio.changed"]}</p></div>}
             {state.phase === "scanning" && <ScanningStages stages={[ui.scanning.stage_reading, ui.scanning.stage_checking, ui.scanning.stage_preparing]} />}
-            {!view && <section data-studio-pane="coach" id="workspace-question" className={styles.readyCard}><h2>{ui.explain.picker_link}</h2><p>{subtitle}</p></section>}
-            {!view && <aside data-studio-pane="checklist" id="workspace-checklist" className={styles.previewChecklist}><ul>{chrome[state.lang].previewCheckpoints.map(point => <li key={point.id}><span aria-hidden="true" />{point.name}</li>)}</ul></aside>}
+            {!view && <aside className={styles.readyInspector}>
+              <section data-studio-pane="coach" id="workspace-question" className={styles.readyCard}>
+                <h2>{refresh["polish.readyTitle"]}</h2><p>{subtitle}</p>
+              </section>
+              <section data-studio-pane="checklist" id="workspace-checklist" className={styles.previewChecklist}>
+                <ol>{chrome[state.lang].previewCheckpoints.map((point, index) => <li key={point.id}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{point.name}</span></li>)}</ol>
+              </section>
+            </aside>}
         {panel === "workbench" && !inSummary && images && imageTray.tray.length === 0 && (state.scanInput?.hasImages || !state.scannedText?.trim() ||
           view?.rows.some(row => row.evidenceImage || row.evidenceImages)) && (
           <p className="text-sm text-muted">{images.copy.memory_note}</p>
