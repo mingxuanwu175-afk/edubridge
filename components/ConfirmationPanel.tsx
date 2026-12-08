@@ -2,9 +2,10 @@ interface Props {
   text: string; // preset cognitive-confirmation copy: what was done right + why the rubric cares
   continueLabel: string;
   onContinue: () => void;
+  primary?: boolean;
 }
 
-export function ConfirmationPanel({ text, continueLabel, onContinue }: Props) {
+export function ConfirmationPanel({ text, continueLabel, onContinue, primary = true }: Props) {
   const [headline, ...rest] = text.split("\n");
   return (
     <section data-tour="feedback" className="confirm-pop card p-5">
@@ -17,7 +18,7 @@ export function ConfirmationPanel({ text, continueLabel, onContinue }: Props) {
       <button
         type="button"
         onClick={onContinue}
-        className="btn btn-primary mt-4"
+        className={`btn ${primary ? "btn-primary" : "btn-secondary"} mt-4`}
       >
         {continueLabel}
       </button>

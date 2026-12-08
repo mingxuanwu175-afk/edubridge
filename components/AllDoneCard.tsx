@@ -7,6 +7,7 @@ interface Props {
   teacherOpen: boolean;
   summaryLabel: string;
   onOpenSummary: () => void;
+  primary?: boolean;
 }
 
 /**
@@ -17,7 +18,7 @@ interface Props {
  * It says only what is guaranteed and defers to the teacher's open questions;
  * when its line points at the Summary it carries the button that opens it.
  */
-export function AllDoneCard({ done, teacherOpen, summaryLabel, onOpenSummary }: Props) {
+export function AllDoneCard({ done, teacherOpen, summaryLabel, onOpenSummary, primary = true }: Props) {
   return (
     <section
       className={
@@ -46,7 +47,7 @@ export function AllDoneCard({ done, teacherOpen, summaryLabel, onOpenSummary }: 
           <button
             type="button"
             onClick={onOpenSummary}
-            className="btn btn-primary"
+            className={`btn ${primary ? "btn-primary" : "btn-secondary"}`}
           >
             {summaryLabel}
           </button>

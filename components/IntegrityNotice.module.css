@@ -1,6 +1,6 @@
 .notice { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 .notice svg { width: 19px; height: 19px; color: var(--secondary-ink); flex: 0 0 auto; }
-.positioning { flex: 1 1 240px; }
+.positioning { flex: 1 1 240px; color: var(--ink); }
 .notice summary { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; gap: 6px; cursor: pointer; color: var(--link); font-weight: 500; }
 .notice summary::after { content: "+"; font-size: 18px; }
 .notice details[open] { flex: 1 1 100%; }

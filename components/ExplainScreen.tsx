@@ -138,7 +138,7 @@ export function ExplainScreen({ v }: { v: ExplainView }) {
 
           {v.checked && (
             <div className={styles.endAction}>
-              <a href={boardHref(v.id, v.lang)} className="btn btn-primary" data-explain-start>{v.startLabel}</a>
+              <a href={boardHref(v.id, v.lang)} className="btn btn-secondary" data-explain-start>{v.startLabel}</a>
             </div>
           )}
           <footer className={styles.pageFooter}>

@@ -37,6 +37,7 @@ export function TeacherItems({
   answerPlaceholder,
   onSubmitAnswer,
   submitDisabled = false,
+  answerPrimary = true,
 }: {
   items: TeacherItemVM[];
   teacher: TeacherSlice;
@@ -55,6 +56,7 @@ export function TeacherItems({
   answerPlaceholder: string;
   onSubmitAnswer: (itemId: string, text: string) => void;
   submitDisabled?: boolean;
+  answerPrimary?: boolean;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   // One teacher answer in flight at a time: a second one would make the first
@@ -118,6 +120,7 @@ export function TeacherItems({
                       </button>
                       {open === item.id && item.question && (
                         <TeacherQuestionCard
+                          primary={answerPrimary}
                           stem={item.question.text}
                           inAnswerLabel={inAnswerLabel}
                           inAnswerLineTemplate={inAnswerLineTemplate}

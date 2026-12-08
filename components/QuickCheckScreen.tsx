@@ -323,6 +323,7 @@ function QuickCheckScreenBody({
   };
   const teacherBlock = (items: typeof teacherItems) => (
     <TeacherItems
+      answerPrimary={false}
       items={items}
       teacher={state.teacher}
       lang={state.lang}
@@ -390,6 +391,11 @@ function QuickCheckScreenBody({
   // A2 fix round 1, U8: the main panel waits for the restore check, so a saved
   // session is not preceded by a frame of empty paste screen.
   const panel = mainPanel(workbench.ready, state.phase, state.scanOrigin);
+  // Match studioResultsStale's full-text source; a retry lock is not an edit.
+  // Only suppress duplicate edited-copy where the existing degraded banner renders.
+  const draftTextChanged = workbench.workingDraft !== (state.scanInput?.text ?? state.draft);
+  const unchangedDegradedDraft = panel === "workbench" && view?.degraded === true &&
+    !draftTextChanged;
 
   // The server stopped questioning this point for this generation (fix
   // round 2, item 9) — a DERIVED state, never a PointStatus. A fresh scan
@@ -410,6 +416,7 @@ function QuickCheckScreenBody({
     state.phase === "revise" && view ? reviseOpenNote(state.answers, state.boardSubElements, view.rows) : null;
   // P5: five session-wide attempts float the Summary entry up to a primary action.
   const totalAttempts = Object.values(state.answers).reduce((s, a) => s + a.length, 0);
+  const summaryPrimary = totalAttempts >= 5;
   const checklistLabel = view ? fillTemplate(ui.checklist.progress_template, { satisfied: view.satisfiedCount, total: view.totalCount }) : ui.fixnext.question_label;
   const orientationSteps: OrientationStep[] = [
     { id: "standards", title: ui.selector.official_heading, body: refresh["tour.standards"], target: { selector: '[data-tour="standards"]', slot: '[data-tour-slot="standards"]' } },
@@ -500,7 +507,7 @@ function QuickCheckScreenBody({
                 : {})}
               canScan={canScan}
               scanLabel={view ? ui.submit.final_scan_button : ui.input.scan_button}
-              scanPrimary={inSummary || !(starter?.variant === "ask" || (active.priority && active.question && !activeParked))}
+              scanPrimary={inSummary || !view || (!summaryPrimary && !(starter?.variant === "ask" || (active.priority && active.question && !activeParked)))}
               value={workbench.workingDraft}
               // A2 fix round 2, L1: worked out from the draft against this board's cap, not
               // read from the session, which a tab open across the deploy saved against 4,000
@@ -518,7 +525,7 @@ function QuickCheckScreenBody({
             </fieldset>
           </section>
           <div className={styles.coachingPane}>
-            {workbench.resultsStale && <div className={styles.staleNotice} role="status"><h2>{refresh["studio.previousResults"]}</h2><p>{refresh["studio.changed"]}</p></div>}
+            {workbench.resultsStale && state.phase !== "scanning" && !unchangedDegradedDraft && <div className={styles.staleNotice} role="status"><h2>{refresh["studio.previousResults"]}</h2><p>{draftTextChanged ? refresh["studio.changed"] : ui.submit.final_scan_button}</p></div>}
             {state.phase === "scanning" && <ScanningStages stages={[ui.scanning.stage_reading, ui.scanning.stage_checking, ui.scanning.stage_preparing]} />}
             {!view && <aside className={styles.readyInspector}>
               <section data-studio-pane="coach" id="workspace-question" className={styles.readyCard}>
@@ -619,6 +626,7 @@ function QuickCheckScreenBody({
               />
             ) : state.phase === "confirmed" && confirmation ? (
               <ConfirmationPanel
+                primary={!summaryPrimary}
                 text={confirmation}
                 // Persona fix round 2026-12-04c, item 5: the button said "Back to the checklist"
                 // and the next thing on screen was the next question. It says what it does:
@@ -660,7 +668,7 @@ function QuickCheckScreenBody({
                   <button
                     type="button"
                     onClick={openSummary}
-                    className="btn btn-primary"
+                    className={`btn ${summaryPrimary ? "btn-secondary" : "btn-primary"}`}
                   >
                     {ui.parked.summary_button}
                   </button>
@@ -694,7 +702,7 @@ function QuickCheckScreenBody({
                       setStudentMoved(true);
                       dispatch({ type: "ACK_REVISE" });
                     }}
-                    className="btn btn-primary"
+                    className={`btn ${summaryPrimary ? "btn-secondary" : "btn-primary"}`}
                   >
                     {reviseCard.button}
                   </button>
@@ -715,6 +723,7 @@ function QuickCheckScreenBody({
               // F8 (PRD 4.3): the short draft's one question. Its answer goes into the draft and the
               // whole draft is scanned again; no other checkpoint, no setting aside.
               <FixNextCard
+                primary={!summaryPrimary}
                 submitDisabled={workbench.resultsStale || workbench.scanPending}
                 priority={starter.priority}
                 question={starter.question}
@@ -739,6 +748,7 @@ function QuickCheckScreenBody({
             ) : starter?.variant === "after" ? (
               // F8: already asked once and still short: no second question, only "edit the draft"
               <FixNextCard
+                primary={!summaryPrimary}
                 submitDisabled={workbench.resultsStale || workbench.scanPending}
                 priority={view.priority ?? { pointId: "", name: "", why: "", estimatedMinutes: 0 }}
                 question={null}
@@ -762,6 +772,7 @@ function QuickCheckScreenBody({
               />
             ) : active.priority ? (
               <FixNextCard
+                primary={!summaryPrimary}
                 submitDisabled={workbench.resultsStale || workbench.scanPending}
                 priority={active.priority}
                 previousFeedback={lastAnswerFeedbackFor(state, active.priority.pointId) ? { label: refresh["feedback.previous"], text: lastAnswerFeedbackFor(state, active.priority.pointId)![state.lang] } : null}
@@ -827,6 +838,7 @@ function QuickCheckScreenBody({
                 });
                 return (
                   <AllDoneCard
+                    primary={!summaryPrimary}
                     done={done}
                     teacherOpen={teacherOpen}
                     summaryLabel={ui.parked.summary_button}
@@ -973,7 +985,7 @@ function QuickCheckScreenBody({
                     type="button"
                     onClick={openSummary}
                     className={
-                      totalAttempts >= 5
+                      summaryPrimary
                         ? "btn btn-primary"
                         : "text-sm font-bold text-link underline-offset-2 hover:underline"
                     }

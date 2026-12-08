@@ -6,6 +6,7 @@ import { DEFAULT_BOARD, homeHref, misconceptionsHref, portfolioHref } from "@/li
 import { PAGE_LANGUAGE_EVENT, pageLanguageHref, type PageLanguageDetail } from "@/lib/ui-navigation";
 import styles from "./HomeNavigation.module.css";
 import { TOUR_HELP_EVENT, TourEntryIcon } from "./TourLaunch";
+import { useUIPresence } from "./UIInteraction";
 
 type NavCopy = { label: string; ariaLabel: string; overview?: string; portfolio?: string; pitfalls?: string; menu?: string; closeMenu?: string; primary?: string; language?: string; english?: string; chinese?: string; practice?: string; help?: string };
 export type HomeNavigationCopy = Record<"en" | "zh", NavCopy>;
@@ -17,6 +18,7 @@ const serverHydrated = () => false;
 export function HomeMark({ lang, copy, pathname = "/", board = null }: { lang: "en" | "zh"; copy: NavCopy; pathname?: string; board?: NavBoard | null }) {
   const root = useRef<HTMLElement>(null), menuButton = useRef<HTMLButtonElement>(null), helpButton = useRef<HTMLButtonElement>(null);
   const [menu, setMenu] = useState<"navigation" | "help" | null>(null);
+  const navigationPresent = useUIPresence(menu === "navigation"), helpPresent = useUIPresence(menu === "help");
   const helpId = useId();
   // A portal must wait for this exact Suspense header to hydrate, including replacements.
   const hydrated = useSyncExternalStore(subscribeHydration, clientHydrated, serverHydrated);
@@ -71,14 +73,14 @@ export function HomeMark({ lang, copy, pathname = "/", board = null }: { lang: "
         </button>
       </div>
     </div>
-    <nav hidden={menu !== "navigation"} id="global-navigation-menu" data-navigation-panel className={styles.mobileNav} aria-label={copy.primary}>
+    <nav hidden={!navigationPresent} data-ui-open={menu === "navigation"} inert={menu !== "navigation"} aria-hidden={menu !== "navigation"} id="global-navigation-menu" data-navigation-panel className={styles.mobileNav} aria-label={copy.primary}>
       {links}
       <div className={styles.mobileLanguages} role="group" aria-label={copy.language}>
         <button type="button" aria-pressed={lang === "en"} onClick={() => { changeLanguage("en"); close(true); }}>{copy.english}</button>
         <button type="button" aria-pressed={lang === "zh"} onClick={() => { changeLanguage("zh"); close(true); }}>{copy.chinese}</button>
       </div>
     </nav>
-    <div hidden={menu !== "help"} id={helpId} data-help-panel className={styles.helpPanel} role="group" aria-label={copy.help ?? copy.practice}>
+    <div hidden={!helpPresent} data-ui-open={menu === "help"} inert={menu !== "help"} aria-hidden={menu !== "help"} id={helpId} data-help-panel className={styles.helpPanel} role="group" aria-label={copy.help ?? copy.practice}>
       <div className={styles.scopeActions}>
         <div data-tour-launch data-tour-host-ready={hydrated ? "true" : undefined} />
         <div data-tour-resume data-tour-host-ready={hydrated ? "true" : undefined} />

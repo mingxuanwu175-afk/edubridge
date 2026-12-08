@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { useAnchoredPanel } from "./useAnchoredPanel";
 import styles from "./Popover.module.css";
+import { useUIPresence } from "./UIInteraction";
 import type { UiCopy } from "@/lib/types";
 import { noPackTag, selectSchool, selectorRow, type TeacherCatalogVM, type TeacherSelection } from "@/lib/teacher-view";
 
@@ -42,6 +43,7 @@ export function TeacherSelector({
   onNotListed: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const present = useUIPresence(expanded);
   const panelId = useId();
   const toggle = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -97,8 +99,8 @@ export function TeacherSelector({
       </div>
       {noPack && <p className={styles.note}>{copy.no_pack}</p>}
 
-      {expanded && (
-        <div id={panelId} data-popover-panel className={styles.panel} style={position}>
+      {present && (
+        <div id={panelId} data-popover-panel data-ui-open={expanded} inert={!expanded} aria-hidden={!expanded} className={styles.panel} style={position}>
           {row.line && <p className={styles.note}>{row.line}</p>}
           <div className={styles.teacherColumns}>
             <div>

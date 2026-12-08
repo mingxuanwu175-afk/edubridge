@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Override Tailwind's shared hover variant, including every existing utility. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { @slot; }
+  }
+}
+
 :root {
   --home-nav-height: 56px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -206,9 +213,6 @@ html { scroll-padding-top: calc(var(--home-nav-height) + 16px); }
   text-decoration: none;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms var(--ease-out), box-shadow 140ms ease;
-  &:active:not(:disabled) {
-    transform: scale(0.97);
-  }
   &:disabled {
     background: var(--field);
     color: var(--miss);
@@ -333,5 +337,30 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html body :is(button, a, [data-popover-panel], [data-help-panel], [data-navigation-panel], [data-walkthrough-tip]) { animation: none; transition: none; }
-  html body :is(button, a):active { transform: none; }
+}
+
+/* The nearest actual control owns press paint; nested controls never double-scale.
+   Individual scale leaves positioning transforms and text-flow geometry intact. */
+html[data-ui-input="pointer"] body [data-ui-control] {
+  transition: scale 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+html[data-ui-input="pointer"] body [data-ui-control][data-ui-pressed="true"]:active { scale: .97; }
+html[data-ui-input="keyboard"] body :is(button, summary, [role="button"], [role="tab"], [data-ui-control], :focus-visible) { transition: none; }
+html[data-ui-input="keyboard"] :is(.row-reveal, .row-check, .confirm-pop, .walk-fade, .walk-strike, .walk-stamp) { animation: none; }
+
+/* Only opted-in paint layers use presence; their top/left layout is untouched. */
+[data-ui-open="false"] { opacity: 0; pointer-events: none; }
+html[data-ui-input="pointer"] [data-ui-open] { transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out); }
+html[data-ui-input="pointer"] [data-ui-open="false"] { transform: translateY(var(--popover-shift, 4px)) scale(.97); transition-duration: 120ms; }
+@starting-style {
+  html[data-ui-input="pointer"] [data-ui-open="true"] { opacity: 0; transform: translateY(var(--popover-shift, 4px)) scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body [data-ui-control] { scale: 1; transition: none; }
+  html[data-ui-input="pointer"] body [data-ui-control][data-ui-pressed="true"]:active { scale: 1; transition: none; }
+  html[data-ui-input="pointer"] [data-ui-open] { transition: none; }
+  html[data-ui-input="pointer"] [data-ui-open="false"] { transform: none; }
+  @starting-style {
+    html[data-ui-input="pointer"] [data-ui-open="true"] { opacity: 1; transform: none; }
+  }
 }

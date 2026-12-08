@@ -7,6 +7,7 @@ import { getUiCopy } from "@/content/registry";
 import { buildHomeChrome } from "@/lib/home-chrome";
 import { refreshCopy } from "@/lib/ui-refresh-copy";
 import { HomeMark, HomeNavigation } from "@/components/HomeNavigation";
+import { UIInteraction } from "@/components/UIInteraction";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--font-mono-code", subsets: ["latin"], weight: "variable", display: "swap" });
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
+        <UIInteraction />
         <Suspense fallback={<HomeMark lang="en" copy={copy.en} />}>
           <HomeNavigation copy={copy} boards={boards} />
         </Suspense>

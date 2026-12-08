@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 · 十Skill复核纯UI收口（本地验收完成，待独立预览）
+
+保原P5五次时整理主蓝，统一指针按压/键盘即时/fine-hover，并以真实锚点原点和可中断退出展示收口菜单、浮层与导览。并修正320英文选择器、长承诺色对、讲解末端重复强调及未改稿重试的误导提示。业务/判断/题文/数据保持；统一验收通道已完成本地离线门和八项实页核验。原consistency的合同冲突/测量边界逐项留FAIL记录，不称全绿；本轮未调用真实模型、未上线。
+
 All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapore.
 
 ## Unreleased (post-★2 product-owner rulings)

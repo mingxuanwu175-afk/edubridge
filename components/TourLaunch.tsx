@@ -9,7 +9,8 @@ export function closeTourHelp() {
   document.querySelector<HTMLElement>("[data-tour-help-toggle]")?.focus({ preventScroll: true });
 }
 export function focusTourLauncher(entry: HTMLElement | null) {
-  const target = entry?.getClientRects().length ? entry : document.querySelector<HTMLElement>("[data-tour-help-toggle]");
+  // A guide cleanup may close its auto-opened help menu in this same commit.
+  const target = entry?.getClientRects().length && !entry.closest("[hidden], [inert], [data-help-panel]") ? entry : document.querySelector<HTMLElement>("[data-tour-help-toggle]");
   target?.focus({ preventScroll: true });
 }
 

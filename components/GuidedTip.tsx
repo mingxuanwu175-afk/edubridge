@@ -6,11 +6,12 @@ import { tipPlacement, type TipPosition } from "@/lib/tip-placement";
 import styles from "./GuidedTip.module.css";
 import { StudioPaneContext, type StudioPane } from "./StudioPaneContext";
 import { TOUR_HELP_EVENT, closeTourHelp } from "./TourLaunch";
+import { useUIPresence } from "./UIInteraction";
 
 export interface TipTarget { selector: string; slot?: string; last?: boolean; pane?: StudioPane }
 interface Placement { stepId: string; host: HTMLElement | null; located: boolean; modal: boolean; position: TipPosition }
 const initial: Placement = { stepId: "", host: null, located: false, modal: false, position: { side: "inline" } };
-function visible(element: HTMLElement): boolean { const r = element.getBoundingClientRect(); return !!element.getClientRects().length && r.width > 0 && r.height > 0; }
+function visible(element: HTMLElement): boolean { const r = element.getBoundingClientRect(); return !element.closest("[hidden], [inert]") && !!element.getClientRects().length && r.width > 0 && r.height > 0; }
 
 /** Both ordinary introductions and practice use this one non-modal anchor implementation. */
 export function GuidedTip({ active, target, stepId, title, body, waiting, children, onHide, onShown }: {
@@ -21,6 +22,8 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
   const revealPane = useContext(StudioPaneContext);
   const fallback = useRef<HTMLDivElement>(null), card = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<Placement>(initial);
+  const shown = active && !place.modal;
+  const present = useUIPresence(shown);
   const current = useRef(place), measure = useRef<() => void>(() => {}), resize = useRef<ResizeObserver | null>(null);
   const committed = useRef(place), confirmShown = useRef<() => void>(() => {});
   const callbacks = useRef({ onHide, onShown });
@@ -80,10 +83,10 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
         if (scrolled) settledCorrection = true;
         scrolled = true; anchor.scrollIntoView({ block: "center", behavior: "instant" }); rect = anchor.getBoundingClientRect();
       }
-      const size = { width: Math.min(320, vw - 32), height: card.current?.getBoundingClientRect().height || 240 };
+      const size = { width: Math.min(320, vw - 32), height: card.current?.offsetHeight || 240 };
       const position = tipPlacement(rect, { width: vw, height: vh, safeTop, headerTarget }, size);
       const slots = target.slot ? Array.from(document.querySelectorAll<HTMLElement>(target.slot)).filter(node => {
-        if (node.closest("[hidden], fieldset[disabled]")) return false;
+        if (node.closest("[hidden], [inert], fieldset[disabled]")) return false;
         const closed = node.closest("details:not([open])");
         return (!closed || !!closed.querySelector("summary")?.contains(node)) && getComputedStyle(node).display !== "none";
       }) : [];
@@ -98,7 +101,7 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
     measure.current = run;
     resize.current = new ResizeObserver(run);
     const ready = new MutationObserver(run);
-    ready.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open", "hidden", "data-mobile-tab"] });
+    ready.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open", "hidden", "inert", "data-mobile-tab"] });
     // Waiting is bounded. Later real state changes or Show tips create a fresh attempt.
     const deadline = setTimeout(() => { searched = false; ready.disconnect(); run(); }, 3500);
     const input = () => { lastInput.current = Date.now(); };
@@ -131,7 +134,7 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
   }, [place, active, stepId]);
 
   useEffect(() => () => { current.current = initial; }, []);
-  const panel = active && !place.modal ? <div ref={bindCard} data-walkthrough-tip data-located={place.located} data-side={place.position.side}
+  const panel = present ? <div ref={bindCard} data-walkthrough-tip data-ui-open={shown} inert={!shown} aria-hidden={!shown} data-located={place.located} data-side={place.position.side}
     className={`${styles.tip} ${place.position.side === "inline" ? styles.inline : styles.fixed}`}
     style={place.position.side === "inline" ? undefined : { top: place.position.top, left: place.position.left, "--tour-arrow": `${place.position.arrow}px` } as CSSProperties}
     role="region" aria-labelledby={`${id}-title`}>

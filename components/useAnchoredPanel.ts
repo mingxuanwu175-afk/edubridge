@@ -10,7 +10,12 @@ export function useAnchoredPanel(open: boolean, root: RefObject<HTMLElement | nu
   useLayoutEffect(() => {
     if (!open || !trigger.current) return;
     const measure = () => {
-      const rect = trigger.current?.getBoundingClientRect(); if (!rect) return;
+      const element = trigger.current; if (!element) return;
+      const painted = element.getBoundingClientRect();
+      // Pointer press scales paint only; placement uses the unscaled layout box.
+      const widthAtRest = element.offsetWidth, heightAtRest = element.offsetHeight;
+      const centerX = painted.left + painted.width / 2, centerY = painted.top + painted.height / 2;
+      const rect = { left: centerX - widthAtRest / 2, right: centerX + widthAtRest / 2, top: centerY - heightAtRest / 2, bottom: centerY + heightAtRest / 2 };
       const vw = document.documentElement.clientWidth, vh = window.visualViewport?.height ?? innerHeight;
       const safeTop = (document.querySelector("[data-home-navigation]")?.getBoundingClientRect().bottom ?? 64) + 8;
       if (rect.bottom < safeTop || rect.top > vh) { latestClose.current(false); return; }
@@ -18,7 +23,9 @@ export function useAnchoredPanel(open: boolean, root: RefObject<HTMLElement | nu
       const below = vh - rect.bottom - 24, above = rect.top - safeTop - 8;
       const upward = below < 200 && above > below;
       const maxHeight = Math.max(0, Math.min(560, upward ? above : below));
-      setPosition({ width, left: Math.max(16, Math.min(vw - width - 16, requestedWidth > 400 ? rect.right - width : rect.left)), top: upward ? Math.max(safeTop, rect.top - maxHeight - 8) : Math.max(safeTop, rect.bottom + 8), maxHeight, visibility: "visible" });
+      const left = Math.max(16, Math.min(vw - width - 16, requestedWidth > 400 ? rect.right - width : rect.left));
+      const originX = Math.max(0, Math.min(width, (rect.left + rect.right) / 2 - left));
+      setPosition({ width, left, top: upward ? Math.max(safeTop, rect.top - maxHeight - 8) : Math.max(safeTop, rect.bottom + 8), maxHeight, visibility: "visible", "--popover-origin": `${originX}px ${upward ? "100%" : "0px"}`, "--popover-shift": upward ? "-4px" : "4px" } as CSSProperties);
     };
     measure(); window.addEventListener("resize", measure); window.addEventListener("scroll", measure, true);
     window.visualViewport?.addEventListener("resize", measure);

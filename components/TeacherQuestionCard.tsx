@@ -19,6 +19,7 @@ export function TeacherQuestionCard({
   submitLabel,
   busy,
   submitDisabled = false,
+  primary = true,
   notice,
   onSubmit,
 }: {
@@ -31,6 +32,7 @@ export function TeacherQuestionCard({
   submitLabel: string;
   busy: boolean;
   submitDisabled?: boolean;
+  primary?: boolean;
   /** C31 (not confirmed) or C33 (could not be checked), from the last try */
   notice: string | null;
   onSubmit: (text: string) => void;
@@ -63,7 +65,7 @@ export function TeacherQuestionCard({
         onClick={() => onSubmit(text)}
         // an empty answer is never sent (addendum 三.1)
         disabled={busy || submitDisabled || text.trim().length === 0}
-        className="mt-2 btn btn-primary"
+        className={`mt-2 btn ${primary ? "btn-primary" : "btn-secondary"}`}
       >
         {submitLabel}
       </button>

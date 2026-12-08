@@ -98,7 +98,6 @@
 .offButton svg { flex: 0 0 14px; }
 .board[data-current="true"] .openBoard { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
 .boardActions :is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.openBoard:active, .offButton:active { transform: scale(.97); }
 .offNote { margin: 8px 0 2px 36px; padding: 8px 12px; border-radius: 8px; background: var(--field); color: var(--secondary-ink); font-size: .8125rem; line-height: 1.55; }
 .offNote[hidden] { display: none; }
 
@@ -151,5 +150,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .board, .boardActions :is(a, button) { transition: none; }
-  .openBoard:active, .offButton:active { transform: none; }
 }

@@ -27,6 +27,7 @@ interface Props {
   studentMoved: boolean;
   answerDraft: string;
   busy: boolean;
+  primary?: boolean;
   submitDisabled?: boolean;
   onAnswerChange: (text: string) => void;
   onSubmit: () => void;
@@ -63,6 +64,7 @@ export function FixNextCard({
   studentMoved,
   answerDraft,
   busy,
+  primary = true,
   submitDisabled = false,
   onAnswerChange,
   onSubmit,
@@ -150,7 +152,7 @@ export function FixNextCard({
               type="button"
               onClick={onSubmit}
               disabled={busy || submitDisabled || answerDraft.trim().length === 0}
-              className="btn btn-primary"
+              className={`btn ${primary ? "btn-primary" : "btn-secondary"}`}
             >
               {busy ? "…" : fixButtonText}
             </button>
@@ -186,7 +188,7 @@ export function FixNextCard({
         <button
           type="button"
           onClick={onEditDraft}
-          className="mt-4 btn btn-primary"
+          className={`mt-4 btn ${primary ? "btn-primary" : "btn-secondary"}`}
         >
           {reviseAction}
         </button>
