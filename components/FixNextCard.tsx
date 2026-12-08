@@ -26,6 +26,7 @@ interface Props {
   studentMoved: boolean;
   answerDraft: string;
   busy: boolean;
+  submitDisabled?: boolean;
   onAnswerChange: (text: string) => void;
   onSubmit: () => void;
   /** F8: absent on the short draft's one question, where there is no other checkpoint to pick */
@@ -61,6 +62,7 @@ export function FixNextCard({
   studentMoved,
   answerDraft,
   busy,
+  submitDisabled = false,
   onAnswerChange,
   onSubmit,
   onToggleGapPicker,
@@ -93,11 +95,11 @@ export function FixNextCard({
   return (
     <section className="card p-5">
       {recommendLabel !== null && (
-        <p className="text-sm font-extrabold uppercase tracking-wide text-link">
+        <p className="text-sm font-semibold text-link">
           {recommendLabel}
         </p>
       )}
-      <h2 className="mt-1 text-lg font-extrabold text-ink">
+      <h2 className="mt-1 text-lg font-semibold text-ink">
         {priority.name}
       </h2>
       <p className="mt-1 text-sm text-muted">
@@ -108,7 +110,7 @@ export function FixNextCard({
 
       {question ? (
         <>
-          <p className="mt-4 text-sm font-extrabold uppercase tracking-wide text-muted">
+          <p className="mt-4 text-sm font-semibold text-muted">
             {questionLabel}
           </p>
           <p id={`${id}-question`} data-question-stem className="mt-1 text-xl font-semibold leading-normal text-ink">
@@ -148,7 +150,7 @@ export function FixNextCard({
               data-tour-action="answer"
               type="button"
               onClick={onSubmit}
-              disabled={busy || answerDraft.trim().length === 0}
+              disabled={busy || submitDisabled || answerDraft.trim().length === 0}
               className="btn btn-primary"
             >
               {busy ? "…" : fixButtonText}

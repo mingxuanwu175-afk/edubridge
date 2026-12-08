@@ -6,6 +6,7 @@ import ExplainPage, { generateMetadata } from "@/app/explain/page";
 import MisconceptionsPage from "@/app/explain/misconceptions/page";
 import { ExplainScreen } from "@/components/ExplainScreen";
 import { HomeScreen } from "@/components/HomeScreen";
+import { HomeMark } from "@/components/HomeNavigation";
 import { BoardPicker } from "@/components/BoardPicker";
 import { buildExplainView } from "@/lib/explain-view";
 import { buildHomeChrome } from "@/lib/home-chrome";
@@ -73,8 +74,10 @@ describe("/explain/misconceptions", () => {
 });
 
 describe("the ways in", () => {
-  it("every home row, the unchecked three included, links its explain page; the title links the misconceptions", () => {
-    const out = renderToStaticMarkup(createElement(HomeScreen, { chrome: buildHomeChrome(), initialLang: "en" }));
+  it("every home row links its explain page; the common header links the misconceptions", () => {
+    const home = createElement(HomeScreen, { chrome: buildHomeChrome(), initialLang: "en" });
+    const header = createElement(HomeMark, { lang: "en", copy: { label: getUiCopy("en").home.back_link, ariaLabel: "Home", pitfalls: getUiCopy("en").explain.misconceptions_link } });
+    const out = renderToStaticMarkup(createElement("div", null, header, home));
     for (const p of listExplainPages()) expect(out, p.id).toContain(`href="${explainHref(p.id, "en").replace("&", "&amp;")}"`);
     expect(out).toContain(`href="${misconceptionsHref("en")}"`);
     // links never nest: no anchor opens inside another

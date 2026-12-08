@@ -5,6 +5,7 @@ import { boardHref } from "@/lib/boards";
 import type { PartRow } from "@/hooks/usePortfolio";
 import type { Lang } from "@/hooks/useQuickCheck";
 import type { PortfolioLangChrome, PortfolioStrandVM } from "@/lib/portfolio-view";
+import styles from "./PortfolioStudio.module.css";
 
 interface Props {
   chrome: PortfolioLangChrome;
@@ -21,8 +22,6 @@ interface Props {
 
 const secondary =
   "btn btn-secondary";
-const link = "text-sm text-link underline-offset-2 hover:underline";
-
 /**
  * The run list: one row per part that was scanned, its state read from that part's own
  * session, a link into that part's page (where its session is already waiting), and a
@@ -48,46 +47,55 @@ export function PortfolioRunList({ chrome, lang, rows, skipped, onRetry, onBack,
     }
   };
   return (
-    <div className="space-y-4">
-      {!busy && rows.length > 0 && <p role="status" className="text-sm font-bold text-ink">{c.all_done}</p>}
-      <ul className="divide-y divide-line rounded-2xl border-2 border-b-4 border-line" aria-busy={busy}>
+    <section className={styles.results}>
+      <div className={styles.sectionHeading}>
+        <h2>{chrome.refresh["portfolio.resultsStage"]}</h2>
+        {!busy && rows.length > 0 && <p role="status">{c.all_done}</p>}
+      </div>
+      <ul className={styles.runTable} aria-busy={busy}>
         {rows.map((r) => (
-          <li key={r.strand.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5">
-            <div className="min-w-0 flex-1 min-w-[13rem]">
-              <p className="text-sm font-bold text-ink">{r.strand.label[lang]}</p>
-              <p className="mt-0.5 text-sm text-muted">{text(r)}</p>
+          <li key={r.strand.id} className={styles.runRow} data-status={r.status}>
+            <span className={styles.runIndicator} aria-hidden="true">
+              {r.status === "running" ? <span className={styles.spinner} /> : r.status === "done" ? <svg viewBox="0 0 20 20" fill="none"><path d="m5 10 3.3 3.3L15 6.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg> : <span className={styles.statusDot} />}
+            </span>
+            <div className={styles.runDescription}>
+              <h3>{r.strand.label[lang]}</h3>
+              <p className={styles.runStatus} aria-live={r.status === "running" || r.status === "queued" ? "polite" : undefined}>{text(r)}</p>
+              {r.status === "done" && r.progress && r.progress.total > 0 && <span className={styles.partProgress} aria-hidden="true"><span style={{ inlineSize: `${Math.min(100, (r.progress.satisfied / r.progress.total) * 100)}%` }} /></span>}
             </div>
-            {(r.status === "failed" || r.status === "not_run" || r.status === "degraded") && (
-              <button type="button" className={secondary} onClick={() => onRetry(r.strand.id)}>
-                {c.retry_button}
-              </button>
-            )}
-            {r.status !== "queued" && r.status !== "running" && r.status !== "not_run" && r.status !== "failed" && (
-              <a className={secondary} href={boardHref(r.strand.id, lang)}>
-                {c.open_button}
-              </a>
-            )}
+            <div className={styles.rowActions}>
+              {(r.status === "failed" || r.status === "not_run" || r.status === "degraded") && (
+                <button type="button" className={secondary} onClick={() => onRetry(r.strand.id)}>
+                  {c.retry_button}
+                </button>
+              )}
+              {r.status !== "queued" && r.status !== "running" && r.status !== "not_run" && r.status !== "failed" && (
+                <a className={secondary} href={boardHref(r.strand.id, lang)}>
+                  {c.open_button}
+                </a>
+              )}
+            </div>
           </li>
         ))}
       </ul>
       {skipped.length > 0 && (
-        <ul className="space-y-1 text-sm text-muted">
+        <ul className={styles.skippedParts}>
           {skipped.map((s) => (
             <li key={s.id}>
-              <span className="font-bold">{s.label[lang]}</span> {!s.live ? c.not_live_note : c.not_checked_note}
+              <span className={styles.summaryLabel}>{s.label[lang]}</span><p className={styles.note}>{!s.live ? c.not_live_note : c.not_checked_note}</p>
             </li>
           ))}
         </ul>
       )}
-      <div className="flex gap-4">
-        <button type="button" className={link} onClick={onBack}>
+      <div className={styles.resultActions}>
+        <button type="button" className={secondary} onClick={onBack}>
           {c.back_to_sort_button}
         </button>
-        <button type="button" className={link} onClick={onStartOver}>
+        <button type="button" className={styles.textButton} onClick={onStartOver}>
           {c.start_over_button}
         </button>
       </div>
-      <p data-start-over-note className="text-sm leading-relaxed text-muted">{startOverNote}</p>
-    </div>
+      <p data-start-over-note className={styles.note}>{startOverNote}</p>
+    </section>
   );
 }

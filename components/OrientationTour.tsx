@@ -5,6 +5,7 @@ import { parseOrientation, readOrientation, saveOrientation, subscribeOrientatio
 import type { RefreshCopy } from "@/lib/ui-refresh-copy";
 import { GuidedTip, TourResume, type TipTarget } from "./GuidedTip";
 import styles from "./GuidedTip.module.css";
+import { TourLaunch, TourEntryIcon } from "./TourLaunch";
 
 export interface OrientationStep { id: string; title: string; body: string; target: TipTarget }
 const serverSnapshot = () => "";
@@ -29,7 +30,7 @@ export function OrientationTour({ scope, copy, steps, refreshKey = "" }: { scope
   const hide = () => close("collapsed");
   const show = () => saveOrientation(scope, "active", step?.id ?? steps[0]?.id ?? "");
   return <div className="contents">
-    <button type="button" ref={entry} data-tour-entry={scope} title={copy["tour.invite"]} className={styles.entry} onClick={() => saveOrientation(scope, "active", steps[0]?.id ?? "")}>{copy["tour.entry"]}</button>
+    <TourLaunch><button type="button" ref={entry} data-tour-entry={scope} aria-label={copy["tour.entry"]} title={copy["tour.invite"]} className={styles.entry} onClick={() => saveOrientation(scope, "active", steps[0]?.id ?? "")}><TourEntryIcon /><span data-tour-label>{copy["tour.entry"]}</span></button></TourLaunch>
     <TourResume visible={meta.mode === "collapsed"} label={copy["tour.show"]} onShow={show} />
     {step && <GuidedTip active={ready && meta.mode === "active"} target={step.target} stepId={`${scope}:${step.id}:${refreshKey}`}
       title={step.title} body={step.body} waiting={copy["tour.missing"]} onHide={hide}>

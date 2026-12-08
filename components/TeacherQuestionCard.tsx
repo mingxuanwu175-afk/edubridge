@@ -18,6 +18,7 @@ export function TeacherQuestionCard({
   placeholder,
   submitLabel,
   busy,
+  submitDisabled = false,
   notice,
   onSubmit,
 }: {
@@ -29,6 +30,7 @@ export function TeacherQuestionCard({
   placeholder: string;
   submitLabel: string;
   busy: boolean;
+  submitDisabled?: boolean;
   /** C31 (not confirmed) or C33 (could not be checked), from the last try */
   notice: string | null;
   onSubmit: (text: string) => void;
@@ -37,7 +39,7 @@ export function TeacherQuestionCard({
   const [text, setText] = useState("");
   const line = labelLine(inAnswerLineTemplate, "items", inAnswerLabel);
   return (
-    <div className="mt-2 rounded-2xl border-2 border-b-4 border-line bg-card p-3">
+    <div className="mt-2 rounded-xl border  border-line bg-card p-3">
       <p id={`${id}-question`} className="text-sm leading-relaxed text-ink">{stem}</p>
       <p id={`${id}-requirements`} className="mt-1 text-sm leading-relaxed text-muted">
         <span className="font-bold">{line.head}</span>
@@ -60,7 +62,7 @@ export function TeacherQuestionCard({
         type="button"
         onClick={() => onSubmit(text)}
         // an empty answer is never sent (addendum 三.1)
-        disabled={busy || text.trim().length === 0}
+        disabled={busy || submitDisabled || text.trim().length === 0}
         className="mt-2 btn btn-primary"
       >
         {submitLabel}

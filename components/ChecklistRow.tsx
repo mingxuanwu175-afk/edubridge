@@ -33,15 +33,15 @@ interface Props {
 function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
   if (status === "satisfied") {
     return (
-      <span className="row-check mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-ok text-[12px] font-black text-on-primary">
-        ✓
+      <span className="row-check mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-ok text-[12px] font-semibold text-on-primary">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2"><path d="m4 10 4 4 8-8" /></svg>
       </span>
     );
   }
   if (status === "skipped") {
     return (
-      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border-2 border-unc bg-unc-tint text-[10px] font-black text-unc-ink">
-        ⏭
+      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border-2 border-unc bg-unc-tint text-[10px] font-semibold text-unc-ink">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="m4 5 7 5-7 5V5Zm10 0v10" /></svg>
       </span>
     );
   }
@@ -135,31 +135,23 @@ export function ChecklistRow({
     <li
       data-tour="checkpoint"
       data-tour-point={row.pointId}
-      className={`row-reveal rounded-2xl border-2 border-b-4 px-4 py-3 transition-colors ${
+      className={`row-reveal rounded-xl border  px-4 py-3 transition-colors ${
         active
           ? "border-line bg-info-tint"
           : "border-line bg-card"
       }`}
       style={{ animationDelay: `${revealDelayMs}ms` }}
     >
-      <div className="flex items-start gap-3">
-        <StatusGlyph status={row.status} />
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="font-bold text-ink">{row.name}</span>
-            <span
-              className={`text-sm ${
-                satisfied
-                  ? "text-ok-ink"
-                  : skipped
-                    ? "text-unc-ink"
-                    : "text-muted"
-              }`}
-            >
-              {row.statusLabel}
-            </span>
+      <details open={!satisfied}>
+        <summary className="flex min-h-11 cursor-pointer items-start gap-3">
+          <StatusGlyph status={row.status} />
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-1">
+            {!satisfied && onPick ? <button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); onPick(row.pointId); }} className="min-h-11 text-left font-semibold text-ink">{row.name}</button> : <span className="font-semibold text-ink">{row.name}</span>}
+            <span className={`text-sm ${satisfied ? "text-ok-ink" : skipped ? "text-unc-ink" : "text-muted"}`}>{row.statusLabel}</span>
             <SubElementDots subElements={row.subElements} named={dotNames} />
-          </div>
+          </span>
+        </summary>
+        <div className="mt-2 pl-8">
           {!satisfied && !skipped && rowRationale && (
             <p className="mt-1 text-sm leading-relaxed text-muted">
               {rowRationale}
@@ -216,9 +208,9 @@ export function ChecklistRow({
               {skippedAction}
             </button>
           )}
-          {teacher}
         </div>
-      </div>
+      </details>
+      {teacher}
     </li>
   );
 }

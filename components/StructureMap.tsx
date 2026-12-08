@@ -42,7 +42,7 @@ interface Props {
 export function StructureMap({ heading, root, nodes, legend, onPick, disabled = false, greenDots = false, quoteTemplate }: Props) {
   return (
     <section>
-      <p className="text-sm font-extrabold uppercase tracking-wide text-muted">
+      <p className="text-sm font-semibold text-muted">
         {heading}
       </p>
 
@@ -50,7 +50,7 @@ export function StructureMap({ heading, root, nodes, legend, onPick, disabled = 
         <div className="flex min-w-[18rem] flex-col gap-3 sm:flex-row sm:items-center sm:gap-0">
           {/* root */}
           <div className="shrink-0 sm:w-44">
-            <div className="rounded-2xl border-2 border-b-4 border-line bg-info-tint px-3 py-2.5 text-center text-sm font-bold text-info-ink sm:text-left">
+            <div className="rounded-xl border  border-line bg-info-tint px-3 py-2.5 text-center text-sm font-bold text-info-ink sm:text-left">
               {root}
             </div>
           </div>
@@ -133,7 +133,7 @@ export function StructureMap({ heading, root, nodes, legend, onPick, disabled = 
                       {n.typeLabels.map((label) => (
                         <span
                           key={label}
-                          className="rounded border border-line px-1.5 py-px text-[0.65rem] uppercase tracking-wide text-muted"
+                          className="rounded border border-line px-1.5 py-px text-[0.65rem] text-muted"
                         >
                           {label}
                         </span>
@@ -153,13 +153,13 @@ export function StructureMap({ heading, root, nodes, legend, onPick, disabled = 
               return (
                 <li key={n.pointId} className="sm:flex sm:h-[3.8rem] sm:items-center">
                   {satisfied ? (
-                    <div className={`w-full rounded-xl border-2 px-3 py-2 text-left ${tone}`}>{body}</div>
+                    <div className={`w-full rounded-xl border px-3 py-2 text-left ${tone}`}>{body}</div>
                   ) : (
                     <button
                       type="button"
                       disabled={disabled}
                       onClick={() => onPick(n.pointId)}
-                      className={`w-full rounded-xl border-2 px-3 py-2 text-left transition hover:brightness-[0.98] ${tone}`}
+                      className={`w-full rounded-xl border px-3 py-2 text-left transition hover:brightness-[0.98] ${tone}`}
                     >
                       {body}
                     </button>

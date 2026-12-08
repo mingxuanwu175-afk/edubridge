@@ -63,10 +63,10 @@ const summary = (board: "A1" | "A2", dotNames?: true) => {
       report,
       mapHeading: "m", mapLegend: "l", openHeading: "o", copiedNote: "c", backLabel: "b",
       onPickGap: () => {}, onBack: () => {},
-      draftLabel: "d", draftHint: "h", draftValue: "a draft", onDraftChange: () => {},
-      insertLabel: "i", insertedNote: "n", copyEntryLabel: "e", tooLongNote: null,
-      englishReminder: "r", copyFailedNote: "f", insertedKeys: [], onInserted: () => {},
-      finalScanLabel: "s", onFinalScan: () => {}, scanning: false, scanningStages: ["1", "2", "3"], error: null,
+      draftValue: "a draft",
+      insertLabel: "i", insertedNote: "n", copyEntryLabel: "e",
+      englishReminder: "r", copyFailedNote: "f", insertedKeys: [],
+      draftRef: { current: null }, onInsert: () => {}, scanning: false,
       ...(dotNames ? { dotNames } : {}),
     })
   );

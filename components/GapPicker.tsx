@@ -13,8 +13,8 @@ export function GapPicker({ heading, hint, rows, activePointId, onPick }: Props)
   const open = rows.filter((r) => r.status !== "satisfied");
   if (open.length === 0) return null;
   return (
-    <div className="rounded-2xl border-2 border-b-4 border-line bg-field p-3">
-      <p className="px-1 text-sm font-extrabold uppercase tracking-wide text-muted">
+    <div className="rounded-xl border  border-line bg-field p-3">
+      <p className="px-1 text-sm font-semibold text-muted">
         {heading}
       </p>
       <p className="mt-1 px-1 text-sm text-muted">{hint}</p>

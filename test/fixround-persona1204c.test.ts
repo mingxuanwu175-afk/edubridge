@@ -21,11 +21,18 @@ import type { PointStatus } from "@/lib/types";
 
 const screen = readFileSync("components/QuickCheckScreen.tsx", "utf8");
 const summary = readFileSync("components/SubmitReadiness.tsx", "utf8");
+const editor = readFileSync("components/DraftInput.tsx", "utf8");
+const controller = readFileSync("components/useStudioDraft.ts", "utf8");
 
 describe("item 4: after an insert the scan button is brought on screen", () => {
   it("the row that holds it is scrolled into view after the box", () => {
-    expect(summary).toMatch(/el\.scrollIntoView\(\{ block: "nearest" \}\);[\s\S]{0,400}scanRowRef\.current\?\.scrollIntoView\(\{ block: "nearest" \}\)/);
-    expect(summary).toMatch(/<div ref=\{scanRowRef\}[^>]*>\s*<button\s+type="button"\s+onClick=\{onFinalScan\}/);
+    const scrollsEditorThenScan = (source: string) => /el\.scrollIntoView\(\{ block: "nearest" \}\);[\s\S]{0,400}scanRowRef\.current\?\.scrollIntoView\(\{ block: "nearest" \}\)/.test(source);
+    expect(scrollsEditorThenScan(controller)).toBe(true);
+    expect(scrollsEditorThenScan(controller.replace('scanRowRef.current?.scrollIntoView({ block: "nearest" });', ""))).toBe(false);
+    expect(editor).toMatch(/<div ref=\{scanRowRef\}[\s\S]{0,800}onClick=\{onScan\}/);
+    expect(screen).toContain("scanRowRef={workbench.scanRowRef}");
+    expect(screen).toContain("onInsert={workbench.insert}");
+    expect(summary).not.toContain("<textarea");
   });
 });
 
@@ -101,8 +108,12 @@ describe("item 8: every row green, some from answers not in the draft", () => {
 
 describe("item 9: Start over sits apart from the Summary button", () => {
   it("on a line of its own, under a rule, after the Summary's note", () => {
-    const row = screen.slice(screen.indexOf("{ui.submit.entry_button}"), screen.indexOf("{ui.checklist.start_over_note}"));
-    expect(row).toMatch(/<\/div>[\s\S]*<div className="mt-5 border-t border-line pt-3">\s*<button\s+type="button"\s+data-start-over/);
+    const separateReset = (source: string) => {
+      const row = source.slice(source.indexOf('{refresh["studio.mergeAnswers"]}', source.indexOf('data-tour="summary"')), source.indexOf("{ui.checklist.start_over_note}"));
+      return /<\/div>[\s\S]*<div className="mt-5 border-t border-line pt-3">\s*<button\s+type="button"\s+data-start-over/.test(row);
+    };
+    expect(separateReset(screen)).toBe(true);
+    expect(separateReset(screen.replace('className="mt-5 border-t border-line pt-3"', 'className=""'))).toBe(false);
     expect(screen.match(/onClick=\{startOver\}/g)).toHaveLength(1);
   });
 });

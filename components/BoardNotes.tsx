@@ -16,7 +16,7 @@ interface Props {
 export function BoardNotes({ coverageNote, limitsNote, oneProductNote = null }: Props) {
   if (!coverageNote && !limitsNote && !oneProductNote) return null;
   return (
-    <div className="mt-3 space-y-1 rounded-2xl border-2 border-b-4 border-line bg-field px-4 py-2.5 text-sm leading-relaxed text-muted">
+    <div className="mt-3 space-y-1 rounded-xl border  border-line bg-field px-4 py-2.5 text-sm leading-relaxed text-muted">
       {coverageNote && <p>{coverageNote}</p>}
       {limitsNote && <p>{limitsNote}</p>}
       {oneProductNote && <p>{oneProductNote}</p>}

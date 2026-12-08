@@ -123,7 +123,7 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <main className="flex min-h-screen items-center justify-center p-6">
         <div className="max-w-md text-center">
-          <h1 className="text-xl font-extrabold text-ink">
+          <h1 className="text-xl font-semibold text-ink">
             {this.props.title}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">

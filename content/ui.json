@@ -537,7 +537,7 @@
     "pick_found": "I found it",
     "pick_not_found": "I couldn't find it",
     "use_quote": "Use these words",
-    "quote_prompt": "Select the words in the draft above, then press \"Use these words\".",
+    "quote_prompt": "Select the words in your classmate's draft, then press \"Use these words\".",
     "quote_needed": "To pick \"I found it\", first select some words in the draft.",
     "quote_too_long": "That selection is too long. Select up to 200 characters.",
     "make_reply": "Make the reply link",

@@ -42,7 +42,7 @@ export function nextWalkExplanation(progress: WalkProgress, targetVisible: boole
   return next[progress.step] ? { ...progress, step: next[progress.step]! } : progress;
 }
 
-export function observeWalkthrough(progress: WalkProgress, state: QuickCheckState, preferred: string, request: WalkRequest | null = null): WalkProgress {
+export function observeWalkthrough(progress: WalkProgress, state: QuickCheckState, preferred: string, request: WalkRequest | null = null, actualDraft = state.draft): WalkProgress {
   const view = state.views?.[state.lang];
   if (state.error || view?.degraded || state.phase === "scanning" || state.answerInFlight) return progress;
   if ((progress.step === "draft" || progress.step === "scan") && request?.kind === "scan" && didAcceptWalkRequest(request, state)) {
@@ -67,7 +67,7 @@ export function observeWalkthrough(progress: WalkProgress, state: QuickCheckStat
   if ((progress.step === "feedback" || progress.step === "summary") && state.phase === "submitReport") return { ...progress, step: Object.values(state.answers).some(entries => entries.length) ? "insert" : "home", homeShown: false };
   if (progress.step === "insert" && progress.insertIntent && state.insertedAnswers.length > 0) {
     const entries = progress.pointId ? state.answers[progress.pointId] ?? [] : Object.values(state.answers).flat();
-    if (entries.some(answer => answer.text.trim() && state.draft.includes(answer.text))) return { ...progress, step: "home", homeShown: false };
+    if (entries.some(answer => answer.text.trim() && actualDraft.includes(answer.text))) return { ...progress, step: "home", homeShown: false };
   }
   return progress;
 }

@@ -13,6 +13,6 @@
 .fixed[data-side="above"]::before { bottom: -6px; left: var(--tour-arrow); border-bottom: 1px solid var(--primary); border-right: 1px solid var(--primary); transform: rotate(45deg); }
 .fixed[data-side="right"]::before { top: var(--tour-arrow); left: -6px; border-left: 1px solid var(--primary); border-bottom: 1px solid var(--primary); transform: rotate(45deg); }
 .fixed[data-side="left"]::before { top: var(--tour-arrow); right: -6px; border-right: 1px solid var(--primary); border-top: 1px solid var(--primary); transform: rotate(45deg); }
-.target { outline: 3px solid var(--focus) !important; outline-offset: 4px !important; }
-.entry { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: 14px; font-weight: 600; }
+.target { outline: 2px solid var(--focus) !important; outline-offset: 3px !important; }
+.entry { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; color: var(--link); font-size: 14px; font-weight: 600; }
 .resume { min-height: 44px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--link); background: var(--card); }

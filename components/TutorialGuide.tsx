@@ -10,11 +10,13 @@ import { canFinishWalkthrough, didAcceptWalkRequest, freshWalkProgress, nextWalk
 import { parseWalkSnapshot, readWalkSnapshot, replayWalkthrough, saveWalkProgress, setWalkMode, subscribeWalk } from "@/lib/walkthrough-store";
 import { GuidedTip, TourResume, type TipTarget } from "./GuidedTip";
 import styles from "./GuidedTip.module.css";
+import { TourLaunch, TourEntryIcon } from "./TourLaunch";
 
 const server = () => "";
-export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pickerOpen, labels }: {
+export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pickerOpen, labels, actualDraft = state.draft }: {
   state: QuickCheckState; evidencePoint: string; sample: string; copy: RefreshCopy; onReplay: () => void; pickerOpen: boolean;
   labels: { draft: string; scan: string; checklist: string; question: string; feedback: string; summary: string; insert: string; home: string; pick: string };
+  actualDraft?: string;
 }) {
   const raw = useSyncExternalStore(subscribeWalk, readWalkSnapshot, server);
   const ready = useSyncExternalStore(subscribeWalk, () => true, () => false);
@@ -30,13 +32,13 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
   useEffect(() => {
     if (meta.mode !== "active") return;
     const request = requestRef.current;
-    const next = observeWalkthrough(meta.progress, state, evidencePoint, request);
+    const next = observeWalkthrough(meta.progress, state, evidencePoint, request, actualDraft);
     const failedReply = request && state.phase !== "scanning" && !state.answerInFlight && (
       (state !== request.before && state.error) || (state.views !== request.before.views && state.views?.[state.lang].degraded)
     );
     if (failedReply || didAcceptWalkRequest(request, state)) requestRef.current = null;
     if (next !== meta.progress) saveWalkProgress(next);
-  }, [meta.mode, meta.progress, state, evidencePoint]);
+  }, [meta.mode, meta.progress, state, evidencePoint, actualDraft]);
   useEffect(() => {
     if (meta.mode !== "active") return;
     const action = (event: MouseEvent) => {
@@ -62,21 +64,21 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
   const pointSelector = point ? `[data-tour-point=${JSON.stringify(point)}]` : "";
   const step = meta.progress.step;
   const targets: Record<typeof step, TipTarget> = {
-    draft: { selector: '#draft, #workbench-draft', slot: '[data-tour-slot="draft"]' },
-    scan: { selector: '[data-tour="scan"], [data-tour="draft-toggle"]', slot: '[data-tour-slot="scan"]' },
-    checklist: { selector: '[data-progress-line]', slot: '[data-tour-slot="checklist"]' },
-    pick: pickerOpen && preferredPoint ? { selector: `[data-tour="point"][data-tour-point=${JSON.stringify(preferredPoint)}]`, slot: '[data-tour-slot="pick"]' } : { selector: '[data-tour="pick"]', slot: '[data-tour-slot="pick"]' },
-    answer: { selector: '#workspace-question [data-tour="answer"]', slot: '[data-tour-slot="answer"]' },
-    submit: { selector: '#workspace-question [data-tour="submit"]', slot: '[data-tour-slot="submit"]' },
-    feedback: { selector: `[data-tour="feedback"], [data-tour="checkpoint"]${pointSelector}`, slot: '[data-tour-slot="feedback"]' },
-    summary: { selector: '[data-tour="summary"]', slot: '[data-tour-slot="summary"]' },
-    insert: { selector: `[data-tour="insert"]${pointSelector}`, slot: `[data-tour-slot="insert"]${pointSelector}`, last: true },
+    draft: { pane: "draft", selector: '#draft, #workbench-draft', slot: '[data-tour-slot="draft"]' },
+    scan: { pane: "draft", selector: '[data-tour="scan"], [data-tour="draft-toggle"]', slot: '[data-tour-slot="scan"]' },
+    checklist: { pane: "checklist", selector: '[data-progress-line]', slot: '[data-tour-slot="checklist"]' },
+    pick: pickerOpen && preferredPoint ? { pane: "coach", selector: `[data-tour="point"][data-tour-point=${JSON.stringify(preferredPoint)}]`, slot: '[data-tour-slot="pick"]' } : { pane: "coach", selector: '[data-tour="pick"]', slot: '[data-tour-slot="pick"]' },
+    answer: { pane: "coach", selector: '#workspace-question [data-tour="answer"]', slot: '[data-tour-slot="answer"]' },
+    submit: { pane: "coach", selector: '#workspace-question [data-tour="submit"]', slot: '[data-tour-slot="submit"]' },
+    feedback: { pane: "coach", selector: `[data-tour="feedback"], [data-tour="checkpoint"]${pointSelector}`, slot: '[data-tour-slot="feedback"]' },
+    summary: { pane: "coach", selector: '[data-tour="summary"]', slot: '[data-tour-slot="summary"]' },
+    insert: { pane: "coach", selector: `[data-tour="insert"]${pointSelector}`, slot: `[data-tour-slot="insert"]${pointSelector}`, last: true },
     home: { selector: '[data-home-navigation] a' },
   };
   const busy = state.phase === "scanning" || !!state.answerInFlight;
   const failed = !!state.error || !!view?.degraded;
   const bodyKey = busy ? "tour.wait" : failed ? "tour.error" : `tour.${step}` as keyof RefreshCopy;
-  const target = busy ? { selector: state.phase === "scanning" ? '[data-tour="scan"], [data-tour="draft-toggle"]' : '[data-tour="submit"]', slot: '[data-tour-slot="scan"]' } : failed ? { selector: '[data-tour="service-error"], [data-tour="scan"], [data-tour="draft-toggle"]', slot: '[data-tour-slot="scan"]' } : targets[step];
+  const target: TipTarget = busy ? { pane: state.phase === "scanning" ? "draft" : "coach", selector: state.phase === "scanning" ? '[data-tour="scan"], [data-tour="draft-toggle"]' : '[data-tour="submit"]', slot: '[data-tour-slot="scan"]' } : failed ? { pane: state.error === "scan_failed" ? "draft" : "coach", selector: '[data-tour="service-error"], [data-tour="scan"], [data-tour="draft-toggle"]', slot: '[data-tour-slot="scan"]' } : targets[step];
   const title = step === "pick" ? labels.pick : labels[step === "answer" || step === "submit" ? "question" : step as keyof typeof labels] ?? labels.question;
   const close = (mode: "collapsed" | "skipped" | "completed") => {
     const focusInTip = !!document.activeElement?.closest("[data-walkthrough-tip]");
@@ -86,12 +88,12 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
   // This legacy mark describes the practice only, never completion of the new guide.
   useEffect(() => {
     const words = point ? state.answers[point] ?? [] : [];
-    if (state.insertedAnswers.length && state.draft !== sample && words.some(answer => answer.text.trim() && state.draft.includes(answer.text))) markTutorial("done");
-  }, [state.insertedAnswers.length, state.draft, sample, state.answers, point]);
+    if (state.insertedAnswers.length && actualDraft !== sample && words.some(answer => answer.text.trim() && actualDraft.includes(answer.text))) markTutorial("done");
+  }, [state.insertedAnswers.length, actualDraft, sample, state.answers, point]);
   return <section data-tutorial-guide className="space-y-3 rounded-xl border border-line p-4">
     <p className="font-semibold">{copy["tutorial.label"]}</p><p className="text-sm text-muted">{copy["tutorial.source"]}</p>
     <div className="flex flex-wrap items-center gap-3">
-      <button ref={entry} type="button" className={styles.entry} onClick={replayWalkthrough}>{copy["tour.replay"]}</button>
+      <TourLaunch><button ref={entry} type="button" aria-label={copy["tour.replay"]} className={styles.entry} onClick={replayWalkthrough}><TourEntryIcon /><span data-tour-label>{copy["tour.replay"]}</span></button></TourLaunch>
       <button type="button" className={styles.entry} onClick={() => { onReplay(); replayWalkthrough(); }}>{copy["tutorial.replay"]}</button>
       <a className={styles.entry} href={homeHref(state.lang)}>{copy["tutorial.exit"]}</a>
     </div>

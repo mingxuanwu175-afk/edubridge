@@ -1436,3 +1436,9 @@ Validation: 11,846 default offline tests passed, 67 historical skips; type check
 ## 2026-12-08 · Academic Studio direction released
 
 Record the authorized matrix overview, persistent draft/diagnosis workspace and unified navigation. Preserve judgment, question wording and actual user work. This is the implementation contract; no Preview or production acceptance is claimed yet.
+
+## 2026-12-08 · Implement the Academic Studio local candidate
+
+Replace the route overview with the criterion matrix, add the persistent draft/diagnosis workspace and source-bound editing protection, and unify navigation, language controls, portfolio import, reading and peer-review surfaces. Preserve proactive tours and original business callbacks. Keep judgment, API contracts, business hooks, question wording and dependency versions unchanged.
+
+Validate the local production build, type checking, affected UI tests and a bounded desktop/mobile browser pass. Preserve generated offline artifacts separately; do not accept them as new historical baselines. Real model acceptance and feature Preview review remain pending; production stays on the prior release.

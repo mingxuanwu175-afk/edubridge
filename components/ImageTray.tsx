@@ -39,7 +39,7 @@ export function ImageTray({ copy, max, tray, notice, onAdd, onToggle }: Props) {
             : null;
 
   return (
-    <div className="mb-3 rounded-2xl border-2 border-b-4 border-line px-4 py-3">
+    <div className="mb-3 rounded-xl border  border-line px-4 py-3">
       <p className="text-sm font-bold text-ink">{fillTemplate(copy.heading, { max: String(max) })}</p>
       <p className="mt-1 text-sm leading-relaxed text-muted">{copy.send_note}</p>
       <input

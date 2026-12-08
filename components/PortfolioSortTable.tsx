@@ -5,6 +5,7 @@ import { pageRanges, type Unit } from "@/lib/portfolio-split";
 import { slideList } from "@/lib/slide-list";
 import type { PortfolioLangChrome, PortfolioStrandVM } from "@/lib/portfolio-view";
 import type { Lang } from "@/hooks/useQuickCheck";
+import styles from "./PortfolioStudio.module.css";
 
 interface Props {
   chrome: PortfolioLangChrome;
@@ -21,13 +22,6 @@ interface Props {
   onSelect: (unitId: string, index: number, strand: string) => void;
   onAddPart: (unitId: string) => void;
 }
-
-// 16px: a form control under 16px makes iOS zoom the page on focus, which cut the right edge
-// off at 375 wide (persona fix round 2026-11-27, item 3). At 16px the longest option is wider
-// than a phone, so the dropdown takes its row's width there and never its own.
-const select =
-  "field w-full min-w-0 max-w-full truncate px-2 py-1 text-base sm:w-auto";
-const link = "text-sm text-link underline-offset-2 hover:underline";
 
 /**
  * The preview of where each page went, in the manner of a spreadsheet import: one line
@@ -51,68 +45,67 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
   };
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h2 className="text-base font-extrabold text-ink">{c.preview_heading}</h2>
-        <p className="mt-1 text-sm text-muted">{c.preview_note}</p>
+    <section className={styles.mapping}>
+      <div className={styles.sectionHeading}>
+        <h2>{c.preview_heading}</h2>
+        <p>{c.preview_note}</p>
       </div>
 
       {sortFailed && (
-        <p role="status" className="rounded-xl bg-info-tint px-3 py-2 text-sm text-info-ink">
+        <p role="status" className={styles.warning}>
           {c.sort_failed}
         </p>
       )}
 
-      <ul className="space-y-1 rounded-2xl border-2 border-b-4 border-line px-4 py-3 text-sm">
+      <ul className={styles.partSummary}>
         {summary.map(({ s, units: us }) => {
           const over = (texts[s.id] ?? "").length > s.charLimit;
           const note = !s.live ? c.not_live_note : !s.scanned ? c.not_checked_note : over ? fillTemplate(c.over_limit_template, { limit: s.charLimit.toLocaleString("en-US") }) : null;
           return (
-            <li key={s.id}>
-              <span className="font-bold text-ink">
+            <li key={s.id} className={styles.partSummaryItem} data-warning={Boolean(note)}>
+              <span className={styles.summaryLabel}>
                 {fillTemplate(source === "pptx" ? c.summary_pages_template : c.summary_segments_template, { part: s.label[lang], pages: pageRanges(us.map((u) => u.page)) })}
               </span>
-              {note && <span className="ml-2 text-muted">{note}</span>}
+              {note && <span className={styles.note}>{note}</span>}
             </li>
           );
         })}
-        {unplaced > 0 && (
-          <li className="text-muted">{unplaced === 1 ? c.unassigned_one : fillTemplate(c.unassigned_template, { count: String(unplaced) })}</li>
-        )}
-        {blank > 0 && <li className="text-muted">{fillTemplate(c.blank_skipped_template, { count: String(blank) })}</li>}
+      </ul>
+      <div className={styles.mappingNotes}>
+        {unplaced > 0 && <p role="status" className={styles.warning}>{unplaced === 1 ? c.unassigned_one : fillTemplate(c.unassigned_template, { count: String(unplaced) })}</p>}
+        {blank > 0 && <p className={styles.note}>{fillTemplate(c.blank_skipped_template, { count: String(blank) })}</p>}
         {images > 0 && (
-          <li className="text-muted">{chrome.refresh["portfolio.textOnly"]}</li>
+          <p className={styles.note}>{chrome.refresh["portfolio.textOnly"]}</p>
         )}
         {/* Persona fix round 2026-12-04b, item 6: which slides those pictures are on */}
         {source === "pptx" && pictureSlides.length > 0 && (
-          <li className="text-muted" data-images-where>
+          <p className={styles.note} data-images-where>
             {fillTemplate(chrome.pptx.images_where, { slides: slideList(pictureSlides, chrome.pptx.layout.list_join, chrome.pptx.layout.list_last_join) })}
-          </li>
+          </p>
         )}
-        {source === "pptx" && <li className="text-muted">{chrome.pptx.notes_not_read}</li>}
-      </ul>
+        {source === "pptx" && <p className={styles.note}>{chrome.pptx.notes_not_read}</p>}
+      </div>
 
-      <ul className="divide-y divide-line rounded-2xl border-2 border-b-4 border-line">
+      <ul className={styles.mappingTable} aria-label={c.preview_heading}>
         {units.map((u) => {
           const picks = selectionOf(u);
           const fixed = u.kind !== "content";
-          const yellow = u.kind === "content" && u.decidedBy === "none" && picks.filter(Boolean).length === 0 && !u.hidden;
-          const how = u.hidden ? c.hidden_tag : fixed ? null : u.decidedBy === "heading" ? c.by_heading : u.decidedBy === "carry" ? c.by_carry : u.decidedBy === "ai" ? c.by_ai : c.by_none;
+          const yellow = u.kind === "content" && picks.filter(Boolean).length === 0 && !u.hidden;
+          const how = u.hidden ? c.hidden_tag : fixed ? null : yellow ? c.by_none : u.decidedBy === "heading" ? c.by_heading : u.decidedBy === "carry" ? c.by_carry : u.decidedBy === "ai" ? c.by_ai : c.by_none;
           const rowNote =
             u.kind === "image_only" ? c.no_text_row : u.kind === "contents" ? c.contents_row : u.kind === "divider" ? c.divider_row : u.headingPicture && aloneInItsPart(u) ? c.heading_picture_row : u.images > 0 ? fillTemplate(c.images_row_template, { images: String(u.images) }) : null;
           return (
-            <li key={u.id} className={`flex flex-wrap items-start gap-x-4 gap-y-2 px-3 py-2 ${yellow ? "bg-info-tint" : ""} ${fixed ? "text-muted" : ""}`}>
-              <div className="min-w-0 flex-1 min-w-[15rem]">
-                <p className="text-sm">
-                  <span className="font-bold text-ink">{fillTemplate(u.segment === null ? c.slide_label : c.segment_label, { n: pageNo(u) })}</span>{" "}
-                  <span className="break-words text-muted">{u.preview ?? chrome.pptx.slide_empty}</span>
-                </p>
-                <p className="mt-0.5 text-sm text-muted">{[how, rowNote].filter(Boolean).join(" · ")}</p>
+            <li key={u.id} className={styles.mappingRow} data-unassigned={yellow} data-fixed={fixed}>
+              <span className={styles.pageBadge}>{fillTemplate(u.segment === null ? c.slide_label : c.segment_label, { n: pageNo(u) })}</span>
+              <div className={styles.pagePreview}>
+                <p dir="auto">{u.preview ?? chrome.pptx.slide_empty}</p>
+                {how && <span className={styles.sourceTag} data-kind={yellow ? "unassigned" : u.decidedBy}>{how}</span>}
+                {rowNote && <p className={styles.note}>{rowNote}</p>}
               </div>
               {!fixed && (
-                <div className="flex min-w-0 max-w-full flex-col items-start gap-1">
+                <div className={styles.assignment}>
                   {(picks.length ? picks : [""]).map((p, i) => (
-                    <select key={i} aria-label={fillTemplate(u.segment === null ? c.slide_label : c.segment_label, { n: pageNo(u) })} className={select} value={p} onChange={(e) => onSelect(u.id, i, e.target.value)}>
+                    <select key={i} aria-label={fillTemplate(u.segment === null ? c.slide_label : c.segment_label, { n: pageNo(u) })} className={`field ${styles.partSelect}`} value={p} onChange={(e) => onSelect(u.id, i, e.target.value)}>
                       <option value="">{c.option_none}</option>
                       {strands.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -121,7 +114,7 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
                       ))}
                     </select>
                   ))}
-                  <button type="button" className={link} onClick={() => onAddPart(u.id)}>
+                  <button type="button" className={styles.textButton} onClick={() => onAddPart(u.id)}>
                     {c.add_part_button}
                   </button>
                 </div>
@@ -130,6 +123,6 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
           );
         })}
       </ul>
-    </div>
+    </section>
   );
 }

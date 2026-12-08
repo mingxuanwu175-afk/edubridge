@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const route = vi.hoisted(() => ({ lang: "en", reads: [] as string[] }));
-vi.mock("next/navigation", () => ({ useSearchParams: () => ({ get: (key: string) => { route.reads.push(key); return key === "lang" ? route.lang : null; } }) }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/", useSearchParams: () => ({ get: (key: string) => { route.reads.push(key); return key === "lang" ? route.lang : null; } }) }));
 import { HomeMark, HomeNavigation } from "@/components/HomeNavigation";
 import { refreshCopy } from "@/lib/ui-refresh-copy";
 import { buildChrome } from "@/lib/chrome";
@@ -24,15 +24,17 @@ it("a usable server fallback is a named real home link, not a reset handler", ()
     expect(html).toContain(`aria-label="${copy[lang].ariaLabel}"`);
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain(copy[lang].label);
+    // Portals cannot mutate the server fallback before its own hydration commits.
+    expect(html).not.toContain('data-tour-host-ready="true"');
   }
 });
 
-it("language routing only reads lang and never accesses the window/fragment or board storage", () => {
+it("the shell reads only public language and board params, never private fragment or board storage", () => {
   vi.stubGlobal("window", new Proxy({}, { get: () => { throw new Error("Private browser state must not be read"); } }));
   route.lang = "zh"; route.reads = [];
   const html = renderToStaticMarkup(createElement(HomeNavigation, { copy }));
   expect(html).toContain('href="/?lang=zh"');
-  expect(route.reads).toEqual(["lang"]);
+  expect(route.reads).toEqual(["lang", "board"]);
 });
 
 function selectorWiringProblems(source: string): string[] {

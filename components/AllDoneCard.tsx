@@ -26,7 +26,7 @@ export function AllDoneCard({ done, teacherOpen, summaryLabel, onOpenSummary }: 
     >
       <p
         className={
-          "text-lg font-black text-ink"
+          "text-lg font-semibold text-ink"
         }
       >
         {done.title}

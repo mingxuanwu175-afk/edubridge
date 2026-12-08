@@ -6,6 +6,7 @@ import { readDeckLayout } from "@/lib/pptx-layout/read";
 import { contrastUnchecked, runLayoutChecks } from "@/lib/pptx-layout/checks";
 import { contrastUncheckedLine, layoutDisplay, type LayoutCopy } from "@/lib/pptx-layout/display";
 import { canPressLayout, layoutFrom, layoutReducer } from "@/lib/pptx-layout/state";
+import styles from "./PortfolioStudio.module.css";
 
 interface Props {
   copy: LayoutCopy;
@@ -81,32 +82,35 @@ export function PptxLayoutPanel({ copy, file, saved, onResult }: Props) {
 
   const secondary =
     "btn btn-secondary";
-  const note = "mt-1 text-sm leading-relaxed text-muted";
+  const note = styles.note;
   const showButton = state.kind === "idle" || state.kind === "running" || state.kind === "stale";
   const rows = state.kind === "done" ? layoutDisplay(state.findings, copy, lang) : [];
   const uncheckedLine = state.kind === "done" ? contrastUncheckedLine(state.contrastUnchecked, copy) : null;
 
   return (
-    <section className="mt-3 rounded-2xl border-2 border-b-4 border-line px-4 py-3" aria-busy={state.kind === "running"}>
-      <p className="text-sm font-bold text-ink">{copy.heading}</p>
+    <section className={styles.layoutPanel} aria-busy={state.kind === "running"}>
+      <div className={styles.layoutHeader}>
+        <span className={styles.layoutIcon} aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" strokeWidth="1.4" /><path d="M3 8h14M8 8v9" stroke="currentColor" strokeWidth="1.4" /></svg></span>
+        <h3>{copy.heading}</h3>
+      </div>
       {state.kind === "stale" && <p className={note}>{copy.stale}</p>}
       {showButton && (
         <>
           <p className={note}>{copy.hint}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
+          <div className={styles.layoutActions}>
             <button type="button" className={secondary} disabled={!file || state.kind === "running"} onClick={() => void press()}>
               {copy.button}
             </button>
             {state.kind === "running" && (
-              <span role="status" className="text-sm text-muted">
-                {copy.running}
+              <span role="status" className={styles.inlineStatus}>
+                <span className={styles.spinner} aria-hidden="true" />{copy.running}
               </span>
             )}
           </div>
         </>
       )}
       {state.kind === "unreadable" && (
-        <p role="status" className="mt-1 text-sm leading-relaxed text-muted">
+        <p role="status" className={styles.note}>
           {copy.unreadable}
         </p>
       )}
@@ -115,22 +119,21 @@ export function PptxLayoutPanel({ copy, file, saved, onResult }: Props) {
           <p className={note}>{copy.intro}</p>
           <p className={note}>{copy.scope_note}</p>
           {/* item 4: said before "nothing turned up", so no one reads that as "contrast was fine" */}
-          {uncheckedLine && <p data-contrast-unchecked className="mt-2 text-sm leading-relaxed text-muted">{uncheckedLine}</p>}
+          {uncheckedLine && <p data-contrast-unchecked className={styles.note}>{uncheckedLine}</p>}
           {rows.length === 0 ? (
-            <p className="mt-2 text-sm leading-relaxed text-muted">{copy.none}</p>
+            <p className={styles.note}>{copy.none}</p>
           ) : (
-            <ul className="mt-2 space-y-3">
+            <ul className={styles.layoutFindings}>
               {rows.map((r) => (
                 <li key={r.id}>
-                  <p className="text-sm font-bold text-ink">{r.label}</p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-muted">{r.why}</p>
-                  <ul className="mt-1 space-y-0.5">
+                  <h4>{r.label}</h4>
+                  <p className={styles.note}>{r.why}</p>
+                  <ul className={styles.findingItems}>
                     {r.items.map((it, i) => (
-                      <li key={i} className="flex items-baseline gap-1.5 text-sm text-muted">
-                        <span aria-hidden="true">·</span>
+                      <li key={i}>
                         <span>{it.text}</span>
                         {it.swatches?.map((h, k) => (
-                          <span key={k} aria-hidden="true" className="inline-block h-3 w-3 rounded-sm border border-line" style={{ backgroundColor: h }} />
+                          <span key={k} aria-hidden="true" className={styles.swatch} style={{ backgroundColor: h }} />
                         ))}
                       </li>
                     ))}

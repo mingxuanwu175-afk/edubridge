@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { useAnchoredPanel } from "./useAnchoredPanel";
+import styles from "./Popover.module.css";
 import type { UiCopy } from "@/lib/types";
 import { noPackTag, selectSchool, selectorRow, type TeacherCatalogVM, type TeacherSelection } from "@/lib/teacher-view";
 
@@ -42,6 +44,8 @@ export function TeacherSelector({
   const [expanded, setExpanded] = useState(false);
   const panelId = useId();
   const toggle = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const position = useAnchoredPanel(expanded, root, toggle, restore => { setExpanded(false); if (restore) toggle.current?.focus({ preventScroll: true }); }, 640);
   const school = catalog.schools.find((s) => s.id === selection?.schoolId) ?? null;
   const row = selectorRow(selection, catalog, copy, variant, notListed);
 
@@ -70,7 +74,7 @@ export function TeacherSelector({
   );
 
   return (
-    <div data-teacher-selector className={variant === "chip" ? "rounded-xl border border-line bg-card px-3 py-1 text-sm" : "rounded-2xl border-2 border-b-4 border-line bg-info-tint px-4 py-3 text-sm"}>
+    <div ref={root} data-teacher-selector data-variant={variant} className={styles.control}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {row.line !== null ? (
           <span className="min-w-0 break-words text-muted">{row.line}</span>
@@ -86,7 +90,7 @@ export function TeacherSelector({
           onClick={() => (expanded ? close() : setExpanded(true))}
           aria-expanded={expanded}
           aria-controls={panelId}
-          className={variant === "chip" ? "btn btn-secondary min-w-0 max-w-full whitespace-normal text-left" : "shrink-0 max-sm:w-full max-sm:justify-center btn btn-secondary"}
+          className={styles.trigger}
         >
           {row.button}
           <span aria-hidden className="text-sm">
@@ -95,13 +99,13 @@ export function TeacherSelector({
         </button>
         <span data-tour-slot="standards" style={{ display: "contents" }} />
       </div>
-      {noPack && <p className="mt-1 text-sm leading-relaxed text-muted">{copy.no_pack}</p>}
+      {noPack && <p className={styles.note}>{copy.no_pack}</p>}
 
       {expanded && (
-        <div id={panelId} className="mt-3 rounded-2xl border-2 border-b-4 border-line bg-card p-3">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div id={panelId} data-popover-panel className={styles.panel} style={position}>
+          <div className={styles.teacherColumns}>
             <div>
-              <p className="text-sm font-extrabold uppercase tracking-wide text-muted">{copy.official_heading}</p>
+              <p className="text-sm font-semibold text-muted">{copy.official_heading}</p>
               <p className="mt-2 flex items-start gap-2 text-sm text-ink">
                 <span
                   aria-hidden
@@ -113,7 +117,7 @@ export function TeacherSelector({
               </p>
             </div>
             <div>
-              <p className="text-sm font-extrabold uppercase tracking-wide text-muted">{copy.school_heading}</p>
+              <p className="text-sm font-semibold text-muted">{copy.school_heading}</p>
               <div className="mt-2 space-y-1.5">
                 {catalog.schools.map((s) => (
                   <button
@@ -145,7 +149,7 @@ export function TeacherSelector({
               </div>
             </div>
             <div>
-              <p className="text-sm font-extrabold uppercase tracking-wide text-muted">{copy.teacher_heading}</p>
+              <p className="text-sm font-semibold text-muted">{copy.teacher_heading}</p>
               {school ? (
                 <div className="mt-2 space-y-1.5">
                   <button

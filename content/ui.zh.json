@@ -537,7 +537,7 @@
     "pick_found": "找到了",
     "pick_not_found": "没找到",
     "use_quote": "用这段",
-    "quote_prompt": "在上面的草稿里选中那段原文，再按「用这段」。",
+    "quote_prompt": "在同学的草稿里选中那段原文，再按「用这段」。",
     "quote_needed": "选「找到了」，要先在草稿里选中一段原文。",
     "quote_too_long": "选的这段太长了，最多 200 个字。",
     "make_reply": "生成回复链接",

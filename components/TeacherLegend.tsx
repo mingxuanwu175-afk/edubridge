@@ -17,7 +17,7 @@ export function TeacherLegend({
   dashed: string;
 }) {
   return (
-    <ul className="space-y-1 rounded-2xl border-2 border-b-4 border-line bg-card px-4 py-3 text-sm leading-relaxed text-muted">
+    <ul className="space-y-1 rounded-xl border  border-line bg-card px-4 py-3 text-sm leading-relaxed text-muted">
       <li className="flex items-start gap-2">
         <span
           aria-hidden

@@ -5,9 +5,8 @@ import { PeerScreen } from "@/components/PeerScreen";
 import { buildPeerChrome } from "@/lib/peer-view";
 
 /**
- * F18 /peer (design §4.3): a server component that hands the client plain data only (the
- * checked boards' names, checkpoint names and explain lines, and the copy); the link itself
- * is read in the browser from the `#` part, which never reaches this server. Not indexed.
+ * Both display languages are assembled on the server. The private fragment is read only
+ * by PeerScreen in the browser and is never part of this server's props or metadata.
  */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const p = await searchParams; const lang = p.lang === "zh" ? "zh" : "en";
@@ -17,5 +16,10 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export default async function PeerPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const lang: "en" | "zh" = params.lang === "zh" ? "zh" : "en";
-  return <PeerScreen chrome={buildPeerChrome(lang)} />;
+  return <PeerScreen
+    chrome={{ en: buildPeerChrome("en"), zh: buildPeerChrome("zh") }}
+    initialLang={lang}
+    homeLabel={{ en: getUiCopy("en").explain.home_link, zh: getUiCopy("zh").explain.home_link }}
+    descriptions={{ en: entryDescription("peer", "en"), zh: entryDescription("peer", "zh") }}
+  />;
 }

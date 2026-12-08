@@ -99,6 +99,7 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   void _pptx;
   void _images;
   return {
+    previewCheckpoints: pack.criterion.checkpoints.map(point => ({ id: point.id, name: lang === "zh" ? point.name_zh : point.name_en })),
     refresh: refreshCopy(lang),
     metadata: { title: boardMetadata(pack, lang).title ?? `EduBridge — ${zh ? d.label_zh : d.label_en}`, description: boardMetadata(pack, lang).description ?? refreshCopy(lang)["meta.home"] },
     imageCapability: imageCapability(pack, lang),

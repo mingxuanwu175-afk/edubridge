@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import type { UiCopy } from "@/lib/types";
 import { PptxPicker, type SlidesInserted } from "./PptxPicker";
+import styles from "./Workspace.module.css";
 
 interface Props {
   label: string;
@@ -34,6 +35,11 @@ interface Props {
   error: string | null;
   onChange: (text: string) => void;
   onScan: () => void;
+  editorRef?: RefObject<HTMLTextAreaElement | null>;
+  scanRowRef?: RefObject<HTMLDivElement | null>;
+  onPlaced?: () => void;
+  limit?: number;
+  toolsEpoch?: number;
 }
 
 export function DraftInput({
@@ -53,31 +59,43 @@ export function DraftInput({
   error,
   onChange,
   onScan,
+  editorRef,
+  scanRowRef,
+  onPlaced,
+  limit,
+  toolsEpoch,
 }: Props) {
-  const ref = useRef<HTMLTextAreaElement>(null);
+  const localRef = useRef<HTMLTextAreaElement>(null);
+  const ref = editorRef ?? localRef;
 
   // Desktop gets focus for free; touch devices do not — a popped-up keyboard
   // would bury the checklist (R7.2). A2 fix round 1, U9: without moving the
   // page, so the title stays on the first screen.
   useEffect(() => {
     if (window.matchMedia("(pointer: fine)").matches) ref.current?.focus({ preventScroll: true });
-  }, []);
+  }, [ref]);
 
   return (
     <div>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <div ref={scanRowRef} className={styles.docToolbar}>
         <label htmlFor="draft" className="text-sm font-bold text-ink">
           {label}
         </label>
-        <span className="text-sm text-muted">{charLimitNote}</span>
+        <div className={styles.docActions}>
+          <span className={styles.charCount}>{limit ? `${value.length.toLocaleString("en-US")} / ${limit.toLocaleString("en-US")}` : charLimitNote}</span>
+          <button data-tour="scan" data-tour-action="scan" type="button" onClick={onScan} disabled={busy || !(canScan ?? value.trim().length > 0)} className="btn btn-primary">{scanLabel}</button>
+        </div>
       </div>
+      <span data-tour-slot="scan" style={{ display: "contents" }} />
       <textarea
         data-tour="draft"
         id="draft"
         ref={ref}
         disabled={busy}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => { onPlaced?.(); onChange(e.target.value); }}
+        onMouseDown={onPlaced}
+        onKeyDown={onPlaced}
         {...(images
           ? {
               // F11: a paste of pictures only goes to the tray; anything with text is pasted
@@ -92,10 +110,10 @@ export function DraftInput({
           : {})}
         placeholder={placeholder}
         rows={10}
-        className="field mt-2 w-full resize-y px-4 py-3 text-base leading-relaxed focus:border-focus"
+        className={styles.docCanvas}
       />
       <span data-tour-slot="draft" style={{ display: "contents" }} />
-      {genreNote && <p className="mt-1.5 text-sm leading-relaxed text-muted">{genreNote}</p>}
+      {genreNote && <p className={styles.docNote}>{genreNote}</p>}
       {truncated && (
         <p className="mt-2 rounded-xl bg-info-tint px-3 py-2 text-sm text-info-ink">
           {truncationNotice}
@@ -106,23 +124,13 @@ export function DraftInput({
           {error}
         </p>
       )}
-      <button
-        data-tour="scan"
-        data-tour-action="scan"
-        type="button"
-        onClick={onScan}
-        disabled={busy || !(canScan ?? value.trim().length > 0)}
-        className="mt-4 btn btn-primary"
-      >
-        {scanLabel}
-      </button>
-      <span data-tour-slot="scan" style={{ display: "contents" }} />
-      <div className="mt-6 space-y-3 border-t border-line pt-4">
+      <div className={styles.docTools}>
       <p className="mb-2 text-sm leading-relaxed text-muted">
         {images ? images.copy.no_upload_note : pptx ? pptx.no_upload_note : noUploadNote}
       </p>
       {pptx && (
         <PptxPicker
+          key={toolsEpoch}
           copy={pptx}
           {...(images ? { images: { chooseNote: images.copy.choose_note, onSlides: images.onSlides } } : {})}
           current={value}

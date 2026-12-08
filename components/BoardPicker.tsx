@@ -1,106 +1,24 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { boardHref, explainHref, homeHref, portfolioHref } from "@/lib/boards";
-import { fillTemplate } from "@/lib/viewmodel";
 import type { UiCopy } from "@/lib/types";
-
-interface Props {
-  copy: UiCopy["board"];
-  compact?: boolean;
-  /** every registered board, in registry order, with its name in this language */
-  boards: { id: string; label: string }[];
-  /** the board this page is checking */
-  current: string;
-  lang: "en" | "zh";
-  /** A2 fix round 1, U13: which parts this tool checks, under the note (lib/chrome.ts partsNote) */
-  partsNote?: string | null;
-  /** the link to the whole-portfolio page, in this page's language (ui.portfolio.entry_link) */
-  portfolioLabel?: string;
-  /** the link back to the home page, in this page's language (ui.home.back_link) */
-  homeLabel?: string;
-  /** the link to this part's explain page (ui.explain.picker_link) */
-  explainLabel?: string;
-}
-
-/**
- * The board picker at the top of every screen (A2 code order, item 3). Says
- * which part is being checked and lets the student switch; picking a board is
- * a whole-page navigation to its URL (lib/boards.ts boardHref), so no state
- * from the last board comes along. With one board registered it renders
- * nothing, so A1's page is unchanged until a second board exists.
- */
-export function BoardPicker({ compact = false, copy, boards, current, lang, partsNote = null, portfolioLabel, homeLabel, explainLabel }: Props) {
-  const [open, setOpen] = useState(false);
-  const listId = useId();
+import { useAnchoredPanel } from "./useAnchoredPanel";
+import styles from "./Popover.module.css";
+interface Props { copy: UiCopy["board"]; compact?: boolean; boards: { id: string; label: string }[]; current: string; lang: "en" | "zh"; partsNote?: string | null; portfolioLabel?: string; homeLabel?: string; explainLabel?: string }
+export function BoardPicker({ copy, boards, current, lang, partsNote = null, portfolioLabel, homeLabel, explainLabel }: Props) {
+  const [open, setOpen] = useState(false), id = useId();
+  const root = useRef<HTMLDivElement>(null), toggle = useRef<HTMLButtonElement>(null);
+  const position = useAnchoredPanel(open, root, toggle, restore => { setOpen(false); if (restore) toggle.current?.focus({ preventScroll: true }); }, 380);
   if (boards.length <= 1) return null;
-  const currentLabel = boards.find((b) => b.id === current)?.label ?? current;
-
-  return (
-    <div className="text-sm text-muted">
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="font-bold text-ink" aria-label={compact ? currentLabel : undefined}>
-          {compact ? current : fillTemplate(copy.current_template, { board: currentLabel })}
-        </span>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={listId}
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex min-h-11 items-center text-link underline-offset-2 hover:underline"
-        >
-          {copy.change}
-        </button>
-        {!compact && explainLabel && (
-          <a href={explainHref(current, lang)} className="inline-flex min-h-11 items-center text-link underline-offset-2 hover:underline">
-            {explainLabel}
-          </a>
-        )}
-        {homeLabel && (
-          <a href={homeHref(lang)} className="inline-flex min-h-11 items-center text-link underline-offset-2 hover:underline">
-            {homeLabel}
-          </a>
-        )}
-        {!compact && portfolioLabel && (
-          <a href={portfolioHref(lang)} className="inline-flex min-h-11 items-center text-link underline-offset-2 hover:underline">
-            {portfolioLabel}
-          </a>
-        )}
-      </p>
-      {open && (
-        <div
-          id={listId}
-          className="card mt-2 p-3"
-        >
-          <p className="font-bold text-ink">{copy.heading}</p>
-          <ul className="mt-2 space-y-1">
-            {boards.map((b) => (
-              <li key={b.id}>
-                <a
-                  href={boardHref(b.id, lang)}
-                  aria-current={b.id === current ? "page" : undefined}
-                  className={
-                    b.id === current
-                      ? "block rounded-md border-l-4 border-primary bg-info-tint px-3 py-1.5 font-extrabold text-ink"
-                      : "block rounded-md border-l-4 border-transparent px-3 py-1.5 text-muted hover:bg-field"
-                  }
-                >
-                  {b.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{copy.note}</p>
-          {partsNote && <p className="mt-1 text-sm leading-relaxed text-muted">{partsNote}</p>}
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="mt-2 text-sm text-muted underline-offset-2 hover:underline"
-          >
-            {copy.keep}
-          </button>
-        </div>
-      )}
+  const currentLabel = boards.find(board => board.id === current)?.label ?? current;
+  return <div ref={root} className={styles.control}>
+    <button ref={toggle} type="button" aria-expanded={open} aria-controls={id} aria-label={`${copy.change}: ${currentLabel}`} onClick={() => setOpen(value => !value)} className={styles.trigger}><span className={styles.boardCode}>{current}</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m5 8 5 5 5-5" /></svg></button>
+    <div id={id} data-popover-panel hidden={!open} className={styles.panel} style={position}>
+      <h2>{copy.heading}</h2>
+      <div className={styles.boardList}>{Array.from(new Set(boards.map(board => board.id[0]))).map(letter => <section key={letter}><h3>{letter}</h3><ul>{boards.filter(board => board.id.startsWith(letter)).map(board => <li key={board.id}><a href={boardHref(board.id, lang)} aria-current={board.id === current ? "page" : undefined}><span>{board.id}</span><span>{board.label}</span></a></li>)}</ul></section>)}</div>
+      <p className={styles.note}>{copy.note}</p>{partsNote && <p className={styles.note}>{partsNote}</p>}
+      <div className="mt-3 flex flex-wrap gap-3">{explainLabel && <a className="btn btn-ghost" href={explainHref(current,lang)}>{explainLabel}</a>}{homeLabel && <a className="btn btn-ghost" href={homeHref(lang)}>{homeLabel}</a>}{portfolioLabel && <a className="btn btn-ghost" href={portfolioHref(lang)}>{portfolioLabel}</a>}<button type="button" className="btn btn-ghost" onClick={() => { setOpen(false); toggle.current?.focus(); }}>{copy.keep}</button></div>
     </div>
-  );
+  </div>;
 }

@@ -68,8 +68,9 @@ describe("the picker renders only when there is more than one board", () => {
       { id: "A1", label: "A1 · Identify a Need" },
       { id: "Z9", label: "Z9 · Synthetic" },
     ]);
-    expect(html).toContain("Now checking: A1 · Identify a Need");
-    expect(html).toContain(en.board.change);
+    expect(html).toContain(`aria-label="${en.board.change}: A1 · Identify a Need"`);
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('href="/?board=Z9"');
   });
 });
 

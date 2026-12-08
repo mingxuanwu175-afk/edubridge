@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { tipPlacement, type TipPosition } from "@/lib/tip-placement";
 import styles from "./GuidedTip.module.css";
+import { StudioPaneContext, type StudioPane } from "./StudioPaneContext";
 
-export interface TipTarget { selector: string; slot?: string; last?: boolean }
+export interface TipTarget { selector: string; slot?: string; last?: boolean; pane?: StudioPane }
 interface Placement { stepId: string; host: HTMLElement | null; located: boolean; modal: boolean; position: TipPosition }
 const initial: Placement = { stepId: "", host: null, located: false, modal: false, position: { side: "inline" } };
 function visible(element: HTMLElement): boolean { const r = element.getBoundingClientRect(); return !!element.getClientRects().length && r.width > 0 && r.height > 0; }
@@ -16,13 +17,14 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
   children: (located: boolean) => ReactNode; onHide: () => void; onShown?: () => void;
 }) {
   const id = useId();
+  const revealPane = useContext(StudioPaneContext);
   const fallback = useRef<HTMLDivElement>(null), card = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<Placement>(initial);
   const current = useRef(place), measure = useRef<() => void>(() => {}), resize = useRef<ResizeObserver | null>(null);
   const committed = useRef(place), confirmShown = useRef<() => void>(() => {});
   const callbacks = useRef({ onHide, onShown });
   useLayoutEffect(() => { callbacks.current = { onHide, onShown }; confirmShown.current(); }, [onHide, onShown]);
-  const lastInput = useRef(0);
+  const lastInput = useRef(0), composing = useRef(false);
   const update = (next: Placement) => {
     const old = current.current;
     if (old.stepId === next.stepId && old.host === next.host && old.located === next.located && old.modal === next.modal && JSON.stringify(old.position) === JSON.stringify(next.position)) return;
@@ -37,8 +39,8 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
 
   useLayoutEffect(() => {
     if (!active) return;
-    let marked: HTMLElement | null = null, searched = true, scrolled = false, disposed = false, previousWidth = 0, previousHeight = 0, shownFrame = 0;
-    const isTyping = () => Date.now() - lastInput.current < 1400 || ((window.visualViewport?.height ?? innerHeight) < innerHeight * .75 && document.activeElement?.matches("textarea,input,[contenteditable=true]"));
+    let marked: HTMLElement | null = null, searched = true, scrolled = false, paneRequested = false, disposed = false, previousWidth = 0, previousHeight = 0, shownFrame = 0;
+    const isTyping = () => composing.current || Date.now() - lastInput.current < 1400 || ((window.visualViewport?.height ?? innerHeight) < innerHeight * .75 && document.activeElement?.matches("textarea,input,[contenteditable=true]"));
     const candidates = () => target.selector.split(",").flatMap(selector => Array.from(document.querySelectorAll<HTMLElement>(selector.trim())).filter(visible));
     const find = () => { const found = candidates(); return target.last ? found.at(-1) : found[0]; };
     const clearMark = () => { if (marked?.getAttribute("data-walkthrough-target") === id) { marked.removeAttribute("data-walkthrough-target"); marked.classList.remove(styles.target); } marked = null; };
@@ -57,6 +59,7 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
     const run = () => {
       if (disposed) return;
       if (document.querySelector("dialog:modal")) { clearMark(); update({ ...current.current, modal: true }); return; }
+      if (target.pane && revealPane && !paneRequested && !isTyping() && innerWidth < 1024) { paneRequested = true; revealPane(target.pane); }
       const anchor = find();
       if (!anchor) { clearMark(); update({ stepId, host: fallback.current, located: false, modal: false, position: { side: "inline" } }); return; }
       if (marked !== anchor) { clearMark(); marked = anchor; anchor.setAttribute("data-walkthrough-target", id); anchor.classList.add(styles.target); resize.current?.observe(anchor); }
@@ -86,14 +89,17 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
     measure.current = run;
     resize.current = new ResizeObserver(run);
     const ready = new MutationObserver(run);
-    ready.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open", "hidden"] });
+    ready.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open", "hidden", "data-mobile-tab"] });
     // Waiting is bounded. Later real state changes or Show tips create a fresh attempt.
     const deadline = setTimeout(() => { searched = false; ready.disconnect(); run(); }, 3500);
     const input = () => { lastInput.current = Date.now(); };
+    const startComposition = () => { composing.current = true; input(); };
+    const endComposition = () => { composing.current = false; input(); };
     const escape = (event: KeyboardEvent) => { if (event.key === "Escape" && !document.querySelector("dialog:modal")) callbacks.current.onHide(); };
     window.addEventListener("resize", run); window.addEventListener("scroll", run, true);
     window.visualViewport?.addEventListener("resize", run);
     document.addEventListener("input", input, true); document.addEventListener("keydown", escape);
+    document.addEventListener("compositionstart", startComposition, true); document.addEventListener("compositionend", endComposition, true);
     const modal = new MutationObserver(() => { if (!searched) run(); });
     modal.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
     run();
@@ -101,9 +107,10 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
       disposed = true; cancelAnimationFrame(shownFrame); clearTimeout(deadline); ready.disconnect(); modal.disconnect(); resize.current?.disconnect(); resize.current = null;
       window.removeEventListener("resize", run); window.removeEventListener("scroll", run, true); window.visualViewport?.removeEventListener("resize", run);
       document.removeEventListener("input", input, true); document.removeEventListener("keydown", escape); clearMark(); measure.current = () => {}; confirmShown.current = () => {};
+      document.removeEventListener("compositionstart", startComposition, true); document.removeEventListener("compositionend", endComposition, true);
     };
   // stepId includes only actual UI phase/sequence, never student text.
-  }, [active, target.selector, target.slot, target.last, stepId, id]);
+  }, [active, target.selector, target.slot, target.last, target.pane, revealPane, stepId, id]);
 
   useLayoutEffect(() => { committed.current = place; if (active) confirmShown.current(); }, [place, active, stepId]);
 
@@ -128,12 +135,12 @@ export function TourResume({ visible: show, label, onShow }: { visible: boolean;
     const bind = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const live = document.querySelector<HTMLElement>("[data-tour-resume]");
+        const live = document.querySelector<HTMLElement>('[data-tour-resume][data-tour-host-ready="true"]');
         setHost(previous => previous === live ? previous : live);
       });
     };
     const observer = new MutationObserver(bind);
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-tour-host-ready"] });
     bind();
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [show]);

@@ -36,6 +36,7 @@ export function TeacherItems({
   inAnswerLineTemplate,
   answerPlaceholder,
   onSubmitAnswer,
+  submitDisabled = false,
 }: {
   items: TeacherItemVM[];
   teacher: TeacherSlice;
@@ -53,6 +54,7 @@ export function TeacherItems({
   inAnswerLineTemplate: string;
   answerPlaceholder: string;
   onSubmitAnswer: (itemId: string, text: string) => void;
+  submitDisabled?: boolean;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   // One teacher answer in flight at a time: a second one would make the first
@@ -70,7 +72,7 @@ export function TeacherItems({
 
   return (
     <div className="mt-3 border-t border-line pt-2">
-      <p className="text-sm font-extrabold uppercase tracking-wide text-link">
+      <p className="text-sm font-semibold text-link">
         {copy.heading}
       </p>
       {view.kind === "line" ? (
@@ -123,8 +125,9 @@ export function TeacherItems({
                           placeholder={answerPlaceholder}
                           submitLabel={copy.answer_submit}
                           busy={answering}
+                          submitDisabled={submitDisabled}
                           notice={teacherAnswerNotice(teacher, item.id, lang, copy)}
-                          onSubmit={(text) => onSubmitAnswer(item.id, text)}
+                          onSubmit={(text) => { if (!submitDisabled) onSubmitAnswer(item.id, text); }}
                         />
                       )}
                     </div>

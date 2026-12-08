@@ -38,7 +38,7 @@ export function DeltaStrip({
   const line = remainingLine.replace("{remaining}", remaining);
   const gap = /^\s*/.exec(line)![0];
   return (
-    <div className="space-y-1 rounded-2xl border-2 border-b-4 border-line bg-card px-4 py-2.5 text-sm">
+    <div className="space-y-1 rounded-xl border  border-line bg-card px-4 py-2.5 text-sm">
       {newlyComplete.length > 0 && (
         <p className="text-ok-ink">
           {newly.head}

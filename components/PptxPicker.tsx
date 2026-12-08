@@ -5,6 +5,7 @@ import { fillTemplate } from "@/lib/viewmodel";
 import { PPTX_MAX_BYTES, readPptx, tickedText, type PptxError, type PptxSlide } from "@/lib/pptx";
 import type { UiCopy } from "@/lib/types";
 import { PptxLayoutPanel } from "./PptxLayoutPanel";
+import styles from "./PortfolioStudio.module.css";
 
 /** F11: the ticked slides were just put in the box; their pictures go to the tray. */
 export type SlidesInserted = (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[], signal: AbortSignal) => Promise<number>;
@@ -41,6 +42,8 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
   const [ticked, setTicked] = useState<Set<number>>(new Set());
   // F15: the chosen file, in memory only, read again only when the layout button is pressed
   const [file, setFile] = useState<File | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const dragDepth = useRef(0);
 
   const batch = useRef<AbortController | null>(null);
   const [processing, setProcessing] = useState(false);
@@ -108,10 +111,8 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
   };
   const secondary =
     "btn btn-secondary";
-  const link = "text-sm text-link underline-offset-2 hover:underline";
-
   return (
-    <div className="mb-3" aria-busy={view.kind === "reading"}>
+    <div className={styles.picker} aria-busy={view.kind === "reading"}>
       <input
         ref={input}
         type="file"
@@ -125,47 +126,63 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
         }}
       />
       {view.kind !== "list" && (
-        <div className="flex flex-wrap items-center gap-3">
+        <div className={styles.pickerDrop} data-dragging={dragging} onDragEnter={(event) => {
+          event.preventDefault();
+          if (view.kind === "reading" || !event.dataTransfer.types.includes("Files")) return;
+          dragDepth.current += 1;
+          setDragging(true);
+        }} onDragOver={(event) => { event.preventDefault(); event.dataTransfer.dropEffect = view.kind === "reading" ? "none" : "copy"; }} onDragLeave={(event) => {
+          event.preventDefault();
+          dragDepth.current = Math.max(0, dragDepth.current - 1);
+          if (!dragDepth.current) setDragging(false);
+        }} onDrop={(event) => {
+          event.preventDefault();
+          dragDepth.current = 0;
+          setDragging(false);
+          if (view.kind === "reading") return;
+          const selected = event.dataTransfer.files[0];
+          if (!selected) return;
+          if (!/\.pptx$/i.test(selected.name)) { setView({ kind: "error", error: "not_pptx" }); return; }
+          void choose(selected);
+        }}>
           <button type="button" className={secondary} disabled={view.kind === "reading"} onClick={() => input.current?.click()}>
             {view.kind === "inserted" ? copy.choose_another_button : copy.choose_button}
           </button>
-          {view.kind === "reading" && <span className="text-sm text-muted">{copy.reading}</span>}
+          {view.kind === "reading" && <span role="status" className={styles.inlineStatus}><span className={styles.spinner} aria-hidden="true" />{copy.reading}</span>}
         </div>
       )}
-      {view.kind === "idle" && <p className="mt-1.5 text-sm leading-relaxed text-muted">{images ? images.chooseNote : copy.choose_note}</p>}
-      {view.kind === "idle" && <p className="mt-0.5 text-sm leading-relaxed text-muted">{copy.managebac_note}</p>}
+      {view.kind === "idle" && <div className={styles.pickerIntro}><p className={styles.note}>{images ? images.chooseNote : copy.choose_note}</p><p className={styles.note}>{copy.managebac_note}</p></div>}
       {view.kind === "inserted" && (view.imageOnlyDraft === undefined || view.imageOnlyDraft === current) && (
-        <p className="mt-1.5 text-sm leading-relaxed text-muted">
+        <p className={styles.note}>
           {view.imageOnlyDraft === undefined ? copy.inserted_note : copy.image_only_inserted_note}
         </p>
       )}
       {view.kind === "error" && (
-        <p role="alert" className="mt-2 rounded-xl bg-danger-tint px-3 py-2 text-sm text-danger-ink">
+        <p role="alert" className={styles.error}>
           {images && view.error === "no_text" ? copy.empty_content : copy[`error_${view.error}`]}
         </p>
       )}
       {view.kind === "list" && (
-        <div className="rounded-2xl border-2 border-b-4 border-line px-4 py-3">
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="text-sm font-bold text-ink">{copy.list_heading}</p>
-            <button type="button" className={link} onClick={reset}>
+        <div className={styles.pickerList}>
+          <div className={styles.pickerListHeader}>
+            <h3>{copy.list_heading}</h3>
+            <button type="button" className={styles.textButton} onClick={reset}>
               {copy.choose_another_button}
             </button>
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-muted">{copy.list_note}</p>
+          <p className={styles.note}>{copy.list_note}</p>
           {!images && view.images > 0 && (
-            <p className="mt-1 text-sm leading-relaxed text-muted">
+            <p className={styles.note}>
               {view.images === 1 ? copy.images_note_one : fillTemplate(copy.images_note_many, { images: String(view.images) })}
             </p>
           )}
-          <p className="mt-1 text-sm leading-relaxed text-muted">{copy.notes_not_read}</p>
-          <ul className="mt-2 max-h-72 space-y-1 overflow-y-auto">
+          <p className={styles.note}>{copy.notes_not_read}</p>
+          <ul className={styles.slideList}>
             {view.slides.map((s) => (
               <li key={s.position}>
-                <label className="flex cursor-pointer items-start gap-2 text-sm text-muted">
+                <label className={styles.slideChoice}>
                   <input
                     type="checkbox"
-                    className="mt-1"
                     disabled={processing}
                     checked={ticked.has(s.position)}
                     onChange={(e) => {
@@ -177,22 +194,22 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
                     }}
                   />
                   <span>
-                    <span className="font-bold">{fillTemplate(copy.slide_label, { n: String(s.position) })}</span>{" "}
-                    <span className="text-muted">{s.preview ?? copy.slide_empty}</span>
+                    <strong>{fillTemplate(copy.slide_label, { n: String(s.position) })}</strong>{" "}
+                    <span dir="auto">{s.preview ?? copy.slide_empty}</span>
                   </span>
                 </label>
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex gap-4">
-            <button type="button" className={link} disabled={processing} onClick={() => { setNoPictures(false); setTicked(new Set(view.slides.map((s) => s.position))); }}>
+          <div className={styles.slideControls}>
+            <button type="button" className={styles.textButton} disabled={processing} onClick={() => { setNoPictures(false); setTicked(new Set(view.slides.map((s) => s.position))); }}>
               {copy.tick_all_button}
             </button>
-            <button type="button" className={link} disabled={processing} onClick={() => { setNoPictures(false); setTicked(new Set()); }}>
+            <button type="button" className={styles.textButton} disabled={processing} onClick={() => { setNoPictures(false); setTicked(new Set()); }}>
               {copy.clear_ticks_button}
             </button>
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
+          <div className={styles.insertActions}>
             <button
               type="button"
               className={secondary}
@@ -201,9 +218,9 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
             >
               {imagesOnly ? copy.image_only_insert_button : copy.insert_button}
             </button>
-            {processing && <span role="status">{copy.reading}</span>}
-            {noPictures && <span role="status">{copy.image_only_no_usable_images}</span>}
-            {current.trim() && !imagesOnly && <span className="text-sm text-muted">{copy.replace_note}</span>}
+            {processing && <span role="status" className={styles.inlineStatus}><span className={styles.spinner} aria-hidden="true" />{copy.reading}</span>}
+            {noPictures && <span role="status" className={styles.note}>{copy.image_only_no_usable_images}</span>}
+            {current.trim() && !imagesOnly && <span className={styles.note}>{copy.replace_note}</span>}
           </div>
         </div>
       )}

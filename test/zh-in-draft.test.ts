@@ -66,10 +66,10 @@ describe("U15 · where it shows", () => {
         zhInDraftNote: note,
         mapHeading: "m", mapLegend: "l", openHeading: "o", copiedNote: "c", backLabel: "b",
         onPickGap: () => {}, onBack: () => {},
-        draftLabel: "d", draftHint: "h", draftValue: "a draft", onDraftChange: () => {},
-        insertLabel: "i", insertedNote: "n", copyEntryLabel: "e", tooLongNote: null,
-        englishReminder: "r", copyFailedNote: "f", insertedKeys: [], onInserted: () => {},
-        finalScanLabel: "s", onFinalScan: () => {}, scanning: false, scanningStages: ["1", "2", "3"], error: null,
+        draftValue: "a draft",
+        insertLabel: "i", insertedNote: "n", copyEntryLabel: "e",
+        englishReminder: "r", copyFailedNote: "f", insertedKeys: [],
+        draftRef: { current: null }, onInsert: () => {}, scanning: false,
       })
     );
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;");
@@ -131,10 +131,10 @@ describe("V10 · the reminder under each answer", () => {
         zhInDraftNote: null,
         mapHeading: "m", mapLegend: "l", openHeading: "o", copiedNote: "c", backLabel: "b",
         onPickGap: () => {}, onBack: () => {},
-        draftLabel: "d", draftHint: "h", draftValue: draft, onDraftChange: () => {},
-        insertLabel: "i", insertedNote: "n", copyEntryLabel: "e", tooLongNote: null,
-        englishReminder: "REMIND-EN", copyFailedNote: "f", insertedKeys: [], onInserted: () => {},
-        finalScanLabel: "s", onFinalScan: () => {}, scanning: false, scanningStages: ["1", "2", "3"], error: null,
+        draftValue: draft,
+        insertLabel: "i", insertedNote: "n", copyEntryLabel: "e",
+        englishReminder: "REMIND-EN", copyFailedNote: "f", insertedKeys: [],
+        draftRef: { current: null }, onInsert: () => {}, scanning: false,
       })
     );
     expect(html.split("REMIND-EN").length - 1).toBe(2);

@@ -274,5 +274,93 @@
   "tour.orientationComplete": {
     "zh": "这些主要入口已经介绍完。随时从新手引导入口重看。",
     "en": "The main controls have been introduced. Reopen Getting started to view the tips again."
+  },
+  "studio.draftTab": {
+    "zh": "草稿",
+    "en": "Draft"
+  },
+  "studio.coachTab": {
+    "zh": "当前问题",
+    "en": "Current question"
+  },
+  "studio.checklistTab": {
+    "zh": "检查点",
+    "en": "Checkpoints"
+  },
+  "studio.changed": {
+    "zh": "草稿已修改，检查结果还没根据这些修改更新。重新扫描后更新。",
+    "en": "Your draft has changed. The current results have not been updated for these edits. Scan again to update them."
+  },
+  "studio.previousResults": {
+    "zh": "之前的检查结果",
+    "en": "Previous check results"
+  },
+  "studio.mergeAnswers": {
+    "zh": "整理我的回答",
+    "en": "Organize my answers"
+  },
+  "studio.showQuestion": {
+    "zh": "查看当前问题",
+    "en": "View the current question"
+  },
+  "nav.menu": {
+    "zh": "打开导航",
+    "en": "Open navigation"
+  },
+  "nav.closeMenu": {
+    "zh": "关闭导航",
+    "en": "Close navigation"
+  },
+  "nav.primary": {
+    "zh": "主要导航",
+    "en": "Main navigation"
+  },
+  "nav.language": {
+    "zh": "页面语言",
+    "en": "Page language"
+  },
+  "portfolio.importStage": {
+    "zh": "导入",
+    "en": "Import"
+  },
+  "portfolio.mappingStage": {
+    "zh": "核对归属",
+    "en": "Review parts"
+  },
+  "portfolio.resultsStage": {
+    "zh": "查看结果",
+    "en": "View results"
+  },
+  "portfolio.pptxTab": {
+    "zh": "PPTX 文件",
+    "en": "PPTX file"
+  },
+  "portfolio.textTab": {
+    "zh": "粘贴全文",
+    "en": "Paste full text"
+  },
+  "portfolio.dropPptx": {
+    "zh": "选择或拖入 PPTX 文件",
+    "en": "Choose or drop a PPTX file"
+  },
+  "portfolio.localRead": {
+    "zh": "PPTX 文件在这个浏览器里读取。",
+    "en": "PPTX files are read in this browser."
+  },
+  "home.continue": {
+    "zh": "继续上次检查",
+    "en": "Continue your last check"
+  },
+  "home.overview": {
+    "zh": "检查总览",
+    "en": "Check overview"
+  },
+  "nav.english": {
+    "en": "English",
+    "zh": "English"
+  },
+  "nav.chinese": {
+    "en": "中文",
+    "zh": "中文"
   }
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { PageUiCopy, UiCopy } from "@/lib/types";
-import { lastAnswerFeedbackFor, parkedPointIds, reviseCardCopy, useQuickCheck } from "@/hooks/useQuickCheck";
+import { clearSession, lastAnswerFeedbackFor, parkedPointIds, reviseCardCopy, useQuickCheck } from "@/hooks/useQuickCheck";
 import { useTeacherSelection } from "@/hooks/useTeacherSelection";
 import {
   activeTeacher,
@@ -58,7 +58,7 @@ import { TeacherSelector } from "./TeacherSelector";
 import { TeacherItems } from "./TeacherItems";
 import { TeacherLegend } from "./TeacherLegend";
 import { BoardPicker } from "./BoardPicker";
-import { languageHref, explainHref, portfolioHref } from "@/lib/boards";
+import { explainHref } from "@/lib/boards";
 import { scopedKey } from "@/lib/tutorial-storage";
 import { clearGuidedPractice } from "@/lib/walkthrough-store";
 import { MetadataSync } from "./MetadataSync";
@@ -66,6 +66,10 @@ import { TutorialGuide } from "./TutorialGuide";
 import { TutorialInvitation } from "./TutorialInvitation";
 import { OrientationTour, type OrientationStep } from "./OrientationTour";
 import { tabTitleFor } from "@/lib/tab-title";
+import { useStudioDraft } from "./useStudioDraft";
+import { usePageLanguage } from "./usePageLanguage";
+import { StudioPaneContext, type StudioPane } from "./StudioPaneContext";
+import { clearStudioDraftBuffers } from "@/lib/studio-draft";
 import { useUsage } from "@/hooks/useUsage";
 import { PAGE, track } from "@/lib/track";
 import styles from "./Workspace.module.css";
@@ -74,6 +78,7 @@ import type { ImageCapabilityVM } from "@/lib/image-capability";
 
 export interface ChromeCopy {
   refresh: RefreshCopy;
+  previewCheckpoints: { id: string; name: string }[];
   metadata: { title: string; description: string };
   imageCapability: ImageCapabilityVM | null;
   title: string;
@@ -153,7 +158,7 @@ export function QuickCheckScreen(props: Props) {
   const e = props.chrome[props.lang].ui.errors;
   return (
     <ErrorBoundary title={e.title} body={e.body} bodyRepeat={e.body_repeat} restartLabel={e.restart_button} clearLabel={e.clear_button}
-      {...(props.tutorial ? { markKey: scopedKey("crash.outer", "tutorial"), onClear: clearGuidedPractice } : {})}>
+      {...(props.tutorial ? { markKey: scopedKey("crash.outer", "tutorial"), onClear: clearGuidedPractice } : { onClear: () => { clearSession(); clearStudioDraftBuffers(); } })}>
       {(ready) => <QuickCheckScreenBody {...props} onSessionRendered={ready} />}
     </ErrorBoundary>
   );
@@ -178,9 +183,6 @@ function QuickCheckScreenBody({
   useUsage(PAGE.board, criterionId, !tutorial);
   // the outer boundary takes its crash mark off only once the restored session has rendered:
   // an effect runs after a render that did not throw
-  useEffect(() => {
-    if (sessionChecked) onSessionRendered?.();
-  }, [sessionChecked, onSessionRendered]);
   // Persona fix round 2026-12-04c, item 7: the Summary opened at whatever height the page
   // was scrolled to, so a tester landed in its middle and never saw its first lines. A Summary
   // the student opens starts from its top; a restored session is left where it is.
@@ -221,8 +223,6 @@ function QuickCheckScreenBody({
   const imageTray = useImageTray(images?.max ?? 0);
   const selectedImages = images ? requestImages(imageTray.tray) : undefined;
   const answerPending = state.answerInFlight?.seq === state.seq;
-  const canScan = !answerPending && (!!state.draft.trim() || !!selectedImages?.length);
-  const scanWithImages = () => { if (canScan) return scan(selectedImages); };
   const trayPanel = images && (
     <div id="workspace-images">
       {chrome[state.lang].imageCapability?.lines.map(line => <p key={line} className="my-2 text-sm text-muted">{line}</p>)}
@@ -233,9 +233,18 @@ function QuickCheckScreenBody({
   // C photo addendum 1: pictures attached to an answer, sent with the scan's ticked ones; the
   // two together stay inside the one total the request can carry
   const answerTray = useImageTray(images?.answer ? MAX_ANSWER_IMAGES : 0, MAX_TOTAL_IMAGE_BYTES - tickedBytes(imageTray.tray));
-  const submitWithImages = () => submitAnswer(images?.answer ? answerRequestImages(imageTray.tray, answerTray.tray) : undefined);
   // A2 fix round 2, L1: the board's own cap where it declares one (A2: 20,000), else 4,000
   const limit = charLimit ?? INPUT_CHAR_LIMIT;
+  const [mobileTab, setMobileTab] = useState<StudioPane>("draft");
+  const workbench = useStudioDraft({ state, ready: sessionChecked, board: criterionId, version: contentVersion, scope: tutorial ? "tutorial" : undefined,
+    commit: text => dispatch({ type: "SET_DRAFT", draft: text, truncated: overInputLimit(text, limit) }), scan,
+    markInserted: key => dispatch({ type: "MARK_INSERTED", key }), revealDraft: () => setMobileTab("draft") });
+  const canScan = !answerPending && !workbench.scanPending && (!!workbench.workingDraft.trim() || !!selectedImages?.length);
+  const scanWithImages = () => { if (canScan) { scanPressed.current = true; workbench.requestScan(selectedImages); } };
+  const submitWithImages = () => { if (!workbench.resultsStale && !workbench.scanPending) return submitAnswer(images?.answer ? answerRequestImages(imageTray.tray, answerTray.tray) : undefined); };
+  usePageLanguage(next => { dispatch({ type: "SET_LANG", lang: next }); const nextTitle = tabTitleFor(chrome, next); if (nextTitle) document.title = nextTitle; });
+  useEffect(() => { if (workbench.ready) onSessionRendered?.(); }, [workbench.ready, onSessionRendered]);
+
   // the reducer records which request failed; it is worded here, in the
   // language on screen now, so a toggle after the failure re-words it too
   const errorText = state.error === "answer_unavailable" ? ui.teacher.answer_failed : state.error ? ui.errors[state.error] : null;
@@ -283,7 +292,7 @@ function QuickCheckScreenBody({
         state.answers,
         {
           // A2 fix round 2, V7: the close that sends the draft back, while it holds an answer word for word
-          allClear: allClearForDraft(allClear, Object.values(state.answers).flat(), state.draft),
+          allClear: allClearForDraft(allClear, Object.values(state.answers).flat(), workbench.workingDraft),
           // F4: the sentence follows the marks — a ring, then an
           // answer-lit tick, then all-confirmed.
           teacherInsert: teacherAllClearInsert(teacherItems, state.teacher, ui.teacher),
@@ -308,6 +317,8 @@ function QuickCheckScreenBody({
   // and teacher stay chosen (the hook keeps their storage key).
   const startOver = () => {
     reset();
+    workbench.reset(tutorial?.draft ?? "");
+    setMobileTab("draft");
     imageTray.clear();
   };
   const teacherBlock = (items: typeof teacherItems) => (
@@ -323,18 +334,18 @@ function QuickCheckScreenBody({
       inAnswerLabel={ui.fixnext.in_answer_label}
       inAnswerLineTemplate={ui.fixnext.in_answer_line_template}
       answerPlaceholder={ui.fixnext.answer_placeholder}
-      onSubmitAnswer={submitTeacherAnswer}
+      submitDisabled={workbench.resultsStale || workbench.scanPending}
+      onSubmitAnswer={(itemId, text) => { if (!workbench.resultsStale && !workbench.scanPending) return submitTeacherAnswer(itemId, text); }}
     />
   );
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
-  const [draftToolsOpen, setDraftToolsOpen] = useState(false);
   const [imageHandoff, setImageHandoff] = useState(false);
   const handoffOpened = useRef(false);
   useEffect(() => {
     if (!sessionChecked || handoffOpened.current || !images || new URLSearchParams(window.location.search).get("focus") !== "images") return;
     handoffOpened.current = true;
     setImageHandoff(true);
-    setDraftToolsOpen(true);
+    setMobileTab("draft");
     if (state.phase === "submitReport") dispatch({ type: "CLOSE_SUBMIT" });
     requestAnimationFrame(() => document.getElementById("workspace-images")?.scrollIntoView({ block: "start" }));
   }, [sessionChecked, images, state.phase, dispatch]);
@@ -354,6 +365,7 @@ function QuickCheckScreenBody({
   useEffect(() => {
     if (state.phase === "reviewing" && scanPressed.current) {
       scanPressed.current = false;
+      setMobileTab("coach");
       mainRef.current?.scrollIntoView({ block: "start" });
     }
     if (state.phase === "submitReport" && summaryPressed.current) {
@@ -377,7 +389,7 @@ function QuickCheckScreenBody({
   // fired from it. A scan fired from the Summary keeps the workbench.
   // A2 fix round 1, U8: the main panel waits for the restore check, so a saved
   // session is not preceded by a frame of empty paste screen.
-  const panel = mainPanel(sessionChecked, state.phase, state.scanOrigin);
+  const panel = mainPanel(workbench.ready, state.phase, state.scanOrigin);
 
   // The server stopped questioning this point for this generation (fix
   // round 2, item 9) — a DERIVED state, never a PointStatus. A fresh scan
@@ -402,15 +414,15 @@ function QuickCheckScreenBody({
   const orientationSteps: OrientationStep[] = [
     { id: "standards", title: ui.selector.official_heading, body: refresh["tour.standards"], target: { selector: '[data-tour="standards"]', slot: '[data-tour-slot="standards"]' } },
     ...(inSummary ? [
-      { id: "draft", title: ui.input.label, body: ui.submit.draft_hint, target: { selector: "#workbench-draft", slot: '[data-tour-slot="draft"]' } },
-      ...(Object.values(state.answers).some(entries => entries.length) ? [{ id: "insert", title: ui.submit.insert_button, body: ui.submit.draft_hint, target: { selector: '[data-tour="insert"]', slot: '[data-tour-slot="insert"]', last: true } }] : []),
+      { id: "draft", title: ui.input.label, body: ui.submit.draft_hint, target: { pane: "draft" as const, selector: "#draft", slot: '[data-tour-slot="draft"]' } },
+      ...(Object.values(state.answers).some(entries => entries.length) ? [{ id: "insert", title: ui.submit.insert_button, body: ui.submit.draft_hint, target: { pane: "coach" as const, selector: '[data-tour="insert"]', slot: '[data-tour-slot="insert"]', last: true } }] : []),
     ] : panel === "entry" || panel === "placeholder" ? [
-      { id: "draft", title: ui.input.label, body: refresh["tour.workspaceDraft"], target: { selector: "#draft", slot: '[data-tour-slot="draft"]' } },
-      { id: "scan", title: ui.input.scan_button, body: refresh["tour.scan"], target: { selector: '[data-tour="scan"]', slot: '[data-tour-slot="scan"]' } },
+      { id: "draft", title: ui.input.label, body: refresh["tour.workspaceDraft"], target: { pane: "draft" as const, selector: "#draft", slot: '[data-tour-slot="draft"]' } },
+      { id: "scan", title: ui.input.scan_button, body: refresh["tour.scan"], target: { pane: "draft" as const, selector: '[data-tour="scan"]', slot: '[data-tour-slot="scan"]' } },
     ] : [
-      { id: "question", title: active.priority?.name ?? ui.fixnext.question_label, body: refresh[state.phase === "confirmed" || state.phase === "revise" ? "tour.feedback" : "tour.answer"], target: { selector: '[data-tour="answer"], [data-tour="feedback"], #workspace-question', slot: '[data-tour-slot="answer"]' } },
-      { id: "checklist", title: checklistLabel, body: refresh["tour.checklist"], target: { selector: "[data-progress-line]", slot: '[data-tour-slot="checklist"]' } },
-      { id: "summary", title: ui.submit.entry_button, body: refresh["tour.summary"], target: { selector: '[data-tour="summary"]', slot: '[data-tour-slot="summary"]' } },
+      { id: "question", title: active.priority?.name ?? ui.fixnext.question_label, body: refresh[state.phase === "confirmed" || state.phase === "revise" ? "tour.feedback" : "tour.answer"], target: { pane: "coach" as const, selector: '[data-tour="answer"], [data-tour="feedback"], #workspace-question', slot: '[data-tour-slot="answer"]' } },
+      { id: "checklist", title: checklistLabel, body: refresh["tour.checklist"], target: { pane: "checklist" as const, selector: "[data-progress-line]", slot: '[data-tour-slot="checklist"]' } },
+      { id: "summary", title: refresh["studio.mergeAnswers"], body: refresh["tour.summary"], target: { pane: "coach" as const, selector: '[data-tour="summary"]', slot: '[data-tour-slot="summary"]' } },
     ]),
     { id: "practice", title: refresh["tutorial.entry"], body: refresh["tour.practiceOffer"], target: { selector: "[data-tour-practice-entry]" } },
     { id: "home", title: refresh["nav.home"], body: refresh["tour.normalHome"], target: { selector: "[data-home-navigation] a" } },
@@ -425,67 +437,29 @@ function QuickCheckScreenBody({
       restartLabel={ui.errors.restart_button}
       clearLabel={ui.errors.clear_button}
       ready={sessionChecked}
-      {...(tutorial ? { markKey: scopedKey("crash.inner", "tutorial"), onClear: clearGuidedPractice } : {})}
+      {...(tutorial ? { markKey: scopedKey("crash.inner", "tutorial"), onClear: clearGuidedPractice } : { onClear: () => { clearSession(); clearStudioDraftBuffers(); } })}
     >
-    <div data-check-workspace lang={state.lang} className={styles.workspace}>
+    <StudioPaneContext.Provider value={setMobileTab}>
+    <div data-check-workspace data-mobile-tab={mobileTab} lang={state.lang} className={styles.workspace}>
       <MetadataSync lang={state.lang} title={tutorial ? `EduBridge — ${refresh["tutorial.entry"]}` : chrome[state.lang].metadata.title} description={tutorial ? refresh["meta.tutorial"] : chrome[state.lang].metadata.description} />
-      <header className={styles.toolbar}>
-        <div className="flex flex-wrap items-center gap-x-3">
-          <BoardPicker compact copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} explainLabel={ui.explain.picker_link} />
-          {!tutorial && <>
-            <OrientationTour scope="workspace" copy={refresh} steps={orientationSteps} refreshKey={`${state.phase}:${state.seq}`} />
-            <TutorialInvitation compact lang={state.lang} copy={refresh} />
-          </>}
+      <header className={styles.studioHeader}>
+        <div className={styles.headerLeft}><BoardPicker compact copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} explainLabel={ui.explain.picker_link} /><h1>{title}</h1></div>
+        <div className={styles.headerRight}>
+          {!tutorial && <div data-standard-selector><TeacherSelector copy={ui.selector} catalog={teacherCatalog} selection={selection} notListed={notListed} noPack={noPack} variant="chip" onChoose={choose} onNotListed={chooseNotListed} /></div>}
+          <a className="btn btn-ghost" href={explainHref(board, state.lang)}>{ui.explain.picker_link}</a>
+          {!tutorial && <><OrientationTour scope="workspace" copy={refresh} steps={orientationSteps} refreshKey={`${state.phase}:${state.seq}`} /><TutorialInvitation compact lang={state.lang} copy={refresh} /></>}
         </div>
-        {/* W1: a pure client re-render — both languages are already in state,
-            so the toggle cannot reach the server and therefore cannot move a
-            verdict. The URL is kept in step for reload/share, without a
-            navigation that would discard the session. */}
-        <button
-          type="button"
-          onClick={() => {
-            const next = state.lang === "zh" ? "en" : "zh";
-            dispatch({ type: "SET_LANG", lang: next });
-            // A2 code order, item 4: the board in the URL survives the switch
-            const url = tutorial ? `/tutorial${next === "zh" ? "?lang=zh" : ""}` : languageHref(window.location.search, next);
-            window.history.replaceState(null, "", url);
-            // A2 fix round 1, U7: and so does a board's own tab title
-            const title = tabTitleFor(chrome, next);
-            if (title) document.title = title;
-          }}
-          className="btn btn-secondary shrink-0"
-        >
-          {state.lang === "zh" ? "English" : "中文"}
-        </button>
       </header>
-
-      <h1>{title}</h1>
-      {!tutorial && <div className={styles.standards} data-standard-selector>
-        <TeacherSelector copy={ui.selector} catalog={teacherCatalog} selection={selection}
-          notListed={notListed} noPack={noPack} variant="chip" onChoose={choose} onNotListed={chooseNotListed} />
-      </div>}
-      <details className={styles.standard}>
-        <summary>{ui.footer.about_standards_label}</summary>
-        <p>{subtitle}</p>
-        <div className="flex flex-wrap gap-4 pb-3">
-          <a className="inline-flex min-h-11 items-center text-link" href={explainHref(board, state.lang)}>{ui.explain.picker_link}</a>
-          <a className="inline-flex min-h-11 items-center text-link" href={portfolioHref(state.lang)}>{ui.portfolio.entry_link}</a>
-        </div>
-      </details>
-      <div>
-        {/* Red line 4: rendered on every screen, outside every condition.
-            F11 only folds it to one line away from the entry screen. */}
-        <IntegrityNotice
-          title={ui.integrity.title}
-          body={ui.integrity.body}
-          positioning={ui.integrity.positioning}
-          compact
-          showPositioning
-        />
-      </div>
+      <IntegrityNotice title={ui.integrity.title} body={ui.integrity.body} positioning={ui.integrity.positioning} compact showPositioning />
+      <nav className={styles.mobileTabs} role="tablist" aria-label={title}>
+        {(["draft", "coach", "checklist"] as const).map((tab, i, tabs) => <button id={`studio-tab-${tab}`} type="button" role="tab" key={tab} aria-selected={mobileTab === tab} aria-controls={tab === "draft" ? "workspace-draft" : tab === "coach" ? "workspace-question" : "workspace-checklist"} onClick={() => setMobileTab(tab)} onKeyDown={event => {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+          event.preventDefault(); const next = tabs[(i + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; setMobileTab(next); document.getElementById(`studio-tab-${next}`)?.focus();
+        }}>{refresh[tab === "draft" ? "studio.draftTab" : tab === "coach" ? "studio.coachTab" : "studio.checklistTab"]}</button>)}
+      </nav>
 
       <main ref={mainRef} className={styles.main}>
-        {tutorial && <TutorialGuide state={state} evidencePoint={tutorial.evidencePoint} sample={tutorial.draft} copy={refresh} onReplay={startOver} pickerOpen={gapPickerOpen}
+        {tutorial && <TutorialGuide state={state} evidencePoint={tutorial.evidencePoint} sample={tutorial.draft} copy={refresh} onReplay={startOver} pickerOpen={gapPickerOpen} actualDraft={workbench.workingDraft}
           labels={{ draft: ui.input.label, scan: ui.input.scan_button, checklist: checklistLabel, question: ui.fixnext.question_label, feedback: refresh["feedback.previous"], summary: ui.submit.entry_button, insert: ui.submit.insert_button, home: refresh["nav.home"], pick: ui.fixnext.choose_different }} />}
         {/* about the paste screen's own height (591px at 375 wide, 501px at
             1280), so a first visit, with nothing to restore, barely moves */}
@@ -493,18 +467,17 @@ function QuickCheckScreenBody({
           <div data-restore-placeholder aria-hidden="true" className="min-h-[37rem] sm:min-h-[31rem]" />
         )}
 
-        {panel !== "placeholder" && !inSummary && (
-          <details id="workspace-draft" className={styles.draft} data-entry={panel === "entry"} open={panel === "entry" || draftToolsOpen} onToggle={event => { if (panel !== "entry") setDraftToolsOpen(event.currentTarget.open); }}>
-            <summary data-tour="draft-toggle">{ui.input.label}</summary>
+        {panel !== "placeholder" && (
+          <div className={styles.studioSplit}><section id="workspace-draft" data-studio-pane="draft" className={styles.documentPane}>
             {imageHandoff && <p className="mb-3 text-sm text-muted">{refresh["portfolio.reselect"]}</p>}
-            <fieldset disabled={answerPending || state.phase === "scanning"}>
+            <fieldset disabled={answerPending || state.phase === "scanning" || workbench.scanPending}>
             <DraftInput
               label={ui.input.label}
               placeholder={inputPlaceholder}
               charLimitNote={ui.input.char_limit_note}
               truncationNotice={
                 // A2 fix round 1, U14: a board's own line says where the scan will stop
-                (truncationTemplate && truncationLine(truncationTemplate, state.draft, limit)) || ui.input.truncation_notice
+                (truncationTemplate && truncationLine(truncationTemplate, workbench.workingDraft, limit)) || ui.input.truncation_notice
               }
               genreNote={chrome[state.lang].imageCapability ? "" : ui.input.genre_note}
               noUploadNote={ui.input.no_upload_note}
@@ -526,32 +499,28 @@ function QuickCheckScreenBody({
                   }
                 : {})}
               canScan={canScan}
-              scanLabel={ui.input.scan_button}
-              value={state.draft}
+              scanLabel={view ? ui.submit.final_scan_button : ui.input.scan_button}
+              value={workbench.workingDraft}
               // A2 fix round 2, L1: worked out from the draft against this board's cap, not
               // read from the session, which a tab open across the deploy saved against 4,000
-              truncated={overInputLimit(state.draft, limit)}
-              busy={state.phase === "scanning" || answerPending}
-              error={errorText}
-              onChange={(text) =>
-                dispatch({
-                  type: "SET_DRAFT",
-                  draft: text,
-                  truncated: overInputLimit(text, limit),
-                })
-              }
-              onScan={() => {
-                scanPressed.current = true;
-                scanWithImages();
-              }}
+              truncated={overInputLimit(workbench.workingDraft, limit)}
+              busy={state.phase === "scanning" || answerPending || workbench.scanPending}
+              error={state.error === "scan_failed" ? errorText : null}
+              onChange={workbench.update}
+              onScan={scanWithImages}
+              editorRef={workbench.draftRef}
+              scanRowRef={workbench.scanRowRef}
+              onPlaced={workbench.markPlaced}
+              limit={limit}
+              toolsEpoch={workbench.toolsEpoch}
             />
             </fieldset>
-            {state.phase === "scanning" && (
-              <ScanningStages stages={[ui.scanning.stage_reading, ui.scanning.stage_checking, ui.scanning.stage_preparing]} />
-            )}
-          </details>
-        )}
-
+          </section>
+          <div className={styles.coachingPane}>
+            {workbench.resultsStale && <div className={styles.staleNotice} role="status"><h2>{refresh["studio.previousResults"]}</h2><p>{refresh["studio.changed"]}</p></div>}
+            {state.phase === "scanning" && <ScanningStages stages={[ui.scanning.stage_reading, ui.scanning.stage_checking, ui.scanning.stage_preparing]} />}
+            {!view && <section data-studio-pane="coach" id="workspace-question" className={styles.readyCard}><h2>{ui.explain.picker_link}</h2><p>{subtitle}</p></section>}
+            {!view && <aside data-studio-pane="checklist" id="workspace-checklist" className={styles.previewChecklist}><ul>{chrome[state.lang].previewCheckpoints.map(point => <li key={point.id}><span aria-hidden="true" />{point.name}</li>)}</ul></aside>}
         {panel === "workbench" && !inSummary && images && imageTray.tray.length === 0 && (state.scanInput?.hasImages || !state.scannedText?.trim() ||
           view?.rows.some(row => row.evidenceImage || row.evidenceImages)) && (
           <p className="text-sm text-muted">{images.copy.memory_note}</p>
@@ -560,7 +529,7 @@ function QuickCheckScreenBody({
           <>
             {/* Batch 0 item 1: an answer that failed to send must be visible
                 here — before this, ANSWER_FAIL set an error nothing rendered. */}
-            {errorText && state.phase === "reviewing" && (
+            {errorText && (state.phase === "reviewing" || state.phase === "submitReport") && (
               <div
                 data-tour="service-error" role="alert"
                 className="rounded-xl border border-danger-line bg-danger-tint px-4 py-3 text-sm leading-relaxed text-danger-ink"
@@ -590,24 +559,20 @@ function QuickCheckScreenBody({
             )}
 
 
-            {!inSummary && <nav className={styles.anchors}>
-              <a href="#workspace-question">{ui.fixnext.question_label}</a>
-              <a href="#workspace-checklist">{ui.checklist.progress_template.replace("{satisfied}", String(view.satisfiedCount)).replace("{total}", String(view.totalCount))}</a>
-              <a href="#workspace-draft">{ui.input.label}</a>
-            </nav>}
             <div className={styles.results} data-summary={inSummary}>
-              <section id="workspace-question" className={styles.question}>
+              <section data-studio-pane="coach" id="workspace-question" className={styles.question}>
             {inSummary && submitReport ? (
               <SubmitReadiness
+                draftRef={workbench.draftRef}
+                onInsert={workbench.insert}
                 report={submitReport}
                 coverageNote={coverageNote}
                 limitsNote={limitsNote}
                 oneProductNote={oneProductNote}
                 dotNames={dotNames}
-                tooLongNote={overInputLimit(state.draft, limit) ? ui.submit.draft_too_long : null}
                 englishReminder={ui.submit.english_reminder}
                 zhInDraftNote={
-                  zhInDraft && chineseAnswerInDraft(Object.values(state.answers).flat(), state.draft) ? zhInDraft : null
+                  zhInDraft && chineseAnswerInDraft(Object.values(state.answers).flat(), workbench.workingDraft) ? zhInDraft : null
                 }
                 copyFailedNote={ui.submit.copy_failed}
                 teacher={teacherSummary}
@@ -632,37 +597,18 @@ function QuickCheckScreenBody({
                 onPickGap={(pointId) => {
                   if (answerPending) return;
                   setStudentMoved(true);
+                  setMobileTab("coach");
                   dispatch({ type: "CLOSE_SUBMIT" });
                   dispatch({ type: "CHOOSE_GAP", pointId });
                 }}
                 onBack={() => dispatch({ type: "CLOSE_SUBMIT" })}
-                draftLabel={ui.input.label}
-                draftHint={summaryHas?.answers ? ui.submit.draft_hint : ui.submit.draft_hint_no_answers}
-                draftValue={state.draft}
-                onDraftChange={(text) =>
-                  dispatch({
-                    type: "SET_DRAFT",
-                    draft: text,
-                    truncated: overInputLimit(text, limit),
-                  })
-                }
+                draftValue={workbench.workingDraft}
                 insertLabel={ui.submit.insert_button}
                 insertedNote={ui.submit.inserted_note}
                 copyEntryLabel={ui.submit.copy_entry_button}
                 insertedKeys={state.insertedAnswers}
-                onInserted={(key) => dispatch({ type: "MARK_INSERTED", key })}
-                finalScanLabel={ui.submit.final_scan_button}
-                canScan={canScan}
                 answerPending={answerPending}
-                imageTray={trayPanel}
-                onFinalScan={scanWithImages}
                 scanning={state.phase === "scanning"}
-                scanningStages={[
-                  ui.scanning.stage_reading,
-                  ui.scanning.stage_checking,
-                  ui.scanning.stage_preparing,
-                ]}
-                error={state.phase === "submitReport" ? errorText : null}
               />
             ) : state.phase === "confirmed" && confirmation ? (
               <ConfirmationPanel
@@ -678,7 +624,7 @@ function QuickCheckScreenBody({
               />
             ) : activeParked && active.priority ? (
               <section data-tour="feedback" className="card p-5">
-                <p className="font-extrabold text-ink">
+                <p className="font-semibold text-ink">
                   {active.priority.name}
                 </p>
                 {parkedReason && (
@@ -715,7 +661,7 @@ function QuickCheckScreenBody({
               </section>
             ) : state.phase === "revise" ? (
               <section data-tour="feedback" className="card p-5">
-                <p className="font-extrabold text-ink">
+                <p className="font-semibold text-ink">
                   {ui.revise.heading}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -762,6 +708,7 @@ function QuickCheckScreenBody({
               // F8 (PRD 4.3): the short draft's one question. Its answer goes into the draft and the
               // whole draft is scanned again; no other checkpoint, no setting aside.
               <FixNextCard
+                submitDisabled={workbench.resultsStale || workbench.scanPending}
                 priority={starter.priority}
                 question={starter.question}
                 recommendLabel={startHere}
@@ -779,12 +726,13 @@ function QuickCheckScreenBody({
                 answerDraft={state.answerDraft}
                 busy={state.phase === "scanning"}
                 onAnswerChange={(text) => dispatch({ type: "SET_ANSWER_DRAFT", text })}
-                onSubmit={sendStarterAnswer}
+                onSubmit={() => { if (!workbench.resultsStale && !workbench.scanPending) return sendStarterAnswer(); }}
                 onEditDraft={() => dispatch({ type: "EDIT_DRAFT" })}
               />
             ) : starter?.variant === "after" ? (
               // F8: already asked once and still short: no second question, only "edit the draft"
               <FixNextCard
+                submitDisabled={workbench.resultsStale || workbench.scanPending}
                 priority={view.priority ?? { pointId: "", name: "", why: "", estimatedMinutes: 0 }}
                 question={null}
                 recommendLabel={startHere}
@@ -807,6 +755,7 @@ function QuickCheckScreenBody({
               />
             ) : active.priority ? (
               <FixNextCard
+                submitDisabled={workbench.resultsStale || workbench.scanPending}
                 priority={active.priority}
                 previousFeedback={lastAnswerFeedbackFor(state, active.priority.pointId) ? { label: refresh["feedback.previous"], text: lastAnswerFeedbackFor(state, active.priority.pointId)![state.lang] } : null}
                 answerNote={images && !images.answer ? refresh["answer.textOnly"] : undefined}
@@ -881,8 +830,8 @@ function QuickCheckScreenBody({
             )}
 
               </section>
-              {!inSummary && <aside id="workspace-checklist" className={styles.checklist}>
-            {!inSummary && (
+              <aside data-studio-pane="checklist" id="workspace-checklist" hidden={inSummary} className={styles.checklist}>
+            {(
               <ProgressChecklist
                 rows={view.rows}
                 satisfiedCount={view.satisfiedCount}
@@ -901,6 +850,7 @@ function QuickCheckScreenBody({
                 animateReveal={state.phase === "reviewing"}
                 onPick={answerPending ? undefined : (pointId) => {
                   setStudentMoved(true);
+                  setMobileTab("coach");
                   dispatch({ type: "CHOOSE_GAP", pointId });
                 }}
                 coverageNote={coverageNote}
@@ -933,7 +883,7 @@ function QuickCheckScreenBody({
                   };
                 })()}
               />
-            )}              </aside>}
+            )}              </aside>
             </div>
 
             {gapPickerOpen && !answerPending && state.phase === "reviewing" && (
@@ -944,6 +894,7 @@ function QuickCheckScreenBody({
                 activePointId={active.priority?.pointId ?? null}
                 onPick={(pointId) => {
                   setStudentMoved(true);
+                  setMobileTab("coach");
                   dispatch({ type: "CHOOSE_GAP", pointId });
                   setGapPickerOpen(false);
                 }}
@@ -1008,7 +959,7 @@ function QuickCheckScreenBody({
             )}
 
             {!inSummary && (
-              <div className="border-t border-line pt-4">
+              <div data-studio-pane="coach" className={styles.tools}>
                 <div className="flex flex-wrap items-center gap-4">
                   <button
                     data-tour="summary"
@@ -1020,7 +971,7 @@ function QuickCheckScreenBody({
                         : "text-sm font-bold text-link underline-offset-2 hover:underline"
                     }
                   >
-                    {ui.submit.entry_button}
+                    {refresh["studio.mergeAnswers"]}
                   </button>
                 </div>
                 <span data-tour-slot="summary" style={{ display: "contents" }} />
@@ -1093,6 +1044,7 @@ function QuickCheckScreenBody({
             )}
           </>
         )}
+          </div></div>)}
       </main>
 
       <footer className="mt-12 space-y-1.5 border-t border-line pt-4">
@@ -1111,6 +1063,7 @@ function QuickCheckScreenBody({
         {images && <p className="text-sm leading-relaxed text-muted">{images.copy.send_note}</p>}
       </footer>
     </div>
+    </StudioPaneContext.Provider>
     </ErrorBoundary>
   );
 }

@@ -81,7 +81,7 @@ export function PeerBoardTools({ copy, errorTitle, lang, boardId, boardName, boa
 
       {open === "share" && (
         <section className="card p-4">
-          <h3 className="text-lg font-black text-ink">{copy.share_heading}</h3>
+          <h3 className="text-lg font-semibold text-ink">{copy.share_heading}</h3>
           <p className="mt-1 text-sm leading-relaxed text-muted">{copy.share_intro}</p>
           <label className="mt-3 flex items-start gap-2 text-base text-ink">
             <input

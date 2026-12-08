@@ -97,7 +97,7 @@ export function ExpressionPanel({ copy, criterionId, lang, draftValue, draftRef,
 
   return (
     <section className="mt-6 card px-5 py-4" aria-busy={phase === "running"}>
-      <h3 className="text-base font-extrabold text-ink">{copy.heading}</h3>
+      <h3 className="text-base font-semibold text-ink">{copy.heading}</h3>
       {phase === "idle" && (
         <>
           <p className="mt-1 text-sm leading-relaxed text-muted">{copy.hint}</p>

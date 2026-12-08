@@ -47,7 +47,7 @@ export function TeacherSummaryBlock({
   const listed = listedAnswers ?? data.items.flatMap((i) => i.answers.map((a) => a.text));
   return (
     <div className="mt-8 border-t border-line pt-5">
-      <p className="text-sm font-extrabold uppercase tracking-wide text-link">{data.heading}</p>
+      <p className="text-sm font-semibold text-link">{data.heading}</p>
       {data.answersOnlyNote && <p className="mt-1 text-sm leading-relaxed text-info-ink">{data.answersOnlyNote}</p>}
       {data.line !== null ? (
         <p className="mt-1 text-sm leading-relaxed text-muted">{data.line}</p>
