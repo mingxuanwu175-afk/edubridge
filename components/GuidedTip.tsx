@@ -120,6 +120,22 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
 
 export function TourResume({ visible: show, label, onShow }: { visible: boolean; label: string; onShow: () => void }) {
   const [host, setHost] = useState<HTMLElement | null>(null);
-  useEffect(() => { const frame = requestAnimationFrame(() => setHost(document.querySelector<HTMLElement>("[data-tour-resume]"))); return () => cancelAnimationFrame(frame); }, []);
+  useEffect(() => {
+    if (!show) return;
+    let frame = 0;
+    // Suspense may replace HomeMark after this guide mounts. A portal must
+    // follow the live host, including a replacement while tips stay collapsed.
+    const bind = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const live = document.querySelector<HTMLElement>("[data-tour-resume]");
+        setHost(previous => previous === live ? previous : live);
+      });
+    };
+    const observer = new MutationObserver(bind);
+    observer.observe(document.body, { childList: true, subtree: true });
+    bind();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [show]);
   return show && host ? createPortal(<button type="button" className={styles.resume} onClick={onShow}>{label}</button>, host) : null;
 }
