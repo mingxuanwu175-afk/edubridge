@@ -100,7 +100,11 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
     <TourResume visible={meta.mode === "collapsed"} label={copy["tour.show"]} onShow={() => setWalkMode("active")} />
     <GuidedTip active={ready && meta.mode === "active"} target={target} stepId={`practice:${step}:${state.phase}:${state.seq}:${pickerOpen}`}
       title={title} body={fillTemplate(copy[bodyKey], { name: checkpointName })} waiting={copy["tour.missing"]} onHide={hide}
-      onShown={() => { if (step === "home" && !meta.progress.homeShown) saveWalkProgress({ ...meta.progress, homeShown: true }); }}>
+      onShown={() => {
+        if (step !== "home") return;
+        const latest = parseWalkSnapshot(readWalkSnapshot());
+        if (latest.mode === "active" && latest.progress.step === "home" && !latest.progress.homeShown) saveWalkProgress({ ...latest.progress, homeShown: true });
+      }}>
       {located => <>
         <p className="w-full text-muted">{copy["tour.step"].replace("{current}", String(WALK_STEPS.indexOf(step) + 1))}</p>
         {!busy && !failed && ["draft", "checklist", "answer", "feedback"].includes(step) && <button type="button" disabled={!located} data-primary="true" onClick={() => saveWalkProgress(nextWalkExplanation(meta.progress, located))}>{copy["tour.next"]}</button>}

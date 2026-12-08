@@ -6,8 +6,8 @@ import { tipPlacement, type TipPosition } from "@/lib/tip-placement";
 import styles from "./GuidedTip.module.css";
 
 export interface TipTarget { selector: string; slot?: string; last?: boolean }
-interface Placement { host: HTMLElement | null; located: boolean; modal: boolean; position: TipPosition }
-const initial: Placement = { host: null, located: false, modal: false, position: { side: "inline" } };
+interface Placement { stepId: string; host: HTMLElement | null; located: boolean; modal: boolean; position: TipPosition }
+const initial: Placement = { stepId: "", host: null, located: false, modal: false, position: { side: "inline" } };
 function visible(element: HTMLElement): boolean { const r = element.getBoundingClientRect(); return !!element.getClientRects().length && r.width > 0 && r.height > 0; }
 
 /** Both ordinary introductions and practice use this one non-modal anchor implementation. */
@@ -19,12 +19,13 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
   const fallback = useRef<HTMLDivElement>(null), card = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<Placement>(initial);
   const current = useRef(place), measure = useRef<() => void>(() => {}), resize = useRef<ResizeObserver | null>(null);
+  const committed = useRef(place), confirmShown = useRef<() => void>(() => {});
   const callbacks = useRef({ onHide, onShown });
-  useLayoutEffect(() => { callbacks.current = { onHide, onShown }; }, [onHide, onShown]);
-  const shown = useRef(false), lastInput = useRef(0);
+  useLayoutEffect(() => { callbacks.current = { onHide, onShown }; confirmShown.current(); }, [onHide, onShown]);
+  const lastInput = useRef(0);
   const update = (next: Placement) => {
     const old = current.current;
-    if (old.host === next.host && old.located === next.located && old.modal === next.modal && JSON.stringify(old.position) === JSON.stringify(next.position)) return;
+    if (old.stepId === next.stepId && old.host === next.host && old.located === next.located && old.modal === next.modal && JSON.stringify(old.position) === JSON.stringify(next.position)) return;
     current.current = next; setPlace(next);
   };
   const bindCard = useCallback((node: HTMLDivElement | null) => {
@@ -36,17 +37,28 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
 
   useLayoutEffect(() => {
     if (!active) return;
-    shown.current = false;
-    let marked: HTMLElement | null = null, searched = true, scrolled = false, disposed = false, previousWidth = 0, previousHeight = 0;
+    let marked: HTMLElement | null = null, searched = true, scrolled = false, disposed = false, previousWidth = 0, previousHeight = 0, shownFrame = 0;
     const isTyping = () => Date.now() - lastInput.current < 1400 || ((window.visualViewport?.height ?? innerHeight) < innerHeight * .75 && document.activeElement?.matches("textarea,input,[contenteditable=true]"));
     const candidates = () => target.selector.split(",").flatMap(selector => Array.from(document.querySelectorAll<HTMLElement>(selector.trim())).filter(visible));
     const find = () => { const found = candidates(); return target.last ? found.at(-1) : found[0]; };
     const clearMark = () => { if (marked?.getAttribute("data-walkthrough-target") === id) { marked.removeAttribute("data-walkthrough-target"); marked.classList.remove(styles.target); } marked = null; };
+    const confirm = () => {
+      const placed = committed.current;
+      // A new step/position must be committed before its actual DOM rect counts.
+      if (disposed || placed !== current.current || placed.stepId !== stepId || !placed.located || placed.modal || document.querySelector("dialog:modal") || !find()) return;
+      const rect = card.current?.getBoundingClientRect();
+      const safeTop = (document.querySelector("[data-home-navigation]")?.getBoundingClientRect().bottom ?? 56) + 12;
+      const vh = window.visualViewport?.height ?? innerHeight;
+      // CSS layout may round a fractional top downward by less than one pixel.
+      // Re-entry is intentional; consumers acknowledge the latest store idempotently.
+      if (rect && rect.width > 0 && rect.height > 0 && rect.top + 1 >= safeTop && rect.bottom <= vh + 1) callbacks.current.onShown?.();
+    };
+    confirmShown.current = confirm;
     const run = () => {
       if (disposed) return;
       if (document.querySelector("dialog:modal")) { clearMark(); update({ ...current.current, modal: true }); return; }
       const anchor = find();
-      if (!anchor) { clearMark(); update({ host: fallback.current, located: false, modal: false, position: { side: "inline" } }); return; }
+      if (!anchor) { clearMark(); update({ stepId, host: fallback.current, located: false, modal: false, position: { side: "inline" } }); return; }
       if (marked !== anchor) { clearMark(); marked = anchor; anchor.setAttribute("data-walkthrough-target", id); anchor.classList.add(styles.target); resize.current?.observe(anchor); }
       const vh = window.visualViewport?.height ?? innerHeight, vw = document.documentElement.clientWidth;
       if (vw !== previousWidth || (vh !== previousHeight && !isTyping())) scrolled = false;
@@ -67,10 +79,9 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
       const slot = target.last ? slots.at(-1) : slots[0];
       const host = slot ?? fallback.current;
       const located = rect.bottom > (headerTarget ? 0 : safeTop) && rect.top < vh && (position.side !== "inline" || !!slot);
-      update({ host, located, modal: false, position });
+      update({ stepId, host, located, modal: false, position });
       if (position.side === "inline" && !scrolled && slot && !isTyping()) { scrolled = true; anchor.scrollIntoView({ block: "start", behavior: "instant" }); }
-      const shownRect = card.current?.getBoundingClientRect();
-      if (located && !shown.current && shownRect && shownRect.top >= safeTop && shownRect.bottom <= vh && shownRect.width > 0) { shown.current = true; callbacks.current.onShown?.(); }
+      cancelAnimationFrame(shownFrame); shownFrame = requestAnimationFrame(confirm);
     };
     measure.current = run;
     resize.current = new ResizeObserver(run);
@@ -87,12 +98,14 @@ export function GuidedTip({ active, target, stepId, title, body, waiting, childr
     modal.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
     run();
     return () => {
-      disposed = true; clearTimeout(deadline); ready.disconnect(); modal.disconnect(); resize.current?.disconnect(); resize.current = null;
+      disposed = true; cancelAnimationFrame(shownFrame); clearTimeout(deadline); ready.disconnect(); modal.disconnect(); resize.current?.disconnect(); resize.current = null;
       window.removeEventListener("resize", run); window.removeEventListener("scroll", run, true); window.visualViewport?.removeEventListener("resize", run);
-      document.removeEventListener("input", input, true); document.removeEventListener("keydown", escape); clearMark(); measure.current = () => {};
+      document.removeEventListener("input", input, true); document.removeEventListener("keydown", escape); clearMark(); measure.current = () => {}; confirmShown.current = () => {};
     };
   // stepId includes only actual UI phase/sequence, never student text.
   }, [active, target.selector, target.slot, target.last, stepId, id]);
+
+  useLayoutEffect(() => { committed.current = place; if (active) confirmShown.current(); }, [place, active, stepId]);
 
   useEffect(() => () => { current.current = initial; }, []);
   const panel = active && !place.modal ? <div ref={bindCard} data-walkthrough-tip data-located={place.located} data-side={place.position.side}
