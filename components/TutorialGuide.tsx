@@ -6,7 +6,7 @@ import type { RefreshCopy } from "@/lib/ui-refresh-copy";
 import { markTutorial } from "@/lib/tutorial-storage";
 import { homeHref } from "@/lib/boards";
 import { fillTemplate } from "@/lib/viewmodel";
-import { canFinishWalkthrough, freshWalkProgress, nextWalkExplanation, observeWalkthrough, WALK_STEPS, walkthroughPoint } from "@/lib/walkthrough";
+import { canFinishWalkthrough, didAcceptWalkRequest, freshWalkProgress, nextWalkExplanation, observeWalkthrough, WALK_STEPS, walkthroughPoint, watchWalkRequest, type WalkRequest } from "@/lib/walkthrough";
 import { parseWalkSnapshot, readWalkSnapshot, replayWalkthrough, saveWalkProgress, setWalkMode, subscribeWalk } from "@/lib/walkthrough-store";
 import { GuidedTip, TourResume, type TipTarget } from "./GuidedTip";
 import styles from "./GuidedTip.module.css";
@@ -20,6 +20,7 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
   const ready = useSyncExternalStore(subscribeWalk, () => true, () => false);
   const meta = useMemo(() => parseWalkSnapshot(raw), [raw]);
   const stateRef = useRef(state), progressRef = useRef(meta.progress);
+  const requestRef = useRef<WalkRequest | null>(null);
   useLayoutEffect(() => { stateRef.current = state; progressRef.current = meta.progress; }, [state, meta.progress]);
   const entry = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -28,7 +29,12 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
   }, [ready, meta.mode]);
   useEffect(() => {
     if (meta.mode !== "active") return;
-    const next = observeWalkthrough(meta.progress, state, evidencePoint);
+    const request = requestRef.current;
+    const next = observeWalkthrough(meta.progress, state, evidencePoint, request);
+    const failedReply = request && state.phase !== "scanning" && !state.answerInFlight && (
+      (state !== request.before && state.error) || (state.views !== request.before.views && state.views?.[state.lang].degraded)
+    );
+    if (failedReply || didAcceptWalkRequest(request, state)) requestRef.current = null;
     if (next !== meta.progress) saveWalkProgress(next);
   }, [meta.mode, meta.progress, state, evidencePoint]);
   useEffect(() => {
@@ -37,8 +43,13 @@ export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pi
       const button = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-tour-action]") : null;
       if (!button || button.matches(":disabled") || !button.closest("[data-check-workspace]")) return;
       const current = stateRef.current, progress = progressRef.current;
-      if (button.dataset.tourAction === "scan") saveWalkProgress({ ...freshWalkProgress(), step: "scan", scanIntent: current.seq });
-      if (button.dataset.tourAction === "answer" && (progress.step === "answer" || progress.step === "submit")) saveWalkProgress({ ...progress, answerIntent: current.seq, answerCountBefore: current.generationAttempts.length });
+      if (button.dataset.tourAction === "scan") {
+        requestRef.current = watchWalkRequest("scan", current);
+        saveWalkProgress({ ...freshWalkProgress(), step: "scan" });
+      }
+      if (button.dataset.tourAction === "answer") {
+        requestRef.current = progress.step === "answer" || progress.step === "submit" ? watchWalkRequest("answer", current) : null;
+      }
       if (button.dataset.tourAction === "insert" && progress.step === "insert") saveWalkProgress({ ...progress, insertIntent: true });
     };
     document.addEventListener("click", action, true);

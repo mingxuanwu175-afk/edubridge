@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { initialState, type QuickCheckState } from "@/hooks/useQuickCheck";
+import { initialState, reducer, type QuickCheckState } from "@/hooks/useQuickCheck";
 import { getContentPack, getUiCopy } from "@/content/registry";
 import { runMockScan } from "@/lib/mock";
 import { buildScanViewModel, fillTemplate } from "@/lib/viewmodel";
 import { refreshCopy } from "@/lib/ui-refresh-copy";
-import { canFinishWalkthrough, freshWalkProgress, nextWalkExplanation, observeWalkthrough, safeWalkProgress, walkthroughPoint } from "@/lib/walkthrough";
+import { canFinishWalkthrough, freshWalkProgress, nextWalkExplanation, observeWalkthrough, safeWalkProgress, walkthroughPoint, watchWalkRequest } from "@/lib/walkthrough";
+import { AnswerResponseSchema } from "@/lib/types";
 import { clearGuidedPractice, orientationKey, parseOrientation, parseWalkSnapshot, readOrientation, readWalkSnapshot, replayWalkthrough, saveOrientation, saveWalkProgress, setWalkMode, WALK_PROGRESS_KEY, WALK_STATUS_KEY } from "@/lib/walkthrough-store";
 import { TUTORIAL_MARK_KEY } from "@/lib/tutorial-storage";
 import { tipPlacement } from "@/lib/tip-placement";
@@ -87,10 +88,12 @@ describe("practice requires real user actions and actual returned state", () => 
     expect(observeWalkthrough({ ...draft, step: "scan" }, state(), "evidence").step).toBe("scan");
   });
   it("a clicked scan plus a new accepted result proceeds, while busy/degraded/error cannot", () => {
-    const progress = { ...freshWalkProgress(), step: "scan" as const, scanIntent: 3 };
-    expect(observeWalkthrough(progress, state(), "evidence").step).toBe("checklist");
-    for (const changed of [state({ phase: "scanning" }), state({ error: "scan_failed" }), state({ views: { en: { ...view, degraded: true }, zh: view } })]) expect(observeWalkthrough(progress, changed, "evidence")).toBe(progress);
-    expect(observeWalkthrough(progress, state({ seq: 3 }), "evidence")).toBe(progress);
+    const progress = { ...freshWalkProgress(), step: "scan" as const };
+    const before = state(), request = watchWalkRequest("scan", before);
+    const current = reducer(reducer(before, { type: "SCAN_START", seq: 5 }), { type: "SCAN_OK", seq: 5, response: { result, views: { en: { ...view }, zh: { ...view } } } });
+    expect(observeWalkthrough(progress, current, "evidence", request).step).toBe("checklist");
+    for (const changed of [state({ phase: "scanning" }), state({ error: "scan_failed" }), state({ views: { en: { ...view, degraded: true }, zh: view } })]) expect(observeWalkthrough(progress, changed, "evidence", request)).toBe(progress);
+    expect(observeWalkthrough(progress, before, "evidence", request)).toBe(progress);
   });
   it("a finished/skipped preferred point falls back only to the real current open point without changing priority", () => {
     const rows = view.rows.map((row, index) => ({ ...row, status: index === 0 ? "satisfied" as const : "missing" as const }));
@@ -100,10 +103,13 @@ describe("practice requires real user actions and actual returned state", () => 
     expect(current).toEqual(snapshot);
   });
   it("an accepted answer is observed; a failed transport with no recorded attempt is not a content success", () => {
-    const progress = { ...freshWalkProgress(), step: "submit" as const, answerIntent: 3, answerCountBefore: 0 };
-    expect(observeWalkthrough(progress, state({ generationAttempts: [] }), "evidence")).toBe(progress);
-    const accepted = state({ generationAttempts: [{ checkpointId: "evidence", targetSubId: null, satisfied: false, litUp: false }] });
-    expect(observeWalkthrough(progress, accepted, "evidence")).toMatchObject({ step: "feedback", pointId: "evidence" });
+    const before = state({ activePointId: "evidence" });
+    const progress = { ...freshWalkProgress(), step: "submit" as const, pointId: "evidence" };
+    const request = watchWalkRequest("answer", before);
+    expect(observeWalkthrough(progress, state({ activePointId: "evidence", generationAttempts: [] }), "evidence", request)).toBe(progress);
+    const response = AnswerResponseSchema.parse({ pointId: "evidence", status: "missing", confirmation: null, revisePrompt: null, degraded: false, updatedRow: null, carryAnchor: null, next: { en: { priority: null, question: null }, zh: { priority: null, question: null } } });
+    const accepted = reducer(reducer(before, { type: "ANSWER_START", seq: 5 }), { type: "ANSWER_OK", seq: 5, response, answerText: "Constructed answer" });
+    expect(observeWalkthrough(progress, accepted, "evidence", request)).toMatchObject({ step: "feedback", pointId: "evidence" });
   });
   it("old inserted text cannot finish the new guide; insertion needs its real action, then a shown home tip and explicit Finish", () => {
     setWalkMode("active");
