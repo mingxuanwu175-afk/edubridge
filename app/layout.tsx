@@ -9,7 +9,7 @@ import { refreshCopy } from "@/lib/ui-refresh-copy";
 import { HomeMark, HomeNavigation } from "@/components/HomeNavigation";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const mono = JetBrains_Mono({ variable: "--font-mono-code", subsets: ["latin"], weight: ["500", "600"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-mono-code", subsets: ["latin"], weight: "variable", display: "swap" });
 
 export const metadata: Metadata = { metadataBase: new URL(SITE_ORIGIN), ...pageMetadata("EduBridge", entryDescription("home", "en"), "en") };
 
