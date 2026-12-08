@@ -133,6 +133,8 @@ export function ChecklistRow({
 
   return (
     <li
+      data-tour="checkpoint"
+      data-tour-point={row.pointId}
       className={`row-reveal rounded-2xl border-2 border-b-4 px-4 py-3 transition-colors ${
         active
           ? "border-line bg-info-tint"

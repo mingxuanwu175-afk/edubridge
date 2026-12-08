@@ -80,6 +80,7 @@ export function TeacherSelector({
           </span>
         )}
         <button
+          data-tour="standards"
           ref={toggle}
           type="button"
           onClick={() => (expanded ? close() : setExpanded(true))}
@@ -92,6 +93,7 @@ export function TeacherSelector({
             {expanded ? "▴" : "▾"}
           </span>
         </button>
+        <span data-tour-slot="standards" style={{ display: "contents" }} />
       </div>
       {noPack && <p className="mt-1 text-sm leading-relaxed text-muted">{copy.no_pack}</p>}
 

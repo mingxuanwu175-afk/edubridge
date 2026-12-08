@@ -59,9 +59,12 @@ import { TeacherItems } from "./TeacherItems";
 import { TeacherLegend } from "./TeacherLegend";
 import { BoardPicker } from "./BoardPicker";
 import { languageHref, explainHref, portfolioHref } from "@/lib/boards";
-import { clearTutorial, scopedKey } from "@/lib/tutorial-storage";
+import { scopedKey } from "@/lib/tutorial-storage";
+import { clearGuidedPractice } from "@/lib/walkthrough-store";
 import { MetadataSync } from "./MetadataSync";
 import { TutorialGuide } from "./TutorialGuide";
+import { TutorialInvitation } from "./TutorialInvitation";
+import { OrientationTour, type OrientationStep } from "./OrientationTour";
 import { tabTitleFor } from "@/lib/tab-title";
 import { useUsage } from "@/hooks/useUsage";
 import { PAGE, track } from "@/lib/track";
@@ -150,7 +153,7 @@ export function QuickCheckScreen(props: Props) {
   const e = props.chrome[props.lang].ui.errors;
   return (
     <ErrorBoundary title={e.title} body={e.body} bodyRepeat={e.body_repeat} restartLabel={e.restart_button} clearLabel={e.clear_button}
-      {...(props.tutorial ? { markKey: scopedKey("crash.outer", "tutorial"), onClear: clearTutorial } : {})}>
+      {...(props.tutorial ? { markKey: scopedKey("crash.outer", "tutorial"), onClear: clearGuidedPractice } : {})}>
       {(ready) => <QuickCheckScreenBody {...props} onSessionRendered={ready} />}
     </ErrorBoundary>
   );
@@ -395,6 +398,24 @@ function QuickCheckScreenBody({
     state.phase === "revise" && view ? reviseOpenNote(state.answers, state.boardSubElements, view.rows) : null;
   // P5: five session-wide attempts float the Summary entry up to a primary action.
   const totalAttempts = Object.values(state.answers).reduce((s, a) => s + a.length, 0);
+  const checklistLabel = view ? fillTemplate(ui.checklist.progress_template, { satisfied: view.satisfiedCount, total: view.totalCount }) : ui.fixnext.question_label;
+  const orientationSteps: OrientationStep[] = [
+    { id: "standards", title: ui.selector.official_heading, body: refresh["tour.standards"], target: { selector: '[data-tour="standards"]', slot: '[data-tour-slot="standards"]' } },
+    ...(inSummary ? [
+      { id: "draft", title: ui.input.label, body: ui.submit.draft_hint, target: { selector: "#workbench-draft", slot: '[data-tour-slot="draft"]' } },
+      ...(Object.values(state.answers).some(entries => entries.length) ? [{ id: "insert", title: ui.submit.insert_button, body: ui.submit.draft_hint, target: { selector: '[data-tour="insert"]', slot: '[data-tour-slot="insert"]', last: true } }] : []),
+    ] : panel === "entry" || panel === "placeholder" ? [
+      { id: "draft", title: ui.input.label, body: refresh["tour.workspaceDraft"], target: { selector: "#draft", slot: '[data-tour-slot="draft"]' } },
+      { id: "scan", title: ui.input.scan_button, body: refresh["tour.scan"], target: { selector: '[data-tour="scan"]', slot: '[data-tour-slot="scan"]' } },
+    ] : [
+      { id: "question", title: active.priority?.name ?? ui.fixnext.question_label, body: refresh[state.phase === "confirmed" || state.phase === "revise" ? "tour.feedback" : "tour.answer"], target: { selector: '[data-tour="answer"], [data-tour="feedback"], #workspace-question', slot: '[data-tour-slot="answer"]' } },
+      { id: "checklist", title: checklistLabel, body: refresh["tour.checklist"], target: { selector: "[data-progress-line]", slot: '[data-tour-slot="checklist"]' } },
+      { id: "summary", title: ui.submit.entry_button, body: refresh["tour.summary"], target: { selector: '[data-tour="summary"]', slot: '[data-tour-slot="summary"]' } },
+    ]),
+    { id: "practice", title: refresh["tutorial.entry"], body: refresh["tour.practiceOffer"], target: { selector: "[data-tour-practice-entry]" } },
+    { id: "home", title: refresh["nav.home"], body: refresh["tour.normalHome"], target: { selector: "[data-home-navigation] a" } },
+    { id: "replay", title: refresh["tour.entry"], body: refresh["tour.orientationComplete"], target: { selector: '[data-tour-entry="workspace"]' } },
+  ];
 
   return (
     <ErrorBoundary
@@ -404,13 +425,17 @@ function QuickCheckScreenBody({
       restartLabel={ui.errors.restart_button}
       clearLabel={ui.errors.clear_button}
       ready={sessionChecked}
-      {...(tutorial ? { markKey: scopedKey("crash.inner", "tutorial"), onClear: clearTutorial } : {})}
+      {...(tutorial ? { markKey: scopedKey("crash.inner", "tutorial"), onClear: clearGuidedPractice } : {})}
     >
-    <div lang={state.lang} className={styles.workspace}>
+    <div data-check-workspace lang={state.lang} className={styles.workspace}>
       <MetadataSync lang={state.lang} title={tutorial ? `EduBridge — ${refresh["tutorial.entry"]}` : chrome[state.lang].metadata.title} description={tutorial ? refresh["meta.tutorial"] : chrome[state.lang].metadata.description} />
       <header className={styles.toolbar}>
-        <div>
+        <div className="flex flex-wrap items-center gap-x-3">
           <BoardPicker compact copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} explainLabel={ui.explain.picker_link} />
+          {!tutorial && <>
+            <OrientationTour scope="workspace" copy={refresh} steps={orientationSteps} refreshKey={`${state.phase}:${state.seq}`} />
+            <TutorialInvitation compact lang={state.lang} copy={refresh} />
+          </>}
         </div>
         {/* W1: a pure client re-render — both languages are already in state,
             so the toggle cannot reach the server and therefore cannot move a
@@ -445,7 +470,6 @@ function QuickCheckScreenBody({
         <div className="flex flex-wrap gap-4 pb-3">
           <a className="inline-flex min-h-11 items-center text-link" href={explainHref(board, state.lang)}>{ui.explain.picker_link}</a>
           <a className="inline-flex min-h-11 items-center text-link" href={portfolioHref(state.lang)}>{ui.portfolio.entry_link}</a>
-          {!tutorial && <a className="inline-flex min-h-11 items-center text-link" href={`/tutorial${state.lang === "zh" ? "?lang=zh" : ""}`}>{refresh["tutorial.replay"]}</a>}
         </div>
       </details>
       <div>
@@ -461,7 +485,8 @@ function QuickCheckScreenBody({
       </div>
 
       <main ref={mainRef} className={styles.main}>
-        {tutorial && <TutorialGuide state={state} evidencePoint={tutorial.evidencePoint} sample={tutorial.draft} copy={refresh} onReplay={startOver} />}
+        {tutorial && <TutorialGuide state={state} evidencePoint={tutorial.evidencePoint} sample={tutorial.draft} copy={refresh} onReplay={startOver} pickerOpen={gapPickerOpen}
+          labels={{ draft: ui.input.label, scan: ui.input.scan_button, checklist: checklistLabel, question: ui.fixnext.question_label, feedback: refresh["feedback.previous"], summary: ui.submit.entry_button, insert: ui.submit.insert_button, home: refresh["nav.home"], pick: ui.fixnext.choose_different }} />}
         {/* about the paste screen's own height (591px at 375 wide, 501px at
             1280), so a first visit, with nothing to restore, barely moves */}
         {panel === "placeholder" && (
@@ -470,7 +495,7 @@ function QuickCheckScreenBody({
 
         {panel !== "placeholder" && !inSummary && (
           <details id="workspace-draft" className={styles.draft} data-entry={panel === "entry"} open={panel === "entry" || draftToolsOpen} onToggle={event => { if (panel !== "entry") setDraftToolsOpen(event.currentTarget.open); }}>
-            <summary>{ui.input.label}</summary>
+            <summary data-tour="draft-toggle">{ui.input.label}</summary>
             {imageHandoff && <p className="mb-3 text-sm text-muted">{refresh["portfolio.reselect"]}</p>}
             <fieldset disabled={answerPending || state.phase === "scanning"}>
             <DraftInput
@@ -537,17 +562,17 @@ function QuickCheckScreenBody({
                 here — before this, ANSWER_FAIL set an error nothing rendered. */}
             {errorText && state.phase === "reviewing" && (
               <div
-                role="alert"
+                data-tour="service-error" role="alert"
                 className="rounded-xl border border-danger-line bg-danger-tint px-4 py-3 text-sm leading-relaxed text-danger-ink"
               >
                 {errorText}
               </div>
             )}
             {view.degraded && (
-              <DegradedBanner
+              <div data-tour="service-error"><DegradedBanner
                 title={ui.degraded.banner_title}
                 body={ui.degraded.banner_body}
-              />
+              /></div>
             )}
             {view.mode === "low_information" && (
               <div className="rounded-xl border border-line bg-field px-4 py-3 text-sm">
@@ -652,7 +677,7 @@ function QuickCheckScreenBody({
                 }}
               />
             ) : activeParked && active.priority ? (
-              <section className="card p-5">
+              <section data-tour="feedback" className="card p-5">
                 <p className="font-extrabold text-ink">
                   {active.priority.name}
                 </p>
@@ -689,7 +714,7 @@ function QuickCheckScreenBody({
                 </div>
               </section>
             ) : state.phase === "revise" ? (
-              <section className="card p-5">
+              <section data-tour="feedback" className="card p-5">
                 <p className="font-extrabold text-ink">
                   {ui.revise.heading}
                 </p>
@@ -986,6 +1011,7 @@ function QuickCheckScreenBody({
               <div className="border-t border-line pt-4">
                 <div className="flex flex-wrap items-center gap-4">
                   <button
+                    data-tour="summary"
                     type="button"
                     onClick={openSummary}
                     className={
@@ -997,6 +1023,7 @@ function QuickCheckScreenBody({
                     {ui.submit.entry_button}
                   </button>
                 </div>
+                <span data-tour-slot="summary" style={{ display: "contents" }} />
                 {/* S2-P1 §2: both buttons were unlabelled jumps. Summary did not
                     say what was behind it, and Start over destroys the draft and
                     every answer with no warning at all. */}

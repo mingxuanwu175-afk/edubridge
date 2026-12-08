@@ -77,6 +77,7 @@ export function ProgressChecklist({
           {progressLabel}
         </p>
       </div>
+      <span data-tour-slot="checklist" style={{ display: "contents" }} />
       <div className="mt-2 h-3.5 overflow-hidden rounded-full bg-unchecked">
         <div
           className="h-full rounded-full bg-ok transition-all duration-500"

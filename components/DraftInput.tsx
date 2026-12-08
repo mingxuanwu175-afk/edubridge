@@ -72,6 +72,7 @@ export function DraftInput({
         <span className="text-sm text-muted">{charLimitNote}</span>
       </div>
       <textarea
+        data-tour="draft"
         id="draft"
         ref={ref}
         disabled={busy}
@@ -93,6 +94,7 @@ export function DraftInput({
         rows={10}
         className="field mt-2 w-full resize-y px-4 py-3 text-base leading-relaxed focus:border-focus"
       />
+      <span data-tour-slot="draft" style={{ display: "contents" }} />
       {genreNote && <p className="mt-1.5 text-sm leading-relaxed text-muted">{genreNote}</p>}
       {truncated && (
         <p className="mt-2 rounded-xl bg-info-tint px-3 py-2 text-sm text-info-ink">
@@ -100,11 +102,13 @@ export function DraftInput({
         </p>
       )}
       {error && (
-        <p className="mt-2 rounded-xl bg-danger-tint px-3 py-2 text-sm text-danger-ink">
+        <p data-tour="service-error" className="mt-2 rounded-xl bg-danger-tint px-3 py-2 text-sm text-danger-ink">
           {error}
         </p>
       )}
       <button
+        data-tour="scan"
+        data-tour-action="scan"
         type="button"
         onClick={onScan}
         disabled={busy || !(canScan ?? value.trim().length > 0)}
@@ -112,6 +116,7 @@ export function DraftInput({
       >
         {scanLabel}
       </button>
+      <span data-tour-slot="scan" style={{ display: "contents" }} />
       <div className="mt-6 space-y-3 border-t border-line pt-4">
       <p className="mb-2 text-sm leading-relaxed text-muted">
         {images ? images.copy.no_upload_note : pptx ? pptx.no_upload_note : noUploadNote}

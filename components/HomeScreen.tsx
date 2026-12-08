@@ -18,6 +18,7 @@ import { homeImageModel } from "@/lib/progress-image";
 import { SaveProgressImage } from "./SaveProgressImage";
 import { HomePath } from "./HomePath";
 import { TutorialInvitation } from "./TutorialInvitation";
+import { OrientationTour } from "./OrientationTour";
 import { MetadataSync } from "./MetadataSync";
 import { PAGE } from "@/lib/track";
 
@@ -104,7 +105,7 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
     <section className="card px-5 py-4">
       <h2 className="text-lg font-black text-ink">{ui.portfolio.title}</h2>
       <p className="mt-1 text-sm leading-relaxed text-muted">{ui.portfolio.subtitle}</p>
-      <a href={portfolioHref(lang)} className="btn btn-primary mt-3.5 w-full">
+      <a data-tour="home-portfolio" href={portfolioHref(lang)} className="btn btn-primary mt-3.5 w-full">
         {c.portfolio_button}
       </a>
       <p className="mt-3 text-sm leading-relaxed text-muted">{ui.portfolio.fileNote}</p>
@@ -183,6 +184,13 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
         </header>
         <div className="mt-5 flex flex-col gap-4 min-[1100px]:hidden">{side}</div>
         <TutorialInvitation lang={lang} copy={ui.refresh} />
+        <OrientationTour scope="home" copy={ui.refresh} refreshKey={lang} steps={[
+          { id: "boards", title: c.title, body: ui.refresh["tour.homeBoards"], target: { selector: "button[data-node]" } },
+          { id: "portfolio", title: ui.portfolio.title, body: ui.refresh["tour.homePortfolio"], target: { selector: '[data-tour="home-portfolio"]' } },
+          { id: "practice", title: ui.refresh["tutorial.entry"], body: ui.refresh["tour.practiceOffer"], target: { selector: "[data-tour-practice-entry]" } },
+          { id: "home", title: ui.refresh["nav.home"], body: ui.refresh["nav.homeAria"], target: { selector: "[data-home-navigation] a" } },
+          { id: "replay", title: ui.refresh["tour.entry"], body: ui.refresh["tour.orientationComplete"], target: { selector: '[data-tour-entry="home"]' } },
+        ]} />
         <HomePath
           boards={chrome.boards}
           states={states}

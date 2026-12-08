@@ -123,6 +123,7 @@ export function FixNextCard({
             {inAnswer.tail}
           </p>
           <textarea
+            data-tour="answer"
             id={`${id}-answer`}
             aria-labelledby={`${id}-question`}
             aria-describedby={`${id}-requirements${previousFeedback ? ` ${id}-feedback` : ""}${answerNote ? ` ${id}-answer-note` : ""}`}
@@ -134,7 +135,8 @@ export function FixNextCard({
             rows={3}
             className="field mt-3 w-full resize-y px-3 py-2.5 text-base leading-relaxed focus:border-focus"
           />
-          {previousFeedback && <div id={`${id}-feedback`} className="mt-3 border-l-2 border-line pl-3 text-sm text-muted">
+          <span data-tour-slot="answer" style={{ display: "contents" }} />
+          {previousFeedback && <div data-tour="feedback" id={`${id}-feedback`} className="mt-3 border-l-2 border-line pl-3 text-sm text-muted">
             <p className="font-semibold">{previousFeedback.label}</p>
             <p>{previousFeedback.text}</p>
           </div>}
@@ -142,6 +144,8 @@ export function FixNextCard({
           {attach}
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <button
+              data-tour="submit"
+              data-tour-action="answer"
               type="button"
               onClick={onSubmit}
               disabled={busy || answerDraft.trim().length === 0}
@@ -151,6 +155,7 @@ export function FixNextCard({
             </button>
             {onToggleGapPicker && (
               <button
+                data-tour="pick"
                 type="button"
                 disabled={busy}
                 onClick={onToggleGapPicker}
@@ -170,6 +175,9 @@ export function FixNextCard({
               </button>
             )}
           </div>
+          <span data-tour-slot="submit" style={{ display: "contents" }} />
+          <span data-tour-slot="pick" style={{ display: "contents" }} />
+          <span data-tour-slot="feedback" style={{ display: "contents" }} />
         </>
       ) : (
         <button

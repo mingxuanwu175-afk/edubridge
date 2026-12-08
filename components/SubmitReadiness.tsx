@@ -249,6 +249,7 @@ export function SubmitReadiness({
           {draftLabel}
         </label>
         <textarea
+          data-tour="draft"
           id="workbench-draft"
           ref={draftRef}
           value={draftValue}
@@ -262,6 +263,7 @@ export function SubmitReadiness({
           rows={10}
           className="field mt-2 block w-full resize-y px-4 py-3 text-base leading-relaxed disabled:opacity-60 focus:border-focus"
         />
+        <span data-tour-slot="draft" style={{ display: "contents" }} />
         <p className="mt-1.5 text-sm leading-relaxed text-muted">
           {draftHint}
         </p>
@@ -273,6 +275,8 @@ export function SubmitReadiness({
           <button
             type="button"
             onClick={onFinalScan}
+            data-tour="scan"
+            data-tour-action="scan"
             disabled={scanning || !(canScan ?? draftValue.trim().length > 0)}
             className="btn btn-primary"
           >
@@ -286,6 +290,7 @@ export function SubmitReadiness({
             {backLabel}
           </button>
         </div>
+        <span data-tour-slot="scan" style={{ display: "contents" }} />
         {error && (
           <div
             role="alert"
@@ -371,6 +376,9 @@ export function SubmitReadiness({
                       )}
                       <div className="mt-1.5 flex flex-wrap items-center gap-3">
                         <button
+                          data-tour="insert"
+                          data-tour-action="insert"
+                          data-tour-point={g.pointId}
                           type="button"
                           onClick={() => insert(e.text, key)}
                           disabled={scanning}
@@ -378,6 +386,7 @@ export function SubmitReadiness({
                         >
                           {insertedKeys.includes(key) ? insertedNote : insertLabel}
                         </button>
+                        <span data-tour-slot="insert" data-tour-point={g.pointId} style={{ display: "contents" }} />
                         <button
                           type="button"
                           onClick={() => copy(e.text, `c:${key}`)}
@@ -426,9 +435,10 @@ export function SubmitReadiness({
                     <div key={key} className="mt-2">
                       <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted">{text}</p>
                       <div className="mt-1.5 flex flex-wrap items-center gap-3">
-                        <button type="button" onClick={() => insert(text, key)} disabled={scanning} className="btn btn-secondary">
+                        <button data-tour="insert" data-tour-action="insert" data-tour-point={g.pointId} type="button" onClick={() => insert(text, key)} disabled={scanning} className="btn btn-secondary">
                           {insertedKeys.includes(key) ? insertedNote : insertLabel}
                         </button>
+                        <span data-tour-slot="insert" data-tour-point={g.pointId} style={{ display: "contents" }} />
                         <button type="button" onClick={() => copy(text, `c:${key}`)} className="text-sm text-muted underline-offset-2 hover:underline">
                           {copyEntryLabel}
                         </button>

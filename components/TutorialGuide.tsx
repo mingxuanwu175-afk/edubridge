@@ -1,28 +1,102 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import type { QuickCheckState } from "@/hooks/useQuickCheck";
 import type { RefreshCopy } from "@/lib/ui-refresh-copy";
 import { markTutorial } from "@/lib/tutorial-storage";
 import { homeHref } from "@/lib/boards";
+import { fillTemplate } from "@/lib/viewmodel";
+import { canFinishWalkthrough, freshWalkProgress, nextWalkExplanation, observeWalkthrough, WALK_STEPS, walkthroughPoint } from "@/lib/walkthrough";
+import { parseWalkSnapshot, readWalkSnapshot, replayWalkthrough, saveWalkProgress, setWalkMode, subscribeWalk } from "@/lib/walkthrough-store";
+import { GuidedTip, TourResume, type TipTarget } from "./GuidedTip";
+import styles from "./GuidedTip.module.css";
 
-export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay }: {
-  state: QuickCheckState; evidencePoint: string; sample: string; copy: RefreshCopy; onReplay: () => void;
+const server = () => "";
+export function TutorialGuide({ state, evidencePoint, sample, copy, onReplay, pickerOpen, labels }: {
+  state: QuickCheckState; evidencePoint: string; sample: string; copy: RefreshCopy; onReplay: () => void; pickerOpen: boolean;
+  labels: { draft: string; scan: string; checklist: string; question: string; feedback: string; summary: string; insert: string; home: string; pick: string };
 }) {
-  const tried = state.generationAttempts.some(attempt => attempt.checkpointId === evidencePoint);
-  const words = state.answers[evidencePoint] ?? [];
-  const inserted = tried && state.insertedAnswers.length > 0 && state.draft !== sample && words.some(answer => answer.text.trim() && state.draft.includes(answer.text));
-  const current = !state.views || state.views[state.lang].degraded || state.error ? "tutorial.scan" : inserted ? "tutorial.done" : tried ? "tutorial.review" : "tutorial.evidence";
-  useEffect(() => { if (inserted) markTutorial("done"); }, [inserted]);
+  const raw = useSyncExternalStore(subscribeWalk, readWalkSnapshot, server);
+  const ready = useSyncExternalStore(subscribeWalk, () => true, () => false);
+  const meta = useMemo(() => parseWalkSnapshot(raw), [raw]);
+  const stateRef = useRef(state), progressRef = useRef(meta.progress);
+  useLayoutEffect(() => { stateRef.current = state; progressRef.current = meta.progress; }, [state, meta.progress]);
+  const entry = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!ready || (meta.mode !== "new" && meta.mode !== "offered")) return;
+    const frame = requestAnimationFrame(() => setWalkMode("active")); return () => cancelAnimationFrame(frame);
+  }, [ready, meta.mode]);
+  useEffect(() => {
+    if (meta.mode !== "active") return;
+    const next = observeWalkthrough(meta.progress, state, evidencePoint);
+    if (next !== meta.progress) saveWalkProgress(next);
+  }, [meta.mode, meta.progress, state, evidencePoint]);
+  useEffect(() => {
+    if (meta.mode !== "active") return;
+    const action = (event: MouseEvent) => {
+      const button = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-tour-action]") : null;
+      if (!button || button.matches(":disabled") || !button.closest("[data-check-workspace]")) return;
+      const current = stateRef.current, progress = progressRef.current;
+      if (button.dataset.tourAction === "scan") saveWalkProgress({ ...freshWalkProgress(), step: "scan", scanIntent: current.seq });
+      if (button.dataset.tourAction === "answer" && (progress.step === "answer" || progress.step === "submit")) saveWalkProgress({ ...progress, answerIntent: current.seq, answerCountBefore: current.generationAttempts.length });
+      if (button.dataset.tourAction === "insert" && progress.step === "insert") saveWalkProgress({ ...progress, insertIntent: true });
+    };
+    document.addEventListener("click", action, true);
+    return () => document.removeEventListener("click", action, true);
+  }, [meta.mode]);
+  const view = state.views?.[state.lang];
+  const point = meta.progress.pointId ?? walkthroughPoint(state, evidencePoint, null);
+  const preferredPoint = walkthroughPoint(state, evidencePoint, meta.progress.pointId);
+  const checkpointName = view?.rows.find(row => row.pointId === preferredPoint)?.name ?? labels.question;
+  const pointSelector = point ? `[data-tour-point=${JSON.stringify(point)}]` : "";
+  const step = meta.progress.step;
+  const targets: Record<typeof step, TipTarget> = {
+    draft: { selector: '#draft, #workbench-draft', slot: '[data-tour-slot="draft"]' },
+    scan: { selector: '[data-tour="scan"], [data-tour="draft-toggle"]', slot: '[data-tour-slot="scan"]' },
+    checklist: { selector: '[data-progress-line]', slot: '[data-tour-slot="checklist"]' },
+    pick: pickerOpen && preferredPoint ? { selector: `[data-tour="point"][data-tour-point=${JSON.stringify(preferredPoint)}]`, slot: '[data-tour-slot="pick"]' } : { selector: '[data-tour="pick"]', slot: '[data-tour-slot="pick"]' },
+    answer: { selector: '#workspace-question [data-tour="answer"]', slot: '[data-tour-slot="answer"]' },
+    submit: { selector: '#workspace-question [data-tour="submit"]', slot: '[data-tour-slot="submit"]' },
+    feedback: { selector: `[data-tour="feedback"], [data-tour="checkpoint"]${pointSelector}`, slot: '[data-tour-slot="feedback"]' },
+    summary: { selector: '[data-tour="summary"]', slot: '[data-tour-slot="summary"]' },
+    insert: { selector: `[data-tour="insert"]${pointSelector}`, slot: `[data-tour-slot="insert"]${pointSelector}`, last: true },
+    home: { selector: '[data-home-navigation] a' },
+  };
+  const busy = state.phase === "scanning" || !!state.answerInFlight;
+  const failed = !!state.error || !!view?.degraded;
+  const bodyKey = busy ? "tour.wait" : failed ? "tour.error" : `tour.${step}` as keyof RefreshCopy;
+  const target = busy ? { selector: state.phase === "scanning" ? '[data-tour="scan"], [data-tour="draft-toggle"]' : '[data-tour="submit"]', slot: '[data-tour-slot="scan"]' } : failed ? { selector: '[data-tour="service-error"], [data-tour="scan"], [data-tour="draft-toggle"]', slot: '[data-tour-slot="scan"]' } : targets[step];
+  const title = step === "pick" ? labels.pick : labels[step === "answer" || step === "submit" ? "question" : step as keyof typeof labels] ?? labels.question;
+  const close = (mode: "collapsed" | "skipped" | "completed") => {
+    const focusInTip = !!document.activeElement?.closest("[data-walkthrough-tip]");
+    setWalkMode(mode); if (focusInTip) entry.current?.focus({ preventScroll: true });
+  };
+  const hide = () => close("collapsed");
+  // This legacy mark describes the practice only, never completion of the new guide.
+  useEffect(() => {
+    const words = point ? state.answers[point] ?? [] : [];
+    if (state.insertedAnswers.length && state.draft !== sample && words.some(answer => answer.text.trim() && state.draft.includes(answer.text))) markTutorial("done");
+  }, [state.insertedAnswers.length, state.draft, sample, state.answers, point]);
   return <section data-tutorial-guide className="space-y-3 rounded-xl border border-line p-4">
-    <p className="font-semibold">{copy["tutorial.label"]}</p>
-    <p className="text-sm text-muted">{copy["tutorial.source"]}</p>
-    <p aria-live="polite">{copy[current]}</p>
+    <p className="font-semibold">{copy["tutorial.label"]}</p><p className="text-sm text-muted">{copy["tutorial.source"]}</p>
     <div className="flex flex-wrap items-center gap-3">
-      <a className="btn btn-secondary" href={current === "tutorial.scan" ? "#workspace-draft" : "#workspace-question"}>{copy["tutorial.start"]}</a>
-      <button type="button" className="min-h-11 text-sm text-link" onClick={onReplay}>{copy["tutorial.replay"]}</button>
-      <a className="inline-flex min-h-11 items-center text-sm text-link" href={homeHref(state.lang)} onClick={() => markTutorial("skipped")}>{copy["tutorial.skip"]}</a>
-      <a className="inline-flex min-h-11 items-center text-sm text-link" href={homeHref(state.lang)}>{copy["tutorial.exit"]}</a>
+      <button ref={entry} type="button" className={styles.entry} onClick={replayWalkthrough}>{copy["tour.replay"]}</button>
+      <button type="button" className={styles.entry} onClick={() => { onReplay(); replayWalkthrough(); }}>{copy["tutorial.replay"]}</button>
+      <a className={styles.entry} href={homeHref(state.lang)}>{copy["tutorial.exit"]}</a>
     </div>
+    {meta.mode === "completed" && <p role="status">{copy["tour.complete"]}</p>}
+    {(meta.mode === "collapsed" || meta.mode === "skipped") && <button type="button" className={styles.resume} onClick={() => setWalkMode("active")}>{copy["tour.show"]}</button>}
+    <TourResume visible={meta.mode === "collapsed"} label={copy["tour.show"]} onShow={() => setWalkMode("active")} />
+    <GuidedTip active={ready && meta.mode === "active"} target={target} stepId={`practice:${step}:${state.phase}:${state.seq}:${pickerOpen}`}
+      title={title} body={fillTemplate(copy[bodyKey], { name: checkpointName })} waiting={copy["tour.missing"]} onHide={hide}
+      onShown={() => { if (step === "home" && !meta.progress.homeShown) saveWalkProgress({ ...meta.progress, homeShown: true }); }}>
+      {located => <>
+        <p className="w-full text-muted">{copy["tour.step"].replace("{current}", String(WALK_STEPS.indexOf(step) + 1))}</p>
+        {!busy && !failed && ["draft", "checklist", "answer", "feedback"].includes(step) && <button type="button" disabled={!located} data-primary="true" onClick={() => saveWalkProgress(nextWalkExplanation(meta.progress, located))}>{copy["tour.next"]}</button>}
+        {step === "home" && !failed && !busy && <button type="button" disabled={!located || !canFinishWalkthrough(meta.progress)} data-primary="true" onClick={() => close("completed")}>{copy["tour.finish"]}</button>}
+        <button type="button" onClick={hide}>{copy["tour.hide"]}</button>
+        <button type="button" onClick={() => close("skipped")}>{copy["tour.skip"]}</button>
+      </>}
+    </GuidedTip>
   </section>;
 }

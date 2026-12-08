@@ -15,6 +15,7 @@ export function HomeMark({ lang, copy }: { lang: "en" | "zh"; copy: HomeNavigati
       </svg>
       <span className={styles.brand}>EduBridge</span><span>{copy.label}</span>
     </a>
+    <div data-tour-resume className="ml-auto" />
   </div>;
 }
 

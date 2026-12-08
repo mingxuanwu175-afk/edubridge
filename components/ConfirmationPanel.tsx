@@ -7,7 +7,7 @@ interface Props {
 export function ConfirmationPanel({ text, continueLabel, onContinue }: Props) {
   const [headline, ...rest] = text.split("\n");
   return (
-    <section className="confirm-pop card p-5">
+    <section data-tour="feedback" className="confirm-pop card p-5">
       <p className="text-lg font-black text-ink">{headline}</p>
       {rest.filter(Boolean).map((line, i) => (
         <p key={i} className="mt-2 text-base leading-relaxed text-ink">
@@ -21,6 +21,7 @@ export function ConfirmationPanel({ text, continueLabel, onContinue }: Props) {
       >
         {continueLabel}
       </button>
+      <span data-tour-slot="feedback" style={{ display: "contents" }} />
     </section>
   );
 }

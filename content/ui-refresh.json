@@ -142,5 +142,137 @@
   "nav.homeAria": {
     "zh": "EduBridge，返回主页",
     "en": "EduBridge, home"
+  },
+  "tour.offer.title": {
+    "zh": "先带你认识这里",
+    "en": "A walkthrough of the controls"
+  },
+  "tour.offer.body": {
+    "zh": "跟着提示点一遍。练习用虚构材料，不会改你的草稿。",
+    "en": "Follow the prompts through a fictional practice. Your own draft stays as it is."
+  },
+  "tour.start": {
+    "zh": "开始跟着做",
+    "en": "Start the walkthrough"
+  },
+  "tour.next": {
+    "zh": "下一步",
+    "en": "Next"
+  },
+  "tour.skip": {
+    "zh": "跳过导览",
+    "en": "Skip the walkthrough"
+  },
+  "tour.hide": {
+    "zh": "收起提示",
+    "en": "Hide tips"
+  },
+  "tour.show": {
+    "zh": "继续看提示",
+    "en": "Show tips"
+  },
+  "tour.finish": {
+    "zh": "完成导览",
+    "en": "Finish the walkthrough"
+  },
+  "tour.replay": {
+    "zh": "重看操作提示",
+    "en": "Replay the walkthrough"
+  },
+  "tour.step": {
+    "zh": "第 {current} 步",
+    "en": "Step {current}"
+  },
+  "tour.draft": {
+    "zh": "这里放的是练习稿；正式检查时，同一个位置用来放你自己的草稿。",
+    "en": "This is a practice draft. In a regular check, this is where your own draft goes."
+  },
+  "tour.scan": {
+    "zh": "点这个按钮检查草稿，再等结果回来。",
+    "en": "Press this button to check the draft, then wait for the result."
+  },
+  "tour.wait": {
+    "zh": "这一步还在处理。结果回来后，会接着指给你看。",
+    "en": "The check is still running. The next tip appears when the result is ready."
+  },
+  "tour.checklist": {
+    "zh": "这里列出哪些检查点已确认、哪些还没确认。依据或原因放在对应的检查点下面。",
+    "en": "This lists what was confirmed and what was not. The evidence or reason appears under the matching checkpoint."
+  },
+  "tour.pick": {
+    "zh": "点这里，再选“{name}”。",
+    "en": "Open this control, then select “{name}”."
+  },
+  "tour.answer": {
+    "zh": "先看题目和回答要求，再在这个框里用自己的话回答。",
+    "en": "Read the question and its requirements, then answer in your own words in this box."
+  },
+  "tour.submit": {
+    "zh": "写好后点这个按钮，查看这次回答得到的反馈。",
+    "en": "When you are ready, press this button to see the feedback on this answer."
+  },
+  "tour.feedback": {
+    "zh": "这里解释这次回答确认了什么，或还有什么没能确认。",
+    "en": "This explains what was confirmed in this answer, or what was not confirmed yet."
+  },
+  "tour.summary": {
+    "zh": "总结里能找到你这次自己写下的回答。",
+    "en": "Summary holds the answers you wrote in this session."
+  },
+  "tour.insert": {
+    "zh": "点这里，把这条回答的原字放进练习稿。",
+    "en": "Press here to add the answer to the practice draft exactly as you wrote it."
+  },
+  "tour.home": {
+    "zh": "从这个标志回到主页，也能重新打开导览。你的真实草稿没有改变。",
+    "en": "Use this home symbol to return to the homepage and reopen the walkthrough. Your own draft has not changed."
+  },
+  "tour.complete": {
+    "zh": "已走完操作导览。这表示认识了这些操作，不表示作业已经完成。",
+    "en": "The walkthrough is complete. This covers the controls; it does not mean the assignment is finished."
+  },
+  "tour.error": {
+    "zh": "这次还没检查成。先看页面里的提示，再重新检查或退出导览。",
+    "en": "This check did not finish. Read the message on the page, then check again or leave the walkthrough."
+  },
+  "tour.missing": {
+    "zh": "正在等这个操作区出现。页面准备好后会继续显示提示；也能先收起，稍后再看。",
+    "en": "Waiting for this control. The tip will continue when the page is ready. Hide the tips and return later if needed."
+  },
+  "tour.entry": {
+    "zh": "新手引导",
+    "en": "Getting started"
+  },
+  "tour.invite": {
+    "zh": "第一次使用？跟着屏幕提示，认识这里的主要操作。",
+    "en": "First time here? Follow the onscreen tips to learn the main controls."
+  },
+  "tour.homeBoards": {
+    "zh": "从这里选要检查的部分。每个部分都对应自己的作业要求。",
+    "en": "Choose the part to check here. Each part has its own requirements."
+  },
+  "tour.homePortfolio": {
+    "zh": "整份PPT或文字从这里放入，先分到对应部分。",
+    "en": "Start here with a whole portfolio or presentation. Its text is sorted into the matching parts first."
+  },
+  "tour.standards": {
+    "zh": "在这里选学校或老师。官方要求一直保留，老师要求单独显示。",
+    "en": "Choose a school or teacher here. Official requirements stay on; teacher requirements are shown separately."
+  },
+  "tour.workspaceDraft": {
+    "zh": "把要检查的草稿放在这里。下方的文件或图片入口按这一部分支持的材料显示。",
+    "en": "Put the draft to check here. File and picture controls below depend on the materials this part supports."
+  },
+  "tour.normalHome": {
+    "zh": "从这个标志返回主页。返回后再进这一部分，已有草稿和回答会保留。",
+    "en": "Use this symbol to return to the homepage. Reopen this part to continue with your saved draft and answers."
+  },
+  "tour.practiceOffer": {
+    "zh": "要亲手走一遍检查流程，从这里打开隔离练习。",
+    "en": "Open the practice here to walk through the checking workflow."
+  },
+  "tour.orientationComplete": {
+    "zh": "这些主要入口已经介绍完。随时从新手引导入口重看。",
+    "en": "The main controls have been introduced. Reopen Getting started to view the tips again."
   }
 }

@@ -21,6 +21,8 @@ export function GapPicker({ heading, hint, rows, activePointId, onPick }: Props)
       <div className="mt-2 flex flex-wrap gap-2">
         {open.map((r) => (
           <button
+            data-tour="point"
+            data-tour-point={r.pointId}
             key={r.pointId}
             type="button"
             onClick={() => onPick(r.pointId)}
@@ -35,6 +37,7 @@ export function GapPicker({ heading, hint, rows, activePointId, onPick }: Props)
           </button>
         ))}
       </div>
+      <span data-tour-slot="pick" style={{ display: "contents" }} />
     </div>
   );
 }
