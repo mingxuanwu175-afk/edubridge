@@ -1431,3 +1431,8 @@ source:
 Preserve scan/answer progress, isolate stale portfolio responses, retry unavailable checks without consuming answer attempts, preserve PPT image crops and paragraph defaults, and validate scan verdict completeness and blank project frames. Apply the selected white/blue responsive workspace with readable questions and touch targets.
 
 Validation: 11,846 default offline tests passed, 67 historical skips; type checking, lint (zero errors, 16 existing warnings), and optimized local build passed. This release follows direct defect protection and limited live endpoint/browser verification; archived full model campaigns remain incomplete. See docs/release_2026_12_07.md for scope.
+
+
+## 2026-12-08 · Academic Studio direction released
+
+Record the authorized matrix overview, persistent draft/diagnosis workspace and unified navigation. Preserve judgment, question wording and actual user work. This is the implementation contract; no Preview or production acceptance is claimed yet.

@@ -1,0 +1,697 @@
+{
+  "phase": "independent preflight only",
+  "sourceSHA": "280a5834ba9f15327d3f5388cfb2120f90c332bd",
+  "branch": "codex/academic-studio-20261208",
+  "sourcePlanAttachmentId": "0b0b01b2-b127-4655-81c3-f32ab7b99d01",
+  "componentTSXReadCount": 53,
+  "componentTSXRead": [
+    "components/AllDoneCard.tsx",
+    "components/AnswerImageAttach.tsx",
+    "components/BoardNotes.tsx",
+    "components/BoardPicker.tsx",
+    "components/ChecklistRow.tsx",
+    "components/ConfirmationPanel.tsx",
+    "components/DegradedBanner.tsx",
+    "components/DeltaStrip.tsx",
+    "components/DraftInput.tsx",
+    "components/ErrorBoundary.tsx",
+    "components/EvidenceLine.tsx",
+    "components/ExplainPlayer.tsx",
+    "components/ExplainScreen.tsx",
+    "components/ExpressionPanel.tsx",
+    "components/FixNextCard.tsx",
+    "components/GapPicker.tsx",
+    "components/GuidedTip.tsx",
+    "components/HighlightedAnswer.tsx",
+    "components/HomeNavigation.tsx",
+    "components/HomePath.tsx",
+    "components/HomeScreen.tsx",
+    "components/ImageTray.tsx",
+    "components/IntegrityNotice.tsx",
+    "components/LanguageLink.tsx",
+    "components/MetadataSync.tsx",
+    "components/OrientationTour.tsx",
+    "components/PeerBoardTools.tsx",
+    "components/PeerCopyLink.tsx",
+    "components/PeerReplyPanel.tsx",
+    "components/PeerReviewForm.tsx",
+    "components/PeerScreen.tsx",
+    "components/PortfolioImageHandoff.tsx",
+    "components/PortfolioRunList.tsx",
+    "components/PortfolioScreen.tsx",
+    "components/PortfolioSortTable.tsx",
+    "components/PptxLayoutPanel.tsx",
+    "components/PptxPicker.tsx",
+    "components/ProgressChecklist.tsx",
+    "components/QuickCheckScreen.tsx",
+    "components/SaveProgressImage.tsx",
+    "components/ScanningStages.tsx",
+    "components/SegmentBar.tsx",
+    "components/SkipDialog.tsx",
+    "components/StructureMap.tsx",
+    "components/SubmitReadiness.tsx",
+    "components/TeacherGlyph.tsx",
+    "components/TeacherItems.tsx",
+    "components/TeacherLegend.tsx",
+    "components/TeacherQuestionCard.tsx",
+    "components/TeacherSelector.tsx",
+    "components/TeacherSummaryBlock.tsx",
+    "components/TutorialGuide.tsx",
+    "components/TutorialInvitation.tsx"
+  ],
+  "stylesAndRoutesRead": [
+    "components/GuidedTip.module.css",
+    "components/HomeNavigation.module.css",
+    "components/Workspace.module.css",
+    "app/explain/misconceptions/page.tsx",
+    "app/explain/page.tsx",
+    "app/layout.tsx",
+    "app/page.tsx",
+    "app/peer/page.tsx",
+    "app/portfolio/page.tsx",
+    "app/tutorial/page.tsx",
+    "app/globals.css"
+  ],
+  "sourceAndProtectedRecords": [
+    {
+      "path": "CLAUDE.md",
+      "blob": "4524d2e1bad67bac6696902664015cbe853b4346"
+    },
+    {
+      "path": "DESIGN.md",
+      "blob": "a1c01f3b7ffdfa5a01f6ef36960462a784958830"
+    },
+    {
+      "path": "PRODUCT.md",
+      "blob": "9eff3a5850ae70778365d73490f86221eb4bf04c"
+    },
+    {
+      "path": "app/api/analyze/route.ts",
+      "blob": "4f3ebf102174435dc99048462eedb306b76f0cf5"
+    },
+    {
+      "path": "app/api/answer/route.ts",
+      "blob": "46185825604b9e23f6a52621f9a2d3e711a1d13b"
+    },
+    {
+      "path": "app/api/event/route.ts",
+      "blob": "b8550ba38491bb08c681f0ce8192ef0acbdb4cde"
+    },
+    {
+      "path": "app/api/expression/route.ts",
+      "blob": "20248dcb0e0e6792de57419be21c29f5d720a4bc"
+    },
+    {
+      "path": "app/api/portfolio-sort/route.ts",
+      "blob": "dd11da2a01bbc1d0448a1fb818b7fc9c69bc9452"
+    },
+    {
+      "path": "app/api/stats/route.ts",
+      "blob": "f042d6d833a321d5caa9c93ce125b33023c40ab0"
+    },
+    {
+      "path": "app/api/teacher/route.ts",
+      "blob": "56e20ebaaa5b784888c220331ce493196dd3e685"
+    },
+    {
+      "path": "app/explain/misconceptions/page.tsx",
+      "blob": "49cda1edb3ba5d94085cf72c88b0989cf1a841e1"
+    },
+    {
+      "path": "app/explain/page.tsx",
+      "blob": "b9e1acab57f2a79cf2594eed82555312b3a0f96d"
+    },
+    {
+      "path": "app/globals.css",
+      "blob": "b144dbaa61751736a4b6acc7b0412ad68169a77c"
+    },
+    {
+      "path": "app/layout.tsx",
+      "blob": "e820011c15f4a64891b6e92992e607b9c963bf26"
+    },
+    {
+      "path": "app/page.tsx",
+      "blob": "97afb36bf82d26340f3bace5ed14f7a808037288"
+    },
+    {
+      "path": "app/peer/page.tsx",
+      "blob": "8913012e69b7489fa55c5bcda2ae111e9e983131"
+    },
+    {
+      "path": "app/portfolio/page.tsx",
+      "blob": "f4574d76659b60ba890f3f9da8af3b498e1e95e9"
+    },
+    {
+      "path": "app/tutorial/page.tsx",
+      "blob": "cfe33713f220f0fdbb1f61640814a169d348b39d"
+    },
+    {
+      "path": "components/AllDoneCard.tsx",
+      "blob": "164c5ae30dfc5a28bfbd759661bdf30f5dbc5161"
+    },
+    {
+      "path": "components/AnswerImageAttach.tsx",
+      "blob": "fea52e6939a4b97d054ef9529e9dbe7a641ec5a4"
+    },
+    {
+      "path": "components/BoardNotes.tsx",
+      "blob": "74f1c65b8b0505dace169bd332929f8b958933a9"
+    },
+    {
+      "path": "components/BoardPicker.tsx",
+      "blob": "1d65034f1d93dd2186cf6a621a4d5196ffc649c8"
+    },
+    {
+      "path": "components/ChecklistRow.tsx",
+      "blob": "49cff5d8bad3de0bf8807529f79ae8d72e254a1d"
+    },
+    {
+      "path": "components/ConfirmationPanel.tsx",
+      "blob": "e5551bbd6dddf5911a86daa94f11e4d5700d4698"
+    },
+    {
+      "path": "components/DegradedBanner.tsx",
+      "blob": "1c5583447418a3adc205a951752bf7bfecc98e51"
+    },
+    {
+      "path": "components/DeltaStrip.tsx",
+      "blob": "ec41154bf8398465230390ff828dcd482a86d739"
+    },
+    {
+      "path": "components/DraftInput.tsx",
+      "blob": "ff0ac8f3ea9dc665bf5175080bcfeb723460fe10"
+    },
+    {
+      "path": "components/ErrorBoundary.tsx",
+      "blob": "145fd332be2cb5bd0b196f989fed1610df920208"
+    },
+    {
+      "path": "components/EvidenceLine.tsx",
+      "blob": "2d26b7c0b09a1eb52423cbf10fc01c167b82cc27"
+    },
+    {
+      "path": "components/ExplainPlayer.tsx",
+      "blob": "3c3acbd5f16e1e3afe05b60816fb2a1e48c77951"
+    },
+    {
+      "path": "components/ExplainScreen.tsx",
+      "blob": "14a0c8711ac74dd6e93f9e1969bb84239d4039fa"
+    },
+    {
+      "path": "components/ExpressionPanel.tsx",
+      "blob": "9397e7a9aee0dc4a6b3cb7e9ec5b3f31760b44df"
+    },
+    {
+      "path": "components/FixNextCard.tsx",
+      "blob": "6202b6243a196fe8c8df2695148b0ad3bd9ed1be"
+    },
+    {
+      "path": "components/GapPicker.tsx",
+      "blob": "50a5d7fd5438e9cd504bc5be0b087d40271c1f00"
+    },
+    {
+      "path": "components/GuidedTip.module.css",
+      "blob": "bee80df48c786d3ae150f36400f6e387b477d916"
+    },
+    {
+      "path": "components/GuidedTip.tsx",
+      "blob": "c0cbf9da8f5cd9ee29cd70c4b1b5f916bad54904"
+    },
+    {
+      "path": "components/HighlightedAnswer.tsx",
+      "blob": "9be86e8dec4bd99e1eefe33be4b0159d539b09df"
+    },
+    {
+      "path": "components/HomeNavigation.module.css",
+      "blob": "be3da9225c92083e0f30761793a8d9e332b1d9d9"
+    },
+    {
+      "path": "components/HomeNavigation.tsx",
+      "blob": "163b0f763781457186f164be8397c111eaf62c2f"
+    },
+    {
+      "path": "components/HomePath.tsx",
+      "blob": "bce159d4508e01f0434024f6eaa5230876d0e60d"
+    },
+    {
+      "path": "components/HomeScreen.tsx",
+      "blob": "c33eb8aebd16debf1cc15eb502437d0dab6353b4"
+    },
+    {
+      "path": "components/ImageTray.tsx",
+      "blob": "08c31b0a191855008e917c1b8d10b5e10900ac4b"
+    },
+    {
+      "path": "components/IntegrityNotice.tsx",
+      "blob": "f5663c214c449e9af97f431ff6d3eee5d0ad889b"
+    },
+    {
+      "path": "components/LanguageLink.tsx",
+      "blob": "dded471e08e0729f064bb7366515fc238a580142"
+    },
+    {
+      "path": "components/MetadataSync.tsx",
+      "blob": "e83ce6daf57e837c56bf83538844e5dd1f06b9af"
+    },
+    {
+      "path": "components/OrientationTour.tsx",
+      "blob": "78f04154db718e7e0e8de23bb35b52d5ff1678dd"
+    },
+    {
+      "path": "components/PeerBoardTools.tsx",
+      "blob": "3aa7178f668bbe306a479241f9cb22f81ee8f868"
+    },
+    {
+      "path": "components/PeerCopyLink.tsx",
+      "blob": "1eebc4ddf33360379e875418c7b9212ea2c60b8b"
+    },
+    {
+      "path": "components/PeerReplyPanel.tsx",
+      "blob": "96b03435278b60c7c1052321e70d8447b8c07bed"
+    },
+    {
+      "path": "components/PeerReviewForm.tsx",
+      "blob": "a96ef32b19c21a61b3c84cf378f423da42fdfa0d"
+    },
+    {
+      "path": "components/PeerScreen.tsx",
+      "blob": "8de73252cac4f154ed08ad742a16cc8bae8555c6"
+    },
+    {
+      "path": "components/PortfolioImageHandoff.tsx",
+      "blob": "778ed945926dfe35142312b73d0f16f14f7e64fd"
+    },
+    {
+      "path": "components/PortfolioRunList.tsx",
+      "blob": "0c5fc9f0d663419779a1946aa9ffed994a023cfa"
+    },
+    {
+      "path": "components/PortfolioScreen.tsx",
+      "blob": "5597ac7462a17eca9a412c4b2c758e8d19dbf888"
+    },
+    {
+      "path": "components/PortfolioSortTable.tsx",
+      "blob": "bcdd9bbfa4eca5e4edd0a0132b52c720965fe1fc"
+    },
+    {
+      "path": "components/PptxLayoutPanel.tsx",
+      "blob": "3e144704c6eb681f3e130d01edbe26115dd18279"
+    },
+    {
+      "path": "components/PptxPicker.tsx",
+      "blob": "dd34d7c4efe2a33867065dd56aa7cee3d7eb573d"
+    },
+    {
+      "path": "components/ProgressChecklist.tsx",
+      "blob": "f71f42570a5d7f3a12ef7beb8c05a4e10eaeba7c"
+    },
+    {
+      "path": "components/QuickCheckScreen.tsx",
+      "blob": "8e53c029186958b8f969815a9a5fd6fbcb285b9c"
+    },
+    {
+      "path": "components/SaveProgressImage.tsx",
+      "blob": "bdef22f29f114fae07307c602903c33356d1a483"
+    },
+    {
+      "path": "components/ScanningStages.tsx",
+      "blob": "96012490f0fd8af6f01f0f748d56e50e18d9d00d"
+    },
+    {
+      "path": "components/SegmentBar.tsx",
+      "blob": "4c35fb8c1c98c5154e74e77a857ae19c2e4d0ce9"
+    },
+    {
+      "path": "components/SkipDialog.tsx",
+      "blob": "8304441007474699d2a36e4491eb5f300b15de59"
+    },
+    {
+      "path": "components/StructureMap.tsx",
+      "blob": "1806463f53a84e9c2d4a4ae97694ca57268fbb5a"
+    },
+    {
+      "path": "components/SubmitReadiness.tsx",
+      "blob": "abf791c79844b4f3576e6dfe79ff22f0373a73f5"
+    },
+    {
+      "path": "components/TeacherGlyph.tsx",
+      "blob": "c5cdebdde0d811d16ae0babe425612870a22a8da"
+    },
+    {
+      "path": "components/TeacherItems.tsx",
+      "blob": "528c37726773ff5a942223d05b6e7a965a3aeee2"
+    },
+    {
+      "path": "components/TeacherLegend.tsx",
+      "blob": "1a38eb0bd46dae9b8c548ac0f866bea052843fcf"
+    },
+    {
+      "path": "components/TeacherQuestionCard.tsx",
+      "blob": "34e327342a1923ea9fb68e93520c8d7434dc00bb"
+    },
+    {
+      "path": "components/TeacherSelector.tsx",
+      "blob": "2454d4f35a717d36111396e015bb7dacfaa0a6b9"
+    },
+    {
+      "path": "components/TeacherSummaryBlock.tsx",
+      "blob": "a6536b529b3a5f20ce7ddfea7c2dffea73711716"
+    },
+    {
+      "path": "components/TutorialGuide.tsx",
+      "blob": "b630c8cf310b2b59d09e5344f51f8893e38805c0"
+    },
+    {
+      "path": "components/TutorialInvitation.tsx",
+      "blob": "dc2c93eac73eb5e978ea7311311b12f51b27811e"
+    },
+    {
+      "path": "components/Workspace.module.css",
+      "blob": "7aa0c0167e0d4eaf59e56f1168406e48ae402a4e"
+    },
+    {
+      "path": "content/criteria/A1.json",
+      "blob": "bd5490712cd6ef301bba0f66ba53702faa842e2c"
+    },
+    {
+      "path": "content/criteria/A2.json",
+      "blob": "f7b6e34ecfecd62636d8588c7b04890d407e8662"
+    },
+    {
+      "path": "content/criteria/A3.json",
+      "blob": "c9d3030b826f1ac99a5999c88abf5e9cebf033ce"
+    },
+    {
+      "path": "content/criteria/A4.json",
+      "blob": "024cddb2cf6c3edf6e54aed50ce0a582af7424ec"
+    },
+    {
+      "path": "content/criteria/B1.json",
+      "blob": "4e0b07031f0ffc7962c06550ca0676d28d881c22"
+    },
+    {
+      "path": "content/criteria/B2.json",
+      "blob": "532182c08b2ca8682731cd83baa1cab9205cfc85"
+    },
+    {
+      "path": "content/criteria/B3.json",
+      "blob": "9181d144f7795e33cf8524b84431268399510725"
+    },
+    {
+      "path": "content/criteria/B4.json",
+      "blob": "e1b09e83fa4d5bf3f081f5c38f30d78794e1b7db"
+    },
+    {
+      "path": "content/criteria/C1.json",
+      "blob": "f750f7d2705c190855c7e6461ec0f8e25a89a2ec"
+    },
+    {
+      "path": "content/criteria/C2.json",
+      "blob": "9212694d1afa88da3e42956f3180826c2915b172"
+    },
+    {
+      "path": "content/criteria/C3.json",
+      "blob": "e9d13eab3f9399ec8d5dee10e6ec594f292ccd54"
+    },
+    {
+      "path": "content/criteria/C4.json",
+      "blob": "7f1e48e99c01398c76ea81c455c381453c4d9990"
+    },
+    {
+      "path": "content/criteria/C5.json",
+      "blob": "78131b9e8dfc6d9a3890d4e53781b160b4eeadaf"
+    },
+    {
+      "path": "content/criteria/D1.json",
+      "blob": "9c30b8ea51c0b9e0d6e9b364929992230bf3bf89"
+    },
+    {
+      "path": "content/criteria/D2.json",
+      "blob": "fd99937b78f9899d7600cfea2d31495ca5ba737c"
+    },
+    {
+      "path": "content/criteria/D3.json",
+      "blob": "5125cc81edee8a5570dfc144fed78ecfb395945c"
+    },
+    {
+      "path": "content/criteria/D4.json",
+      "blob": "304d1f50f15534afa671739cae45f2c123acc9e2"
+    },
+    {
+      "path": "content/feedback/A1.json",
+      "blob": "6b7c390927674ec44120c17a5669c30f39b22db8"
+    },
+    {
+      "path": "content/feedback/A2.json",
+      "blob": "80d1a453d1569ec919e25408d056139f7d157025"
+    },
+    {
+      "path": "content/feedback/A3.json",
+      "blob": "6834406f6df4c395c49c7a9f3b7646fe4a544c7c"
+    },
+    {
+      "path": "content/feedback/A4.json",
+      "blob": "55874d91628825bab05d12b729341f8e96b9009b"
+    },
+    {
+      "path": "content/feedback/B1.json",
+      "blob": "374f87d06ce6bc0a6d3b6807403176d0ba56bcd3"
+    },
+    {
+      "path": "content/feedback/B2.json",
+      "blob": "c0724dc3e605c71643b12fe1dfb5073728fef0c6"
+    },
+    {
+      "path": "content/feedback/B3.json",
+      "blob": "812b4795a0eb9b96bd0ce1103a9994d72ecc67e9"
+    },
+    {
+      "path": "content/feedback/B4.json",
+      "blob": "4d8e2b823180fc1659745d82ca735e98b4d3c777"
+    },
+    {
+      "path": "content/feedback/C1.json",
+      "blob": "f5b6fc72c18f3dd61c7ad0f478f496e9aee36e74"
+    },
+    {
+      "path": "content/feedback/C2.json",
+      "blob": "ebb5982b42f923cb11241bd53b1605162db9ff24"
+    },
+    {
+      "path": "content/feedback/C3.json",
+      "blob": "4e283c7c03737623ca5729866652c110d62cc8e0"
+    },
+    {
+      "path": "content/feedback/C4.json",
+      "blob": "25a18c431be98e3fe0a4a0cc4f59c4ce8236bb35"
+    },
+    {
+      "path": "content/feedback/C5.json",
+      "blob": "16e436671994afeba328c14813719f7e598d7530"
+    },
+    {
+      "path": "content/feedback/D1.json",
+      "blob": "3a3f5247a0dd0f370ed90b7b5ba78cdd37c5d054"
+    },
+    {
+      "path": "content/feedback/D2.json",
+      "blob": "599668aae9ec78361f48cf35aaf741c015556eeb"
+    },
+    {
+      "path": "content/feedback/D3.json",
+      "blob": "677975304bffe68c4ecfdb84d8b3d598103a9eb1"
+    },
+    {
+      "path": "content/feedback/D4.json",
+      "blob": "b2a0fdce16af00d682583c17fec540e4ac8524e1"
+    },
+    {
+      "path": "content/questions/A1.json",
+      "blob": "67590068ca5a6a1d7dc77281ea7ff4a1cc918961"
+    },
+    {
+      "path": "content/questions/A2.json",
+      "blob": "6364f0ce660b1ccd53c02fc9b5500aed895ad983"
+    },
+    {
+      "path": "content/questions/A3.json",
+      "blob": "c7d845dcadacc4f6ac0bbf0f8ba38fd7a03aa9c3"
+    },
+    {
+      "path": "content/questions/A4.json",
+      "blob": "be0e6aa5e759f05f6146cd6c92921c842ee61318"
+    },
+    {
+      "path": "content/questions/B1.json",
+      "blob": "81c87d90ce146894497a21079acb3ba44fb4fc36"
+    },
+    {
+      "path": "content/questions/B2.json",
+      "blob": "c9809cffa3c90f6b66e4a30a0ed644597752d7bf"
+    },
+    {
+      "path": "content/questions/B3.json",
+      "blob": "408ea83a102a980f846d2ac6d4606e6441caa420"
+    },
+    {
+      "path": "content/questions/B4.json",
+      "blob": "4eb4053e39cd5c0508259dc2085e07d9d82ab610"
+    },
+    {
+      "path": "content/questions/C1.json",
+      "blob": "ca6cd8471eda02340ead19638cd17d103478b33e"
+    },
+    {
+      "path": "content/questions/C2.json",
+      "blob": "9c642c4d8af9bc1afbd87598d2cd0e3ae8b0e7ee"
+    },
+    {
+      "path": "content/questions/C3.json",
+      "blob": "2a6237da70cdb85de03167392a517c066206bef0"
+    },
+    {
+      "path": "content/questions/C4.json",
+      "blob": "41926be58aa380a57f942794de13a581442bf32f"
+    },
+    {
+      "path": "content/questions/C5.json",
+      "blob": "9f896d16beac61838b1610e31f59f6198d82fb95"
+    },
+    {
+      "path": "content/questions/D1.json",
+      "blob": "d793710cae841a00b67ee3fe7ae78fc9ab5db0f0"
+    },
+    {
+      "path": "content/questions/D2.json",
+      "blob": "14017cf86736e72cdd133bc5688ceffab9b4171a"
+    },
+    {
+      "path": "content/questions/D3.json",
+      "blob": "3a3c187f39d3e905b9caa193c494eab61be44872"
+    },
+    {
+      "path": "content/questions/D4.json",
+      "blob": "43a6e5f47e49313d305b34ebde5562ac43eb9b76"
+    },
+    {
+      "path": "hooks/useImageTray.ts",
+      "blob": "5c4063462031ffbe5b72be470e775082cb29c0a2"
+    },
+    {
+      "path": "hooks/usePortfolio.ts",
+      "blob": "0ea5703fd476371b358008db26f7d0fe1fb4c4a0"
+    },
+    {
+      "path": "hooks/useQuickCheck.ts",
+      "blob": "e7a0bd2277c6ce66dd9121bd5a17967c81f53377"
+    },
+    {
+      "path": "hooks/useTeacherSelection.ts",
+      "blob": "302e86bb2ead5481d976a33af900aaf6c3536729"
+    },
+    {
+      "path": "hooks/useUsage.ts",
+      "blob": "3c8f73b41faa38bd0e5d0f9057afb41c35f33b72"
+    },
+    {
+      "path": "lib/ai/analyze.ts",
+      "blob": "02dc15a4830d30223034a0be0f926b2e183e269e"
+    },
+    {
+      "path": "lib/ai/answer-hint.ts",
+      "blob": "59d809690f538994f50b45dfc4b10b2c2769a9b1"
+    },
+    {
+      "path": "lib/ai/answer-schema.ts",
+      "blob": "7e66282d16f8eab5d31ed38232c51c4fd8023936"
+    },
+    {
+      "path": "lib/ai/answer.ts",
+      "blob": "13b19e5f01179b911dff42b9bc9752b16b0ccc0a"
+    },
+    {
+      "path": "lib/ai/attempts.ts",
+      "blob": "67c59ce620cd540171bfc4dcd912294682ecfb75"
+    },
+    {
+      "path": "lib/ai/cache.ts",
+      "blob": "50ded1d10ac45a31108255a8ff0e98cecccaf976"
+    },
+    {
+      "path": "lib/ai/client.ts",
+      "blob": "8327b575c1a3b7f22e661cd8d30da1bad2a7094a"
+    },
+    {
+      "path": "lib/ai/effort.ts",
+      "blob": "b9b92bde48e27404a22929e50cf0e99a20f7805c"
+    },
+    {
+      "path": "lib/ai/expression-schema.ts",
+      "blob": "28b1d6504e98dd8f85a42e8fac47464e04a51cbe"
+    },
+    {
+      "path": "lib/ai/expression.ts",
+      "blob": "fae69c48857a5798d6adf0ae471463c97bfc6ce5"
+    },
+    {
+      "path": "lib/ai/image-prompt.ts",
+      "blob": "7a837dcc03abc217db90c3e5dde04672a8073067"
+    },
+    {
+      "path": "lib/ai/portfolio-sort.ts",
+      "blob": "7a9e5085f75e71ce8b0f9b96753af18333b53454"
+    },
+    {
+      "path": "lib/ai/prompt.ts",
+      "blob": "7dc317c397c78250bb3ece7c86eb3a15e0405977"
+    },
+    {
+      "path": "lib/ai/schema.ts",
+      "blob": "71cf8136c7e9a397113f4e12d667e0653b604297"
+    },
+    {
+      "path": "lib/ai/teacher-schema.ts",
+      "blob": "4a6c20a415681053d83ce321742085d6046c1030"
+    },
+    {
+      "path": "lib/ai/teacher.ts",
+      "blob": "ccf35879717724777939afaaa24571f92d02c735"
+    },
+    {
+      "path": "lib/ai/verdict-integrity.ts",
+      "blob": "e33e034c7297a00873c5c9c0936571c221dd17be"
+    },
+    {
+      "path": "lib/boards.ts",
+      "blob": "5ad725dacc5cba2522b26f9689ced1dcc7fbc0d2"
+    },
+    {
+      "path": "lib/insert.ts",
+      "blob": "6db2cd0a996ab53ef78946583c71027b587c0a8b"
+    },
+    {
+      "path": "package.json",
+      "blob": "45884ed7d77e42ee1f07fa9fce82c0679888d1bb"
+    },
+    {
+      "path": "test/redlines.test.ts",
+      "blob": "374eccde1b6fa8d0c5ac332fa727edbdc76e5a18"
+    }
+  ],
+  "packageLockSHA256": "5af89f633263e603216a97b69a7612c5078a2c97b5d45d9b8e7d3b9f1dfe938b",
+  "packageJSONSHA256": "007f0259dae6bc7d54b1353aa03e4d591c63479e222d14d5b74c71412f01cc21",
+  "npmCI": {
+    "exit": 0,
+    "addedPackages": 420,
+    "durationSeconds": 25,
+    "packageAndLockUnchanged": true,
+    "log": ".next/preflight/npm-ci.log",
+    "warning": "Existing unrs-resolver install script is not covered by allowScripts; no extra approval applied"
+  },
+  "envReadOrCopied": false,
+  "sourceChanged": false,
+  "testsRun": false,
+  "modelCalls": 0,
+  "commitOrPush": false,
+  "formalOrder": "not yet received"
+}
