@@ -1,0 +1,26 @@
+{
+  "name": "EduBridge",
+  "short_name": "EduBridge",
+  "description": "对照 IB MYP 设计要求检查自己的草稿，查看原文依据，回答尚未确认处的问题，再把自己的话补回稿子。",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#f2eedf",
+  "theme_color": "#f2eedf",
+  "icons": [
+    {
+      "src": "/landing/icon-192.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/landing/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "lang": "zh-CN"
+}

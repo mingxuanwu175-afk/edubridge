@@ -32,9 +32,9 @@ export function boardHref(board: string, lang: "en" | "zh", focus?: "images"): s
   return `/?${params.toString()}`;
 }
 
-/** The home page's URL: "/" and "/?lang=zh". */
+/** The product overview; the bare root now introduces the product. */
 export function homeHref(lang: "en" | "zh"): string {
-  return lang === "zh" ? "/?lang=zh" : "/";
+  return lang === "zh" ? "/app?lang=zh" : "/app";
 }
 
 /**

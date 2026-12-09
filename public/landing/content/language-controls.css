@@ -1,0 +1,5 @@
+/* Language controls only. Original scene, timeline and stylesheet stay unchanged. */
+.landing-language{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 8px;box-sizing:border-box;border:1px solid #9c9c9c;border-radius:4px;background:#fdf8f0;color:#283f7d!important;font-family:Graphik,Arial,sans-serif;font-size:13px;line-height:1;white-space:nowrap;text-decoration:none;flex-shrink:0;}
+.landing-language:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px;}
+.landing-language.landing-language--desktop{display:none;}
+@media(min-width:1080px){.landing-language.landing-language--desktop{display:inline-flex;position:fixed;top:26px;right:32px;z-index:100;}.landing-language.landing-language--mobile{display:none;}}

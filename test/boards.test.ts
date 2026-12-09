@@ -34,11 +34,11 @@ describe("which board a request opens", () => {
 });
 
 describe("each board's own URL", () => {
-  it("every board, A1 included, carries ?board=; / and /?lang=zh are the home page", () => {
+  it("each board keeps its shared URL while the product overview lives at /app", () => {
     expect(boardHref(DEFAULT_BOARD, "en")).toBe("/?board=A1");
     expect(boardHref(DEFAULT_BOARD, "zh")).toBe("/?board=A1&lang=zh");
-    expect(homeHref("en")).toBe("/");
-    expect(homeHref("zh")).toBe("/?lang=zh");
+    expect(homeHref("en")).toBe("/app");
+    expect(homeHref("zh")).toBe("/app?lang=zh");
     expect(boardHref("Z9", "en")).toBe("/?board=Z9");
     expect(boardHref("Z9", "zh")).toBe("/?board=Z9&lang=zh");
   });

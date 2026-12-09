@@ -49,7 +49,7 @@ export function HomeMark({ lang, copy, pathname = "/", board = null }: { lang: "
     if (detail.handled) window.history.replaceState(null, "", href); else window.location.assign(href);
   };
   const links = <>
-    <a href={homeHref(lang)} aria-current={pathname === "/" && !board ? "page" : undefined}>{copy.overview ?? copy.label}</a>
+    <a href={homeHref(lang)} aria-current={(pathname === "/app" || pathname === "/") && !board ? "page" : undefined}>{copy.overview ?? copy.label}</a>
     {copy.portfolio && <a href={portfolioHref(lang)} aria-current={pathname === "/portfolio" ? "page" : undefined}>{copy.portfolio}</a>}
     {copy.pitfalls && <a href={misconceptionsHref(lang)} aria-current={pathname.includes("misconceptions") ? "page" : undefined}>{copy.pitfalls}</a>}
   </>;

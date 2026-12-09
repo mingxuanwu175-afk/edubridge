@@ -20,7 +20,7 @@ afterEach(() => vi.unstubAllGlobals());
 it("a usable server fallback is a named real home link, not a reset handler", () => {
   for (const lang of ["en", "zh"] as const) {
     const html = renderToStaticMarkup(createElement(HomeMark, { lang, copy: copy[lang] }));
-    expect(html).toContain(`href="${lang === "zh" ? "/?lang=zh" : "/"}"`);
+    expect(html).toContain(`href="${lang === "zh" ? "/app?lang=zh" : "/app"}"`);
     expect(html).toContain(`aria-label="${copy[lang].ariaLabel}"`);
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain(copy[lang].label);
@@ -33,7 +33,7 @@ it("the shell reads only public language and board params, never private fragmen
   vi.stubGlobal("window", new Proxy({}, { get: () => { throw new Error("Private browser state must not be read"); } }));
   route.lang = "zh"; route.reads = [];
   const html = renderToStaticMarkup(createElement(HomeNavigation, { copy }));
-  expect(html).toContain('href="/?lang=zh"');
+  expect(html).toContain('href="/app?lang=zh"');
   expect(route.reads).toEqual(["lang", "board"]);
 });
 
