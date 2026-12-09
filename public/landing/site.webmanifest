@@ -1,7 +1,7 @@
 {
   "name": "EduBridge",
   "short_name": "EduBridge",
-  "description": "对照 IB MYP 设计要求检查自己的草稿，查看原文依据，回答尚未确认处的问题，再把自己的话补回稿子。",
+  "description": "Check your IB MYP Design draft against the requirements, see the evidence and work through questions in your own words.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -22,5 +22,5 @@
       "purpose": "any"
     }
   ],
-  "lang": "zh-CN"
+  "lang": "en"
 }
