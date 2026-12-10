@@ -62,9 +62,8 @@ export function PptxLayoutPanel({ copy, file, saved, onResult }: Props) {
     let findings: LayoutFinding[] | null = null;
     let unchecked: number[] = [];
     try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
       const { unzip } = await import("fflate");
-      const read = await readDeckLayout(bytes, (data, opts) =>
+      const read = await readDeckLayout(file, (data, opts) =>
         new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files))))
       );
       // a finding that does not fit the schema is left out: saying less, never something unchecked

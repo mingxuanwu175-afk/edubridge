@@ -39,6 +39,7 @@ import { answerRequestImages, requestImages, thumbsBySha, tickedBytes } from "@/
 import { AnswerImageAttach } from "./AnswerImageAttach";
 import { MAX_ANSWER_IMAGES, MAX_TOTAL_IMAGE_BYTES } from "@/lib/image-limits";
 import { readSlideImages } from "@/lib/pptx-images";
+import type { PptxSource } from "@/lib/pptx-archive";
 import type { PptxSlide } from "@/lib/pptx";
 import { ScanningStages } from "./ScanningStages";
 import { ProgressChecklist } from "./ProgressChecklist";
@@ -495,7 +496,7 @@ function QuickCheckScreenBody({
                       copy: images.copy,
                       tray: trayPanel,
                       onPaste: imageTray.addFiles,
-                      onSlides: async (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[], signal: AbortSignal) => {
+                      onSlides: async (bytes: PptxSource, ticked: ReadonlySet<number>, slides: readonly PptxSlide[], signal: AbortSignal) => {
                         const { unzip } = await import("fflate");
                         const found = await readSlideImages(bytes, (data, opts) =>
                           new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))), ticked);

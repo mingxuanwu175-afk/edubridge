@@ -223,9 +223,8 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
       setError(null);
       setReading(true);
       try {
-        const bytes = new Uint8Array(await file.arrayBuffer());
         const { unzip } = await import("fflate");
-        const read = await readPptx(bytes, (data, opts) => new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))));
+        const read = await readPptx(file, (data, opts) => new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))));
         if (signal.aborted) return;
         if (!read.ok) {
           setError(read.error);

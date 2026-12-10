@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { fillTemplate } from "@/lib/viewmodel";
 import { PPTX_MAX_BYTES, readPptx, tickedText, type PptxError, type PptxSlide } from "@/lib/pptx";
+import type { PptxSource } from "@/lib/pptx-archive";
 import type { UiCopy } from "@/lib/types";
 import { PptxLayoutPanel } from "./PptxLayoutPanel";
 import styles from "./PortfolioStudio.module.css";
 
 /** F11: the ticked slides were just put in the box; their pictures go to the tray. */
-export type SlidesInserted = (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[], signal: AbortSignal) => Promise<number>;
+export type SlidesInserted = (source: PptxSource, ticked: ReadonlySet<number>, slides: readonly PptxSlide[], signal: AbortSignal) => Promise<number>;
 
 interface Props {
   copy: UiCopy["input"]["pptx"];
@@ -36,8 +37,8 @@ type View =
  */
 export function PptxPicker({ copy, images, current, onInsert }: Props) {
   const input = useRef<HTMLInputElement>(null);
-  // F11: the chosen file's bytes, in memory only, for the pictures of the ticked slides
-  const fileBytes = useRef<Uint8Array | null>(null);
+  // Keep the File handle, so unselected media never needs a full in-memory copy.
+  const fileSource = useRef<PptxSource | null>(null);
   const [view, setView] = useState<View>({ kind: "idle" });
   const [ticked, setTicked] = useState<Set<number>>(new Set());
   // F15: the chosen file, in memory only, read again only when the layout button is pressed
@@ -58,6 +59,7 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
   async function choose(file: File | undefined) {
     if (!file) return;
     resetBatch();
+    fileSource.current = null;
     if (file.size > PPTX_MAX_BYTES) {
       setView({ kind: "error", error: "too_big" });
       return;
@@ -67,14 +69,13 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
     setView({ kind: "reading" });
     setTicked(new Set());
     try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
       const { unzip } = await import("fflate");
-      const result = await readPptx(bytes, (data, opts) =>
+      const result = await readPptx(file, (data, opts) =>
         new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))),
         !!images
       );
       if (controller.signal.aborted) return;
-      fileBytes.current = images && result.ok ? bytes : null;
+      fileSource.current = images && result.ok ? file : null;
       setFile(result.ok ? file : null);
       setView(result.ok ? { kind: "list", slides: result.slides, images: result.images } : { kind: "error", error: result.error });
     } catch {
@@ -87,6 +88,7 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
     setView({ kind: "idle" });
     setTicked(new Set());
     setFile(null);
+    fileSource.current = null;
     if (input.current) input.current.value = "";
   };
   const selectedText = view.kind === "list" ? tickedText(view.slides, ticked) : "";
@@ -97,9 +99,9 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
     const controller = new AbortController();
     batch.current = controller;
     if (!imagesOnly) onInsert(selectedText);
-    if (images && fileBytes.current) {
+    if (images && fileSource.current) {
       setProcessing(true);
-      const count = await images.onSlides(fileBytes.current, ticked, view.slides, controller.signal).catch(() => 0);
+      const count = await images.onSlides(fileSource.current, ticked, view.slides, controller.signal).catch(() => 0);
       if (controller.signal.aborted) return;
       setProcessing(false);
       if (imagesOnly && count === 0) {

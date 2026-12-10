@@ -1451,3 +1451,9 @@ Validate the local production build, type checking, affected UI tests and a boun
 ## 2026-12-08 · Start the nine-step Studio polish
 
 Apply the approved compact hierarchy, manual ordinary walkthroughs and shared help entry while retaining original judgment and user-work contracts. Keep production on 8725 until the new Preview is reviewed; no new acceptance is claimed by this planning entry.
+
+## 2026-12-10 · Large PPTX import ready locally
+
+Raise the PPTX input limit from 50 MiB to 1 GiB and read selected ZIP entries through the browser File handle. Text import, selected-slide pictures and layout inspection no longer copy the entire deck into memory. Preserve the existing fflate decoder and extracted slide content, and bound selected decompression output. Update the two oversized-file messages.
+
+Validation: 75 focused tests passed, type checking and affected-file lint passed, and the normal production build passed. In the local production build, the same 160 MiB constructed deck rejected by the previous limit loaded through both the single-part and portfolio entries; selected text, two picture previews and layout inspection worked. No scan/answer/model check was triggered. Approved for production release after this local validation; production verification is recorded after deployment.

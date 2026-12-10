@@ -1,4 +1,5 @@
 import { PPTX_MAX_BYTES, relationships, type Unzip } from "../pptx";
+import { pptxSignature, pptxSourceSize, unzipPptx, type PptxSource } from "../pptx-archive";
 import { child, find, num, parseXml, path, type El } from "./xml";
 import {
   UNKNOWN,
@@ -203,10 +204,12 @@ function underlays(parts: Parts, part: El | null): Array<Box | null> {
   return out;
 }
 
-export async function readDeckLayout(bytes: Uint8Array, unzip: Unzip, pause: () => Promise<void> = yieldToPage): Promise<DeckResult> {
+export async function readDeckLayout(bytes: PptxSource, unzip: Unzip, pause: () => Promise<void> = yieldToPage): Promise<DeckResult> {
   try {
-    if (bytes.length > PPTX_MAX_BYTES || !ZIP.every((v, i) => bytes[i] === v)) return { ok: false };
-    const files = await unzip(bytes, { filter: (f) => FILES.test(f.name) });
+    if (pptxSourceSize(bytes) > PPTX_MAX_BYTES) return { ok: false };
+    const signature = await pptxSignature(bytes);
+    if (!ZIP.every((v, i) => signature[i] === v)) return { ok: false };
+    const files = await unzipPptx(bytes, unzip, { filter: (f) => FILES.test(f.name) });
     const cache = new Map<string, El | null>();
     const xml = (name: string): El | null => {
       if (!cache.has(name)) cache.set(name, files[name] ? parseXml(decoder.decode(files[name])) : null);

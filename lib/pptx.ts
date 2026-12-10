@@ -10,6 +10,8 @@
  * code the browser does.
  */
 
+import { pptxSignature, pptxSourceSize, unzipPptx, type PptxSource } from "./pptx-archive";
+
 export interface PptxSlide {
   /** where the slide sits in the deck, from 1 */
   position: number;
@@ -32,7 +34,7 @@ export type PptxError = "not_pptx" | "old_or_locked" | "unreadable" | "too_big" 
 export type PptxResult = { ok: true; slides: PptxSlide[]; images: number } | { ok: false; error: PptxError };
 export type Unzip = (data: Uint8Array, opts: { filter: (file: { name: string }) => boolean }) => Promise<Record<string, Uint8Array>>;
 
-export const PPTX_MAX_BYTES = 50 * 1024 * 1024;
+export const PPTX_MAX_BYTES = 1024 * 1024 * 1024;
 
 const NS = {
   p: "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -199,13 +201,14 @@ function slideText(xml: string): { text: string; hidden: boolean; title: string 
 const slideNumber = (path: string) => Number(/slide(\d+)\.xml$/.exec(path)?.[1] ?? Infinity);
 const decoder = new TextDecoder("utf-8");
 
-export async function readPptx(bytes: Uint8Array, unzip: Unzip, allowImages = false): Promise<PptxResult> {
+export async function readPptx(bytes: PptxSource, unzip: Unzip, allowImages = false): Promise<PptxResult> {
   try {
-    if (bytes.length > PPTX_MAX_BYTES) return { ok: false, error: "too_big" };
-    if (startsWith(bytes, OLE)) return { ok: false, error: "old_or_locked" };
-    if (!startsWith(bytes, ZIP)) return { ok: false, error: "not_pptx" };
+    if (pptxSourceSize(bytes) > PPTX_MAX_BYTES) return { ok: false, error: "too_big" };
+    const signature = await pptxSignature(bytes);
+    if (startsWith(signature, OLE)) return { ok: false, error: "old_or_locked" };
+    if (!startsWith(signature, ZIP)) return { ok: false, error: "not_pptx" };
     const media = new Set<string>();
-    const files = await unzip(bytes, {
+    const files = await unzipPptx(bytes, unzip, {
       filter: (f) => {
         if (allowImages && f.name.startsWith("ppt/media/")) media.add(f.name);
         return f.name === "ppt/presentation.xml" || f.name === "ppt/_rels/presentation.xml.rels" || /^ppt\/slides\/(_rels\/)?slide\d+\.xml(\.rels)?$/.test(f.name);

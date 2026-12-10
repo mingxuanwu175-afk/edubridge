@@ -1,5 +1,6 @@
 import { prefixMap, relationships, tokens, type Unzip } from "./pptx";
 import { iconOnSlide } from "./images";
+import { unzipPptx, type PptxSource } from "./pptx-archive";
 
 /**
  * F11 reading pictures (design §1.1): the pictures on the slides a student ticked, read
@@ -124,9 +125,9 @@ export function orderedSlidePaths(presentationXml: string, presentationRels: str
  * The pictures on the ticked slides. A second, narrow unzip: the slides' XML and only the
  * media those slides place. Never throws; an unreadable deck gives no pictures.
  */
-export async function readSlideImages(bytes: Uint8Array, unzip: Unzip, positions: ReadonlySet<number>): Promise<SlideImage[]> {
+export async function readSlideImages(bytes: PptxSource, unzip: Unzip, positions: ReadonlySet<number>): Promise<SlideImage[]> {
   try {
-    const xml = await unzip(bytes, {
+    const xml = await unzipPptx(bytes, unzip, {
       filter: (f) => f.name === "ppt/presentation.xml" || f.name === "ppt/_rels/presentation.xml.rels" || /^ppt\/slides\/(_rels\/)?slide\d+\.xml(\.rels)?$/.test(f.name),
     });
     const read = (name: string) => (xml[name] ? decoder.decode(xml[name]) : undefined);
@@ -144,7 +145,7 @@ export async function readSlideImages(bytes: Uint8Array, unzip: Unzip, positions
     });
     if (!wanted.length) return [];
     const media = new Set(wanted.map((w) => w.ref.path));
-    const files = await unzip(bytes, { filter: (f) => media.has(f.name) });
+    const files = await unzipPptx(bytes, unzip, { filter: (f) => media.has(f.name) });
     return wanted
       .filter((w) => files[w.ref.path])
       .map((w) => ({ slide: w.slide, index: w.index, path: w.ref.path, bytes: files[w.ref.path], crop: w.ref.crop }));
